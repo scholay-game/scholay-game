@@ -1,0 +1,14 @@
+.DS_Store
+__pycache__/
+builds/
+ci-logs/
+unity/ScholayGame/[Ll]ibrary/
+unity/ScholayGame/[Tt]emp/
+unity/ScholayGame/[Oo]bj/
+unity/ScholayGame/[Ll]ogs/
+unity/ScholayGame/[Uu]ser[Ss]ettings/
+unity/ScholayGame/[Mm]emoryCaptures/
+unity/ScholayGame/Recordings/
+*.csproj
+*.sln
+*.slnx
