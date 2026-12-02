@@ -2,6 +2,8 @@
 
 黄昏，三个去斯科拉学校送草药的孩子还没回来。牛犀犀、巴克、雅美和热烈从狐獴部落出发，回肖莱城找他们。
 
+直接试玩可前往 [GitHub Releases](https://github.com/scholay-game/scholay-game/releases)，下载 Windows x64 或 macOS Universal 压缩包，解压后启动 ScholayGame。
+
 ## 运行公开源码版
 
 这是《肖莱物语》的 Unity 游戏源码。公开工程保留了四名主角的职业与技能、六章战役的推进逻辑、首领战、存档和局域网双人合作。工程用几何角色和程序生成的场景演示玩法，完整发行版的角色图集、配音、特效素材和剧本由制作团队单独管理。
