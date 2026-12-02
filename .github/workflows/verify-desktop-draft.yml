@@ -1,0 +1,126 @@
+name: Verify desktop draft
+run-name: Verify desktop draft ${{ inputs.version }} at ${{ inputs.source_commit }}
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version in both ZIP names (X.Y.Z)
+        required: true
+        type: string
+      source_commit:
+        description: Full 40-character source SHA from main
+        required: true
+        type: string
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # GitHub only exposes unpublished drafts to identities with push access.
+    # No checkout or candidate code runs here; all repository API calls are GETs.
+    permissions:
+      contents: write
+    steps:
+      - name: Fetch the draft and verify both checksums
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+          SOURCE: ${{ inputs.source_commit }}
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF" == refs/heads/main ]] || { echo "Dispatch from main."; exit 1; }
+          [[ "$SOURCE" =~ ^[a-f0-9]{40}$ ]] || { echo "Expected a full source SHA."; exit 1; }
+          [[ "$VERSION" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]] || { echo "Expected X.Y.Z."; exit 1; }
+          api="repos/$GITHUB_REPOSITORY"
+          [[ $(gh api "$api/compare/$SOURCE...$GITHUB_SHA" --jq .merge_base_commit.sha) == "$SOURCE" ]] || { echo "Source is outside main history."; exit 1; }
+          tag="preview-$VERSION-${SOURCE:0:12}"
+          id=$(gh api --paginate "$api/releases?per_page=100" --jq '.[] | [.tag_name,.id] | @tsv' |
+            awk -F '\t' -v tag="$tag" '$1 == tag {print $2}')
+          [[ "$id" =~ ^[0-9]+$ ]] || { echo "Expected one draft named $tag"; exit 1; }
+          release=$(gh api "$api/releases/$id")
+          win="ScholayGame-$VERSION-windows-x64.zip"
+          mac="ScholayGame-$VERSION-macos-universal.zip"
+          jq -e --arg tag "$tag" --arg source "$SOURCE" --arg win "$win" --arg mac "$mac" '
+            .draft and .tag_name == $tag and .target_commitish == $source
+            and ([.assets[].name] | sort) == ([$win,$mac,"SHA256SUMS"] | sort)
+            and all(.assets[]; .state == "uploaded" and .size > 0 and (.digest | test("^sha256:[0-9a-f]{64}$")))
+          ' <<< "$release" >/dev/null
+          mkdir players
+          cd players
+          for name in "$win" "$mac" SHA256SUMS; do
+            asset=$(jq -c --arg name "$name" '.assets[] | select(.name == $name)' <<< "$release")
+            asset_id=$(jq -er '.id | numbers' <<< "$asset")
+            gh api -H 'Accept: application/octet-stream' "$api/releases/assets/$asset_id" > "$name"
+            hash=$(sha256sum "$name" | cut -d ' ' -f 1)
+            [[ "sha256:$hash" == "$(jq -r .digest <<< "$asset")" ]] || { echo "$name: GitHub digest differs"; exit 1; }
+            if [[ "$name" != SHA256SUMS ]]; then printf '%s  %s\n' "$hash" "$name" >> "$RUNNER_TEMP/verified-sums"; fi
+          done
+          diff -u <(sort "$RUNNER_TEMP/verified-sums") <(sort SHA256SUMS)
+          echo "Verified $tag, release $id, source $SOURCE"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: verified-draft-players
+          path: players/
+          retention-days: 1
+          if-no-files-found: error
+          compression-level: 0
+          overwrite: true
+
+  smoke:
+    needs: prepare
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: windows-latest
+            platform: windows-x64
+            python: python
+          - runner: macos-latest
+            platform: macos-universal
+            python: python3
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ inputs.source_commit }}
+          persist-credentials: false
+          sparse-checkout: scripts/smoke-desktop-release.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: verified-draft-players
+          path: players
+      - name: Check the Mac app version
+        if: runner.os == 'macOS'
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          unzip -p "players/ScholayGame-$VERSION-macos-universal.zip" ScholayGame.app/Contents/Info.plist > "$RUNNER_TEMP/Info.plist"
+          [[ $(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$RUNNER_TEMP/Info.plist") == "$VERSION" ]] || { echo "macOS application version differs"; exit 1; }
+      - name: Check the serialized Windows player version
+        if: runner.os == 'Windows'
+        shell: bash
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          python - <<'PYCODE'
+          import os, struct, zipfile
+          version = os.environ["VERSION"]
+          with zipfile.ZipFile(f"players/ScholayGame-{version}-windows-x64.zip") as archive:
+              settings = archive.read("ScholayGame_Data/globalgamemanagers")
+          value = version.encode("ascii")
+          # The EXE resource version belongs to the Unity engine. Game strings use a length prefix.
+          if struct.pack("<I", len(value)) + value not in settings:
+              raise SystemExit(f"Missing serialized player version {version}")
+          PYCODE
+      - name: Start the packaged game and enter gameplay
+        shell: bash
+        env:
+          VERSION: ${{ inputs.version }}
+          PLATFORM: ${{ matrix.platform }}
+          PYTHON: ${{ matrix.python }}
+        run: '"$PYTHON" scripts/smoke-desktop-release.py "players/ScholayGame-$VERSION-$PLATFORM.zip"'

@@ -38,3 +38,7 @@ python3 scripts/smoke-desktop-release.py "builds/desktop-release/0.0.0-$(git rev
 ```
 
 Windows 使用 `python scripts/smoke-desktop-release.py <Windows ZIP 路径>` 检查对应包。脚本为每次启动创建临时存档。两端 ZIP 均可在 `builds/desktop-release/<版本>-<12位提交号>/` 找到。
+
+## 验收已有草稿包
+
+需要测试本地打好的版本时，维护者在本仓准备一个未发布草稿，标签按 `preview-<版本>-<源码 SHA 前 12 位>` 命名，`target_commitish` 填写 `main` 历史中的完整 40 位构建提交。上传对应版本的 Windows x64 ZIP、macOS Universal ZIP 和 `SHA256SUMS`。在 **Actions → Verify desktop draft → Run workflow** 选择 `main`，填写 `version` 和 `source_commit`。准备作业通过同仓 API 读取草稿并校验三个附件；GitHub 要求读取草稿的身份具有推送权限。两个只读托管作业使用该源码提交的启动脚本，分别在 Windows 与 Mac 解包进入游戏。工作流中的成品 artifact 保留一天，公开仓库的登录读者可以下载。流程无需 Unity 凭据，草稿由维护者单独发布。
