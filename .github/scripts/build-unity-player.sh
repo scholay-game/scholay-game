@@ -71,18 +71,35 @@ activate() {
 }
 
 return_personal() {
-  local code
+  local code attempt
   local confirmed='Successfully returned (ULF license|the entitlement license)|License has been returned'
+  # activate-all claims an online seat on this container. Return it on that same
+  # machine before trying the file-based and older editor return paths.
+  for attempt in 1 2; do
+    timeout -k 10s 120s "$CLIENT" --deactivate-all --username "$UNITY_EMAIL" --password "$UNITY_PASSWORD" \
+      > "$LICENSE_TMP/client.log" 2>&1
+    code=$?
+    if [[ $code -eq 0 ]] && grep -qiE 'Deactivation processed successfully|\[2[0-9]{2}\][[:space:]]+REVOKE_SEAT' "$LICENSE_TMP/client.log"; then
+      echo 'Unity confirmed online seat deactivation.'; return 0
+    fi
+    if [[ $attempt -eq 1 ]] && { [[ $code -eq 124 ]] || grep -qF 'TimeoutPolicy did not complete' "$LICENSE_TMP/client.log"; }; then
+      sleep 5; continue
+    fi
+    echo "Online seat deactivation was not confirmed (client exit $code). Checking the license file."
+    break
+  done
   timeout -k 10s 120s "$CLIENT" --return-ulf > "$LICENSE_TMP/client.log" 2>&1
   code=$?
   if grep -qiE "$confirmed" "$LICENSE_TMP/client.log"; then return 0; fi
   # Some Unity 6 seats are entitlement-based and can only be returned by the editor.
   if grep -qiF 'Ulf license file not found' "$LICENSE_TMP/client.log"; then
     mkdir -p "$LICENSE_TMP/project/Assets" || return 1
-    timeout -k 10s 120s unity-editor -batchmode -nographics -quit -returnlicense \
+    timeout -k 10s 120s unity-editor -quit -returnlicense \
       -projectPath "$LICENSE_TMP/project" -username "$UNITY_EMAIL" -password "$UNITY_PASSWORD" \
-      -logFile /dev/stdout > "$LICENSE_TMP/client.log" 2>&1
+      -logFile "$LICENSE_TMP/editor.log" > "$LICENSE_TMP/wrapper.log" 2>&1
     code=$?
+    if [[ -f "$LICENSE_TMP/editor.log" ]] && grep -qiE "$confirmed" "$LICENSE_TMP/editor.log"; then return 0; fi
+    echo "Entitlement return editor exit: $code."
   fi
   # A successful entitlement return can be followed by a failing, redundant ULF return.
   grep -qiE "$confirmed" "$LICENSE_TMP/client.log" || [[ $code -eq 0 ]]
