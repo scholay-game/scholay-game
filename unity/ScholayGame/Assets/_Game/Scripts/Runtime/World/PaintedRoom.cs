@@ -1,0 +1,208 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace ScholayGame
+{
+    /// Builds a room from painted SceneArt (replaces LevelDirector's procedural placeholder room).
+    /// Layer order: backdrop (-40) < overlays (-30) < door mat (-19) < shadows (-10) < props/actors (depth sorted ~400..1000)
+    /// < foreground (2500) < HUD canvas (5000).
+    /// The art paints a floor 3 depth units deep; the game's floor is deeper (DepthBody.MaxDepth). Every backdrop and overlay
+    /// that reaches the painted floor's front edge is cut there: the part above stays put, the floor's last tile rows are
+    /// repeated in front of the edge for the extra depth, and the dark lip below the edge moves down to the new front.
+    public static class PaintedRoom
+    {
+        /// World y of the bottom and top of a deepened room: the camera never looks past them (LevelDirector.CameraY).
+        public const float RoomTop = 5.4f, RoomBottom = -5.4f - DepthBody.ExtraFloor;
+        const int FallbackPeriod = 125;   // two 60/65 px tile rows: the most common repeat in the painted floors
+        public struct Result
+        {
+            public Transform parallax;      // LevelDirector drives this one (nothing painted on it yet)
+            public SpriteRenderer doorLamp; // red while locked, LevelDirector tints it on OpenExit
+            public SpriteRenderer doorGlow; // floor mat in front of the exit
+        }
+
+        public static Result Build(SceneArt art, Transform world, float exitX, float floorFront, float floorBack)
+        {
+            var r = new Result();
+            ParallaxPiece.Scenery.Clear();   // the playtest re-enters play mode without a domain reload
+            r.parallax = new GameObject("Parallax").transform;
+            r.parallax.SetParent(world);
+
+            var cuts = world.gameObject.AddComponent<RuntimeSprites>();
+            int period = art.floorPeriod > 0 ? art.floorPeriod : FallbackPeriod;
+            foreach (var p in art.backdrop)
+                PlaceDeepened(world, "Backdrop", p.sprite, p.x, p.y, 0f, -40, period, cuts);
+            foreach (var p in art.overlays)
+                PlaceDeepened(world, "Overlay", p.sprite, p.x, p.y, 0.5f, -30, period, cuts);
+
+            var props = new GameObject("Props").transform;
+            props.SetParent(world);
+            foreach (var p in art.props)
+            {
+                var sr = Place(props, p.sprite ? p.sprite.name : "Prop", p.sprite, Vector3.zero, 0);
+                var body = sr.gameObject.AddComponent<DepthBody>();
+                body.x = p.x; body.depth = p.depth + (DepthBody.MaxDepth - DepthBody.ArtDepth);   // still against the back wall
+                ParallaxPiece.Scenery.Add(body);
+                body.Sync();
+                sr.sortingOrder = body.SortingOrder - 3;   // an actor standing at the same depth draws in front
+                if (p.sprite)
+                {   // contact shadow, same look as the actors' floor shadows
+                    var shadow = WorldUtil.Shadow(sr.transform, p.sprite.bounds.size.x * 0.95f);
+                    shadow.position = body.GroundPoint + Vector3.up * 0.02f;
+                }
+            }
+
+            var fore = new GameObject("Foreground").transform;
+            fore.SetParent(world);
+            foreach (var (p, x, mirrored) in ForegroundSpots(art.foreground))
+            {   // they stand on the room's new front edge and come into view as the camera follows a hero to the front
+                var sr = Place(fore, "Fore", p.sprite, new Vector3(x, RoomBottom, 0), 2500);
+                sr.flipX = mirrored;
+                var f = sr.gameObject.AddComponent<ParallaxPiece>();
+                f.anchorX = x; f.factor = p.parallax; f.anchorY = RoomBottom;
+            }
+
+            // exit: the door itself is painted; the lamp above it and the floor mat are live
+            r.doorLamp = WorldUtil.Rect(world, "DoorLamp", new Vector3(art.doorLamp.x, art.doorLamp.y, 0), new Vector2(0.3f, 0.3f),
+                                        new Color32(0xF0, 0x4A, 0x3C, 0xFF), -29, SpriteFactory.Kind.Circle);
+            r.doorGlow = WorldUtil.Rect(world, "DoorMat", new Vector3(exitX, (floorFront + floorBack) / 2f, 0),
+                                        new Vector2(2.2f, floorBack - floorFront), new Color(1f, 0.95f, 0.6f, 0f), -19);
+            SceneAmbience.Build(art, world, r.doorLamp);
+            return r;
+        }
+
+        /// The painted foreground pieces plus mirrored repeats of them in the wide empty stretches between, so the front of
+        /// the floor is dressed the whole way along (each room paints four).
+        static IEnumerable<(SceneArt.Piece piece, float x, bool mirrored)> ForegroundSpots(SceneArt.Piece[] pieces)
+        {
+            const float MinGap = 10f, Left = -9.6f, Right = 38.4f;
+            var painted = new List<SceneArt.Piece>();
+            foreach (var p in pieces) if (p.sprite) painted.Add(p);
+            var spots = new List<(SceneArt.Piece piece, float x, bool mirrored)>();
+            foreach (var p in painted) spots.Add((p, p.x, false));
+            if (painted.Count == 0) return spots;
+            var xs = new List<float> { Left, Right };
+            foreach (var p in painted) xs.Add(p.x);
+            xs.Sort();
+            int next = 0;
+            for (int i = 0; i + 1 < xs.Count; i++)
+            {
+                float gap = xs[i + 1] - xs[i];
+                // a gap at the room's end needs to be wider: a piece hard against the side wall is rarely on screen
+                bool end = i == 0 || i + 2 == xs.Count;
+                if (gap < (end ? MinGap * 1.5f : MinGap)) continue;
+                spots.Add((painted[next++ % painted.Count], (xs[i] + xs[i + 1]) / 2f, true));
+            }
+            return spots;
+        }
+
+        /// Places one backdrop / overlay, deepening the painted floor where the piece reaches its front edge (see the class).
+        static void PlaceDeepened(Transform parent, string name, Sprite sprite, float x, float y, float pivotX, int order, int period,
+                                  RuntimeSprites cuts)
+        {
+            int extra = Mathf.RoundToInt(DepthBody.ExtraFloor * GameConst.PPU);
+            if (!sprite || extra <= 0) { Place(parent, name, sprite, new Vector3(x, y, 0), order); return; }
+            var rect = sprite.rect;
+            int w = Mathf.RoundToInt(rect.width), h = Mathf.RoundToInt(rect.height);
+            int front = Mathf.RoundToInt((DepthBody.ArtFloorY - y) * GameConst.PPU);   // the piece's rows below the floor's front edge
+            if (front < 0) { Place(parent, name, sprite, new Vector3(x, y, 0), order); return; }               // all above the floor
+            if (front >= h) { Place(parent, name, sprite, new Vector3(x, y - DepthBody.ExtraFloor, 0), order); return; }   // all in the lip
+            float left = x - pivotX * w / GameConst.PPU;
+            float edge = DepthBody.ArtFloorY;
+            // above the edge: unchanged
+            PlaceCut(parent, name, cuts.Cut(sprite, front, h - front), left, edge, order);
+            // the floor's last `strip` rows, repeated downwards; the last copy shows only the top of the strip
+            int strip = Mathf.Min(period, h - front);
+            for (int done = 0, n = 0; done < extra; n++)
+            {
+                int take = Mathf.Min(strip, extra - done);
+                PlaceCut(parent, name + " floor " + n, cuts.Cut(sprite, front + strip - take, take), left, edge - (done + take) / GameConst.PPU, order);
+                done += take;
+            }
+            // below the edge (the dark lip, the camp's near ground): moved down to the new front
+            if (front > 0) PlaceCut(parent, name + " lip", cuts.Cut(sprite, 0, front), left, y - DepthBody.ExtraFloor, order);
+        }
+
+        static void PlaceCut(Transform parent, string name, Sprite cut, float left, float bottom, int order) =>
+            Place(parent, name, cut, new Vector3(left, bottom, 0), order);
+
+        static SpriteRenderer Place(Transform parent, string name, Sprite sprite, Vector3 pos, int order)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(parent);
+            go.transform.position = pos;
+            var sr = go.AddComponent<SpriteRenderer>();
+            sr.sprite = sprite;
+            sr.sortingOrder = order;
+            return sr;
+        }
+    }
+
+    /// Sprites cut out of a room's painted textures at runtime (PaintedRoom.PlaceDeepened); freed with the room.
+    public class RuntimeSprites : MonoBehaviour
+    {
+        readonly List<Sprite> made = new List<Sprite>();
+
+        /// `rows` pixel rows of the sprite starting `from` rows above its bottom, as a sprite standing on its bottom-left corner.
+        public Sprite Cut(Sprite source, int from, int rows)
+        {
+            var r = source.rect;
+            var cut = Sprite.Create(source.texture, new Rect(r.x, r.y + from, r.width, rows), Vector2.zero, GameConst.PPU, 0,
+                                    SpriteMeshType.FullRect);
+            cut.name = source.name + "-" + from;
+            made.Add(cut);
+            return cut;
+        }
+
+        void OnDestroy() { foreach (var s in made) if (s) Destroy(s); }
+    }
+
+    /// Foreground piece that slides faster than the camera (factor > 1) or slower (factor < 1).
+    /// It sits exactly at anchorX when the camera is centred on anchorX, and at anchorY while the camera is at its lowest
+    /// (looking at the front of the floor); as the camera rises it sinks a little faster, like something closer.
+    /// Runs after the camera follow. Fades out while an actor stands behind it, so it never hides the fight.
+    [DefaultExecutionOrder(100)]
+    public class ParallaxPiece : MonoBehaviour
+    {
+        public const float HiddenAlpha = 0.35f;
+        /// Depth bodies that are scenery (props), not actors: they never make a foreground piece fade.
+        public static readonly HashSet<DepthBody> Scenery = new HashSet<DepthBody>();
+
+        public float anchorX, factor = 1f;
+        public float anchorY = float.NaN;   // NaN: keep the y it was placed at
+        Camera cam;
+        SpriteRenderer sr;
+
+        void Awake() => sr = GetComponent<SpriteRenderer>();
+
+        void LateUpdate()
+        {
+            if (!cam) { cam = Camera.main; if (!cam) return; }
+            var c = cam.transform.position;
+            var p = transform.position;
+            float y = p.y;
+            if (!float.IsNaN(anchorY))
+            {
+                float lowest = PaintedRoom.RoomBottom + cam.orthographicSize;
+                y = anchorY - Mathf.Max(0f, c.y - lowest) * (factor - 1f);
+            }
+            transform.position = new Vector3(anchorX + (anchorX - c.x) * (factor - 1f), y, p.z);
+            if (!sr || !sr.sprite) return;
+
+            var box = sr.bounds;
+            box.Expand(new Vector3(0.6f, 0.6f, 10f));   // start fading a little before the actor touches it
+            bool covering = false;
+            foreach (var b in DepthBody.All)
+            {
+                if (Scenery.Contains(b)) continue;
+                var gp = b.GroundPoint;
+                var mid = gp + Vector3.up * (b.height + 0.8f);   // roughly the actor's chest
+                if (box.Contains(new Vector3(gp.x, gp.y + b.height, box.center.z)) || box.Contains(new Vector3(mid.x, mid.y, box.center.z)))
+                { covering = true; break; }
+            }
+            var col = sr.color;
+            col.a = Mathf.MoveTowards(col.a, covering ? HiddenAlpha : 1f, Time.unscaledDeltaTime * 4f);
+            sr.color = col;
+        }
+    }
+}
