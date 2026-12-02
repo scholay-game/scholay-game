@@ -25,3 +25,11 @@
 ## 软件许可
 
 本仓自有游戏程序、着色器、构建脚本及其技术文档采用 [MIT 许可](LICENSE)。个人和企业都可以使用和修改这些程序、分发副本或销售自己的软件，请保留版权和许可声明。代码中的角色名称用于标识对应的游戏对象；世界观和角色的创作授权范围见[社区创作许可](LICENSE-IP.md)。Unity Editor 和项目依赖由各自的提供方授权。
+
+## 友链
+
+- [<img src=".github/readme/friends/linux-do.png" width="20" height="20" alt="" align="absmiddle"> Linux.do](https://linux.do/)
+- [<img src=".github/readme/friends/enterscholar.svg" width="20" height="20" alt="" align="absmiddle"> 恩特学术](https://enterscholar.com/)
+- [<img src=".github/readme/friends/scholay.svg" width="20" height="20" alt="" align="absmiddle"> Scholay 学术](https://www.scholay.com/)
+- [<img src=".github/readme/friends/pixellab.png" width="20" height="20" alt="" align="absmiddle"> PixelLab](https://www.pixellab.ai/)
+- [<img src=".github/readme/friends/unity.svg" width="20" height="20" alt="" align="absmiddle"> Unity](https://unity.com/)
