@@ -1,0 +1,18 @@
+name: Public source checks
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          lfs: false
+          submodules: false
+      - name: Check licenses, published files, scripts and Unity project
+        run: python3 scripts/check-public-source.py
