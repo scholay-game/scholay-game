@@ -1,0 +1,213 @@
+name: Desktop release
+run-name: Desktop ${{ inputs.version || github.ref_name }}
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Preview version (X.Y.Z)
+        required: true
+        type: string
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+concurrency:
+  group: desktop-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.verify.outputs.version }}
+      commit: ${{ steps.verify.outputs.commit }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Verify the release source
+        id: verify
+        env:
+          PREVIEW: ${{ inputs.version }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [[ $GITHUB_EVENT_NAME == push ]]; then
+            version=${GITHUB_REF_NAME#v}
+          else
+            [[ $GITHUB_REF == refs/heads/main ]] || { echo 'Run previews from main.'; exit 1; }
+            version=$PREVIEW
+          fi
+          [[ $version =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]] || { echo 'Expected X.Y.Z'; exit 1; }
+          commit=$(git rev-parse HEAD)
+          [[ $(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha) == "$commit" ]] || { echo 'Source must be the current main commit.'; exit 1; }
+          if [[ $GITHUB_EVENT_NAME == push ]]; then
+            published=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[] | select(.draft == false) | .tag_name')
+            if grep -Fxq "$GITHUB_REF_NAME" <<<"$published"; then echo 'This tag is already published.'; exit 1; fi
+          fi
+          python3 scripts/check-public-source.py
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "commit=$commit" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: source
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        include:
+          - platform: windows
+            digest: sha256:03912d8a0ffe2ec3ee177653b6b6f8d92a78c444b204ebc485fb8e86d2b58914
+          - platform: mac
+            digest: sha256:cff41392178367228cf74fb9c1179f74c0b85de3e31cf2e964d5d56cceada8ef
+    env:
+      PLATFORM: ${{ matrix.platform }}
+      VERSION: ${{ needs.source.outputs.version }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ needs.source.outputs.commit }}
+          persist-credentials: false
+      - name: Prepare the pinned Unity editor
+        env:
+          DIGEST: ${{ matrix.digest }}
+        run: |
+          set -euo pipefail
+          version=$(awk '$1 == "m_EditorVersion:" {print $2}' unity/ScholayGame/ProjectSettings/ProjectVersion.txt)
+          [[ $version == 6000.4.11f1 ]] || { echo 'Update the two pinned GameCI images for this editor.'; exit 1; }
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          image="unityci/editor:ubuntu-$version-$PLATFORM-mono-4.0.0@$DIGEST"
+          docker pull "$image"
+          echo "UNITY_IMAGE=$image" >> "$GITHUB_ENV"
+      - name: Activate Unity and build
+        env:
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+        run: |
+          set -euo pipefail
+          docker run --rm --init -v "$GITHUB_WORKSPACE:/project" -w /project \
+            -e UNITY_EMAIL -e UNITY_PASSWORD -e UNITY_SERIAL -e UNITY_LICENSE -e "SCHOLAY_BUILD_VERSION=$VERSION" \
+            "$UNITY_IMAGE" bash .github/scripts/build-unity-player.sh "$PLATFORM"
+      - name: Package the Windows player
+        if: matrix.platform == 'windows'
+        run: bash scripts/package-desktop-release.sh "$VERSION" windows builds/raw/windows players
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: matrix.platform == 'windows'
+        with:
+          name: windows-player
+          path: players/*.zip
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+          overwrite: true
+      - name: Preserve the Mac bundle for native signing
+        if: matrix.platform == 'mac'
+        run: tar -C builds/raw/mac -czf "$RUNNER_TEMP/mac-app.tgz" ScholayGame.app
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: matrix.platform == 'mac'
+        with:
+          name: mac-app
+          path: ${{ runner.temp }}/mac-app.tgz
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
+          overwrite: true
+      - name: Show editor errors
+        if: failure()
+        run: if [[ -f ci-logs/release.log ]]; then tail -100 ci-logs/release.log; fi
+
+  mac:
+    needs: [source, build]
+    runs-on: macos-latest
+    timeout-minutes: 30
+    env:
+      VERSION: ${{ needs.source.outputs.version }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ needs.source.outputs.commit }}
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: mac-app
+          path: raw
+      - name: Verify, package and start the Mac game
+        run: |
+          set -euo pipefail
+          tar -xzf raw/mac-app.tgz -C raw
+          bash scripts/package-desktop-release.sh "$VERSION" mac raw players
+          python3 scripts/smoke-desktop-release.py "players/ScholayGame-$VERSION-macos-universal.zip"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: macos-player
+          path: players/*.zip
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+          overwrite: true
+
+  windows:
+    needs: [source, build]
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ needs.source.outputs.commit }}
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: windows-player
+          path: players
+      - name: Start the packaged Windows game
+        env:
+          VERSION: ${{ needs.source.outputs.version }}
+        run: python scripts/smoke-desktop-release.py "players/ScholayGame-$env:VERSION-windows-x64.zip"
+
+  publish:
+    if: github.event_name == 'push'
+    needs: [source, mac, windows]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          pattern: '*-player'
+          merge-multiple: true
+          path: players
+      - name: Publish the two tested packages
+        working-directory: players
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMMIT: ${{ needs.source.outputs.commit }}
+          VERSION: ${{ needs.source.outputs.version }}
+        run: |
+          set -euo pipefail
+          win="ScholayGame-$VERSION-windows-x64.zip"
+          mac="ScholayGame-$VERSION-macos-universal.zip"
+          test -s "$win" && test -s "$mac"
+          sha256sum "$win" "$mac" > SHA256SUMS
+          for ref in main "$GITHUB_REF_NAME"; do
+            [[ $(gh api "repos/$GITHUB_REPOSITORY/commits/$ref" --jq .sha) == "$COMMIT" ]] || { echo "$ref moved during the build"; exit 1; }
+          done
+          release=(gh release --repo "$GITHUB_REPOSITORY")
+          # Resume only the draft created by this GitHub run. Published releases are immutable here.
+          marker="Source commit: $COMMIT"$'\n'"Build: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          drafts=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[] | [.tag_name,.id] | @tsv')
+          id=$(awk -F '\t' -v tag="$GITHUB_REF_NAME" '$1 == tag {print $2}' <<<"$drafts")
+          if [[ -n $id ]]; then
+            gh api "repos/$GITHUB_REPOSITORY/releases/$id" | jq -e --arg marker "$marker" '.draft and .body == $marker' >/dev/null || { echo 'This version already has a release.'; exit 1; }
+          else
+            "${release[@]}" create "$GITHUB_REF_NAME" --draft --verify-tag --title "Scholay Game $VERSION" --notes "$marker"
+          fi
+          "${release[@]}" upload "$GITHUB_REF_NAME" "$win" "$mac" SHA256SUMS --clobber
+          assets=$("${release[@]}" view "$GITHUB_REF_NAME" --json isDraft,body,assets)
+          jq -e --arg marker "$marker" --arg win "$win" --arg mac "$mac" \
+            '.isDraft and .body == $marker and ([.assets[].name]|sort) == ([$win,$mac,"SHA256SUMS"]|sort)' <<<"$assets" >/dev/null
+          "${release[@]}" edit "$GITHUB_REF_NAME" --draft=false
