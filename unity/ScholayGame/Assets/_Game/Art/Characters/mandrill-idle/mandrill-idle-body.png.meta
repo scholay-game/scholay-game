@@ -1,0 +1,349 @@
+fileFormatVersion: 2
+guid: 2cccce38bde1044688ac15b9b2d2797c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2636395035866428583
+    second: mandrill-idle-body_0
+  - first:
+      213: -2854932188127655986
+    second: mandrill-idle-body_1
+  - first:
+      213: -3079954933610325854
+    second: mandrill-idle-body_2
+  - first:
+      213: -8006735273000450663
+    second: mandrill-idle-body_3
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: mandrill-idle-body_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 453
+        height: 453
+      alignment: 9
+      pivot: {x: 0.49823397, y: 0.030905077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95b049fdea4a96bd0800000000000000
+      internalID: -2636395035866428583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mandrill-idle-body_1
+      rect:
+        serializedVersion: 2
+        x: 453
+        y: 0
+        width: 453
+        height: 453
+      alignment: 9
+      pivot: {x: 0.49823397, y: 0.030905077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec782dc0d4e3168d0800000000000000
+      internalID: -2854932188127655986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mandrill-idle-body_2
+      rect:
+        serializedVersion: 2
+        x: 906
+        y: 0
+        width: 453
+        height: 453
+      alignment: 9
+      pivot: {x: 0.49823397, y: 0.030905077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a8d1f16e4dc145d0800000000000000
+      internalID: -3079954933610325854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mandrill-idle-body_3
+      rect:
+        serializedVersion: 2
+        x: 1359
+        y: 0
+        width: 453
+        height: 453
+      alignment: 9
+      pivot: {x: 0.49823397, y: 0.030905077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 995c732d0bc52e090800000000000000
+      internalID: -8006735273000450663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mandrill-idle-body_4
+      rect:
+        serializedVersion: 2
+        x: 1812
+        y: 0
+        width: 453
+        height: 453
+      alignment: 9
+      pivot: {x: 0.49823397, y: 0.030905077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 19ebb172e593247608177025abdb4420
+      internalID: 276396097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mandrill-idle-body_5
+      rect:
+        serializedVersion: 2
+        x: 2265
+        y: 0
+        width: 453
+        height: 453
+      alignment: 9
+      pivot: {x: 0.49823397, y: 0.030905077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9154e6965113e4da8be4e0b4d6f46508
+      internalID: -325461147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mandrill-idle-body_6
+      rect:
+        serializedVersion: 2
+        x: 2718
+        y: 0
+        width: 453
+        height: 453
+      alignment: 9
+      pivot: {x: 0.49823397, y: 0.030905077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3747b501d8d6f47799860e7b3f197075
+      internalID: 1256942972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mandrill-idle-body_7
+      rect:
+        serializedVersion: 2
+        x: 3171
+        y: 0
+        width: 453
+        height: 453
+      alignment: 9
+      pivot: {x: 0.49823397, y: 0.030905077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0a62211ed3864446dad345ab2d908378
+      internalID: -122364778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mandrill-idle-body_8
+      rect:
+        serializedVersion: 2
+        x: 3624
+        y: 0
+        width: 453
+        height: 453
+      alignment: 9
+      pivot: {x: 0.49823397, y: 0.030905077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2095cb80ab09e48eb950a4a4e62fcbd4
+      internalID: -19717999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: d0baa8b525d1b49bb93b06f64d5644fa
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      mandrill-idle-body_0: -2636395035866428583
+      mandrill-idle-body_1: -2854932188127655986
+      mandrill-idle-body_2: -3079954933610325854
+      mandrill-idle-body_3: -8006735273000450663
+      mandrill-idle-body_4: 276396097
+      mandrill-idle-body_5: -325461147
+      mandrill-idle-body_6: 1256942972
+      mandrill-idle-body_7: -122364778
+      mandrill-idle-body_8: -19717999
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

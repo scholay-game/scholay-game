@@ -10,27 +10,30 @@ namespace ScholayGame
         public float CastRemaining => CastingSkill == null ? 0f : Mathf.Max(0f, CastDuration - castElapsed);
         public int CastSerial { get; private set; }
         public int CompletedCastSerial { get; private set; }
-        public string CastCommandLabel => CastingSkill != null || Time.time < commandLabelUntil ? castCommand : null;
+        public string CastCommandLabel => CommandShown ? castCommand : null;
+        /// The same 搓招 as glyph codes for the bar over the head (CommandMotion).
+        internal string CastCommandMotion => CommandShown ? castMotion : null;
+        bool CommandShown => CastingSkill != null || Time.time < commandLabelUntil;
         public float CastProgress => CastingSkill == null ? -1f : Mathf.Clamp01(castElapsed / CastDuration);
         public int CastsInterrupted { get; private set; }
-        internal string CastLabel => CastingSkill?.name;
         const float CommandEchoSeconds = .65f;
         float castElapsed, commandLabelUntil;
         int castingSlot, castStartFrame;
-        string castCommand;
-        bool airborneCast, committingSkill;
+        string castCommand, castMotion;
+        bool airborneCast, committingSkill, castFromApex;
 
         /// Automated tests: cast a skill object directly, as the hotbar would.
         internal bool UseSkillForTest(Skill skill) => UseResolvedSkill(skill, -1);
 
-        bool UseResolvedSkill(Skill skill, int slot, string commandLabel = null)
+        bool UseResolvedSkill(Skill skill, int slot, string commandLabel = null, string commandMotion = null)
         {
             if (skill == null) { Say("此技能位待定"); return false; }
+            if (RunSkillLevel(SkillCastTimings.GuideId(Def.id, skill)) <= 0) { Say("本局尚未习得"); return false; }
             if (RhinoMachines.ExplosiveId(skill.id) && RhinoMachines.HandleDetonationPress(this,skill.id,VehicleControl(slot,commandLabel))) return true;
             if (skill.passive) { Say($"{skill.name} · 被动生效"); return false; }
             bool recoverable = State == PlayerState.Attack && seqIndex >= 1;
             if (CastingSkill != null || committingSkill || !isActiveAndEnabled || !IsAlive || Hp <= 0 ||
-                Stats.Has(ActorFlag.Frozen) || (State != PlayerState.Free && !recoverable && !(skill.allowAir && State == PlayerState.Air)))
+                Stats.Has(ActorFlag.Frozen) || (State != PlayerState.Free && !recoverable && !((skill.allowAir || airTrigger) && State == PlayerState.Air)))
             { Say("现在不能放技能"); return false; }
             if (!SkillAvailable(skill)) return false;
             float seconds = SkillCastTimings.Duration(Def.id, skill);
@@ -38,12 +41,13 @@ namespace ScholayGame
             {
                 if (!CommitSkill(skill, slot)) return false;
                 GameAudio.Incant(this, skill); // after the switch skills have moved to their new chamber or owl style
-                SetCommandEcho(commandLabel);
+                SetCommandEcho(commandLabel, commandMotion);
                 CompletedCastSerial = ++CastSerial;
                 BeginCastPresentation(SkillCastTimings.GuideId(Def.id, skill), 0f);
                 return true;
             }
             airborneCast = State == PlayerState.Air;
+            castFromApex = airTrigger;
             CastingGuideId = SkillCastTimings.GuideId(Def.id, skill) ?? skill.id;
             CastingSkill = skill;
             CastSerial++;
@@ -52,6 +56,7 @@ namespace ScholayGame
             CastDuration = seconds;
             castElapsed = 0f;
             castCommand = commandLabel;
+            castMotion = commandMotion;
             commandLabelUntil = 0f;
             CancelRangedInput();
             seqIndex = -1;
@@ -72,16 +77,17 @@ namespace ScholayGame
             return true;
         }
 
-        bool SkillAvailable(Skill skill)
+        /// quiet: a passive proc checks without telling the player why not.
+        bool SkillAvailable(Skill skill, bool quiet = false)
         {
-            if (skill.CooldownLeft > 0f) { Say($"{skill.name} 冷却中 {skill.CooldownLeft:0.0} 秒"); return false; }
+            if (skill.CooldownLeft > 0f) { if (!quiet) Say($"{skill.name} 冷却中 {skill.CooldownLeft:0.0} 秒"); return false; }
             if (RhinoRapidBuff.Active(this) && skill.id != RhinoGatling.SkillId && !rhinoRapid.CanReplaceWith(skill))
-            { Say("速射生效中"); return false; }
+            { if (!quiet) Say("速射生效中"); return false; }
             if (skill.activate != null && (RhinoStrikes.Busy(this) ||
                 (Kit is BuckKit buck && buck.Combat && !buck.Combat.CanCastSkill))) return false;
             string reason = skill.blocked?.Invoke();
             if (reason == null) return true;
-            Say(reason);
+            if (!quiet) Say(reason);
             return false;
         }
 
@@ -102,7 +108,7 @@ namespace ScholayGame
                     if (State == PlayerState.Attack) State = PlayerState.Free;
                     skill.run?.Invoke();
                 }
-                skill.Used();
+                skill.Used(RunSkillLevel(SkillCastTimings.GuideId(Def.id, skill)), GrowthCooldownScale);
                 LastSkill = skill;
                 CombatEvents.Attack(this, this, DamageSource.Skill);
                 return true;
@@ -146,19 +152,22 @@ namespace ScholayGame
 
             var skill = CastingSkill;
             int slot = castingSlot;
-            string label = castCommand;
+            string label = castCommand, motion = castMotion;
             var releaseClip = activeCast;
-            bool inAir = airborneCast;
+            bool inAir = airborneCast, apex = castFromApex;
             EndWindup();
             State = inAir ? PlayerState.Air : PlayerState.Free;
-            if (!SkillAvailable(skill) || !CommitSkill(skill, slot))
+            airTrigger = apex;   // 空格+L after the wind-up: the kit still sees it came from the jump's peak (ApexTrigger)
+            bool committed = SkillAvailable(skill) && CommitSkill(skill, slot);
+            airTrigger = false;
+            if (!committed)
             {
-                castCommand = null;
+                castCommand = castMotion = null;
                 CastsInterrupted++;
                 return;
             }
             CompletedCastSerial = CastSerial;
-            SetCommandEcho(label);
+            SetCommandEcho(label, motion);
             if (releaseClip && State == PlayerState.Free)
             {
                 activeCast = releaseClip;
@@ -186,14 +195,33 @@ namespace ScholayGame
             CastDuration = castElapsed = 0f;
             CastingGuideId = null;
             activeCast = null;
-            airborneCast = false;
+            airborneCast = castFromApex = false;
             EndCastPresentation();
         }
 
-        void SetCommandEcho(string label)
+        void SetCommandEcho(string label, string motion = null)
         {
             castCommand = label;
+            castMotion = motion;
             commandLabelUntil = string.IsNullOrEmpty(label) ? 0f : Time.time + CommandEchoSeconds;
+        }
+
+        /// A 搓招 label ("后 上 前 + K", "冲刺 + K", SkillCommandCatalog.Format) as the glyphs over the head draw it.
+        /// Directions in numpad notation, the way the keys were pressed on screen: 6 right, 4 left, 8 up, 2 down (9 7 3 1
+        /// the diagonals, for an eight-way 搓招), 前 and 后 against `facing`, the way he faced at the first press. A
+        /// sprint is < or >. The button is the gamepad's (主创 12-06): A for J, B for K, C for L; D is drawn and spare.
+        internal static string CommandMotion(string label, float facing)
+        {
+            if (string.IsNullOrEmpty(label)) return null;
+            var motion = new System.Text.StringBuilder(6);
+            char forward = facing < 0f ? '4' : '6', back = facing < 0f ? '6' : '4';
+            if (label.StartsWith("冲刺", System.StringComparison.Ordinal)) motion.Append(facing < 0f ? '<' : '>');
+            foreach (char c in label)
+                motion.Append(c switch { '前' => forward, '后' => back, '上' => '8', '下' => '2', _ => '\0' });
+            motion.Replace("\0", "");
+            char button = label[label.Length - 1] switch { 'J' => 'A', 'K' => 'B', 'L' => 'C', _ => '\0' };
+            if (button != '\0') motion.Append(button);
+            return motion.ToString();
         }
 
         void CancelSkillWindup(bool announce = false)

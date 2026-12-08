@@ -36,7 +36,7 @@ namespace ScholayGame
         {
             if (CastingSkill != null || TryGetComponent<RhinoMachines>(out var machine) && machine.AimingDetonation) return;
             if (RhinoGatling.FireEdge(this, pressed)) return;
-            if (TryGetComponent<FireSupply>(out var fireSupply) && fireSupply.FireEdge(pressed)) return;
+            if (TryGetComponent<FireSupply>(out var fireSupply) && fireSupply.FireEdge(pressed)) { TapBuffCharge(pressed); return; }
             if (rhinoStrikes && rhinoStrikes.ConsumeFire(pressed)) return;
             if (pressed && TryCombatCommand('J')) return;
             if (Kit is BuckKit buck && buck.Combat && buck.Combat.FireEdge(pressed)) return;
@@ -51,13 +51,33 @@ namespace ScholayGame
                 pressedEmpty = !Brawler && !Def.Unlimited && Ammo <= 0;
                 return;
             }
+            ReleaseRanged(false);
+        }
+
+        void ReleaseRanged(bool chargedOnly)
+        {
             rangedHeld = false;
             float duration = Time.time - rangedPressedAt;
-            float power = duration < RangedHoldThreshold ? 1f : Mathf.Lerp(1.35f, 2f,
-                Mathf.InverseLerp(RangedHoldThreshold, RangedFullChargeTime, duration));
+            if (chargedOnly && duration < RangedHoldThreshold) return;
+            float power = ChargedPower(duration);
             Vector2? bowTarget = (Kit as YamiKit)?.ReleaseBowAim(power);
             if (!CanAcceptRangedInput || rangedReleases.Count >= 2) return;
             rangedReleases.Enqueue((power, Time.time + RangedBufferTime, pressedEmpty, State == PlayerState.Air, bowTarget));
+        }
+
+        /// While a tap buff lasts, a J tap fires the buff (the buff itself saw the edge) and holding J still charges
+        /// the normal shot: only a release after the hold threshold lets the charged shot go. With 连点辅助 holding
+        /// J taps for the player instead, so nothing charges.
+        void TapBuffCharge(bool pressed)
+        {
+            if (pressed)
+            {
+                rangedHeld = !TapAssist && CanAcceptRangedInput;
+                rangedPressedAt = Time.time;
+                pressedEmpty = rangedHeld && !Brawler && !Def.Unlimited && Ammo <= 0;
+                return;
+            }
+            if (rangedHeld) ReleaseRanged(true);
         }
 
         public void CancelRangedInput()
@@ -179,9 +199,11 @@ namespace ScholayGame
             }
             else if (moving && c.walkFire) clip = Def.ThrowsBall ? ThrowClip(c.walkFire, farWalkThrow) : c.walkFire;
             else if (ShellLoading) clip = c.armedIdle;
-            else clip = Def.ThrowsBall ? ThrowClip(c.shoot, farStandThrow) : c.shoot;
+            else clip = Def.ThrowsBall ? (batCharge ? batCharge : ThrowClip(c.shoot, farStandThrow)) : c.shoot;
             if (!clip) return false;
             int pose = clip.chargeHoldFrame;
+            // 打铁花: she pulls the balls out one by one while J is held, then holds them up
+            if (clip == batCharge) pose = Mathf.Min(clip.FrameCount - 1, Mathf.FloorToInt(RangedChargeProgress * clip.FrameCount));
             if (pose < 0)
             {
                 if (Brawler) pose = Mathf.Max(0, clip.impactFrame - 1);

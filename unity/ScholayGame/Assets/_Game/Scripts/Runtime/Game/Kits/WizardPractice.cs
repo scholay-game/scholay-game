@@ -9,7 +9,7 @@ namespace ScholayGame
 {
     internal enum WizardSpell {
         Water, Earth, Lava, Wood, Capture, Cats, Dogs, Recall,
-        Barrage, Falling, Waves, ElementGate, Charge, Meteor, Geyser, FireGate,
+        StaffFlick, Falling, Waves, ElementGate, Charge, Meteor, Geyser, FireGate,
         Seal, Pillar, Paper, TalismanGate, Polarity, Yang, Yin, TrigramGate
     }
 
@@ -22,8 +22,10 @@ namespace ScholayGame
         static readonly Color Soot = new Color32(51,43,65,255), Bone = new Color32(221,210,177,255),
             Moss = new Color32(131,167,107,255), Ember = new Color32(222,100,52,255),
             Tide = new Color32(111,190,188,255), Violet = new Color32(161,128,181,255);
+        // 两仪掌法's 阴 (WizardPractice.Palms.cs), also laid by the black fists of 少阳拳 and 少阴拳: up to 8 on an enemy,
+        // all gone 3 seconds after the last one (every new one restarts the clock), shown as 8 pips
         static readonly StatusDef YinMark = new StatusDef {
-            id="relie-yin",name="阴印",maxStacks=128,duration=30, color=new Color32(106,85,125,255),
+            id="relie-yin",name="阴印",maxStacks=YinLayers,duration=3f,pips=YinLayers, color=new Color32(106,85,125,255),
             perStack=new[] { StatMod.Pct(Stat.MoveSpeed,-.012f) } };
         readonly Dictionary<WizardSpell,Skill> skills = new();
         PlayerController hero;
@@ -39,13 +41,15 @@ namespace ScholayGame
         }
         void Awake() { hero=GetComponent<PlayerController>(); CombatEvents.Attacked+=OnAttack; }
         void OnDestroy() { CombatEvents.Attacked-=OnAttack; ResetPractice(); }
-        internal bool MeleeBuffActive => palm || fistSequence.HasValue || gates.ContainsKey(WizardSpell.TrigramGate)
+        internal bool MeleeBuffActive => fistSequence.HasValue || gates.ContainsKey(WizardSpell.TrigramGate)
             || Time.time < paperUntil;
+        internal static float BaseCooldown(int stage) => stage == 3 ? 9f : stage == 0 ? 1.4f : 4f;
+
         internal Skill MakeSkill(WizardSpell spell, string id)
         {
             if (skills.TryGetValue(spell,out var known)) return known;
             var skill=new Skill { id=id, name=PracticeSkillBook.Name(id), desc=PracticeSkillBook.Detail(id),
-                cooldown=(int)spell%4==3 ? 9f : (int)spell%4==0 ? 1.4f : 4f,
+                cooldown=spell==WizardSpell.StaffFlick ? 3f : BaseCooldown((int)spell % 4),   // 杖挑, the J+L 居合
                 castAnim=false, passive=spell==WizardSpell.Charge,
                 cooldownOnEnd=spell is WizardSpell.Falling or WizardSpell.ElementGate };   // J-driven supplies
             if (skill.passive)
@@ -98,10 +102,14 @@ namespace ScholayGame
             Floor.HitArea(hero,at.x,at.y,x,d,damage,damage,type,1.6f,.45f,status,1,element);
         }
 
+        /// Learned here: the camp's practice grants every skill, a run its learned ones, the solo camp the unlocked ones.
+        bool Knows(string id) => LanMenu.CampPractice!=null || hero.Kit.KnowsGuide(id) ||
+            hero.Level && hero.Level.SoloCampaignCamp && LanProgress.HasUnlockedSkill(id);
+
         bool Cast(WizardSpell spell,string id)
         {
-            if(!Active || hero.Companion != null) return false;
-            if(LanMenu.CampPractice==null && !hero.Kit.KnowsGuide(id) && (!hero.Level || !hero.Level.SoloCampaignCamp || !LanProgress.HasUnlockedSkill(id))) return false;
+            if(!Active || (hero.Companion != null && !hero.UsesRunSkills)) return false;
+            if(!Knows(id)) return false;
             if(spell==WizardSpell.Recall && gates.ContainsKey(spell)) return false;
             if(aiming.HasValue) { if(aiming==spell){ReleaseAim();return true;} CancelAim(); }
             switch(spell)
@@ -120,12 +128,16 @@ namespace ScholayGame
                 case WizardSpell.ElementGate: case WizardSpell.FireGate:
                 case WizardSpell.TalismanGate: case WizardSpell.TrigramGate: StartCoroutine(Gate(spell)); break;
                 case WizardSpell.Meteor: case WizardSpell.Geyser: BeginAim(spell); break;
-                case WizardSpell.Seal: StartCoroutine(BlastSeal()); break;
+                case WizardSpell.Seal:
+                {
+                    var caught=hero.TakeCatch(id,out float catchPower);
+                    StartCoroutine(BlastSeal(caught,catchPower*RunSkillTuning.Power(hero.RunSkillLevel(id))));
+                    break;
+                }
+                case WizardSpell.StaffFlick: if(!StaffFlick(id)) return false; break;
                 case WizardSpell.Pillar: StartCoroutine(Gather()); break;
                 case WizardSpell.Paper: paperUntil=Time.time+5f; StartCoroutine(PaperCircle()); break;
-                case WizardSpell.Polarity:
-                    palm=true; whitePalm=!whitePalm; fistSequence=null;
-                    hero.Say(whitePalm?"阳掌 · 白拳引爆":"阴掌 · 黑拳叠印"); Flash(At,whitePalm?Bone:Violet,.8f);break;
+                case WizardSpell.Polarity: if(!YangPalm(id)) return false; break;   // 两仪掌法's 阳掌 (K+L)
                 case WizardSpell.Yang: case WizardSpell.Yin:
                     fistSequence=spell; fistBeat=0; hero.Say(spell==WizardSpell.Yang?"黑 · 黑 · 黑 · 白":"黑 · 白 · 白 · 白");break;
                 default:return false;
@@ -138,7 +150,12 @@ namespace ScholayGame
         {
             var obj=new GameObject(label); visuals.Add(obj); return obj;
         }
-        void RemoveVisual(GameObject obj) { visuals.Remove(obj); if(obj) Destroy(obj); }
+        /// Co-op guests drop their copy of it at once (a recalled pet, a closed door), not a moment later.
+        void RemoveVisual(GameObject obj)
+        {
+            visuals.Remove(obj);
+            if(obj) { LanVisual.End(obj.transform); Destroy(obj); }
+        }
         SpriteRenderer Draw(Transform parent,string label,string art,Color color,float width,SpriteFactory.Kind shape)
         {
             return GameSprites.World(parent,label,art,Vector3.zero,width,color,0,shape,Vector2.one*width);
@@ -155,24 +172,41 @@ namespace ScholayGame
             }
             return sr;
         }
+        /// A landing marker painted on the floor in its perspective (FloorDecal), width across.
+        SpriteRenderer TargetMark(Transform parent,Color color,float width,Vector2 at,int order=8)
+        {
+            var obj=new GameObject("落点");obj.transform.SetParent(parent,false);
+            var sr=obj.AddComponent<SpriteRenderer>();
+            PlaceTarget(sr,at,width,color,order);
+            return sr;
+        }
+        static void PlaceTarget(SpriteRenderer sr,Vector2 at,float width,Color color,int order=8)
+        {
+            FloorDecal.Target(sr,at.x,at.y,width*.5f,color);sr.sortingOrder=Floor.Order(at.y)+order;
+        }
         static void Place(SpriteRenderer sr,Vector2 at,float h,int order=8)
         {
             sr.transform.position=Floor.Point(at.x,at.y,h);sr.sortingOrder=Floor.Order(at.y)+order;
         }
         void Update()
         {
-            if(!Active) { if(visuals.Count>0 || palm || fistSequence.HasValue || aiming.HasValue) ResetPractice(); return; }
+            if(!Active) { if(visuals.Count>0 || fistSequence.HasValue || aiming.HasValue) ResetPractice(); return; }
             if (LanMenu.SoloPaused || Time.deltaTime<=0f) return;
             TickForm(); TickPets();
         }
         internal void ResetPractice()
         {
             StopAllCoroutines(); CancelAim(); EndForm();
+            if(flicking && hero) hero.Body.height=0f;   // 杖挑 cut off mid-hop: back on the floor, the controls free
+            flicking=palming=false;
             foreach(var o in visuals) if(o) Destroy(o);
-            visuals.Clear(); pets.Clear(); gates.Clear(); palm=false;whitePalm=true;fistSequence=null; paperUntil=0;
+            visuals.Clear(); pets.Clear(); gates.Clear(); fistSequence=null; paperUntil=0;
         }
 
         WizardSpell? aiming;
+        /// Aiming a spell, carrying the wood gate, in the water form or in a move of her own (杖挑, 阳掌): K and the arrows
+        /// belong to the practice (AimInput), so holding K takes no 接招 stance.
+        internal bool OccupiesControls => aiming.HasValue || woodGate!=null || form==WizardSpell.Water || flicking || palming;
         Vector2 aimPoint;
         float aimStarted;
         ButtonControl aimKey;
@@ -190,11 +224,11 @@ namespace ScholayGame
             aiming=spell; aimStarted=Time.time; aimKey=HeldAction();
             aimPoint=Clamp(At+Vector2.right*hero.Facing*3f);
             var obj=NewVisual("热烈 · 蓄力落点");
-            reticle=DrawLoop(obj.transform,"落点","reticle","tele-ring",spell==WizardSpell.Geyser?Ember:Tide,1.3f,SpriteFactory.Kind.Ring,.42f);
-            Place(reticle,aimPoint,.02f); hero.Say("方向键瞄准，松开技能键或按 J / K 释放");
+            reticle=TargetMark(obj.transform,spell==WizardSpell.Geyser?Ember:Tide,1.3f,aimPoint); hero.Say("方向键瞄准，松开技能键或按 J / K 释放");
         }
         internal bool AimInput(float dt,Vector2 move,bool melee)
         {
+            if(flicking || palming) { hero.CancelRangedInput(); return true; }   // 杖挑 and 阳掌 run their own clip and step
             if(woodGate!=null || form==WizardSpell.Water)
             {
                 hero.CancelRangedInput();
@@ -202,8 +236,13 @@ namespace ScholayGame
                 return true;
             }
             if(!aiming.HasValue) return false;
+            if(hero.State is PlayerState.Hurt or PlayerState.Down)
+            {   // A hit breaks the aim, so the hurt and down timers run as usual.
+                hero.Say("瞄准被打断"); CancelAim(); hero.CancelRangedInput();
+                return false;
+            }
             aimPoint=Clamp(aimPoint+new Vector2(move.x*5f,move.y*2.6f)*dt);
-            Place(reticle,aimPoint,.02f);
+            PlaceTarget(reticle,aimPoint,1.3f,reticle.color);
             if(aimKey!=null&&!aimKey.isPressed || melee || Keyboard.current?.jKey.wasPressedThisFrame==true ||
                 Gamepad.current?.buttonWest.wasPressedThisFrame==true) ReleaseAim();
             return true;

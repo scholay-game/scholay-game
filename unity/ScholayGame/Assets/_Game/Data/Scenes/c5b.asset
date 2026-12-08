@@ -1,0 +1,102 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7ffec6fe2e38344d0924be2d3a595c1b, type: 3}
+  m_Name: c5b
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.SceneArt
+  backdrop:
+  - sprite: {fileID: 21300000, guid: 658572ae8ca044fc288119128568846e, type: 3}
+    x: -9.6
+    y: -5.4
+    depth: 0
+    parallax: 1
+  - sprite: {fileID: 21300000, guid: 9d5922ed0efbf4d559d7efc3faba3566, type: 3}
+    x: 14.4
+    y: -5.4
+    depth: 0
+    parallax: 1
+  perspectiveFloor: {fileID: 0}
+  floorTile: {fileID: 0}
+  floorTilePhase: 0
+  overlays:
+  - sprite: {fileID: 21300000, guid: a160d99a52dfe4002ab7f6ee20000ef5, type: 3}
+    x: 14.4
+    y: -4.3
+    depth: 0
+    parallax: 1
+  props:
+  - sprite: {fileID: 21300000, guid: 01aca662fe6f44469a937f3cb49372f2, type: 3}
+    x: 1.2
+    y: -5.4
+    depth: 3
+    parallax: 1
+  - sprite: {fileID: 21300000, guid: 735f513087db145d09d91a1f5e488bb1, type: 3}
+    x: 16.8
+    y: -5.4
+    depth: 3
+    parallax: 1
+  - sprite: {fileID: 21300000, guid: bc3aeba4b31814373a7f23a1e13e99a8, type: 3}
+    x: 12
+    y: -5.4
+    depth: 2.9
+    parallax: 1
+  - sprite: {fileID: 21300000, guid: d6c152fda1e904db0a84dfc5fcb806b4, type: 3}
+    x: 31
+    y: -5.4
+    depth: 3
+    parallax: 1
+  - sprite: {fileID: 21300000, guid: 126585c554e5548b7b5115e394d51202, type: 3}
+    x: -7.8
+    y: -5.4
+    depth: 3
+    parallax: 1
+  - sprite: {fileID: 21300000, guid: 247df34ba809c425d9306195909e551b, type: 3}
+    x: 20.5
+    y: -5.4
+    depth: 2.9
+    parallax: 1
+  foreground:
+  - sprite: {fileID: 21300000, guid: e6559f1123981443cac76511eac2ec47, type: 3}
+    x: -8.307693
+    y: -5.4
+    depth: 0
+    parallax: 1.3
+  - sprite: {fileID: 21300000, guid: 6da6914f3ee88459099b67d7104e50f0, type: 3}
+    x: 14.846154
+    y: -5.4
+    depth: 0
+    parallax: 1.3
+  - sprite: {fileID: 21300000, guid: da87ee08f02e44371b24d5da30d4be06, type: 3}
+    x: 14
+    y: -5.4
+    depth: 0
+    parallax: 1.3
+  - sprite: {fileID: 21300000, guid: dc5b83608b3fc4055ac5fe072f8c67ee, type: 3}
+    x: 33.153847
+    y: -5.4
+    depth: 0
+    parallax: 1.3
+  doorLamp: {x: 36.52, y: 1.33}
+  floorPeriod: 125
+  lights: []
+  emitters:
+  - kind: dust
+    pos: {x: 0, y: 0}
+    size: {x: 1, y: 1}
+    order: 0
+  - kind: dust
+    pos: {x: 2.4, y: -0.2}
+    size: {x: 6, y: 1.2}
+    order: -29
+  - kind: dust
+    pos: {x: 25.4, y: -0.2}
+    size: {x: 6, y: 1.2}
+    order: -29

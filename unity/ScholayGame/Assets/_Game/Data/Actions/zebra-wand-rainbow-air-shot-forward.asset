@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: zebra-wand-rainbow-air-shot-forward
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: zebra-wand-rainbow-air-shot-forward
+  body:
+  - {fileID: 4869521647496877756, guid: 5d1eea1cffe7f834faf3a05c6a28a498, type: 3}
+  - {fileID: 7353855167612203365, guid: 5d1eea1cffe7f834faf3a05c6a28a498, type: 3}
+  - {fileID: -339545565526035290, guid: 5d1eea1cffe7f834faf3a05c6a28a498, type: 3}
+  - {fileID: -5041622722645909978, guid: 5d1eea1cffe7f834faf3a05c6a28a498, type: 3}
+  - {fileID: 3648320256328192394, guid: 5d1eea1cffe7f834faf3a05c6a28a498, type: 3}
+  - {fileID: 3378413236929174463, guid: 5d1eea1cffe7f834faf3a05c6a28a498, type: 3}
+  over: []
+  frameSeconds:
+  - 0.062
+  - 0.062
+  - 0.062
+  - 0.062
+  - 0.062
+  - 0.062
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle:
+  - {x: 0.84, y: 0.91}
+  - {x: 0.9, y: 0.9}
+  - {x: 0.95, y: 0.81}
+  - {x: 0.75, y: 0.48}
+  - {x: 0.95, y: 0.81}
+  - {x: 0.9, y: 0.9}
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: 3
+  chargeHoldFrame: -1
+  impactFrame: -1
+  weaponVariant: []

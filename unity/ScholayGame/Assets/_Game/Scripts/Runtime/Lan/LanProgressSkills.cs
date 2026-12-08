@@ -117,27 +117,17 @@ namespace ScholayGame
             catch (Exception e) { LastError = "无法读取个人技能：" + e.Message; }
         }
 
-        internal static bool KnowsChainRoll(int character) =>
-            Present(StudyProfile(character).chainRoll) || (LanSession.InGame && LocalMember?.character == character && Present(LocalMember.chainRoll));
 
-        public static bool CanChainRoll(PlayerController actor)
-        {
-            if (!actor) return false;
-            if (actor.DeveloperSkills) return true;
-            if (LanSession.InGame)
-                return LanSession.IsHost && boundActors.TryGetValue(actor.GetInstanceID(), out var member) &&
-                    member.character == actor.CharIndex && Present(member.chainRoll);
-            if (actor != soloActor) return false;
-            RefreshSoloSkills();
-            return skillCharacter == actor.CharIndex && Present(skills?.chainRoll);
-        }
+        /// 二段翻滚: every player hero has it from the start (2026-12-03, skill points are gone). AI companions
+        /// keep the single roll. The old point purchase (BuyChainRoll and its receipts) is no longer offered.
+        public static bool CanChainRoll(PlayerController actor) => actor && actor.Companion == null;
 
         internal static void AwardSoloRoom(PlayerController actor, CampaignState campaign)
         {
             if (DeveloperSkillAccess.LocalStudy || LanSession.Active || !actor || campaign == null) return;
             var kind = campaign.CurrentNode().kind;
             if (kind != NodeKind.Elite && kind != NodeKind.Boss && kind != NodeKind.Final) return;
-            string reward = campaign.playthrough + "/" + campaign.chapter + "/" + campaign.step +
+            string reward = campaign.playthrough + "/" + campaign.chapter + "/" + campaign.RewardStep +
                 (kind == NodeKind.Elite ? "/elite" : "/boss");
             try
             {

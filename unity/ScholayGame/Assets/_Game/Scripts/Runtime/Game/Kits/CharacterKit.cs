@@ -33,12 +33,58 @@ namespace ScholayGame
         /// The character's skills, in slot order.
         public virtual System.Collections.Generic.IReadOnlyList<Skill> Skills => null;
         internal virtual Skill PracticeSkill(string id) => null;
+        /// 长按 K 接招: the stance's pose `held` seconds after it formed; null keeps the swing's wind-up pose.
+        internal virtual (LayeredClip clip, int frame)? CatchPose(float held) => null;
+        /// 被动「多一个随从」(PlayerController.AddFollower): one more of the summon core's creatures where `victim` fell.
+        internal virtual bool AddFollower(Enemy victim) => false;
+        /// The passive's followers still on the field.
+        internal virtual int Followers => 0;
+        internal virtual void ClearFollowers() { }
+        /// A form stands in for the hero: her own sprites are hidden, her floor shadow stays. Co-op guests hide their
+        /// copy of her the same way (LanWorld's ActorFrame.concealed).
+        internal virtual bool Concealed => false;
+        /// The kit has the hero for a move of its own (an aim, a form, a hop): the arrows do not walk it and J does not
+        /// shoot. A co-op guest does not run its own copy of the hero ahead of the host then (ActorFrame.skillBusy).
+        internal virtual bool OccupiesControls => false;
+        /// The hero stands where it is while the arrows steer something else (雅美's drawn bow and its landing mark).
+        /// A co-op guest does not walk its own copy of the hero ahead of the host then (ActorFrame.rooted).
+        internal virtual bool Rooted => false;
 
-        internal int GuideChoice { get; private set; } = -1;
+        int equippedChoice = -1;
+        internal int GuideChoice => P.UsesRunSkills ? RhinoSpecialization.Modern : equippedChoice;
+        readonly Skill[] runSlots = new Skill[SkillLoadout.Count];
+        // a learned move keeps its live Skill (and so its cooldown) when the number keys are dragged around
+        readonly System.Collections.Generic.Dictionary<string, Skill> runLearned = new();
+        protected System.Collections.Generic.IReadOnlyList<Skill> RunSkills => P.UsesRunSkills ? runSlots : null;
+        internal bool UsesRunSkills => P.UsesRunSkills;
+        internal RunSkillGrowth RunGrowth => P.RunGrowth;
+
+        /// The row in play: every learned move of the tree on its slot (SkillLoadout.Locate), nothing on the rest.
+        internal void RefreshRunSkills()
+        {
+            var growth = P.RunGrowth;
+            string hero = P.Def.id;
+            int main = SkillLoadout.OpenRoute(hero);
+            var learned = new System.Collections.Generic.HashSet<string>();
+            for (int slot = 0; slot < runSlots.Length; slot++)
+            {
+                runSlots[slot] = null;
+                if (growth == null || !SkillLoadout.Locate(hero, slot, main, growth, out int route, out int stage) ||
+                    growth.Level(route, stage) <= 0) continue;
+                string id = PracticeSkillBook.GuideId(hero, route, stage);
+                if (!runLearned.TryGetValue(id, out var skill)) runLearned[id] = skill = PracticeSkill(id);
+                runSlots[slot] = skill;
+                learned.Add(id);
+            }
+            // a move no longer learned (a new playthrough) starts fresh when it is learned again
+            foreach (var id in new System.Collections.Generic.List<string>(runLearned.Keys))
+                if (!learned.Contains(id)) runLearned.Remove(id);
+        }
         protected System.Collections.Generic.IReadOnlyList<Skill> GuideSkills { get; private set; }
         internal bool KnowsGuide(string id) => id != null && P.Def != null &&
             PracticeSkillBook.TryFind(P.Def.id, id, out int route, out int stage) &&
-            (P.AllGuideSkills || RhinoSpecialization.Includes(GuideChoice, P.Def.id, route, stage));
+            (P.UsesRunSkills ? P.RunGrowth.Level(route, stage) > 0 :
+                P.AllGuideSkills || RhinoSpecialization.Includes(GuideChoice, P.Def.id, route, stage));
 
         /// In play the skills are exactly the nine-slot row (SkillLoadout); the kit's older starter skills are left out.
         internal virtual void Equip(int choice)
@@ -53,8 +99,8 @@ namespace ScholayGame
         protected virtual System.Collections.Generic.IReadOnlyList<Skill> StarterSkills => null;
         protected bool ChangeChoice(int choice)
         {
-            if (choice < 0 || choice > RhinoSpecialization.MaxChoice || choice == GuideChoice) return false;
-            GuideChoice = choice;
+            if (P.UsesRunSkills || choice < 0 || choice > RhinoSpecialization.MaxChoice || choice == GuideChoice) return false;
+            equippedChoice = choice;
             return true;
         }
 

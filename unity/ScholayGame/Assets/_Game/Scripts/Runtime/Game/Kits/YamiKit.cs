@@ -38,11 +38,24 @@ namespace ScholayGame
         float spreadClock;
         readonly List<Skill> skills;
         readonly List<Skill> skillsWithCharge;
-        public override IReadOnlyList<Skill> Skills => GuideSkills ?? StarterSkills;
+        public override IReadOnlyList<Skill> Skills => RunSkills ?? (GuideSkills ?? StarterSkills);
         protected override IReadOnlyList<Skill> StarterSkills => LearnedCharge ? skillsWithCharge : skills;
         bool active;
         internal YamiPracticeCombat Practice { get; private set; }
         float absentSince;
+        internal override bool AddFollower(Enemy victim) => Practice && Practice.AddFollower(victim);
+        internal override int Followers => Practice ? Practice.Followers : 0;
+        internal override void ClearFollowers() { if (Practice) Practice.ClearFollowers(); }
+        internal override bool Concealed => Practice && Practice.Concealed;
+        internal override bool OccupiesControls => Practice && Practice.OccupiesControls;
+        internal override bool Rooted => bowReticle;   // 长按 J: the arrows move the landing mark, not her
+
+        // 侧身挑弓's guard: she turns side-on behind the level bow (frames 0-1) and holds frame 2
+        internal override (LayeredClip clip, int frame)? CatchPose(float held)
+        {
+            var guard = P.assets.Clip("giraffe-bow-leaf-side-guard");
+            return guard ? (guard, Mathf.Min(guard.FrameAt(held), guard.FrameCount - 1)) : null;
+        }
 
         public YamiKit(PlayerController p) : base(p)
         {
@@ -66,7 +79,8 @@ namespace ScholayGame
             // Rejoining from the practice reserves enters this kit before the new leader receives control.
             bool practiceCamp = !LanSession.Active && LanMenu.CampPractice != null;
             if (practiceCamp || P.AllGuideSkills || GuideSkills != null) BindCombat();
-            if (!practiceCamp && !P.AllGuideSkills) SpawnAll();
+            if (!practiceCamp && !P.AllGuideSkills && !P.UsesRunSkills &&
+                !(LanSession.InGame && !LanWorld.DeveloperStudyRoom)) SpawnAll();
         }
 
         /// Automated tests: any of Yami's route skills, learned or not.
@@ -74,6 +88,7 @@ namespace ScholayGame
 
         internal override Skill PracticeSkill(string id)
         {
+            if (P.RunSkillLevel(id) <= 0) return null;
             if (id == ChargeId) return LearnedCharge ? ChargeSkill : null;
             if (!KnowsGuide(id) && !(GuideChoice < 0 && !LanSession.Active && P.Level &&
                 P.Level.Player == P && P.Level.SoloCampaignCamp && LanProgress.HasUnlockedSkill(id))) return null;

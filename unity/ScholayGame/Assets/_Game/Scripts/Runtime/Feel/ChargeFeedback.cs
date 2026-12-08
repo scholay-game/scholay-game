@@ -8,13 +8,24 @@ namespace ScholayGame
         static readonly Color Ice = new Color32(130, 224, 245, 255);
         static readonly Color Violet = new Color32(128, 101, 203, 255);
         static readonly Color Hot = new Color32(255, 226, 131, 255);
+        // 热烈's charge is the first effect made the 地下城 way (planning/特效制作规范.md, 光): a high-resolution rainbow
+        // swirl added as light at the staff tip, cut from a text-to-video clip (FxLib zebra-charge), showing the frame
+        // that matches how full the charge is, and a burst of rainbow stars at the release (zebra-release). Without
+        // those clips, and for the other heroes, the glints below stay.
+        const string RainbowHero = "zebra", RainbowCharge = "zebra-charge", RainbowRelease = "zebra-release";
+        const float RainbowWidth = 1.05f;   // world width of a charge frame; the full swirl nearly fills it
         readonly SpriteRenderer[] motes = new SpriteRenderer[4];
+        SpriteRenderer rainbow;
         AudioSource tone;
         LayeredCharacterView view;
-        float progress = -1f;
+        string hero;
+        float progress = -1f, spin;
         bool ready;
 
-        internal void SetProgress(LayeredCharacterView owner, float value)
+        /// The roster id of seat character index i (ActorFrame.character), or null.
+        internal static string HeroAt(int i) => i >= 0 && i < CharacterDef.Roster.Count ? CharacterDef.Roster[i].id : null;
+
+        internal void SetProgress(LayeredCharacterView owner, float value, string heroId = null)
         {
             if (value < 0f)
             {
@@ -22,6 +33,7 @@ namespace ScholayGame
                 return;
             }
             view = owner;
+            hero = heroId;
             progress = value;
             if (!motes[0])
             {
@@ -53,6 +65,39 @@ namespace ScholayGame
             progress = -1f; ready = false;
             if (tone) tone.Stop();
             foreach (var sr in motes) if (sr) sr.enabled = false;
+            if (rainbow) rainbow.enabled = false;
+        }
+
+        /// 热烈's swirl at the staff tip: it grows with the charge (the clip's frames are the swirl growing), turns all
+        /// the time and breathes once the charge is full. Added as light, so the room and the hero show through it.
+        bool ShowRainbow(Vector3 anchor)
+        {
+            var clip = hero == RainbowHero ? FxClip.Get(RainbowCharge) : null;
+            if (clip == null || !FxClip.Additive)
+            {
+                if (rainbow) rainbow.enabled = false;
+                return false;
+            }
+            if (!rainbow)
+            {
+                var node = new GameObject("Charge rainbow");
+                node.transform.SetParent(transform, false);
+                rainbow = node.AddComponent<SpriteRenderer>();
+                rainbow.sharedMaterial = FxClip.Additive;
+            }
+            int last = clip.frames.Length - 1, frame = Mathf.Clamp(Mathf.RoundToInt(progress * last), 0, last);
+            rainbow.sprite = clip.frames[frame];
+            spin = Mathf.Repeat(spin + Time.deltaTime * (ready ? 260f : 150f), 360f);
+            float scale = Mathf.Max(.001f, Mathf.Abs(view.transform.lossyScale.y));
+            // the swirl grows forward from the staff tip, so its white middle stays off her snout
+            rainbow.transform.position = anchor + (Vector3)(view.AimDirection() * (RainbowWidth * .2f * frame / Mathf.Max(1, last)));
+            rainbow.transform.rotation = Quaternion.Euler(0, 0, -spin);
+            rainbow.transform.localScale = Vector3.one * (RainbowWidth / rainbow.sprite.bounds.size.x / scale);
+            rainbow.color = new Color(1f, 1f, 1f, ready ? .84f + .16f * Mathf.Sin(Time.time * 13f) : 1f);
+            rainbow.sortingOrder = view.sortingOrder + 8;
+            rainbow.enabled = true;
+            foreach (var sr in motes) sr.enabled = false;
+            return true;
         }
 
         void LateUpdate()
@@ -68,6 +113,7 @@ namespace ScholayGame
                 if (!tone.isPlaying && tone.clip) { tone.UnPause(); if (!tone.isPlaying) tone.Play(); }
             }
             Vector3 anchor = view.MuzzleWorld() ?? view.GripWorld() ?? view.transform.TransformPoint(new Vector3(.38f, .97f, 0));
+            if (ShowRainbow(anchor)) return;
             float t = Time.time, pulse = .5f + .5f * Mathf.Sin(t * (ready ? 13f : 7f));
             for (int i = 0; i < motes.Length; i++)
             {
@@ -85,7 +131,9 @@ namespace ScholayGame
             }
         }
 
-        internal static void Release(Vector3 muzzle, float angle, float power, int order)
+        /// hero: the shooter's roster id; 热烈 ("zebra") bursts into rainbow stars, a little ahead of the staff tip so
+        /// the white flash does not sit on her face.
+        internal static void Release(Vector3 muzzle, float angle, float power, int order, string hero = null)
         {
             if (power <= 1f) return;
             float strength = Mathf.Clamp01(power - 1f);
@@ -93,6 +141,9 @@ namespace ScholayGame
             var core = strength > .9f ? Hot : Ice;
             GameAudio.At(GameAudio.Cue.ChargeRelease, muzzle.x, Mathf.Lerp(1.12f, .90f, strength));
             // guests play this themselves from the seat frames, so it is not shared
+            if (hero == RainbowHero && FxClip.Play(RainbowRelease, muzzle + (Vector3)(dir * .3f), order + 1,
+                    width: 1.5f + .6f * strength, velocity: dir * .35f, seconds: .5f, fade: .12f, light: 1f))
+                return;
             if (!FxClip.Play("charge-release",muzzle,order+1,width:.8f+.45f*strength,velocity:dir*.5f,seconds:.26f,fade:.06f))
                 Fx.Spawn(SpriteFactory.Kind.Star,muzzle,core,.13f,.60f+.30f*strength,dir*2.6f,growTo:.12f,angle:angle,order:order+1);
         }

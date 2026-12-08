@@ -50,9 +50,21 @@ namespace ScholayGame
         internal RhinoStorm Storm { get; private set; }
         int specialization = -1;
         internal int Specialization => specialization;
-        public override IReadOnlyList<Skill> Skills => specialization >= 0 ? equipped : skills;
+        public override IReadOnlyList<Skill> Skills => RunSkills ?? (specialization >= 0 ? equipped : skills);
         internal override Skill PracticeSkill(string id) =>
             PracticeSkillBook.TryFind("rhino", id, out int route, out int stage) ? MakeSkill(route, stage) : null;
+        internal override bool AddFollower(Enemy victim) => RhinoMachines.AddFollower(P, victim);
+
+        // 犀角顶's guard: the head goes down (frames 0-2), then the horn sways in front (3-8, looping)
+        internal override (LayeredClip clip, int frame)? CatchPose(float held)
+        {
+            var guard = P.assets.Clip("rhino-schoolbag-horn-guard");
+            if (!guard || guard.FrameCount < 4) return null;
+            float intro = guard.FrameStart(3), loop = guard.FrameStart(guard.FrameCount) - intro;
+            return (guard, guard.FrameAt(held < intro ? held : intro + Mathf.Repeat(held - intro, loop)));
+        }
+        internal override int Followers => P.TryGetComponent<RhinoMachines>(out var machines) ? machines.FollowerCount : 0;
+        internal override void ClearFollowers() { if (P.TryGetComponent<RhinoMachines>(out var machines)) machines.ClearFollowers(); }
 
         internal override void Equip(int choice)
         {
@@ -61,10 +73,13 @@ namespace ScholayGame
             specialization = choice;
         }
 
-        // Core, middle A, middle B, ultimate. The rapid branch starts its timer on discharge.
+        internal static float BaseCooldown(int route, int stage) => SkillCooldowns[route, stage];
+
+        // Core, middle A, middle B, ultimate. The rapid branch's supplies start their timer on discharge; its core is
+        // the 闪身打铁 居合 (M3), an instant move.
         static readonly float[,] SkillCooldowns = {
             { 4f, 7f, 9f, 18f }, { 4f, 7f, 8f, 16f },
-            { 8f, 8f, 8f, 8f }, { 0f, 6f, 8f, 24f },
+            { 3f, 8f, 8f, 8f }, { 0f, 6f, 8f, 24f },
             { 2f, 12f, 5f, 12f }, { 2f, 5f, 6f, 13f }
         };
 
@@ -77,7 +92,7 @@ namespace ScholayGame
             var skill = new Skill { id = id, name = name, desc = RhinoSpecialization.Instructions(id),
                 castAnim = false, allowAir = route >= 2, cooldown = SkillCooldowns[route, stage],
                 activate = () => route < 2 ? RhinoMachines.Cast(P,id) : RhinoStrikes.Cast(P,id) };
-            if (route == 2)
+            if (route == 2 && stage > 0)
             {
                 skill.cooldownOnEnd = true;
                 skill.cooldown = stage == 3 ? 8f : RhinoRapidBuff.CooldownSeconds;
@@ -86,8 +101,10 @@ namespace ScholayGame
             else if (route == 5 && stage > 0)
             {   // fist stances: the skill enters the stance, K held or mashed plays the combo strings
                 skill.cooldownOnEnd = true;
-                skill.activate = () => ComboStance.Begin(P, skill, "rhino.tajriba.combo", stage == 3 ? 3 : 4, 15f,
-                    () => RhinoStrikes.Cast(P, id), () => RhinoStrikes.Busy(P));
+                int rounds = stage == 1 ? RhinoStrikes.PushMountainLayers : stage == 2 ? RhinoStrikes.LiftSkyLayers : RhinoStrikes.TenThousandLayers;
+                // 万犀's last segment, the stampede, is its finisher: its lamp over the head is gold
+                skill.activate = () => ComboStance.Begin(P, skill, "rhino.tajriba.combo", rounds, 15f,
+                    () => RhinoStrikes.Cast(P, id), () => RhinoStrikes.Busy(P), stage == 3 ? 1 << (rounds - 1) : 0);
             }
             else if (route == 3 && stage == 0)
             {

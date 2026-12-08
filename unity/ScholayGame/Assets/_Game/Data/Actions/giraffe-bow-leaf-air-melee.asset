@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: giraffe-bow-leaf-air-melee
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: giraffe-bow-leaf-air-melee
+  body:
+  - {fileID: -9199745958740142743, guid: 3503f014277084444b9efd576b027c76, type: 3}
+  - {fileID: 8020317395705156552, guid: 3503f014277084444b9efd576b027c76, type: 3}
+  - {fileID: 5171548168910579334, guid: 3503f014277084444b9efd576b027c76, type: 3}
+  - {fileID: 4320380891316798591, guid: 3503f014277084444b9efd576b027c76, type: 3}
+  - {fileID: -5093919126753250850, guid: 3503f014277084444b9efd576b027c76, type: 3}
+  - {fileID: -7316587829092055826, guid: 3503f014277084444b9efd576b027c76, type: 3}
+  over: []
+  frameSeconds:
+  - 0.059
+  - 0.059
+  - 0.059
+  - 0.059
+  - 0.059
+  - 0.059
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle:
+  - {x: 0.66, y: 1.85}
+  - {x: 0.68, y: 1.86}
+  - {x: 0.78, y: 1.81}
+  - {x: 1.08, y: 1.25}
+  - {x: 0.86, y: 0.18}
+  - {x: 0.85, y: 0.17}
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: 4
+  weaponVariant: []

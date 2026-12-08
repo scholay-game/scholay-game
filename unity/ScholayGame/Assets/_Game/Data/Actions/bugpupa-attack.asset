@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: bugpupa-attack
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: bugpupa-attack
+  body:
+  - {fileID: 2593759662969340262, guid: 95a06228ffceb4097925429eca825333, type: 3}
+  - {fileID: -706445303628472810, guid: 95a06228ffceb4097925429eca825333, type: 3}
+  - {fileID: -6696991987122625426, guid: 95a06228ffceb4097925429eca825333, type: 3}
+  - {fileID: -7137280314648159926, guid: 95a06228ffceb4097925429eca825333, type: 3}
+  - {fileID: 260211401, guid: 95a06228ffceb4097925429eca825333, type: 3}
+  - {fileID: -629210322, guid: 95a06228ffceb4097925429eca825333, type: 3}
+  - {fileID: -1590980763, guid: 95a06228ffceb4097925429eca825333, type: 3}
+  - {fileID: -588756142, guid: 95a06228ffceb4097925429eca825333, type: 3}
+  - {fileID: 1898196750, guid: 95a06228ffceb4097925429eca825333, type: 3}
+  over:
+  - {fileID: -4417624821063480834, guid: 9f1e32a3772f94568a5c48f0b0b383fa, type: 3}
+  - {fileID: 1958985423, guid: 9f1e32a3772f94568a5c48f0b0b383fa, type: 3}
+  - {fileID: 1294843216, guid: 9f1e32a3772f94568a5c48f0b0b383fa, type: 3}
+  - {fileID: -981882134, guid: 9f1e32a3772f94568a5c48f0b0b383fa, type: 3}
+  - {fileID: 162116583, guid: 9f1e32a3772f94568a5c48f0b0b383fa, type: 3}
+  - {fileID: 490064111, guid: 9f1e32a3772f94568a5c48f0b0b383fa, type: 3}
+  - {fileID: 1497294880, guid: 9f1e32a3772f94568a5c48f0b0b383fa, type: 3}
+  - {fileID: -110453016, guid: 9f1e32a3772f94568a5c48f0b0b383fa, type: 3}
+  - {fileID: -162541872, guid: 9f1e32a3772f94568a5c48f0b0b383fa, type: 3}
+  frameSeconds:
+  - 0.0533
+  - 0.0533
+  - 0.0533
+  - 0.0533
+  - 0.0533
+  - 0.0533
+  - 0.0533
+  - 0.0533
+  - 0.0533
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: 6
+  weaponVariant: []

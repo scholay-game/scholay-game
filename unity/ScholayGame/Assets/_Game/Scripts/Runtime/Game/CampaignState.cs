@@ -6,7 +6,7 @@ using UnityEngine;
 namespace ScholayGame
 {
     /// Where the player is in the campaign, saved to campaign.json in the persistent data folder.
-    /// Flow: camp -> chapter 1 rooms (normal, elite, [fun], boss, interlude) -> chapter 2 ... -> chapter 6 (no interlude)
+    /// Flow: camp -> school (two combat rooms, a random encounter, boss, interlude) -> chapters 2–6
     /// -> the playthrough final (third playthrough: then the hidden fight) -> camp of the next playthrough.
     /// The camp comes back only at a playthrough's start and after a defeat (restingAtCamp keeps the checkpoint).
     [Serializable]
@@ -19,6 +19,29 @@ namespace ScholayGame
             (recruitedHeroes & (1 << character)) != 0;
         public int chapter;            // 0 = in the hub, 1..6 = chapter, 7 = playthrough final, 8 = hidden fight
         public int step;               // index into the chapter's room list
+        // An older checkpoint already past the first school fight finishes that chapter on its original itinerary.
+        // Set this on departure or when leaving room zero, which is identical in both layouts.
+        public bool branchingSchool;
+        public enum SchoolPath { Undecided, Elite, Laboratory }
+        public SchoolPath schoolPath;
+        bool SchoolUsesRandomRoom => chapter != 1 || branchingSchool || step == 0;
+        internal bool FirstChapterPracticeRoom => chapter == 1 && branchingSchool && step == 1 && !restingAtCamp;
+        internal NodeKind? ChosenSchoolBranch => schoolPath switch
+        {
+            SchoolPath.Elite => NodeKind.Elite,
+            SchoolPath.Laboratory => NodeKind.Fun,
+            _ => null
+        };
+        // A receipt refers to a specific encounter, independently of its position on the map.
+        // Preserve earlier elite, boss, camp and currency-drop identifiers for upgraded saves.
+        internal int RewardStep => chapter != 1 || !branchingSchool ? step : step switch
+        {
+            1 => 5, // the added training fight
+            2 => schoolPath == SchoolPath.Elite ? 1 : playthrough == 1 ? 2 : 4,
+            3 => playthrough == 1 ? 3 : 2,
+            4 => playthrough == 1 ? 4 : 3,
+            _ => step
+        };
         // A rest visit changes the loaded room, while chapter, step and bossPick retain the combat checkpoint.
         public bool restingAtCamp;
         public string bossPick = "";   // the boss drawn for the current chapter (kept across deaths)
@@ -26,6 +49,16 @@ namespace ScholayGame
         public List<string> seenBeats = new List<string>();
         public int nextChapter = 1;    // which chapter the hub sends the player to
         public bool hiddenCleared;
+        public List<RunSkillGrowth> heroGrowth;
+
+        internal RunSkillGrowth GrowthFor(string hero)
+        {
+            heroGrowth ??= new List<RunSkillGrowth>();
+            var growth = heroGrowth.Find(item => item != null && item.heroId == hero);
+            if (growth == null) { growth = new RunSkillGrowth(); heroGrowth.Add(growth); }
+            growth.Ensure(hero, playthrough);
+            return growth;
+        }
 
         public struct Node
         {
@@ -54,11 +87,41 @@ namespace ScholayGame
             }
         }
 
-        public void Save()
+        public void Save() => TrySave();
+
+        internal bool TrySave()
+        {
+            if (LanSession.Active || LanMenu.CampPractice != null) return false;
+            try { LanProgress.SaveAtomic(SavePath, this); return true; }
+            catch (Exception e) { Debug.LogWarning($"[Campaign] save failed: {e.Message}"); return false; }
+        }
+
+        /// A single-player save exists (written on the first departure).
+        public static bool HasSave => File.Exists(SavePath);
+
+        /// 单人「新的冒险」：先把旧存档另存为 campaign-replaced-时间.json，再从一周目营地重新开始。
+        public static void StartOver()
         {
             if (LanSession.Active || LanMenu.CampPractice != null) return;
-            try { Directory.CreateDirectory(LanProgress.DataPath); File.WriteAllText(SavePath, JsonUtility.ToJson(this, true)); }
-            catch (Exception e) { Debug.LogWarning($"[Campaign] save failed: {e.Message}"); }
+            try
+            {
+                if (File.Exists(SavePath))
+                    File.Copy(SavePath, Path.Combine(LanProgress.DataPath, $"campaign-replaced-{DateTime.Now:yyyyMMdd-HHmmss}.json"), true);
+            }
+            catch (Exception e) { Debug.LogWarning($"[Campaign] could not back up the old save: {e.Message}"); }
+            Reset();
+        }
+
+        /// One line for the save page: hero, playthrough, where the run stands.
+        public string Summary()
+        {
+            int hero = Mathf.Clamp(soloCharacter, 0, CharacterDef.Roster.Count - 1);
+            string run = playthrough <= Campaign.Playthroughs ? $"{"一二三"[playthrough - 1]}周目" : "循环模式";
+            var ch = chapter >= 1 && chapter <= Campaign.Chapters.Length ? Campaign.Chapter(chapter) : null;
+            string where = ch != null ? $"第 {ch.number} 章 {ch.name}"
+                : chapter == 0 ? "无主之地营地" : chapter == 8 ? "隐藏战" : "周目终战";
+            if (restingAtCamp && chapter > 0) where += "（营地休整）";
+            return $"{CharacterDef.Roster[hero].displayName} · {run} · {where}";
         }
 
         public static void Reset() { if (LanSession.Active || LanMenu.CampPractice != null) return; current = new CampaignState(); current.Save(); }
@@ -69,6 +132,8 @@ namespace ScholayGame
             var s = Current;
             if (playthrough > 0) s.playthrough = playthrough;
             s.chapter = chapter; s.step = 0; s.bossPick = ""; s.restingAtCamp = false;
+            s.branchingSchool = chapter == 1;
+            s.schoolPath = SchoolPath.Undecided;
             s.nextChapter = Mathf.Clamp(chapter, 1, 6);
             s.Save();
         }
@@ -112,8 +177,17 @@ namespace ScholayGame
         /// The rooms of a chapter in order.
         List<NodeKind> Steps(ChapterDef c)
         {
-            var l = new List<NodeKind> { NodeKind.Normal, NodeKind.Elite };
-            if (!string.IsNullOrEmpty(c.roomFun) && playthrough == 1) l.Add(NodeKind.Fun);
+            var l = new List<NodeKind> { NodeKind.Normal };
+            if (c.number == 1 && SchoolUsesRandomRoom)
+            {
+                l.Add(NodeKind.Normal);
+                l.Add(ChosenSchoolBranch ?? NodeKind.Elite);
+            }
+            else
+            {
+                l.Add(NodeKind.Elite);
+                if (!string.IsNullOrEmpty(c.roomFun) && playthrough == 1) l.Add(NodeKind.Fun);
+            }
             l.Add(NodeKind.Boss);
             if (!string.IsNullOrEmpty(c.roomInterlude)) l.Add(NodeKind.Interlude);
             return l;
@@ -136,12 +210,23 @@ namespace ScholayGame
             if (area != null)
             {
                 title = InHiddenArea(area) ? $"第 {area.number} 章 · {area.place} · 隐藏区域" : $"第 {area.number} 章 · {area.place}";
-                foreach (var kind in Steps(area))
+                var steps = Steps(area);
+                for (int i = 0; i < steps.Count; i++)
+                {
+                    var kind = steps[i];
+                    if (area.number == 1 && SchoolUsesRandomRoom && i == 1) { Add(kind, "操场试招"); continue; }
+                    if (area.number == 1 && SchoolUsesRandomRoom && i == 2)
+                    {
+                        var drawn = ChosenSchoolBranch;
+                        Add(drawn ?? NodeKind.RandomRoom, drawn == NodeKind.Elite ? "精英房" : drawn == NodeKind.Fun ? "物理实验室" : "随机房间");
+                        continue;
+                    }
                     Add(kind, kind switch
                     {
                         NodeKind.Normal => "战斗", NodeKind.Elite => "精英", NodeKind.Fun => "事件",
                         NodeKind.Boss => "首领", NodeKind.Interlude => "过渡", _ => ""
                     });
+                }
                 // then the next chapter's first room, or the final after the sixth
                 if (area.number < Campaign.Chapters.Length) Add(NodeKind.Normal, "下一章");
                 else Add(NodeKind.Final, "终战");
@@ -174,7 +259,9 @@ namespace ScholayGame
                 var n = new Node { kind = kind, chapter = c };
                 switch (kind)
                 {
-                    case NodeKind.Normal: n.room = hidden ? c.hiddenNormal : c.roomNormal; break;
+                    case NodeKind.Normal:
+                        n.room = FirstChapterPracticeRoom ? c.roomPractice : hidden ? c.hiddenNormal : c.roomNormal;
+                        break;
                     case NodeKind.Elite: n.room = hidden ? c.hiddenElite : c.roomElite; break;
                     case NodeKind.Fun: n.room = c.roomFun; break;
                     case NodeKind.Interlude: n.room = c.roomInterlude; break;
@@ -205,19 +292,37 @@ namespace ScholayGame
         }
 
         /// Called when the player walks out through the exit of the current room.
-        public void Advance()
+        public bool Advance()
         {
-            if (restingAtCamp) { restingAtCamp = false; Save(); return; }
+            if (restingAtCamp) { restingAtCamp = false; Save(); return true; }
+            if (FirstChapterPracticeRoom)
+            {
+                // Draw at the exit. The room and its receipt identity share a single checkpoint.
+                // A save from the earlier two-door version may already contain its destination.
+                var previous = schoolPath;
+                if (!ChosenSchoolBranch.HasValue)
+                    schoolPath = UnityEngine.Random.Range(0, 2) == 0 ? SchoolPath.Elite : SchoolPath.Laboratory;
+                step++;
+                if (LanSession.Active || TrySave()) return true; // the host commits the complete voyage
+                step--;
+                schoolPath = previous;
+                return false;
+            }
             if (chapter == 0)
             {   // hub -> next chapter (or the final once all six are done)
                 chapter = nextChapter <= Campaign.Chapters.Length ? nextChapter : 7;
                 step = 0; bossPick = "";
+                branchingSchool = chapter == 1;
+                schoolPath = SchoolPath.Undecided;
             }
             else if (chapter <= Campaign.Chapters.Length)
             {
                 var c = Campaign.Chapter(chapter);
+                if (chapter == 1 && step == 0) branchingSchool = true;
                 if (++step >= Steps(c).Count)
                 {   // boss and interlude behind us: straight on to the next chapter, or the final after the sixth
+                    branchingSchool = false;
+                    schoolPath = SchoolPath.Undecided;
                     nextChapter = chapter + 1;
                     chapter = nextChapter <= Campaign.Chapters.Length ? nextChapter : 7;
                     step = 0; bossPick = "";
@@ -231,6 +336,7 @@ namespace ScholayGame
                 chapter = 0; step = 0; nextChapter = 1; bossPick = "";
             }
             Save();
+            return true;
         }
     }
 }

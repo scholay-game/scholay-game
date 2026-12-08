@@ -83,7 +83,7 @@ namespace ScholayGame
             s.sr = go.AddComponent<SpriteRenderer>();
             s.sr.sprite = SpriteFactory.Get(def.shotSprite);
             s.showTracer = def.shotSprite == SpriteFactory.Kind.ShotTracer;
-            s.tracerOrigin = new Vector2(x, DepthBody.FloorY + depth * DepthBody.DepthToScreen + height);
+            s.tracerOrigin = new Vector2(x, DepthBody.ScreenY(depth) + height);
             s.sr.color = s.showTracer ? Color.white : (tint ?? def.shotColor);
             go.transform.localScale = Vector3.one * def.shotScale * (power > 1f ? 1.6f : 1f);
             var art = GameSprites.Get(def.shotArt);
@@ -146,7 +146,7 @@ namespace ScholayGame
 
         void Place(float stepFraction = 1f)
         {
-            var tip = new Vector3(x, DepthBody.FloorY + depth * DepthBody.DepthToScreen + h, 0);
+            var tip = new Vector3(x, DepthBody.ScreenY(depth) + h, 0);
             transform.position = Vector3.Lerp(transform.position, tip, stepFraction);
             var v = new Vector2(vx, vh + depthRate * DepthBody.DepthToScreen);
             if (waveAmplitude != 0f) v.y += waveAmplitude * Mathf.Abs(vx) * 2.25f * Mathf.Cos(wavePhase);
@@ -240,7 +240,7 @@ namespace ScholayGame
                 float contactX = Mathf.Lerp(x0, x, entryFraction);
                 float contactDepth = Mathf.Lerp(depth0, depth, entryFraction);
                 float contactHeight = Mathf.Lerp(h0, h, entryFraction);
-                info.point = new Vector3(contactX, DepthBody.FloorY + contactDepth * DepthBody.DepthToScreen + contactHeight, 0f);
+                info.point = new Vector3(contactX, DepthBody.ScreenY(contactDepth) + contactHeight, 0f);
                 // one resolution path for every hit (SYSTEMS.md): stats, crit, statuses, events, item triggers
                 if (info.chargePower > 1f)
                     info.chargeAccent = volley == null || (volley.chargedContacts ??= new HashSet<Enemy>()).Add(e);
@@ -270,7 +270,7 @@ namespace ScholayGame
             }
             if (hitFloor || (angled && h <= 0f))
             {   // reached the floor: little puff, no damage beyond what the path already hit
-                var p = new Vector3(x, DepthBody.FloorY + depth * DepthBody.DepthToScreen, 0);
+                var p = new Vector3(x, DepthBody.ScreenY(depth), 0);
                 if (cell != null)
                 {
                     RhinoEelFx.Hit(p, vx, Floor.Order(depth) + 4, ground: true);

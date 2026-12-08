@@ -1,0 +1,26 @@
+{
+ "id": "iron-comet",
+ "source": "kenney:trace_05",
+ "credit": "Kenney Particle Pack (CC0)",
+ "frames": 1,
+ "rects": [
+  4,
+  4,
+  128,
+  48
+ ],
+ "pivot": [
+  0.5,
+  0.4688
+ ],
+ "ppu": 100.0,
+ "fps": 20.0,
+ "loop": true,
+ "contact": 0,
+ "blend": "add",
+ "pixel": false,
+ "light": [],
+ "light_range": 0.0,
+ "spawn_from": 0,
+ "spawn_life": 1.0
+}

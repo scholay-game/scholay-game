@@ -1,0 +1,1565 @@
+{
+  "entries": [
+    {
+      "id": "shieldmech",
+      "title": "持盾机甲",
+      "category": "怪物",
+      "section": "第一章 · 斯科拉学校",
+      "kind": "普通",
+      "body": "蓝白色双足机甲，舱内是豚鼠。前臂的长方盾上画着尺子刻度。\n主要地点　教学楼走廊\n物资掉落　机械类敌人掉数据，生物类敌人掉样本。",
+      "artPath": "Assets/_Game/Art/UI/Portraits/shieldmech.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "hopper",
+      "title": "外骨骼跳跃者",
+      "category": "怪物",
+      "section": "第一章 · 斯科拉学校",
+      "kind": "普通",
+      "body": "兔子膝侧各有一枚大弹簧，腿后的折叠支架在起跳前压向地面。\n出招　二周目起会扑击：蹲下蓄力时，你脚下亮出一个红圈，随后它跳起来砸在圈上，砸中就把人打倒。圈不跟人，蓄力时走出去就好；它跳在半空时打中它，它会摔下来。\n主要地点　教学楼走廊\n物资掉落　机械类敌人掉数据，生物类敌人掉样本。",
+      "artPath": "Assets/_Game/Art/UI/Portraits/hopper.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "tether",
+      "title": "拖索机",
+      "category": "怪物",
+      "section": "第一章 · 斯科拉学校",
+      "kind": "普通",
+      "body": "刺猬坐在低矮的履带车里，车顶卷盘牵着一枚重钩。\n出招　二周目起会甩钩：和你站在同一条线上时，它蓄力，地上亮出一条往前的红带，钩子沿这条线飞过来，钩中就把你拖到车头跟前，紧接着再打一下。蓄力时换一条纵深线，或者跳起、翻滚躲开。\n主要地点　教学楼走廊\n物资掉落　机械类敌人掉数据，生物类敌人掉样本。",
+      "artPath": "Assets/_Game/Art/UI/Portraits/tether.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "twintether",
+      "title": "双索牵引机甲",
+      "category": "怪物",
+      "section": "第一章 · 斯科拉学校",
+      "kind": "精英",
+      "body": "獾坐在宽肩机甲中，左右肩各装一套带钩的索具。\n主要地点　实验楼楼梯间\n物资掉落　机械类敌人掉数据，生物类敌人掉样本。",
+      "artPath": "Assets/_Game/Art/UI/Portraits/twintether.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "prince",
+      "title": "王子",
+      "category": "怪物",
+      "section": "第一章 · 斯科拉学校",
+      "kind": "章节首领",
+      "body": "穿校服的年轻狮子，胸前佩着皇冠别针，手里握着细剑般的金色教鞭。\n主要地点　教室\n物资掉落　机械类敌人掉数据，生物类敌人掉样本。",
+      "artPath": "Assets/_Game/Art/UI/Portraits/prince.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "cursepupa",
+      "title": "咒之蛹",
+      "category": "怪物",
+      "section": "第一章 · 斯科拉学校",
+      "kind": "章节首领",
+      "body": "漂浮的巨蛹缠着写满物理公式的浅色飘带，带间露出一只眼睛。\n主要地点　操场\n物资掉落　机械类敌人掉数据，生物类敌人掉样本。",
+      "artPath": "Assets/_Game/Art/UI/Portraits/cursepupa.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "bugpupa",
+      "title": "虫之蛹",
+      "category": "怪物",
+      "section": "第一章 · 斯科拉学校",
+      "kind": "章节首领",
+      "body": "琥珀色蛹壳下伸出六条短腿，壳顶裂缝透出绿光。\n主要地点　物理实验室\n物资掉落　机械类敌人掉数据，生物类敌人掉样本。",
+      "artPath": "Assets/_Game/Art/UI/Portraits/bugpupa.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "scrubber",
+      "title": "清洗工",
+      "category": "怪物",
+      "section": "第二章 · 卢德萨娱乐城",
+      "kind": "普通",
+      "body": "穿清洗护具的浣熊，双臂各套着一只圆刷手套。\n主要地点　霓虹游乐街\n物资掉落　机械类敌人掉数据，生物类敌人掉样本。",
+      "artPath": "Assets/_Game/Art/UI/Portraits/scrubber.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "indicator",
+      "title": "显色巡检球",
+      "category": "怪物",
+      "section": "第二章 · 卢德萨娱乐城",
+      "kind": "普通",
+      "body": "玻璃球靠顶部螺旋桨悬浮，内部液体变色，球腰的金属环上有一只摄像眼。\n出招　二周目起会吐酸：后仰蓄力时，你脚下亮出一个红圈，一团酸液划着弧线落在圈上溅开。圈不跟人，酸液落地前走出去就好；蓄力时把它打得一顿，这一口就吐不出来。\n主要地点　霓虹游乐街\n物资掉落　机械类敌人掉数据，生物类敌人掉样本。",
+      "artPath": "Assets/_Game/Art/UI/Portraits/indicator.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "twintank",
+      "title": "双罐喷射手",
+      "category": "怪物",
+      "section": "第二章 · 卢德萨娱乐城",
+      "kind": "精英",
+      "body": "戴护目镜的犰狳，蓝、黄两个储液罐接到喷射器上。\n出招　站在几步外端起喷射器瞄准，地上亮出一条细线，枪口一闪，就沿这条线连喷三团贴地飞的酸液。瞄准时走出那条线，或者跳起来让酸液从脚下过去、翻滚穿过去；酸液到面前那一下精准接招，能把它挡掉。\n主要地点　后厨仓库\n物资掉落　机械类敌人掉数据，生物类敌人掉样本。",
+      "artPath": "Assets/_Game/Art/UI/Portraits/twintank.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "difa",
+      "title": "狄罚",
+      "category": "怪物",
+      "section": "第二章 · 卢德萨娱乐城",
+      "kind": "章节首领",
+      "body": "长着卷角和白胡子的老公羊，黑色手杖顶端嵌一颗红骰子。\n主要地点　赌场\n物资掉落　机械类敌人掉数据，生物类敌人掉样本。",
+      "artPath": "Assets/_Game/Art/UI/Portraits/difa.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "baizhou",
+      "title": "白昼",
+      "category": "怪物",
+      "section": "第二章 · 卢德萨娱乐城",
+      "kind": "章节首领",
+      "body": "深棕色长毛牦牛，浅色双角向上弯，手持一柄大木勺。\n主要地点　2-B 酒馆\n物资掉落　机械类敌人掉数据，生物类敌人掉样本。",
+      "artPath": "Assets/_Game/Art/UI/Portraits/baizhou.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "blindfish",
+      "title": "盲鱼群",
+      "category": "怪物",
+      "section": "第三章 · 拉科拉水族研究所",
+      "kind": "普通",
+      "body": "三条眼睛呈乳白色的小鱼游在同一个悬浮水泡里。\n主要地点　水族展廊\n物资掉落　机械类敌人掉数据，生物类敌人掉样本。",
+      "artPath": "Assets/_Game/Art/UI/Portraits/blindfish.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "camomech",
+      "title": "拟色伏击机甲",
+      "category": "怪物",
+      "section": "第三章 · 拉科拉水族研究所",
+      "kind": "普通",
+      "body": "青蛙藏身于低矮的四足机甲内，装甲上的浅蓝方格贴近水池瓷砖的花纹。\n出招　会隐身，只剩地上的影子和身上一闪一闪的电弧，悄悄绕到你背后。到位时「叮」的一声现身，往前冲着打一下：背对着它挨打更疼，还会被打倒。隐身时打中它，它会现身愣住一会儿；盯着影子，听到「叮」就转身接招或者翻滚。\n主要地点　水族展廊\n物资掉落　机械类敌人掉数据，生物类敌人掉样本。",
+      "artPath": "Assets/_Game/Art/UI/Portraits/camomech.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "finpack",
+      "title": "合群鳍阵",
+      "category": "怪物",
+      "section": "第三章 · 拉科拉水族研究所",
+      "kind": "精英",
+      "body": "一台领头机械鱼带着两台小型随行机，三者排成 V 字。\n出招　领头鱼停下蓄力，脚下亮出一条带子，随后带着随行机沿这条线直冲一段，撞到就把人撞倒。蓄力时走出那条线，或翻滚穿过去；冲到面前那一下精准接招，能把它弹开晕住。\n主要地点　养殖池区\n物资掉落　机械类敌人掉数据，生物类敌人掉样本。",
+      "artPath": "Assets/_Game/Art/UI/Portraits/finpack.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "eelbattery",
+      "title": "电鳗电池",
+      "category": "怪物",
+      "section": "第三章 · 拉科拉水族研究所",
+      "kind": "章节首领",
+      "body": "锈蚀的玻璃电池缸由四条液压腿支撑，顶上两根铜接线柱。缸里一条巨大的电鳗被一排铜电极钉住脊背，身上满是灼伤和缝线，乳白色的盲眼，满嘴细密尖牙；缸壁开裂，用钢板补着。\n主要地点　能源池\n物资掉落　机械类敌人掉数据，生物类敌人掉样本。",
+      "artPath": "Assets/_Game/Art/UI/Portraits/eelbattery.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "rusher",
+      "title": "奔袭机甲",
+      "category": "怪物",
+      "section": "第四章 · 卡尔肯算力中心",
+      "kind": "普通",
+      "body": "小鹿舱外是一对白蓝色反关节长腿，机身有细小的状态灯。\n出招　站定蓄力片刻，脚下亮出一条带子，随后沿这条线直冲一段，撞到就把人撞倒。蓄力时走出那条线，或翻滚穿过去；冲到面前那一下精准接招，能把它弹开晕住。\n主要地点　机房走廊\n物资掉落　机械类敌人掉数据，生物类敌人掉样本。",
+      "artPath": "Assets/_Game/Art/UI/Portraits/rusher.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "armturret",
+      "title": "固定机械臂",
+      "category": "怪物",
+      "section": "第四章 · 卡尔肯算力中心",
+      "kind": "普通",
+      "body": "三指工业机械爪装在圆形底座上，底座的玻璃舱里能看见小鼠。\n出招　自己不会走动。有人走进它面前那条线，它就瞄准片刻，地上亮出一条细线，随后射出一发飞得很快的等离子弹。别在它那条线上久站；躲法和双罐喷射手一样。\n主要地点　机房走廊\n物资掉落　机械类敌人掉数据，生物类敌人掉样本。",
+      "artPath": "Assets/_Game/Art/UI/Portraits/armturret.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "predictor",
+      "title": "预判机甲",
+      "category": "怪物",
+      "section": "第四章 · 卡尔肯算力中心",
+      "kind": "精英",
+      "body": "舱内狐猴有条环纹长尾。白色机甲胸前一排指示灯，两条长臂带刃鳍。\n出招　会化成一道紫光消失，地上随即亮起紫色落点圈：圈落在你马上要跑到的地方，还会跟着你走一小会儿。圈一变红就锁定了，它从圈里冒出来，砸下整个圈。圈变红时走出去或者翻滚；它刚冒出来时打它，能把它打断。\n主要地点　冷却管道间\n物资掉落　机械类敌人掉数据，生物类敌人掉样本。",
+      "artPath": "Assets/_Game/Art/UI/Portraits/predictor.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "concierge",
+      "title": "讲解员机甲",
+      "category": "怪物",
+      "section": "第四章 · 卡尔肯算力中心",
+      "kind": "章节首领",
+      "body": "白蓝相间的展厅讲解机器人，瘦高佝偻，手臂长得过分，末端是三根长爪，手里握着教鞭。圆形屏幕上是一张阴笑的脸，面板下沿露出一圈钢牙。\n主要地点　算力集群大厅\n物资掉落　机械类敌人掉数据，生物类敌人掉样本。",
+      "artPath": "Assets/_Game/Art/UI/Portraits/concierge.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "netguard",
+      "title": "联网护目镜守卫",
+      "category": "怪物",
+      "section": "第五章 · 库里恩·肖莱会堂",
+      "kind": "普通",
+      "body": "穿深绿制服的斗牛犬，护目镜的一侧伸出短天线。\n主要地点　会堂走廊\n物资掉落　机械类敌人掉数据，生物类敌人掉样本。",
+      "artPath": "Assets/_Game/Art/UI/Portraits/netguard.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "courier",
+      "title": "传讯机甲",
+      "category": "怪物",
+      "section": "第五章 · 库里恩·肖莱会堂",
+      "kind": "普通",
+      "body": "双旋翼信使机甲前方有投信口，玻璃舱内坐着鸽子。\n出招　总和人隔着几步远，贴近了就往后飞。瞄准片刻后从投信口射出一发金色信件弹，地上的细线就是它飞的路。躲法和双罐喷射手一样。\n主要地点　会堂走廊\n物资掉落　机械类敌人掉数据，生物类敌人掉样本。",
+      "artPath": "Assets/_Game/Art/UI/Portraits/courier.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "lockdown",
+      "title": "封控机甲",
+      "category": "怪物",
+      "section": "第五章 · 库里恩·肖莱会堂",
+      "kind": "精英",
+      "body": "河狸的机甲两侧各折起一块金属路障板，顶部装有黄色警示灯。\n出招　蓄力后推着路障板往前冲一小段，比奔袭机甲慢，撞到就把人撞倒。躲法和奔袭机甲一样。\n主要地点　档案室\n物资掉落　机械类敌人掉数据，生物类敌人掉样本。",
+      "artPath": "Assets/_Game/Art/UI/Portraits/lockdown.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "speaker",
+      "title": "议长",
+      "category": "怪物",
+      "section": "第五章 · 库里恩·肖莱会堂",
+      "kind": "章节首领",
+      "body": "披黑金色长袍、戴圆眼镜的老鳄鱼，竖瞳，前臂带疤，肩上扛着一柄和上身一样大的木槌。打输了不会死，会瘫坐在地上举手认输。\n主要地点　议事大厅\n物资掉落　机械类敌人掉数据，生物类敌人掉样本。",
+      "artPath": "Assets/_Game/Art/UI/Portraits/speaker.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "doorkeeper",
+      "title": "自主守门者",
+      "category": "怪物",
+      "section": "第六章 · 特莫拉·肖莱教堂",
+      "kind": "普通",
+      "body": "陆龟披着浅金色兜帽长袍，手里的高杖形似一把旧钥匙。\n出招　会化成一道紫光消失，在你身后开一道门（背后是墙时开在你面前），地上从门口到你脚下亮起一条紫色的带子。带子变红后，它从门里出来朝你挥杖。带子变红时走开或者翻滚；它刚出门时打它，能把它打断。\n主要地点　教堂回廊\n物资掉落　机械类敌人掉数据，生物类敌人掉样本。",
+      "artPath": "Assets/_Game/Art/UI/Portraits/doorkeeper.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "shepherd",
+      "title": "护群者",
+      "category": "怪物",
+      "section": "第六章 · 特莫拉·肖莱教堂",
+      "kind": "普通",
+      "body": "穿奶油色长袍的羊驼，圆木盾的上沿挂着一盏灯。\n主要地点　教堂回廊\n物资掉落　机械类敌人掉数据，生物类敌人掉样本。",
+      "artPath": "Assets/_Game/Art/UI/Portraits/shepherd.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "twinseal",
+      "title": "双印守卫",
+      "category": "怪物",
+      "section": "第六章 · 特莫拉·肖莱教堂",
+      "kind": "精英",
+      "body": "身穿金白色礼服的河马，两手分别握着红、蓝两枚方印。\n出招　高举两枚方印，先在你脚下盖一个红色印圈，再在你挪到的地方盖一个蓝色印圈，两枚印砸下时，站在圈里的人都会被撞倒。及时走出圈外；趁它举印时把它打倒，两个印都不会落。\n主要地点　圣器室\n物资掉落　机械类敌人掉数据，生物类敌人掉样本。",
+      "artPath": "Assets/_Game/Art/UI/Portraits/twinseal.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "oathidol",
+      "title": "誓约圣像",
+      "category": "怪物",
+      "section": "第六章 · 特莫拉·肖莱教堂",
+      "kind": "章节首领",
+      "body": "大殿深处的巨大石像，一具石身上并排一颗牛头、一颗狼头，雕的是食草与食肉两派立誓共存。裂缝和眼眶里透出金光，石臂粗长，底座刻满花纹。由大主教隔空用魔法驱动，自己不会走动。\n主要地点　大殿\n物资掉落　机械类敌人掉数据，生物类敌人掉样本。",
+      "artPath": "Assets/_Game/Art/UI/Portraits/oathidol.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "liger",
+      "title": "巨型狮虎兽",
+      "category": "怪物",
+      "section": "周目终战",
+      "kind": "周目首领",
+      "body": "黄褐色皮毛带淡虎纹，钢制颈圈上有指示灯和线缆接口。\n主要地点　一周目 · 活体实验室\n物资掉落　机械类敌人掉数据，生物类敌人掉样本。",
+      "artPath": "Assets/_Game/Art/UI/Portraits/liger.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "apeknight",
+      "title": "猿骑士",
+      "category": "怪物",
+      "section": "周目终战",
+      "kind": "周目首领",
+      "body": "银背猿身穿深色钢甲，背披破损的蓝色披风，手持弯刃军刀。\n主要地点　二周目 · 机甲整备库\n物资掉落　机械类敌人掉数据，生物类敌人掉样本。",
+      "artPath": "Assets/_Game/Art/UI/Portraits/apeknight.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "mandrill",
+      "title": "巨型山魈",
+      "category": "怪物",
+      "section": "周目终战",
+      "kind": "周目首领",
+      "body": "面部有鲜明的红蓝纹路，肩上接入了背部线缆。\n主要地点　三周目 · 调度中枢\n物资掉落　机械类敌人掉数据，生物类敌人掉样本。",
+      "artPath": "Assets/_Game/Art/UI/Portraits/mandrill.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "tapirmech",
+      "title": "食梦貘 · 智能机甲",
+      "category": "怪物",
+      "section": "周目终战",
+      "kind": "隐藏首领",
+      "body": "白色与淡紫色装甲围着透明舱盖，舱内坐着穿白大褂的食梦貘。\n主要地点　三周目隐藏战 · 隐藏实验室\n物资掉落　机械类敌人掉数据，生物类敌人掉样本。",
+      "artPath": "Assets/_Game/Art/UI/Portraits/tapirmech.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "funds",
+      "title": "经费",
+      "category": "物资与物品",
+      "section": "货币",
+      "kind": "局内",
+      "body": "击杀敌人得赏金，唯一用途是在精英房商人处买卖资源。回营时清零：单人倒下回营，合作为全队倒下。资源和技能等级保留。原来\"经费掉在原地、跑回去捡\"的机制已取消。",
+      "artPath": "Assets/_Game/Resources/Sprites/currency-funds.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "scholay-coin",
+      "title": "肖莱币",
+      "category": "物资与物品",
+      "section": "货币",
+      "kind": "局外",
+      "body": "用于升级营地。发放节点、发放量、具体设施及升级费用待定。",
+      "artPath": "Assets/_Game/Resources/Sprites/currency-scholay-coin.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "literature",
+      "title": "文献",
+      "category": "物资与物品",
+      "section": "培养物资",
+      "kind": "符巫姆",
+      "body": "培养方向　每位英雄的每招配方都可能用到：符巫姆路线的主修资源，其他路线的中级 A 偏向它。\n精英房、物理实验室和首领房清场后，每人脚边掉 1 份。可丢在地上给队友，也可卖给商人。\n资源不分等级和品质，新周目清零。",
+      "artPath": "Assets/_Game/Resources/Sprites/resource-literature.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "data",
+      "title": "数据",
+      "category": "物资与物品",
+      "section": "培养物资",
+      "kind": "乌斯塔",
+      "body": "培养方向　乌斯塔路线（雅美速射）的主修资源，其他路线的中级 A 或 B 偏向它。\n机械类敌人：每击杀积累 0.05 份，精英和首领 1 份，攒满 1 份时掉在敌人倒下处。\n资源不分等级和品质，新周目清零。",
+      "artPath": "Assets/_Game/Resources/Sprites/resource-data.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "sample",
+      "title": "样本",
+      "category": "物资与物品",
+      "section": "培养物资",
+      "kind": "塔吉巴",
+      "body": "培养方向　塔吉巴路线（牛犀犀体术、巴克近战技）的主修资源，其他路线的中级 B 偏向它。\n生物类敌人（实验体）：掉落方式同数据。\n资源不分等级和品质，新周目清零。",
+      "artPath": "Assets/_Game/Resources/Sprites/resource-sample.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "tinder",
+      "title": "火种",
+      "category": "物资与物品",
+      "section": "器械",
+      "kind": "本局持续生效",
+      "body": "命中时有 35% 基础概率施加 1 层灼烧，对目标持续造成伤害。\n获取　战役来源待补。",
+      "artPath": "Assets/_Game/Resources/Sprites/item-tinder.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "armor-nail",
+      "title": "破甲钉",
+      "category": "物资与物品",
+      "section": "器械",
+      "kind": "本局持续生效",
+      "body": "命中可施加 1 层破甲，触发冷却 0.3 秒。每层让目标承受的伤害提高 8%，最多 5 层。\n获取　常规战役暂无获取途径。开发版可在开发者面板添加。",
+      "artPath": "Assets/_Game/Resources/Sprites/item-armor-nail.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "brand",
+      "title": "烙印",
+      "category": "物资与物品",
+      "section": "器械",
+      "kind": "本局持续生效",
+      "body": "命中时有 50% 基础概率施加 1 层烙印，目标积满 4 层时引爆。\n获取　战役来源待补。",
+      "artPath": "Assets/_Game/Resources/Sprites/item-brand.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "frost-coil",
+      "title": "寒霜线圈",
+      "category": "物资与物品",
+      "section": "器械",
+      "kind": "本局持续生效",
+      "body": "命中时有 30% 基础概率施加 1 层冰寒，逐层减速。积满 5 层后冻结目标 1.5 秒。\n获取　常规战役暂无获取途径。开发版可在开发者面板添加。",
+      "artPath": "Assets/_Game/Resources/Sprites/item-frost-coil.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "storm-cell",
+      "title": "磁暴电池",
+      "category": "物资与物品",
+      "section": "器械",
+      "kind": "本局持续生效",
+      "body": "暴击率增加 10 个百分点，暴击触发时附加 2 层感电。\n获取　战役来源待补。",
+      "artPath": "Assets/_Game/Resources/Sprites/item-storm-cell.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "overclock",
+      "title": "超频齿轮",
+      "category": "物资与物品",
+      "section": "器械",
+      "kind": "本局持续生效",
+      "body": "攻速和换弹速度各提升 20%。\n获取　战役来源待补。",
+      "artPath": "Assets/_Game/Resources/Sprites/item-overclock.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "recycler",
+      "title": "回收器",
+      "category": "物资与物品",
+      "section": "器械",
+      "kind": "本局持续生效",
+      "body": "击杀触发时为持有者回复 4 点生命。\n获取　战役来源待补。",
+      "artPath": "Assets/_Game/Resources/Sprites/item-recycler.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "heal-vial",
+      "title": "回复试剂",
+      "category": "物资与物品",
+      "section": "试剂",
+      "kind": "主动使用",
+      "body": "使用后回复自身 35 点生命。\n获取　常规战役暂无获取途径。开发版可在开发者面板添加。",
+      "artPath": "Assets/_Game/Resources/Sprites/item-heal-vial.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "fury-vial",
+      "title": "狂暴试剂",
+      "category": "物资与物品",
+      "section": "试剂",
+      "kind": "主动使用",
+      "body": "使用后获得 10 秒狂暴，伤害提高 25%，攻速提高 15%。\n获取　战役来源待补。",
+      "artPath": "Assets/_Game/Resources/Sprites/item-fury-vial.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "frost-vial",
+      "title": "冰封试剂",
+      "category": "物资与物品",
+      "section": "试剂",
+      "kind": "主动使用",
+      "body": "使用后冻结身边敌人 2.5 秒。\n获取　战役来源待补。",
+      "artPath": "Assets/_Game/Resources/Sprites/item-frost-vial.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "rhino.fumbo.ride",
+      "title": "驾乘召唤",
+      "category": "职业与流派",
+      "section": "牛犀犀",
+      "kind": "符巫姆",
+      "body": "靠近车按 F 上下车（手柄 LT）。老爷车用空格+L 召出：跳到高点按 L，车落在身下，牛犀犀站进车里，大半个身子露在车门上面。它是 5 秒的平台，自己朝召出的方向慢慢开，不能驾驶；车上只能转身和按 J 远攻，可按 F 跳下，队友也能按 F 跳上，一次一人；5 秒到时散架爆炸。另外三辆车停靠在召唤处，上车驾驶。终极公交可搭载队友、发射飞弹，由已下车的牛犀犀再次按住该技能瞄准，松手后开往落点自毁。\n培养物资　文献\n初始核心　已定·老爷车\n中级 A　已定·液体飞弹车\n中级 B　已定·化学自爆卡车\n终极技能　已定·犀牛公交车",
+      "artPath": "Assets/_Game/Resources/Sprites/menu-rhino.png",
+      "slotNames": [
+        "老爷车",
+        "液体飞弹车",
+        "化学自爆卡车",
+        "犀牛公交车"
+      ],
+      "campaignOpen": false
+    },
+    {
+      "id": "rhino.fumbo.summon",
+      "title": "自主召唤",
+      "category": "职业与流派",
+      "section": "牛犀犀",
+      "kind": "符巫姆",
+      "body": "电子牛是被动随从，击杀小怪时有概率多一头，自动寻敌。木牛流马是木制机关牛。公牛大炮是固定在地面的坐地炮。终极召唤化学三角龙。\n培养物资　文献\n初始核心　已定·电子牛\n中级 A　已定·木牛流马\n中级 B　已定·公牛大炮\n终极技能　已定·化学三角龙",
+      "artPath": "Assets/_Game/Resources/Sprites/menu-rhino.png",
+      "slotNames": [
+        "电子牛",
+        "木牛流马",
+        "公牛大炮",
+        "化学三角龙"
+      ],
+      "campaignOpen": false
+    },
+    {
+      "id": "rhino.ustadi.rapid",
+      "title": "速射",
+      "category": "职业与流派",
+      "section": "牛犀犀",
+      "kind": "乌斯塔",
+      "body": "初始核心闪身打铁是 J+L 居合：闪身反手一棒，往前打出一小撮铁花，同时往后小跳一步，伤害全来自铁花。旋转乱射和凌空乱射为持续 15 秒的强化，长按 J 连发（营地试炼，以后统一）。旋转乱射以约 0.42 秒一圈转身投 20 球，动作跳过正对镜头的姿势，凌空乱射在地面长按 J 后自动起跳悬停投球，松开停投；每次升空最多 10 球，继续按住会在落地后再次起跳，共 20 球。头顶进度条按余弹比例缩短，同时显示弹数；停投时条不变，15 秒时限只在最后 3 秒通过闪烁提示。两招可互相替换，新招成功生效时覆盖上一招的剩余弹数，旧招开始冷却；重复按当前技能不会补弹。投完或超时也进入冷却。元素加特林从枪口出弹，弹道离膛后略有起伏，可用后跳取消。\n培养物资　数据\n初始核心　已定·闪身打铁\n中级 A　已定·火流星\n中级 B　已定·火树银花\n终极技能　已定·铁花加特林",
+      "artPath": "Assets/_Game/Resources/Sprites/menu-rhino.png",
+      "slotNames": [
+        "闪身打铁",
+        "火流星",
+        "火树银花",
+        "铁花加特林"
+      ],
+      "campaignOpen": false
+    },
+    {
+      "id": "rhino.ustadi.charge",
+      "title": "蓄力",
+      "category": "职业与流派",
+      "section": "牛犀犀",
+      "kind": "乌斯塔",
+      "body": "远程普攻是球棒打铁花：J 一棒抡出一扇铁花，走动、空中、后跳各有一棒，空中一跳最多三棒。初始核心为被动，按住 J 从包里掏出 1 到 3 个球，松手连击打出，每粒铁花落地炸开一小片范围伤害。磁暴陷阱在蓄力时用方向键控制落点。岩浆反射仪同样蓄力定点投掷，地裂喷发的表现参考《地下城与勇士》的崩山地裂斩。高速风暴存在 20 秒，按住 J 扩大并遥控龙卷，松开后人物自由移动。\n培养物资　数据\n初始核心　已定·普攻蓄力\n中级 A　已定·磁暴陷阱\n中级 B　已定·岩浆反射仪\n终极技能　已定·高速风暴",
+      "artPath": "Assets/_Game/Resources/Sprites/menu-rhino.png",
+      "slotNames": [
+        "普攻蓄力",
+        "磁暴陷阱",
+        "岩浆反射仪",
+        "高速风暴"
+      ],
+      "campaignOpen": false
+    },
+    {
+      "id": "rhino.tajriba.technique",
+      "title": "近战技",
+      "category": "职业与流派",
+      "section": "牛犀犀",
+      "kind": "塔吉巴",
+      "body": "犀角顶用长按 K 接招：低头把犀角对准前方，松手往前冲一小段，最前面那只被角尖挑起；硬扛攒劲后冲得更远、撞得更重，精准接招先挑开对方，再冲出去把人顶飞。犀牛翻滚高速霸体 6 秒，结束后自身眩晕 2 秒。犀牛乱撞的动作节奏参考《地下城与勇士》的五段斩。恶魔头锤以离体的犀牛幻影跃砸前方。\n培养物资　样本\n初始核心　已定·犀角顶\n中级 A　已定·犀牛翻滚\n中级 B　已定·犀牛乱撞\n终极技能　已定·恶魔头锤",
+      "artPath": "Assets/_Game/Resources/Sprites/menu-rhino.png",
+      "slotNames": [
+        "犀角顶",
+        "犀牛翻滚",
+        "犀牛乱撞",
+        "恶魔头锤"
+      ],
+      "campaignOpen": false
+    },
+    {
+      "id": "rhino.tajriba.combo",
+      "title": "体术",
+      "category": "职业与流派",
+      "section": "牛犀犀",
+      "kind": "塔吉巴",
+      "body": "莲华以腿法起手，挑空后追击砸落。犀流三式都是架势，不按属性分，进入后每点一下 K 打一轮：一式「推山」6 轮，每轮直拳、手刀、两段收拳，一轮往前压一步；二式「掀天」3 轮，勾拳、上冲拳挑起，再跃起下劈砸地，震到身边一小圈；终式「万犀」3 轮按顺序打出蓄力大弧、冲进去连打 8 下、一拳打出贴地推进的冲击，一群犀牛幻影奔过去。普通近战的角击从下往上掀。\n培养物资　样本\n初始核心　已定·莲华\n中级 A　已定·犀流·一式「推山」\n中级 B　已定·犀流·二式「掀天」\n终极技能　已定·犀流·终式「万犀」",
+      "artPath": "Assets/_Game/Resources/Sprites/menu-rhino.png",
+      "slotNames": [
+        "莲华",
+        "犀流·一式「推山」",
+        "犀流·二式「掀天」",
+        "犀流·终式「万犀」"
+      ],
+      "campaignOpen": true
+    },
+    {
+      "id": "gorilla.fumbo.ride",
+      "title": "机械护甲",
+      "category": "职业与流派",
+      "section": "巴克",
+      "kind": "符巫姆",
+      "body": "机械翅膀用空格+L：跳到最高点时背后弹出一对机械翅膀，滞空约 1 秒，滞空时照常开枪、出拳，翅膀收起后落地。猿骑重铠配中世纪式重铠与重剑。大圣重铠让巴克化作美猴王形象，挥舞伸缩棍。猿之重械参考《阿凡达》的穿戴式机甲，同步巴克动作，J 使用大型霰弹枪，K 地面出拳或空中横拳。机甲脚下取消金刚地环。\n培养物资　文献\n初始核心　已定·机械翅膀\n中级 A　已定·猿骑重铠\n中级 B　已定·大圣重铠\n终极技能　已定·猿之重械",
+      "artPath": "Assets/_Game/Resources/Sprites/menu-gorilla.png",
+      "slotNames": [
+        "机械翅膀",
+        "猿骑重铠",
+        "大圣重铠",
+        "猿之重械"
+      ],
+      "campaignOpen": false
+    },
+    {
+      "id": "gorilla.fumbo.summon",
+      "title": "猿猴召唤",
+      "category": "职业与流派",
+      "section": "巴克",
+      "kind": "符巫姆",
+      "body": "初始核心勃朗宁小猴是被动：打倒小怪时有机会在它倒下的地方留下一只自带勃朗宁的小猴，跟着巴克独立行动、开火，最多 3 只。中级 A 吹竖笛召来背武器袋的小倭黑猩猩，随身携带另一把武器。巴克开火后将枪抛给它，换用另一把继续射击，倭黑猩猩逐壳给空枪装弹，每壳发出装填声，备用枪内有弹时才交接。两槽各自保存余弹，持续压满射速可能等弹。两个槽限常规装备霰弹枪。吹叶笛召来狂躁的婆罗洲猩猩。吹出金色毛发，召来齐天大圣和他的猴子猴孙。\n培养物资　文献\n初始核心　已定·勃朗宁小猴\n中级 A　已定·竖笛\n中级 B　已定·叶笛\n终极技能　已定·金色毛发",
+      "artPath": "Assets/_Game/Resources/Sprites/menu-gorilla.png",
+      "slotNames": [
+        "勃朗宁小猴",
+        "竖笛",
+        "叶笛",
+        "金色毛发"
+      ],
+      "campaignOpen": false
+    },
+    {
+      "id": "gorilla.ustadi.rapid",
+      "title": "速射",
+      "category": "职业与流派",
+      "section": "巴克",
+      "kind": "乌斯塔",
+      "body": "乌斯塔的枪械均为技能，各有独立动作和发数。美式居合是 J+L 居合：从枪套拔出大左轮，枪一放平就开第一枪，同时往后小跳一步；空中一手开枪一手扇击锤，四枪打完，落地转枪插回枪套。Fostech Origin-12 快速打空 30 发，有 3 秒硬直，可用后跳取消。TS-12 枪声很轻，10 秒内最多射击 20 次，移动或跳跃可继续射击。双乌兹持续朝同一方向扫射，两把枪各打 20 发，共 40 发。\n培养物资　数据\n初始核心　已定·美式居合\n中级 A　已定·Origin-12\n中级 B　已定·TS-12\n终极技能　已定·双乌兹",
+      "artPath": "Assets/_Game/Resources/Sprites/menu-gorilla.png",
+      "slotNames": [
+        "美式居合",
+        "Origin-12",
+        "TS-12",
+        "双乌兹"
+      ],
+      "campaignOpen": false
+    },
+    {
+      "id": "gorilla.ustadi.charge",
+      "title": "蓄力",
+      "category": "职业与流派",
+      "section": "巴克",
+      "kind": "乌斯塔",
+      "body": "双管齐下是被动，长按 J 蓄力，释放时所有子弹同时射出，暴击率提高。科学重炮以类似 RPG 的肩扛姿势发射一枚榴弹。电磁火炮蓄力 2 秒，向前打出一道巨大的直线激光。喷火器长按持续喷射，最长 15 秒，期间可移动。\n培养物资　数据\n初始核心　已定·双管齐下\n中级 A　已定·科学重炮\n中级 B　已定·电磁火炮\n终极技能　已定·喷火器",
+      "artPath": "Assets/_Game/Resources/Sprites/menu-gorilla.png",
+      "slotNames": [
+        "双管齐下",
+        "科学重炮",
+        "电磁火炮",
+        "喷火器"
+      ],
+      "campaignOpen": false
+    },
+    {
+      "id": "gorilla.tajriba.technique",
+      "title": "近战技",
+      "category": "职业与流派",
+      "section": "巴克",
+      "kind": "塔吉巴",
+      "body": "近战技强调厚重的架势与迎击。铁山靠用长按 K 接招·格挡：沉肩架臂，松手时指节着地往前窜一步肩撞；硬扛攒劲后霸体冲得更远、撞得更重，精准接招格开对方，一记铁山靠把人撞飞。撼地锤跳起来双拳合握举过头顶，落地砸出一圈冲击，把身边一圈的敌人震倒。破城拳沉肩上步一记重直拳，把正前方的敌人打飞，拳风顺着这条线推开后面的敌人。崩天拳抬手约 1 秒蓄满一拳：伤害极高，破盾（首领的韧性一下打空），把敌人远远打飞，打完自己明显僵直；抬手时挨打会被打断，适合算好时间打在敌人起身的那一刻。\n培养物资　样本\n初始核心　已定·铁山靠\n中级 A　已定·撼地锤\n中级 B　已定·破城拳\n终极技能　已定·崩天拳",
+      "artPath": "Assets/_Game/Resources/Sprites/menu-gorilla.png",
+      "slotNames": [
+        "铁山靠",
+        "撼地锤",
+        "破城拳",
+        "崩天拳"
+      ],
+      "campaignOpen": true
+    },
+    {
+      "id": "gorilla.tajriba.combo",
+      "title": "体术",
+      "category": "职业与流派",
+      "section": "巴克",
+      "kind": "塔吉巴",
+      "body": "以单臂空翻披挂腿起手，中级可先后学习托马斯与大回环两种街舞动作，终极以咏春寸拳发劲。\n培养物资　样本\n初始核心　已定·单臂空翻披挂腿\n中级 A　已定·托马斯\n中级 B　已定·大回环\n终极技能　已定·咏春寸拳",
+      "artPath": "Assets/_Game/Resources/Sprites/menu-gorilla.png",
+      "slotNames": [
+        "单臂空翻披挂腿",
+        "托马斯",
+        "大回环",
+        "咏春寸拳"
+      ],
+      "campaignOpen": false
+    },
+    {
+      "id": "giraffe.fumbo.transform",
+      "title": "卡牌变身",
+      "category": "职业与流派",
+      "section": "雅美",
+      "kind": "符巫姆",
+      "body": "射水鱼用空格+L 从高点往下扑，潜地脱逃。其余三张牌以箭定落点，分别化作跑跳留火的四足梅花鹿、加速冲撞的四足牦牛和可载一名队友的白色精灵长颈鹿。长颈鹿沿途救人，存活队友上背时回血。\n培养物资　文献\n初始核心　已定·梅花卡牌 K\n中级 A　已定·方片 K 梅花鹿\n中级 B　已定·红桃 K 牦牛\n终极技能　已定·黑桃 K 精灵长颈鹿",
+      "artPath": "Assets/_Game/Resources/Sprites/menu-giraffe.png",
+      "slotNames": [
+        "梅花卡牌 K",
+        "方片 K 梅花鹿",
+        "红桃 K 牦牛",
+        "黑桃 K 精灵长颈鹿"
+      ],
+      "campaignOpen": false
+    },
+    {
+      "id": "giraffe.fumbo.summon",
+      "title": "随从召唤",
+      "category": "职业与流派",
+      "section": "雅美",
+      "kind": "符巫姆",
+      "body": "枯木之手是被动随从，击杀小怪时有概率多一只。金雕从空中追击雅美射中的敌人，野猪在地面自主攻击，鬣狗群协同撕咬。\n培养物资　文献\n初始核心　已定·枯木之手\n中级 A　已定·召唤金雕\n中级 B　已定·召唤野猪\n终极技能　已定·召唤一群鬣狗",
+      "artPath": "Assets/_Game/Resources/Sprites/menu-giraffe.png",
+      "slotNames": [
+        "枯木之手",
+        "召唤金雕",
+        "召唤野猪",
+        "召唤一群鬣狗"
+      ],
+      "campaignOpen": false
+    },
+    {
+      "id": "giraffe.ustadi.rapid",
+      "title": "速射",
+      "category": "职业与流派",
+      "section": "雅美",
+      "kind": "乌斯塔",
+      "body": "古式居合起手：J+L 快速射出一支重箭，同时往后小跳一步。两项中级分别腾空释放追踪箭和定点落下箭雨。终极用光剑封住强敌，再降下群剑与雷击。\n培养物资　数据\n初始核心　已定·古式居合\n中级 A　已定·浮空追踪箭\n中级 B　已定·神圣箭雨\n终极技能　已定·神剑御雷",
+      "artPath": "Assets/_Game/Resources/Sprites/menu-giraffe.png",
+      "slotNames": [
+        "古式居合",
+        "浮空追踪箭",
+        "神圣箭雨",
+        "神剑御雷"
+      ],
+      "campaignOpen": true
+    },
+    {
+      "id": "giraffe.ustadi.charge",
+      "title": "蓄力",
+      "category": "职业与流派",
+      "section": "雅美",
+      "kind": "乌斯塔",
+      "body": "蓄力箭贯穿弹道上的敌人。两项中级分别留下燃烧沟壑和定点爆炸。终极用墓碑困敌，再落下一把石重剑。\n培养物资　数据\n初始核心　已定·蓄力攻击\n中级 A　已定·恶魔之剑\n中级 B　已定·迫击箭\n终极技能　已定·审判之剑",
+      "artPath": "Assets/_Game/Resources/Sprites/menu-giraffe.png",
+      "slotNames": [
+        "蓄力攻击",
+        "恶魔之剑",
+        "迫击箭",
+        "审判之剑"
+      ],
+      "campaignOpen": false
+    },
+    {
+      "id": "giraffe.tajriba.technique",
+      "title": "近战技",
+      "category": "职业与流派",
+      "section": "雅美",
+      "kind": "塔吉巴",
+      "body": "侧身挑弓用长按 K 接招·闪：长弓从下往上挑，把敌人挑空，同时往后弹开一步；硬扛攒劲后弹得更远，精准接招闪身挑弓，再补一支追身箭。中级 A 弓弦绊暂时占位，游侠斗技接拳击和短刀。终极抓取成功后施展倒地追击。\n培养物资　样本\n初始核心　已定·侧身挑弓\n中级 A　占位·弓弦绊\n中级 B　已定·游侠斗技\n终极技能　已定·暗杀",
+      "artPath": "Assets/_Game/Resources/Sprites/menu-giraffe.png",
+      "slotNames": [
+        "侧身挑弓",
+        "弓弦绊",
+        "游侠斗技",
+        "暗杀"
+      ],
+      "campaignOpen": false
+    },
+    {
+      "id": "giraffe.tajriba.combo",
+      "title": "体术",
+      "category": "职业与流派",
+      "section": "雅美",
+      "kind": "塔吉巴",
+      "body": "后撩踢挑空。两项中级强化分别延长近战距离或切换为长距离腿法。终极期间挥拳可隔着全屏用任意门与恶魔触手击敌。\n培养物资　样本\n初始核心　已定·后撩踢\n中级 A　已定·形意拳\n中级 B　已定·无影腿\n终极技能　已定·黑手",
+      "artPath": "Assets/_Game/Resources/Sprites/menu-giraffe.png",
+      "slotNames": [
+        "后撩踢",
+        "形意拳",
+        "无影腿",
+        "黑手"
+      ],
+      "campaignOpen": false
+    },
+    {
+      "id": "zebra.fumbo.transform",
+      "title": "四灵变身",
+      "category": "职业与流派",
+      "section": "热烈",
+      "kind": "符巫姆",
+      "body": "水灵用空格+L 从高点往下扑，潜地突袭，土灵与火灵靠拳头近战，木灵让热烈化作可骑乘的藤蔓独角兽。\n培养物资　文献\n初始核心　已定·水之灵\n中级 A　已定·土之灵\n中级 B　已定·火之灵\n终极技能　已定·木之灵",
+      "artPath": "Assets/_Game/Resources/Sprites/menu-zebra.png",
+      "slotNames": [
+        "水之灵",
+        "土之灵",
+        "火之灵",
+        "木之灵"
+      ],
+      "campaignOpen": false
+    },
+    {
+      "id": "zebra.fumbo.summon",
+      "title": "飞弹随从",
+      "category": "职业与流派",
+      "section": "热烈",
+      "kind": "符巫姆",
+      "body": "被动的宝贝球在击杀小怪时有概率收服倒下的敌人，中级召来分等级的小猫、犬群。这条路线的全部随从都用红、绿、黄的拉斯塔配色，发射飞弹自主战斗。\n培养物资　文献\n初始核心　已定·宝贝球\n中级 A　暂名·召唤小猫\n中级 B　暂名·召唤犬群\n终极技能　暂名·召唤之门",
+      "artPath": "Assets/_Game/Resources/Sprites/menu-zebra.png",
+      "slotNames": [
+        "宝贝球",
+        "召唤小猫",
+        "召唤犬群",
+        "召唤之门"
+      ],
+      "campaignOpen": true
+    },
+    {
+      "id": "zebra.ustadi.rapid",
+      "title": "元素速射",
+      "category": "职业与流派",
+      "section": "热烈",
+      "kind": "乌斯塔",
+      "body": "杖挑起手：J+L 居合，杖从下往上一挑，挑飞身前的敌人，往前甩出一道月牙，同时往后小跳一步。两项中级分别是十秒天降法弹与三波全图弹雨。终极让移动的门朝前方持续开火。\n培养物资　数据\n初始核心　已定·杖挑\n中级 A　已定·元素陨落\n中级 B　已定·元素狂涌\n终极技能　已定·元素之门",
+      "artPath": "Assets/_Game/Resources/Sprites/menu-zebra.png",
+      "slotNames": [
+        "杖挑",
+        "元素陨落",
+        "元素狂涌",
+        "元素之门"
+      ],
+      "campaignOpen": false
+    },
+    {
+      "id": "zebra.ustadi.charge",
+      "title": "元素蓄力",
+      "category": "职业与流派",
+      "section": "热烈",
+      "kind": "乌斯塔",
+      "body": "蓄力攻击带弹道穿透。中级在蓄力时瞄准落点，引来陨石或延迟喷发的地火。终极让移动的火门留下灼烧地带。\n培养物资　数据\n初始核心　已定·蓄力攻击\n中级 A　已定·天外之力\n中级 B　已定·地火\n终极技能　已定·火焰之门",
+      "artPath": "Assets/_Game/Resources/Sprites/menu-zebra.png",
+      "slotNames": [
+        "蓄力攻击",
+        "天外之力",
+        "地火",
+        "火焰之门"
+      ],
+      "campaignOpen": false
+    },
+    {
+      "id": "zebra.tajriba.technique",
+      "title": "茅山符术",
+      "category": "职业与流派",
+      "section": "热烈",
+      "kind": "塔吉巴",
+      "body": "爆炸符用长按 K 接招·化：松手给身前的敌人贴符，后撤一步引爆；硬扛攒劲后炸开一片，精准接招把符贴回出手的敌人身上。中级以经文立柱聚怪或用近战普攻派出自爆纸人。终极由玩家按普攻驱动符纸出门。\n培养物资　样本\n初始核心　已定·爆炸符\n中级 A　暂名·经文立柱\n中级 B　暂名·纸人阵\n终极技能　已定·符咒之门",
+      "artPath": "Assets/_Game/Resources/Sprites/menu-zebra.png",
+      "slotNames": [
+        "爆炸符",
+        "经文立柱",
+        "纸人阵",
+        "符咒之门"
+      ],
+      "campaignOpen": false
+    },
+    {
+      "id": "zebra.tajriba.combo",
+      "title": "阴阳体术",
+      "category": "职业与流派",
+      "section": "热烈",
+      "kind": "塔吉巴",
+      "body": "两仪掌法不用开启：普通 K 是阴，每个敌人各自计数，每挨一下叠一层，热烈打它的伤害每次少原伤害的 1/8，第 8 下起没伤害；K+L 是阳，往前滑一小步出掌，打到的敌人全部引爆身上的阴，引爆后层数清空、伤害恢复满额。某个敌人 3 秒没挨 K，层数也自动清空。少阳拳蓄三黑后一击引爆，少阴拳让同一批黑层连爆三次，黑拳就是阴、白拳就是阳。\n培养物资　样本\n初始核心　已定·两仪掌法\n中级 A　已定·少阳拳\n中级 B　已定·少阴拳\n终极技能　已定·八卦阵",
+      "artPath": "Assets/_Game/Resources/Sprites/menu-zebra.png",
+      "slotNames": [
+        "两仪掌法",
+        "少阳拳",
+        "少阴拳",
+        "八卦阵"
+      ],
+      "campaignOpen": false
+    },
+    {
+      "id": "rhino.ustadi.charge.core",
+      "title": "初始核心 · 普攻蓄力",
+      "category": "职业与流派",
+      "section": "牛犀犀",
+      "kind": "乌斯塔 · 技能",
+      "body": "所属路线　蓄力\n被动。远程普攻是球棒打铁花。按住 J 从包里掏出 1 到 3 个球，松手连击打出，每粒铁花落地炸开一小片范围伤害。\n所需物资　待定\n首版动作",
+      "artPath": "Assets/_Game/Resources/Sprites/skill-rhino-ustadi-charge-core.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "rhino.ustadi.charge.a",
+      "title": "中级 A · 磁暴陷阱",
+      "category": "职业与流派",
+      "section": "牛犀犀",
+      "kind": "乌斯塔 · 技能",
+      "body": "所属路线　蓄力\n蓄力时以方向键选择落点，按 J 投向该处，部署能放电的陷阱。\n前置　普攻蓄力\n所需物资　待定\n设计已定",
+      "artPath": "Assets/_Game/Resources/Sprites/skill-rhino-ustadi-charge-a.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "rhino.ustadi.charge.b",
+      "title": "中级 B · 岩浆反射仪",
+      "category": "职业与流派",
+      "section": "牛犀犀",
+      "kind": "乌斯塔 · 技能",
+      "body": "所属路线　蓄力\n蓄力定点投掷反射仪，在落点引发沿地面蔓延的岩浆喷发。\n前置　普攻蓄力\n所需物资　待定\n设计已定",
+      "artPath": "Assets/_Game/Resources/Sprites/skill-rhino-ustadi-charge-b.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "rhino.ustadi.charge.ult",
+      "title": "终极 · 高速风暴",
+      "category": "职业与流派",
+      "section": "牛犀犀",
+      "kind": "乌斯塔 · 技能",
+      "body": "所属路线　蓄力\n在前方召出持续 20 秒的龙卷风，卷过的敌人均会持续受到伤害。按住 J 使风暴逐渐扩大，以 WASD 或方向键操纵风眼。松开 J 后，牛犀犀恢复自由移动，风暴在松手的位置维持大小，直到再次引导或消散。\n前置　磁暴陷阱 或 岩浆反射仪\n所需物资　待定\n设计已定",
+      "artPath": "Assets/_Game/Resources/Sprites/skill-rhino-ustadi-charge-ult.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "rhino.tajriba.technique.core",
+      "title": "初始核心 · 犀角顶",
+      "category": "职业与流派",
+      "section": "牛犀犀",
+      "kind": "塔吉巴 · 技能",
+      "body": "所属路线　近战技\n长按 K 接招：低头把犀角对准前方。没挨打松手，往前冲一小段，撞开路上的敌人，最前面那只被角尖挑起；硬扛攒劲后松手，冲得更远、撞得更重；精准接招，角尖先挑开对方，顺势冲出把人顶飞。\n所需物资　待定\n设计已定",
+      "artPath": "Assets/_Game/Resources/Sprites/skill-rhino-tajriba-technique-core.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "rhino.tajriba.technique.a",
+      "title": "中级 A · 犀牛翻滚",
+      "category": "职业与流派",
+      "section": "牛犀犀",
+      "kind": "塔吉巴 · 技能",
+      "body": "所属路线　近战技\n高速翻滚 6 秒，期间获得霸体，可转向。结束后自身眩晕 2 秒。\n前置　犀角顶\n所需物资　待定\n设计已定",
+      "artPath": "Assets/_Game/Resources/Sprites/skill-rhino-tajriba-technique-a.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "rhino.tajriba.technique.b",
+      "title": "中级 B · 犀牛乱撞",
+      "category": "职业与流派",
+      "section": "牛犀犀",
+      "kind": "塔吉巴 · 技能",
+      "body": "所属路线　近战技\n连续改变进攻方向，以多段突进撞击前方敌人。\n前置　犀角顶\n所需物资　待定\n设计已定",
+      "artPath": "Assets/_Game/Resources/Sprites/skill-rhino-tajriba-technique-b.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "rhino.tajriba.technique.ult",
+      "title": "终极 · 恶魔头锤",
+      "category": "职业与流派",
+      "section": "牛犀犀",
+      "kind": "塔吉巴 · 技能",
+      "body": "所属路线　近战技\n牛犀犀原地放出分身。分身化为半透明的犀牛幻影，沿抛物线飞向前方，落地时对周围敌人造成范围伤害。\n前置　犀牛翻滚 或 犀牛乱撞\n所需物资　待定\n设计已定",
+      "artPath": "Assets/_Game/Resources/Sprites/skill-rhino-tajriba-technique-ult.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "rhino.tajriba.combo.core",
+      "title": "初始核心 · 莲华",
+      "category": "职业与流派",
+      "section": "牛犀犀",
+      "kind": "塔吉巴 · 技能",
+      "body": "所属路线　体术\nK+L 瞬发，打出四拍体术。低扫腿起手，挑膝带起目标，腾身回旋踢追击，最后双蹄下劈砸地收招。\n所需物资　待定\n四拍为首版动作",
+      "artPath": "Assets/_Game/Resources/Sprites/skill-rhino-tajriba-combo-core.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "rhino.tajriba.combo.a",
+      "title": "中级 A · 犀流·一式「推山」",
+      "category": "职业与流派",
+      "section": "牛犀犀",
+      "kind": "塔吉巴 · 技能",
+      "body": "所属路线　体术\n进入 15 秒架势，每点一下 K 打一轮推山：直拳、手刀、两段收拳，一轮往前压一步，共 6 轮。\n前置　莲华\n所需物资　待定\n首版动作",
+      "artPath": "Assets/_Game/Resources/Sprites/skill-rhino-tajriba-combo-a.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "rhino.tajriba.combo.b",
+      "title": "中级 B · 犀流·二式「掀天」",
+      "category": "职业与流派",
+      "section": "牛犀犀",
+      "kind": "塔吉巴 · 技能",
+      "body": "所属路线　体术\n进入 15 秒架势，每点一下 K 打一轮掀天：勾拳、上冲拳把敌人挑起，再跃起下劈砸地，震到身边一小圈，共 3 轮。\n前置　莲华\n所需物资　待定\n首版动作",
+      "artPath": "Assets/_Game/Resources/Sprites/skill-rhino-tajriba-combo-b.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "rhino.tajriba.combo.ult",
+      "title": "终极 · 犀流·终式「万犀」",
+      "category": "职业与流派",
+      "section": "牛犀犀",
+      "kind": "塔吉巴 · 技能",
+      "body": "所属路线　体术\n进入 15 秒架势，每点一下 K 打一段，按顺序：蓄力挥出大弧扫开一片；冲进去连打 8 下；一拳打出贴地推进的冲击，一群犀牛幻影奔过去，把沿途的敌人撞倒。共 3 段。\n前置　一式「推山」 或 二式「掀天」\n所需物资　待定\n首版动作",
+      "artPath": "Assets/_Game/Resources/Sprites/skill-rhino-tajriba-combo-ult.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "giraffe.fumbo.transform.core",
+      "title": "初始核心 · 梅花卡牌 K",
+      "category": "职业与流派",
+      "section": "雅美",
+      "kind": "符巫姆 · 技能",
+      "body": "所属路线　卡牌变身\n空格+L：跳到高点按 L，雅美从高点往前下方飞扑，化作射水鱼潜入地下。潜行位移后射出一股水柱，从出水点原地跃出并恢复本体，可借此脱逃。\n所需物资　待定\n设计已定",
+      "artPath": "Assets/_Game/Resources/Sprites/skill-yami-fumbo-transform-core.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "giraffe.fumbo.transform.a",
+      "title": "中级 A · 方片 K 梅花鹿",
+      "category": "职业与流派",
+      "section": "雅美",
+      "kind": "符巫姆 · 技能",
+      "body": "所属路线　卡牌变身\n向指定位置射一箭，雅美随即消失，在箭的落点化作四足梅花鹿。鹿只能跑和跳，沿途留火，无法主动攻击。\n前置　梅花卡牌 K\n所需物资　待定\n设计已定",
+      "artPath": "Assets/_Game/Resources/Sprites/skill-yami-fumbo-transform-a.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "giraffe.fumbo.transform.b",
+      "title": "中级 B · 红桃 K 牦牛",
+      "category": "职业与流派",
+      "section": "雅美",
+      "kind": "符巫姆 · 技能",
+      "body": "所属路线　卡牌变身\n向指定位置射一箭，雅美随即消失，在箭的落点化作四足牦牛。牦牛可加速冲撞敌人。\n前置　梅花卡牌 K\n所需物资　待定\n设计已定",
+      "artPath": "Assets/_Game/Resources/Sprites/skill-yami-fumbo-transform-b.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "giraffe.fumbo.transform.ult",
+      "title": "终极 · 黑桃 K 精灵长颈鹿",
+      "category": "职业与流派",
+      "section": "雅美",
+      "kind": "符巫姆 · 技能",
+      "body": "所属路线　卡牌变身\n向指定位置射一箭，在落点化作白色精灵长颈鹿。可搭载一名队友，存活队友上背时回血。走过阵亡队友所在处即可将其救活，对敌人施加霜冻。雅美自己的召唤物不上背。\n前置　方片 K 梅花鹿 或 红桃 K 牦牛\n所需物资　待定\n设计已定",
+      "artPath": "Assets/_Game/Resources/Sprites/skill-yami-fumbo-transform-ult.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "giraffe.fumbo.summon.core",
+      "title": "初始核心 · 枯木之手",
+      "category": "职业与流派",
+      "section": "雅美",
+      "kind": "符巫姆 · 技能",
+      "body": "所属路线　随从召唤\n被动：击杀小怪时有概率在敌人倒下处长出一只枯树幻化的手臂，作为雅美的随从。最多 3 只，离开房间时散去。\n所需物资　待定\n设计已定",
+      "artPath": "Assets/_Game/Resources/Sprites/skill-yami-fumbo-summon-core.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "giraffe.fumbo.summon.a",
+      "title": "中级 A · 召唤金雕",
+      "category": "职业与流派",
+      "section": "雅美",
+      "kind": "符巫姆 · 技能",
+      "body": "所属路线　随从召唤\n召来金雕。雅美用箭命中敌人后，金雕自动从空中追击被射中的目标。\n前置　枯木之手\n所需物资　待定\n设计已定",
+      "artPath": "Assets/_Game/Resources/Sprites/skill-yami-fumbo-summon-a.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "giraffe.fumbo.summon.b",
+      "title": "中级 B · 召唤野猪",
+      "category": "职业与流派",
+      "section": "雅美",
+      "kind": "符巫姆 · 技能",
+      "body": "所属路线　随从召唤\n召来一头野猪，在地面自主攻击敌人。\n前置　枯木之手\n所需物资　待定\n设计已定",
+      "artPath": "Assets/_Game/Resources/Sprites/skill-yami-fumbo-summon-b.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "giraffe.fumbo.summon.ult",
+      "title": "终极 · 召唤一群鬣狗",
+      "category": "职业与流派",
+      "section": "雅美",
+      "kind": "符巫姆 · 技能",
+      "body": "所属路线　随从召唤\n召来一群鬣狗，一起出击撕咬敌人。\n前置　召唤金雕 或 召唤野猪\n所需物资　待定\n设计已定",
+      "artPath": "Assets/_Game/Resources/Sprites/skill-yami-fumbo-summon-ult.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "giraffe.ustadi.rapid.core",
+      "title": "初始核心 · 古式居合",
+      "category": "职业与流派",
+      "section": "雅美",
+      "kind": "乌斯塔 · 技能",
+      "body": "所属路线　速射\nJ+L 居合：快速射出一支重箭，同时往后小跳一步。重箭裹着一阵风，打中的敌人被击退。\n所需物资　待定\n设计已定",
+      "artPath": "Assets/_Game/Resources/Sprites/skill-yami-ustadi-rapid-core.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "giraffe.ustadi.rapid.a",
+      "title": "中级 A · 浮空追踪箭",
+      "category": "职业与流派",
+      "section": "雅美",
+      "kind": "乌斯塔 · 技能",
+      "body": "所属路线　速射\n装填 15 支，15 秒内每点一下 J 发射一支追踪箭，在地面时先腾空。\n前置　古式居合\n所需物资　待定\n设计已定",
+      "artPath": "Assets/_Game/Resources/Sprites/skill-yami-ustadi-rapid-a.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "giraffe.ustadi.rapid.b",
+      "title": "中级 B · 神圣箭雨",
+      "category": "职业与流派",
+      "section": "雅美",
+      "kind": "乌斯塔 · 技能",
+      "body": "所属路线　速射\n朝天射一箭，指定一片区域，让大量箭矢落在其中。\n前置　古式居合\n所需物资　待定\n设计已定",
+      "artPath": "Assets/_Game/Resources/Sprites/skill-yami-ustadi-rapid-b.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "giraffe.ustadi.rapid.ult",
+      "title": "终极 · 神剑御雷",
+      "category": "职业与流派",
+      "section": "雅美",
+      "kind": "乌斯塔 · 技能",
+      "body": "所属路线　速射\n朝天射一箭，自动锁定等级最高的敌人，同级选当前血量最多者。多把光剑封住目标去路，随后群剑落下，雷电向下劈击。\n前置　浮空追踪箭 或 神圣箭雨\n所需物资　待定\n设计已定",
+      "artPath": "Assets/_Game/Resources/Sprites/skill-yami-ustadi-rapid-ult.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "giraffe.ustadi.charge.core",
+      "title": "初始核心 · 蓄力攻击",
+      "category": "职业与流派",
+      "section": "雅美",
+      "kind": "乌斯塔 · 技能",
+      "body": "所属路线　蓄力\n长按 J 蓄力，松手射箭，箭矢贯穿弹道上的敌人。\n所需物资　待定\n设计已定",
+      "artPath": "Assets/_Game/Resources/Sprites/skill-yami-ustadi-charge-core.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "giraffe.ustadi.charge.a",
+      "title": "中级 A · 恶魔之剑",
+      "category": "职业与流派",
+      "section": "雅美",
+      "kind": "乌斯塔 · 技能",
+      "body": "所属路线　蓄力\n蓄力 3 秒后发射，弹道贯穿，命中造成大量伤害。地面裂开一道燃烧的沟壑，持续灼伤其中的敌人，5 秒后消失。\n前置　蓄力攻击\n所需物资　待定\n设计已定",
+      "artPath": "Assets/_Game/Resources/Sprites/skill-yami-ustadi-charge-a.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "giraffe.ustadi.charge.b",
+      "title": "中级 B · 迫击箭",
+      "category": "职业与流派",
+      "section": "雅美",
+      "kind": "乌斯塔 · 技能",
+      "body": "所属路线　蓄力\n蓄力 3 秒，向指定位置射出迫击箭。箭矢在飞行途中贯穿敌人，抵达指定落点后爆炸。\n前置　蓄力攻击\n所需物资　待定\n设计已定",
+      "artPath": "Assets/_Game/Resources/Sprites/skill-yami-ustadi-charge-b.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "giraffe.ustadi.charge.ult",
+      "title": "终极 · 审判之剑",
+      "category": "职业与流派",
+      "section": "雅美",
+      "kind": "乌斯塔 · 技能",
+      "body": "所属路线　蓄力\n朝天射一箭，自动锁定等级最高的敌人，同级选当前血量最多者。多座墓碑封住目标的去路，随后落下一把石重剑，造成大量伤害。\n前置　恶魔之剑 或 迫击箭\n所需物资　待定\n设计已定",
+      "artPath": "Assets/_Game/Resources/Sprites/skill-yami-ustadi-charge-ult.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "giraffe.tajriba.technique.core",
+      "title": "初始核心 · 侧身挑弓",
+      "category": "职业与流派",
+      "section": "雅美",
+      "kind": "塔吉巴 · 技能",
+      "body": "所属路线　近战技\n长按 K 接招·闪：侧身躲在弓后。没挨打松手，长弓从下往上挑，把身前的敌人挑空，同时往后弹开一步；硬扛攒劲后松手，挑完弹得更远；精准接招，闪身挑弓，再补一支追身箭。\n所需物资　待定\n设计已定",
+      "artPath": "Assets/_Game/Resources/Sprites/skill-yami-tajriba-technique-core.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "giraffe.tajriba.technique.a",
+      "title": "中级 A · 弓弦绊",
+      "category": "职业与流派",
+      "section": "雅美",
+      "kind": "塔吉巴 · 技能",
+      "body": "所属路线　近战技\n占位：弓弦贴地一扫绊倒敌人，补一支近射重箭；这枝没开放，开放时再定。营地试炼里暂时还是原来的跳起弓砸接三支重箭，古式居合已挪到乌斯塔 I 的 J+L。\n前置　侧身挑弓\n所需物资　待定\n设计已定",
+      "artPath": "Assets/_Game/Resources/Sprites/skill-yami-tajriba-technique-a.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "giraffe.tajriba.technique.b",
+      "title": "中级 B · 游侠斗技",
+      "category": "职业与流派",
+      "section": "雅美",
+      "kind": "塔吉巴 · 技能",
+      "body": "所属路线　近战技\n快速向前滑铲，将敌人铲飞。以弓、拳和短刀连续追击，最后划出一道光，使目标持续流血。\n前置　侧身挑弓\n所需物资　待定\n设计已定",
+      "artPath": "Assets/_Game/Resources/Sprites/skill-yami-tajriba-technique-b.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "giraffe.tajriba.technique.ult",
+      "title": "终极 · 暗杀",
+      "category": "职业与流派",
+      "section": "雅美",
+      "kind": "塔吉巴 · 技能",
+      "body": "所属路线　近战技\n成功抓取后先挥拳，再用匕首砍倒敌人。雅美用脚踏住倒地目标，向下连续射出三支强力箭矢。\n前置　弓弦绊 或 游侠斗技\n所需物资　待定\n设计已定",
+      "artPath": "Assets/_Game/Resources/Sprites/skill-yami-tajriba-technique-ult.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "giraffe.tajriba.combo.core",
+      "title": "初始核心 · 后撩踢",
+      "category": "职业与流派",
+      "section": "雅美",
+      "kind": "塔吉巴 · 技能",
+      "body": "所属路线　体术\nK+L 瞬发：转身后撩一踢，把敌人挑空，踢完借势往后跳开一小段。\n所需物资　待定\n设计已定",
+      "artPath": "Assets/_Game/Resources/Sprites/skill-yami-tajriba-combo-core.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "giraffe.tajriba.combo.a",
+      "title": "中级 A · 形意拳",
+      "category": "职业与流派",
+      "section": "雅美",
+      "kind": "塔吉巴 · 技能",
+      "body": "所属路线　体术\n开启后强化自身，持续 60 秒，增加近战攻击距离。\n前置　后撩踢\n所需物资　待定\n设计已定",
+      "artPath": "Assets/_Game/Resources/Sprites/skill-yami-tajriba-combo-a.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "giraffe.tajriba.combo.b",
+      "title": "中级 B · 无影腿",
+      "category": "职业与流派",
+      "section": "雅美",
+      "kind": "塔吉巴 · 技能",
+      "body": "所属路线　体术\n开启后持续 30 秒，切换为纯腿法攻击，并增加近战攻击距离。\n前置　后撩踢\n所需物资　待定\n设计已定",
+      "artPath": "Assets/_Game/Resources/Sprites/skill-yami-tajriba-combo-b.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "giraffe.tajriba.combo.ult",
+      "title": "终极 · 黑手",
+      "category": "职业与流派",
+      "section": "雅美",
+      "kind": "塔吉巴 · 技能",
+      "body": "所属路线　体术\n开启后持续 10 秒。每次挥拳时，在目标周围八个方向中随机选一处打开任意门，伸出恶魔触手攻击目标。此效果覆盖全屏。\n前置　形意拳 或 无影腿\n所需物资　待定\n设计已定",
+      "artPath": "Assets/_Game/Resources/Sprites/skill-yami-tajriba-combo-ult.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "zebra.fumbo.transform.core",
+      "title": "初始核心 · 水之灵",
+      "category": "职业与流派",
+      "section": "热烈",
+      "kind": "符巫姆 · 技能",
+      "body": "所属路线　四灵变身\n空格+L：跳到高点按 L，热烈从高点往前下方飞扑，化作一条小灯笼鱼（鮟鱇鱼）钻入地下。从地下冲出时化为巨鱼，张口咬一次，随即变回小马。\n所需物资　待定\n设计已定",
+      "artPath": "Assets/_Game/Resources/Sprites/skill-re-fumbo-transform-core.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "zebra.fumbo.transform.a",
+      "title": "中级 A · 土之灵",
+      "category": "职业与流派",
+      "section": "热烈",
+      "kind": "符巫姆 · 技能",
+      "body": "所属路线　四灵变身\n在原地变成岩石怪物，以石拳攻击。形体和出拳的重量感参考小小。\n前置　水之灵\n所需物资　待定\n设计已定",
+      "artPath": "Assets/_Game/Resources/Sprites/skill-re-fumbo-transform-a.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "zebra.fumbo.transform.b",
+      "title": "中级 B · 火之灵",
+      "category": "职业与流派",
+      "section": "热烈",
+      "kind": "符巫姆 · 技能",
+      "body": "所属路线　四灵变身\n在原地引导变身，化为由岩浆与石头构成的怪兽，以拳头攻击。形体参考墨菲特。\n前置　水之灵\n所需物资　待定\n设计已定",
+      "artPath": "Assets/_Game/Resources/Sprites/skill-re-fumbo-transform-b.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "zebra.fumbo.transform.ult",
+      "title": "终极 · 木之灵",
+      "category": "职业与流派",
+      "section": "热烈",
+      "kind": "符巫姆 · 技能",
+      "body": "所属路线　四灵变身\n甩出一扇缓慢移动的大门，热烈消失，再以藤蔓构成的独角兽从门中跃出。队友可以骑乘。独角兽经过的区域内，木桩会随机追踪敌人，从地面突起攻击。\n前置　土之灵 或 火之灵\n所需物资　待定\n设计已定",
+      "artPath": "Assets/_Game/Resources/Sprites/skill-re-fumbo-transform-ult.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "zebra.fumbo.summon.core",
+      "title": "初始核心 · 宝贝球",
+      "category": "职业与流派",
+      "section": "热烈",
+      "kind": "符巫姆 · 技能",
+      "body": "所属路线　飞弹随从\n被动：击杀小怪时有概率用宝贝球收服倒下的敌人，作为热烈的随从。最多 3 只，离开房间时散去。收服者也用红绿黄的拉斯塔配色，以飞弹攻击。\n所需物资　待定\n设计已定",
+      "artPath": "Assets/_Game/Resources/Sprites/skill-re-fumbo-summon-core.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "zebra.fumbo.summon.a",
+      "title": "中级 A · 召唤小猫",
+      "category": "职业与流派",
+      "section": "热烈",
+      "kind": "符巫姆 · 技能",
+      "body": "所属路线　飞弹随从\n随等级可召来 1／2／3 只小猫，依次为波斯猫、蓝猫、暹罗猫。它们使用红绿黄拉斯塔配色，自主发射飞弹攻击敌人。\n前置　宝贝球\n所需物资　待定\n机制已定，名称暂用",
+      "artPath": "Assets/_Game/Resources/Sprites/skill-re-fumbo-summon-a.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "zebra.fumbo.summon.b",
+      "title": "中级 B · 召唤犬群",
+      "category": "职业与流派",
+      "section": "热烈",
+      "kind": "符巫姆 · 技能",
+      "body": "所属路线　飞弹随从\n随等级可召来 1／2／3 只狗，依次为德牧、杜宾、金毛。它们使用红绿黄拉斯塔配色，自主发射飞弹攻击敌人。\n前置　宝贝球\n所需物资　待定\n机制已定，名称暂用",
+      "artPath": "Assets/_Game/Resources/Sprites/skill-re-fumbo-summon-b.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "zebra.fumbo.summon.ult",
+      "title": "终极 · 召唤之门",
+      "category": "职业与流派",
+      "section": "热烈",
+      "kind": "符巫姆 · 技能",
+      "body": "所属路线　飞弹随从\n甩出一扇缓慢移动的大门，回收场上热烈自己的全部随从，包括宝贝球收服的敌人。以回收前的随从为准，逐只独立判定：50% 从门前钻出两只，50% 钻出一只体形增大的随从。它们陆续出门，同批可同时出现两种结果。\n前置　召唤小猫 或 召唤犬群\n所需物资　待定\n机制已定，名称暂用",
+      "artPath": "Assets/_Game/Resources/Sprites/skill-re-fumbo-summon-ult.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "zebra.ustadi.rapid.core",
+      "title": "初始核心 · 杖挑",
+      "category": "职业与流派",
+      "section": "热烈",
+      "kind": "乌斯塔 · 技能",
+      "body": "所属路线　元素速射\nJ+L 居合：杖从下往上一挑，几乎没有前摇，挑飞身前的敌人，再往前甩出一道月牙，挑起路上的敌人，同时往后小跳一步。元素倾泻让出这格，去留待定。\n所需物资　待定\n设计已定",
+      "artPath": "Assets/_Game/Resources/Sprites/skill-re-ustadi-rapid-core.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "zebra.ustadi.rapid.a",
+      "title": "中级 A · 元素陨落",
+      "category": "职业与流派",
+      "section": "热烈",
+      "kind": "乌斯塔 · 技能",
+      "body": "所属路线　元素速射\n施放后，持续 10 秒从天上落下法弹。\n前置　杖挑\n所需物资　待定\n设计已定",
+      "artPath": "Assets/_Game/Resources/Sprites/skill-re-ustadi-rapid-a.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "zebra.ustadi.rapid.b",
+      "title": "中级 B · 元素狂涌",
+      "category": "职业与流派",
+      "section": "热烈",
+      "kind": "乌斯塔 · 技能",
+      "body": "所属路线　元素速射\n连续释放三波全图粼状法弹雨，每一波都覆盖全场。\n前置　杖挑\n所需物资　待定\n设计已定",
+      "artPath": "Assets/_Game/Resources/Sprites/skill-re-ustadi-rapid-b.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "zebra.ustadi.rapid.ult",
+      "title": "终极 · 元素之门",
+      "category": "职业与流派",
+      "section": "热烈",
+      "kind": "乌斯塔 · 技能",
+      "body": "所属路线　元素速射\n甩出一扇缓慢移动的大门。大门向自身行进方向持续发射大量法弹。\n前置　元素陨落 或 元素狂涌\n所需物资　待定\n设计已定",
+      "artPath": "Assets/_Game/Resources/Sprites/skill-re-ustadi-rapid-ult.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "zebra.ustadi.charge.core",
+      "title": "初始核心 · 蓄力攻击",
+      "category": "职业与流派",
+      "section": "热烈",
+      "kind": "乌斯塔 · 技能",
+      "body": "所属路线　元素蓄力\n长按 J 蓄力，松手释放魔法攻击，弹道可贯穿沿线的敌人。\n所需物资　待定\n设计已定",
+      "artPath": "Assets/_Game/Resources/Sprites/skill-re-ustadi-charge-core.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "zebra.ustadi.charge.a",
+      "title": "中级 A · 天外之力",
+      "category": "职业与流派",
+      "section": "热烈",
+      "kind": "乌斯塔 · 技能",
+      "body": "所属路线　元素蓄力\n蓄力时瞄准落点，引来陨石自上方坠下。蓄力攻击沿陨石的下落弹道穿透敌人。\n前置　蓄力攻击\n所需物资　待定\n设计已定",
+      "artPath": "Assets/_Game/Resources/Sprites/skill-re-ustadi-charge-a.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "zebra.ustadi.charge.b",
+      "title": "中级 B · 地火",
+      "category": "职业与流派",
+      "section": "热烈",
+      "kind": "乌斯塔 · 技能",
+      "body": "所属路线　元素蓄力\n蓄力时瞄准落点，短暂延迟后从该处向上喷出岩浆。蓄力攻击沿喷发路径穿透敌人。\n前置　蓄力攻击\n所需物资　待定\n设计已定",
+      "artPath": "Assets/_Game/Resources/Sprites/skill-re-ustadi-charge-b.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "zebra.ustadi.charge.ult",
+      "title": "终极 · 火焰之门",
+      "category": "职业与流派",
+      "section": "热烈",
+      "kind": "乌斯塔 · 技能",
+      "body": "所属路线　元素蓄力\n甩出一扇缓慢移动的大门，在门经过之处留下灼烧地带。门继续前进后，先前经过的位置仍会持续灼烧较长时间。\n前置　天外之力 或 地火\n所需物资　待定\n设计已定",
+      "artPath": "Assets/_Game/Resources/Sprites/skill-re-ustadi-charge-ult.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "zebra.tajriba.technique.core",
+      "title": "初始核心 · 爆炸符",
+      "category": "职业与流派",
+      "section": "热烈",
+      "kind": "塔吉巴 · 技能",
+      "body": "所属路线　茅山符术\n长按 K 接招·化。没挨打松手，给身前的敌人贴上一张符，立即后撤步，同时引爆符纸；硬扛攒劲后松手，符纸炸开一片，伤到周围的敌人；精准接招，把符贴回出手的敌人身上引爆。\n所需物资　待定\n设计已定",
+      "artPath": "Assets/_Game/Resources/Sprites/skill-re-tajriba-technique-core.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "zebra.tajriba.technique.a",
+      "title": "中级 A · 经文立柱",
+      "category": "职业与流派",
+      "section": "热烈",
+      "kind": "塔吉巴 · 技能",
+      "body": "所属路线　茅山符术\n热烈翻开书念经，以自身为中心原地立柱。数秒内，柱子持续把附近的敌人聚到热烈身边，每次聚拢都造成小额伤害。\n前置　爆炸符\n所需物资　待定\n机制已定，名称暂用",
+      "artPath": "Assets/_Game/Resources/Sprites/skill-re-tajriba-technique-a.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "zebra.tajriba.technique.b",
+      "title": "中级 B · 纸人阵",
+      "category": "职业与流派",
+      "section": "热烈",
+      "kind": "塔吉巴 · 技能",
+      "body": "所属路线　茅山符术\n在热烈周围展开圆形法阵，持续 5 秒。期间每次有效的近战普攻，都按当时阵内的敌人数，给每只敌人派出两个自爆纸人。纸人凭空出现，自行移动寻敌，贴住目标 2 秒后爆炸。可触发多少次取决于手速与攻速。\n前置　爆炸符\n所需物资　待定\n机制已定，名称暂用",
+      "artPath": "Assets/_Game/Resources/Sprites/skill-re-tajriba-technique-b.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "zebra.tajriba.technique.ult",
+      "title": "终极 · 符咒之门",
+      "category": "职业与流派",
+      "section": "热烈",
+      "kind": "塔吉巴 · 技能",
+      "body": "所属路线　茅山符术\n甩出一扇缓慢移动的大门。持续点按普攻，每按一次便从门里飞出 10 张黄符纸，造成爆炸伤害。\n前置　经文立柱 或 纸人阵\n所需物资　待定\n设计已定",
+      "artPath": "Assets/_Game/Resources/Sprites/skill-re-tajriba-technique-ult.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "zebra.tajriba.combo.core",
+      "title": "初始核心 · 两仪掌法",
+      "category": "职业与流派",
+      "section": "热烈",
+      "kind": "塔吉巴 · 技能",
+      "body": "所属路线　阴阳体术\n普通 K 是阴：每个敌人各自计数，每挨一下叠一层，热烈打它的伤害每次少原伤害的 1/8，第 8 下起没伤害。K+L 是阳：往前滑一小步出掌，打到的敌人全部引爆身上的阴，每层多一份伤害，引爆后层数清空、伤害恢复满额。某个敌人 3 秒没挨 K，层数自动清空。\n所需物资　待定\n首版动作",
+      "artPath": "Assets/_Game/Resources/Sprites/skill-re-tajriba-combo-core.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "zebra.tajriba.combo.a",
+      "title": "中级 A · 少阳拳",
+      "category": "职业与流派",
+      "section": "热烈",
+      "kind": "塔吉巴 · 技能",
+      "body": "所属路线　阴阳体术\n开启强化，接下来 4 次大范围近战普攻依次打出黑、黑、黑、白。三次黑拳各造成 0 伤害并叠层，最后一记白拳按累计黑色层数引爆。\n前置　两仪掌法\n所需物资　待定\n设计已定",
+      "artPath": "Assets/_Game/Resources/Sprites/skill-re-tajriba-combo-a.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "zebra.tajriba.combo.b",
+      "title": "中级 B · 少阴拳",
+      "category": "职业与流派",
+      "section": "热烈",
+      "kind": "塔吉巴 · 技能",
+      "body": "所属路线　阴阳体术\n开启强化，打出黑、白、白、白。黑拳叠层，随后三记白拳各按目标身上的全部黑色层数引爆一次，同一批层数连续引爆三次。\n前置　两仪掌法\n所需物资　待定\n设计已定",
+      "artPath": "Assets/_Game/Resources/Sprites/skill-re-tajriba-combo-b.png",
+      "slotNames": [],
+      "campaignOpen": false
+    },
+    {
+      "id": "zebra.tajriba.combo.ult",
+      "title": "终极 · 八卦阵",
+      "category": "职业与流派",
+      "section": "热烈",
+      "kind": "塔吉巴 · 技能",
+      "body": "所属路线　阴阳体术\n甩出一扇缓慢移动的大门。热烈可在任意地点连续点按近战普攻，使八种不同的八卦符号沿大门的行进方向不断射出，造成伤害。\n前置　少阳拳 或 少阴拳\n所需物资　待定\n设计已定",
+      "artPath": "Assets/_Game/Resources/Sprites/skill-re-tajriba-combo-ult.png",
+      "slotNames": [],
+      "campaignOpen": false
+    }
+  ]
+}

@@ -6,12 +6,13 @@ namespace ScholayGame
     public enum EnemyState { Chase, Windup, Strike, Recover, Stun, Air, Down, GetUp, Dead }
 
     /// Melee grunt on the depth floor. The look comes from a clip prefix ("shieldmech", "prince"): idle, move, attack, hurt,
-    /// knockdown, death. AI: walk up to the player, line up on the same depth line, wind up, lunge.
+    /// knockdown, death. AI: approach on a flank, close to striking distance, wind up, lunge.
     /// A boss (isBoss) is the same body scaled up with its own brain: it is never flinched by single hits (a poise meter
     /// breaks instead and drops it, swaying in its own "weak" clip) and uses its own move list from BossCatalog
     /// (BossMoves.cs): telegraphed charges, slams, leaps, barrages of warned circles, burning lanes, beams, spins,
     /// shockwaves, calling minions. Below half health it is enraged: faster, more of everything, extra moves.
     /// Reactions (ANIMATIONS.md module D): stun + knock-back, launch, juggle with a limit, knock-down, get-up, death.
+    [DefaultExecutionOrder(20)] // read this frame's player movement and evasion before resolving contact
     [RequireComponent(typeof(LayeredCharacterView), typeof(DepthBody))]
     public partial class Enemy : MonoBehaviour, ICombatant
     {
@@ -22,7 +23,7 @@ namespace ScholayGame
         public static bool AiPaused;
         public const int MaxJuggle = 5;
         /// Tuned defaults for newly spawned grunts (developer panel / Resources/tuning.json).
-        public static int TunedHp = 150, TunedAttack = 12, TunedBounty = 10;
+        public static int TunedHp = 225, TunedAttack = 12, TunedBounty = 10;   // TunedHp 150 before 主创 2026-12-08 (the heavy row)
         public static float TunedMoveSpeed = 1.6f;
         public float Facing => facing;
 
@@ -32,6 +33,7 @@ namespace ScholayGame
         public float moveSpeed = 1.6f, depthSpeed = 1.1f;
         public int attackDamage = 12;
         public int bounty = 10;              // 经费 paid to the player on a kill
+        public float studyWorth;             // campaign only: how much of a 数据 / 样本 drop a kill is worth
         public float minX = -9f, maxX = 37.8f;
         public PlayerController target;
         LevelDirector level;
@@ -40,6 +42,19 @@ namespace ScholayGame
         /// (BossScale). Hit boxes, melee reach and the attacks centred on the body grow with it.
         public float visualScale = 1f;
         public static float MobScale = 1.5f, EliteScale = 1.6f;
+        /// What keeps a crowd dangerous (主创 2026-12-08; tuning keys enemy.windupArmor, elite.poise, enemy.attackSlots, 0 turns
+        /// each off): a light hit in the last WindupArmor seconds of a grunt's wind-up hurts it without stopping the swing; an
+        /// elite has a poise meter of ElitePoise times its health and is not flinched until it breaks (it then lies on the
+        /// floor for EliteDownSeconds); at most AttackSlots grunts and elites wind up or strike at one hero at a time.
+        public static float WindupArmor = 0.2f, ElitePoise = 0.25f;
+        public static int AttackSlots = 3;
+        /// The playthrough it was spawned in (LevelDirector.SpawnCampaignEnemy, before Init). From ExtraMovesFrom on (tuning
+        /// key enemy.extraMovesFrom; 0: never) the first two chapters' grunts each have a move of their own: 外骨骼跳跃者
+        /// pounces (Enemy.Pounce.cs), 拖索机 hooks (Enemy.Hook.cs), 显色巡检球 spits (Enemy.Spit.cs).
+        public int playthrough = 1;
+        public static int ExtraMovesFrom = 2;
+        bool ExtraMoves => ExtraMovesFrom > 0 && playthrough >= ExtraMovesFrom;
+        internal const float EliteDownSeconds = 1.2f, GetUpSeconds = 0.36f;
         // bosses: about this tall on screen (王子 ≈ 1.74×), never wider than BossMaxWidth, and within 1.3–1.9×
         const float BossTargetHeight = 6.2f, BossMaxWidth = 7f, BossMinScale = 1.3f, BossMaxScale = 1.9f;
         static readonly Dictionary<string, float> bossScales = new Dictionary<string, float>();
@@ -68,6 +83,9 @@ namespace ScholayGame
         float Radius(BossMove m) => BodyMove(m.kind) ? m.radius * visualScale : m.radius;
         [Header("Boss")]
         public bool isBoss;
+        /// A campaign elite (LevelDirector.SpawnCampaignEnemy). Set before Init: with ElitePoise above 0 it gets a poise meter.
+        public bool isElite;
+        bool poised;
         public int poiseMax = 160;
         public int Poise { get; private set; }
         /// Width of the ground shadow (co-op guests draw the same one under the replica).
@@ -75,7 +93,9 @@ namespace ScholayGame
         public int PoiseBreaks { get; private set; }
         public int BossMoves { get; private set; }
         public string LastBossMove { get; private set; } = "";
-        public bool Enraged => isBoss && hp <= maxHp / 2;
+        /// Share of its health at or below which a boss is enraged (campaign bosses: CycleBalance.EnrageAt).
+        public float enrageAt = .5f;
+        public bool Enraged => isBoss && hp <= maxHp * enrageAt;
         public bool Telegraphing => (tele && tele.enabled) || HasPendingHazard;
         bool HasPendingHazard { get { foreach (var h in Hazard.All) if (h && h.Owner == this && h.Pending) return true; return false; } }
         /// Boss only: its move list (null = looked up from the clip prefix in BossCatalog).
@@ -89,7 +109,11 @@ namespace ScholayGame
         public int hitsTaken, juggle, attacksLanded;
 
         public EnemyState State { get; private set; }
-        public bool Alive => State != EnemyState.Dead;
+        /// In the fight and in reach: alive and not blinked out (Enemy.Blink.cs). Whatever picks a target or lands a blow asks this.
+        public bool Alive => State != EnemyState.Dead && !Vanished;
+        /// Still in the fight, though maybe blinked out for a moment: whatever counts the room's enemies asks this.
+        public bool Living => State != EnemyState.Dead;
+        bool ICombatant.Alive => Living;   // statuses keep (and are not cleared) through a blink; it takes no damage then (ApplyDamage)
         public bool Airborne => State == EnemyState.Air;
         public float X => body.x;
         public float Depth => body.depth;
@@ -108,7 +132,6 @@ namespace ScholayGame
         {
             if (!Alive || Held) return false;
             info.damage = damage;
-            if (CompleteBuckConversion()) return true;
             if (PracticeDummy)
             {
                 hitsTaken++;
@@ -132,7 +155,11 @@ namespace ScholayGame
         LayeredCharacterView view;
         DepthBody body;
         ClipPlayer anim;
-        LayeredClip idle, move, attack, hurt, knockdown, death, weak, moveClip;
+        LayeredClip idle, move, attack, hurt, knockdown, death, weak, yieldClip, moveClip;
+        LayeredClip enragedIdle;   // a boss's second-phase idle ("<boss>-enraged-idle"; the concierge's smile turns to fangs): it becomes idle once the boss enrages
+        /// Its first idle frame (Relie's passive follower is drawn from it, WizardPractice.AddFollower).
+        internal Sprite IdleFrame => idle && idle.body.Length > 0 ? idle.body[0] : null;
+        bool yielded;   // a boss that gave up: it stays on the floor in its last "-yield" frame until the room ends
         GameAssets assetsRef;
         BossMove bossMove;
         float[] moveCd = System.Array.Empty<float>();
@@ -141,17 +168,22 @@ namespace ScholayGame
         FxParticle aura;   // an elite's element aura, standing at its feet until it dies
         float windupTotal, strikeTotal, dustClock, spinTick;
         float leapFromX, leapToX, leapFromD, leapToD;
-        SpriteRenderer tele;
-        int fStrike = 1, fRecover = 2;
+        SpriteRenderer tele, contactTele;
+        AttackFootprint markedArea;
+        Color warningColor;
+        float travelEnd, travelSpeed, reach, reachDepth, attackTail;
+        SpriteFactory.Kind reachMark = SpriteFactory.Kind.ThreatArrow;   // the floor art of the forward warning (WarnForward)
+        const float LeapFlight = .5f, ChargeSeconds = .8f, LaneBurn = .3f;
         float timer, vx, vz, flash, attackCd, facing = -1f, spin, fade = 1f;
+        float recoverTotal, downTotal, landDown = .6f, stunClock;
+        int stunPeak;
         float flashStrength = 1f;
-        bool struck;
         readonly HashSet<PlayerController> hitHeroes = new HashSet<PlayerController>();
         readonly HashSet<Summon> hitSummons = new HashSet<Summon>();
 
         void OnEnable() { AttackTargets.Add(this); if (!PracticeDummy) All.Add(this); }
-        void OnDisable() { AttackTargets.Remove(this); All.Remove(this); }
-        void OnDestroy() { if (tele) Destroy(tele.gameObject); }
+        void OnDisable() { CancelAttack(); AttackTargets.Remove(this); All.Remove(this); }
+        void OnDestroy() { if (tele) Destroy(tele.gameObject); if (contactTele) Destroy(contactTele.gameObject); }
 
         internal void InitTrainingTarget(CampTrainingDummy dummy, float x, float depth)
         {
@@ -187,16 +219,24 @@ namespace ScholayGame
             if (isBoss)
             {
                 bossDef ??= BossCatalog.For(clipPrefix);
+                if (bossDef.yields) yieldClip = assets.Clip(k + "yield");
+                enragedIdle = assets.Clip(k + "enraged-idle");
                 moveCd = new float[bossDef.moves.Length];
                 for (int i = 0; i < moveCd.Length; i++) moveCd[i] = bossDef.moves[i].first;
             }
-            // attack clips: [wind-up, strike, recover] or [wind-up, wind-up 2, strike, recover]
-            int n = attack ? attack.FrameCount : 1;
-            fStrike = n >= 4 ? 2 : Mathf.Min(1, n - 1); fRecover = n - 1;
             if (isBoss) visualScale = BossScale(idle);
             halfWidth *= visualScale; bodyHeight *= visualScale;
             transform.localScale = Vector3.one * visualScale;
+            poised = isElite && !isBoss && ElitePoise > 0f;
+            if (poised) poiseMax = Mathf.Max(1, Mathf.RoundToInt(maxHp * ElitePoise));   // after the co-op health: the same share of it
             Poise = poiseMax;
+            InitDash();
+            InitShot();
+            InitBlink();
+            InitAmbush();
+            InitPounce();
+            InitHook();
+            InitSpit();
             anim = new ClipPlayer(view);
             Status = gameObject.AddComponent<StatusHost>();
             Status.Init(this);
@@ -204,6 +244,7 @@ namespace ScholayGame
             target = player;
             level = player ? player.Level : null;
             body.x = x; body.depth = depth;
+            walkOrder = level ? level.NextApproachOrder() : All.IndexOf(this);
             ShadowWidth = Mathf.Max(0.75f * visualScale, halfWidth * 1.6f);
             body.shadow = WorldUtil.Shadow(transform, ShadowWidth);
             hp = maxHp;
@@ -217,13 +258,20 @@ namespace ScholayGame
         public void TakeHit(HitInfo info)
         {
             if (!Alive || Held) return;
+            bool cloaked = Cloaked;
+            if (cloaked) EndAmbush(true);   // 绕后偷袭 (Enemy.Ambush.cs): a hit shows it, and its flinch lasts (Exposed)
+            bool leaping = pouncing && State == EnemyState.Strike && body.height > .05f;   // 扑击 (Enemy.Pounce.cs): in the air
             hp -= info.damage;
             hitsTaken++;
             bool melee = info.meleeStyle != MeleeStyle.None;
             bool strongContact = info.meleeFinisher || info.critical;
             flash = melee ? (strongContact ? .065f : .045f) : .09f;
             flashStrength = melee ? (strongContact ? .46f : .28f) : 1f;
-            if (info.dirX != 0) facing = -Mathf.Sign(info.dirX);
+            // a hit that leaves the attack running (a boss, an elite's poise, the last of a grunt's wind-up) must not turn it round:
+            // the warning was laid out along the old facing, and the strike area follows the facing
+            bool attacking = State == EnemyState.Windup || State == EnemyState.Strike;
+            bool swingGoesOn = attacking && (isBoss || poised || (info.type == HitType.Light && State == EnemyState.Windup && timer <= WindupArmor));
+            if (info.dirX != 0 && !swingGoesOn) facing = -Mathf.Sign(info.dirX);
             GameFeel.Shake(info.shake, 0.1f);
             Fx.Impact(info.point, new Vector2(info.dirX, 0), info.big, body.SortingOrder + 5, info.meleeStyle, strongContact, info.chargePower, info.chargeAccent, info.rhinoCell,
                       info.element, info.critical);
@@ -236,7 +284,7 @@ namespace ScholayGame
                 else if (Poise <= 0)
                 {
                     Poise = poiseMax; PoiseBreaks++;
-                    HideTele();
+                    CancelAttack();
                     State = EnemyState.Down; timer = 1.6f; vx = info.dirX * 2f;
                     body.height = 0;
                     if (weak) anim.Play(weak, true, false, true); else anim.Hold(knockdown, 1);
@@ -246,6 +294,22 @@ namespace ScholayGame
                     // seeing stars while it is down
                     FxClip.Play("stun-stars", body.GroundPoint + Vector3.up * bodyHeight * 1.35f, body.SortingOrder + 6, width: 1.5f,
                         loop: true, duration: 1.6f, fade: .25f, follow: transform, share: true);
+                }
+                Refresh();
+                return;
+            }
+            if (poised && State != EnemyState.Air && State != EnemyState.Down && State != EnemyState.GetUp)
+            {   // an elite is not flinched either: hits wear its poise down, a break knocks it off its feet for a while
+                Poise -= info.damage;
+                if (hp <= 0) Die();
+                else if (Poise <= 0)
+                {
+                    Poise = poiseMax; PoiseBreaks++;
+                    Launch(3.2f, info.dirX * Mathf.Max(2f, info.knock) * 0.6f, EliteDownSeconds);
+                    GameFeel.Shake(0.15f, 0.15f);
+                    GameAudio.Action(GameAudio.Cue.ShieldBreak, body.x);
+                    FxClip.Play("stun-stars", body.GroundPoint + Vector3.up * bodyHeight * 1.2f, body.SortingOrder + 6, width: 1.1f,
+                        loop: true, duration: EliteDownSeconds + .4f, fade: .25f, follow: transform, share: true);
                 }
                 Refresh();
                 return;
@@ -261,17 +325,26 @@ namespace ScholayGame
                 vx = info.dirX * info.knock * 0.3f;   // hit on the ground: small slide only
                 if (hp <= 0) Die();
             }
+            else if (leaping)
+            {   // hit in its leap: it drops out of the air and lands on its back
+                Launch(info.type == HitType.Launch ? 7.6f : 2f, info.dirX * Mathf.Max(1.5f, info.knock) * 0.35f);
+            }
+            else if (!isBoss && info.type == HitType.Light && State == EnemyState.Windup && timer <= WindupArmor)
+            {
+                if (hp <= 0) Die();   // too late in the wind-up: a light hit hurts, but the swing goes on
+            }
             else
             {
                 switch (info.type)
                 {
                     case HitType.Launch: Launch(7.6f, info.dirX * info.knock * 0.35f); break;
                     case HitType.Down: Launch(3.2f, info.dirX * info.knock * 0.6f); break;
-                    case HitType.Heavy: Stun(0.45f, info.dirX * info.knock); break;
-                    default: Stun(0.26f, info.dirX * info.knock); break;
+                    case HitType.Heavy: Stun(0.45f, info.dirX * info.knock, true); break;
+                    default: Stun(0.26f, info.dirX * info.knock, false); break;
                 }
                 if (hp <= 0 && State != EnemyState.Air) Die();
             }
+            if (cloaked) Exposed();
             Refresh();
         }
 
@@ -291,12 +364,74 @@ namespace ScholayGame
                 width: Mathf.Max(1.1f, halfWidth * 2.8f), share: true);
         }
 
-        void Stun(float seconds, float knockV) { State = EnemyState.Stun; timer = seconds; vx = knockV; anim.Hold(hurt, 0); }
-
-        void Launch(float up, float side)
+        // Flinching plays the hurt clip from its first recoil frame up to its peak and holds that: frame 2 for a light hit,
+        // 3 for a heavy one (a hurt clip's impact_frame moves both). A stun on top of a stun keeps the pose it reached.
+        void Stun(float seconds, float knockV, bool heavy)
         {
-            State = EnemyState.Air; vz = up; vx = side; juggle = 0; spin = 0;
-            anim.Hold(knockdown, 0);
+            if (State != EnemyState.Stun) { stunClock = 0f; stunPeak = 0; }
+            CancelAttack(); State = EnemyState.Stun; timer = seconds; vx = knockV;
+            int light = hurt && hurt.impactFrame >= 0 ? hurt.impactFrame : 2;
+            stunPeak = Mathf.Max(stunPeak, Mathf.Clamp(heavy ? light + 1 : light, 0, hurt ? hurt.FrameCount - 1 : 0));
+            HurtPose();
+        }
+
+        void HurtPose() => anim.Hold(hurt, hurt ? Mathf.Min(stunPeak, 1 + hurt.FrameAt(stunClock)) : 0);
+
+        /// Knocked off its feet; once it lands it lies there for `down` seconds.
+        void Launch(float up, float side, float down = .6f)
+        {
+            CancelAttack();
+            State = EnemyState.Air; vz = up; vx = side; juggle = 0; spin = 0; landDown = down;
+            anim.Hold(knockdown, knockdown && knockdown.airFrame >= 0 ? knockdown.airFrame : 0);
+        }
+
+        // A knock-down clip's key frames (LayeredClip airFrame / downFrame / riseFrame, from the clip json): it flies in the
+        // air frame, passes the frames after it quickly on landing, lies in the down frame and gets up from the rise frame
+        // to the end. A clip without them (an enemy whose hurt clip stands in) keeps the old picks 0, 1, 2-3.
+        void DownPose()
+        {
+            int down = knockdown ? knockdown.downFrame : -1;
+            if (down < 0) { anim.Hold(knockdown, 1); return; }
+            int from = Mathf.Min(down, knockdown.airFrame + 1);
+            anim.Hold(knockdown, Mathf.Min(down, from + (int)((downTotal - timer) / .06f)));
+        }
+
+        void GetUpPose()
+        {
+            int rise = knockdown ? knockdown.riseFrame : -1, last = knockdown ? knockdown.FrameCount - 1 : 0;
+            if (rise < 0) { anim.Hold(knockdown, timer > GetUpSeconds * .5f ? 2 : 3); return; }
+            anim.Hold(knockdown, Mathf.Clamp(rise + (int)((1f - timer / GetUpSeconds) * (last - rise + 1)), rise, last));
+        }
+
+        // An attack clip with an impact frame (LayeredClip.impactFrame, the clip json's "impact_frame") plays the frames
+        // before it through the wind-up, holds it for the strike and plays the rest through the recovery. A clip without
+        // one keeps the old picks: [wind-up, strike, recover] or [wind-up, wind-up 2, strike, ..., recover].
+        static int StrikeFrame(LayeredClip c) => !c ? 0 : c.impactFrame >= 0 ? c.impactFrame : c.FrameCount >= 4 ? 2 : Mathf.Min(1, c.FrameCount - 1);
+
+        static int WindupFrame(LayeredClip c, float done)
+        {
+            int strike = StrikeFrame(c);
+            if (!c || c.impactFrame < 0) return strike >= 2 && done >= .5f ? 1 : 0;
+            return Mathf.Clamp((int)(done * strike), 0, Mathf.Max(0, strike - 1));
+        }
+
+        static int RecoverFrame(LayeredClip c, float done)
+        {
+            if (!c) return 0;
+            int first = c.impactFrame + 1, last = c.FrameCount - 1;
+            if (c.impactFrame < 0 || first >= last) return last;
+            return Mathf.Clamp(first + (int)(done * (last - first + 1)), first, last);
+        }
+
+        /// Room for one more swing at this hero: fewer than AttackSlots grunts and elites are winding up or striking at it.
+        bool SlotFree()
+        {
+            if (AttackSlots <= 0) return true;
+            int busy = 0;
+            foreach (var e in All)
+                if (e != this && !e.isBoss && e.target == target && (e.State == EnemyState.Windup || e.State == EnemyState.Strike) && ++busy >= AttackSlots)
+                    return false;
+            return true;
         }
 
         /// Story bosses (the liger, the mandrill) are not killed when their health runs out: they go down, stop taking
@@ -307,7 +442,7 @@ namespace ScholayGame
         void Hold()
         {
             Held = true; hp = 1;
-            HideTele();
+            CancelAttack();
             State = EnemyState.Down; timer = float.PositiveInfinity; vx = 0; vz = 0; body.height = 0;
             transform.rotation = Quaternion.identity;
             if (weak) anim.Play(weak, true, false, true); else anim.Hold(knockdown, 1);
@@ -321,7 +456,7 @@ namespace ScholayGame
         internal void StandUp()
         {
             if (!Held || State != EnemyState.Down) return;
-            State = EnemyState.GetUp; timer = 0.36f;
+            State = EnemyState.GetUp; timer = GetUpSeconds;
         }
 
         /// The held boss is finished off.
@@ -338,7 +473,7 @@ namespace ScholayGame
             State = EnemyState.Dead; timer = 0; vx *= 0.3f;
             if (aura) Destroy(aura.gameObject);
             transform.rotation = Quaternion.identity;
-            HideTele();
+            CancelAttack();
             if (isBoss)
             {
                 GameFeel.Blur(0.3f);
@@ -347,7 +482,8 @@ namespace ScholayGame
                 GameAudio.Action(GameAudio.Cue.BossDeath, body.x);
             }
             else GameAudio.Action(Mechanical(clipPrefix) ? GameAudio.Cue.MetalDeath : GameAudio.Cue.EnemyDeath, body.x);
-            anim.Play(death, false, false, true);
+            yielded = yieldClip;
+            anim.Play(yielded ? yieldClip : death, false, false, true);
         }
 
         /// The campaign's machines (most of the school's guards) clank when they go down; creatures thud.
@@ -362,65 +498,74 @@ namespace ScholayGame
             flash -= Time.unscaledDeltaTime;   // the flash stays visible during hit-stop
             float dt = Time.deltaTime;
             if (dt <= 0) { Refresh(); return; }
-            attackCd -= dt;
+            attackCd -= dt; dashCd -= dt; shotCd -= dt; blinkCd -= dt; ambushCd -= dt; pounceCd -= dt; hookCd -= dt; spitCd -= dt;
             if (isBoss && !AiPaused) for (int i = 0; i < moveCd.Length; i++) moveCd[i] -= dt;   // move cool-downs run all the time, not only while walking
             body.x = Mathf.Clamp(body.x + vx * dt, minX, maxX);
             vx *= Mathf.Pow(0.0025f, dt);
             if (Frozen && (State == EnemyState.Chase || State == EnemyState.Windup || State == EnemyState.Strike || State == EnemyState.Recover))
             {   // frozen solid: no AI, no attack, animation held
+                ResetApproach();
                 Refresh();
                 return;
             }
 
+            if (State != EnemyState.Chase) ResetApproach();
+            RangedTick(dt);
             switch (State)
             {
                 case EnemyState.Chase: Chase(dt); break;
                 case EnemyState.Windup:
                     if (isBoss) { BossWindup(dt); break; }
-                    anim.Hold(attack, fStrike >= 2 && timer < 0.2f ? 1 : 0);
-                    if ((timer -= dt) <= 0)
+                    if (blinking) { BlinkWindup(dt); break; }   // 闪现 (Enemy.Blink.cs)
+                    anim.Hold(attack, WindupFrame(attack, 1f - timer / windupTotal));
+                    timer -= dt;
+                    if (pouncing) markedArea.Draw(tele, warningColor, PounceFill);   // the circle fills through the crouch and the leap
+                    else if (!spitting && (!shooting || shot.kind == ShotKind.Bolt)) markedArea.Draw(tele, warningColor, 1f - Mathf.Clamp01(timer / windupTotal));
+                    if (shooting) ShotWindup();
+                    if (timer <= 0f)
                     {
-                        State = EnemyState.Strike; timer = 0.14f; vx = facing * 4.2f;
-                        struck = false; hitSummons.Clear();
-                        GameAudio.Action(GameAudio.Cue.EnemySwipe, body.x);
+                        State = EnemyState.Strike;
+                        if (shooting) { ShotRelease(); break; }   // 远程 (Enemy.Ranged.cs)
+                        if (pouncing) { PounceTakeoff(); break; }   // 扑击 (Enemy.Pounce.cs)
+                        if (hooking) { HookThrow(); break; }   // 钩人 (Enemy.Hook.cs)
+                        if (spitting) { SpitRelease(); break; }   // 吐酸 (Enemy.Spit.cs)
+                        if (dashing) { timer = dash.distance / dash.speed; dustClock = 0f; GameAudio.Action(GameAudio.Cue.SwingHeavy, body.x, .9f); }
+                        else if (ambushing) AmbushLunge();   // 绕后偷袭 (Enemy.Ambush.cs)
+                        else { timer = .14f; GameAudio.Action(GameAudio.Cue.EnemySwipe, body.x); }
+                        StrikeForward(0f, StrikeDamage, dashing || (ambushing && ambushBack));
                     }
                     break;
                 case EnemyState.Strike:
                     if (isBoss) { BossStrike(dt); break; }
-                    anim.Hold(attack, fStrike);
-                    if (!struck && target && target.CanBeHitBy(body.x, body.depth, facing, 1.15f * visualScale, 0.42f))
+                    anim.Hold(attack, StrikeFrame(attack));
+                    if (shooting) ShotStrike(dt);
+                    else if (dashing) { DashStrike(dt); if (State != EnemyState.Strike) break; }
+                    else if (blinking) BlinkStrike();
+                    else if (pouncing) PounceStrike(dt);
+                    else if (hooking || spitting) { }   // the hook or the glob is out on its own (EnemyShot, EnemyLob)
+                    else StrikeForward(Mathf.Min(timer, dt), StrikeDamage, ambushing && ambushBack);
+                    if ((timer -= dt) <= 0f)
                     {
-                        struck = true;
-                        var hitEv = DamageSystem.Deal(new DamagePacket
-                        {
-                            attacker = this, owner = this, source = DamageSource.Enemy, min = attackDamage, max = attackDamage, noCrit = true,
-                            reaction = new HitInfo { type = HitType.Light, dirX = facing },
-                        }, target);
-                        if (hitEv.target != null && hitEv.damage > 0) attacksLanded++;
+                        HideTele(); State = EnemyState.Recover;
+                        timer = recoverTotal = shooting ? shot.recover : dashing ? dash.recover : blinking ? blink.recover : ambushing ? ambush.recover
+                            : pouncing ? pounce.recover : hooking ? hook.recover : spitting ? spit.recover : .45f;
                     }
-                    {   // summons in front of the swing get hit too (they never cost the player anything)
-                        foreach (var sm in Summon.All.ToArray())
-                            if (sm.CanBeHitBy(body.x, body.depth, facing, 1.15f * visualScale, 0.42f) && !hitSummons.Contains(sm))
-                            {
-                                hitSummons.Add(sm);
-                                DamageSystem.Deal(new DamagePacket
-                                {
-                                    attacker = this, owner = this, source = DamageSource.Enemy, min = attackDamage, max = attackDamage, noCrit = true,
-                                    reaction = new HitInfo { type = HitType.Light, dirX = facing },
-                                }, sm);
-                            }
-                    }
-                    if ((timer -= dt) <= 0) { State = EnemyState.Recover; timer = 0.45f; }
                     break;
                 case EnemyState.Recover:
-                    if (isBoss && moveClip) anim.Hold(moveClip, moveClip.FrameCount - 1); else anim.Hold(attack, fRecover);
+                {
+                    var clip = isBoss && moveClip ? moveClip : attack;
+                    anim.Hold(clip, RecoverFrame(clip, recoverTotal > 0f ? 1f - timer / recoverTotal : 1f));
                     if ((timer -= dt) <= 0)
                     {
                         State = EnemyState.Chase; anim.Play(idle, true, false, true);
-                        attackCd = isBoss ? Random.Range(0.7f, 1.3f) * (Enraged ? 0.6f : 1f) : Random.Range(1.2f, 2.0f);
+                        attackCd = isBoss ? Random.Range(0.7f, 1.3f) * (Enraged ? 0.6f : 1f) : AfterHook(Random.Range(1.2f, 2.0f));
+                        dashing = false; shooting = false; EndBlink(); EndAmbush(); EndPounce(); EndHook(); EndSpit();
                     }
                     break;
+                }
                 case EnemyState.Stun:
+                    stunClock += dt;
+                    HurtPose();
                     if ((timer -= dt) <= 0) { State = EnemyState.Chase; anim.Play(idle, true, false, true); }
                     break;
                 case EnemyState.Air:
@@ -433,21 +578,23 @@ namespace ScholayGame
                         body.height = 0; transform.rotation = Quaternion.identity;
                         GameFeel.Shake(0.05f, 0.08f);
                         if (hp <= 0) Die();
-                        else { State = EnemyState.Down; timer = 0.6f; anim.Hold(knockdown, 1); }
+                        else { State = EnemyState.Down; timer = downTotal = landDown; DownPose(); }
                     }
                     break;
                 case EnemyState.Down:
                     if (isBoss && weak) anim.Tick(dt);   // a broken boss sways in its own "weak" loop
-                    if ((timer -= dt) <= 0) { State = EnemyState.GetUp; timer = 0.36f; }
+                    else if (!isBoss) DownPose();
+                    if ((timer -= dt) <= 0) { State = EnemyState.GetUp; timer = GetUpSeconds; }
                     break;
                 case EnemyState.GetUp:
-                    if (isBoss && weak) anim.Hold(weak, weak.FrameCount - 1); else anim.Hold(knockdown, timer > 0.18f ? 2 : 3);
+                    if (isBoss && weak) anim.Hold(weak, weak.FrameCount - 1); else GetUpPose();
                     if ((timer -= dt) <= 0) { State = EnemyState.Chase; attackCd = Mathf.Max(attackCd, 0.5f); anim.Play(idle, true, false, true); }
                     break;
                 case EnemyState.Dead:
                     if (body.height > 0) { vz -= 25f * dt; body.height = Mathf.Max(0, body.height + vz * dt); }
                     anim.Tick(dt);
                     timer += dt;
+                    if (yielded) { if (tele) Destroy(tele.gameObject); break; }   // stays where it gave up; no poof, no fade
                     if (timer > 0.9f && !poofed) Poof();
                     if (timer > 0.9f) fade = Mathf.Max(0, 1f - (timer - 0.9f) / 0.4f);
                     if (timer > 1.3f)
@@ -465,34 +612,30 @@ namespace ScholayGame
         void Chase(float dt)
         {
             if (isBoss) { BossChase(dt); return; }
-            float x0 = body.x, d0 = body.depth;
             anim.Tick(dt);
-            if (AiPaused || !target || !target.IsAlive) { anim.Play(idle); return; }
+            if (ambushing) { AmbushCircle(dt); return; }   // 绕后偷袭 (Enemy.Ambush.cs): cloaked, on its way round the hero
+            if (AiPaused || !target || !target.IsAlive) { ResetApproach(); anim.Play(idle); return; }
             float dx = target.Body.x - body.x, dd = target.Body.depth - body.depth;
             if (Mathf.Abs(dx) > 0.05f) facing = Mathf.Sign(dx);
             if (attackCd <= 0 && Mathf.Abs(dx) < 1.05f * visualScale && Mathf.Abs(dd) < 0.25f)
             {
-                State = EnemyState.Windup; timer = 0.42f;
-                return;
-            }
-            float wantX = target.Body.x - facing * 0.85f * visualScale;
-            float ms = Stats.Get(Stat.MoveSpeed);
-            float step = Mathf.Clamp(wantX - body.x, -moveSpeed * ms * dt, moveSpeed * ms * dt);
-            float dstep = Mathf.Clamp(dd, -depthSpeed * ms * dt, depthSpeed * ms * dt);
-            // keep a little distance from the other blobs so they do not stack
-            foreach (var o in All)
-            {
-                if (o == this || !o.Alive) continue;
-                float ox = body.x - o.body.x, od = body.depth - o.body.depth;
-                if (Mathf.Abs(ox) < 0.7f && Mathf.Abs(od) < 0.3f)
+                if (!SlotFree()) attackCd = Random.Range(.2f, .5f);   // enough of them are swinging at this hero already: wait a beat
+                else
                 {
-                    step += (ox >= 0 ? 1 : -1) * 0.8f * dt;
-                    dstep += (od >= 0 ? 1 : -1) * 0.6f * dt;
+                    State = EnemyState.Windup; timer = windupTotal = .42f;
+                    hitHeroes.Clear(); hitSummons.Clear(); vx = 0f;
+                    WarnForward(Rooted ? 0f : .44f, .14f, 1.15f * visualScale, .42f, TeleRed);   // a turret swings without a step
+                    return;
                 }
             }
-            body.x = Mathf.Clamp(body.x + step, minX, maxX);
-            body.depth = Mathf.Clamp(body.depth + dstep, DepthBody.MinDepth, DepthBody.MaxDepth);
-            anim.Play(Mathf.Abs(body.x - x0) + Mathf.Abs(body.depth - d0) > 0.0005f ? move : idle);
+            if (TryShoot(dt, dx, dd)) return;   // 远程 (Enemy.Ranged.cs)
+            if (TryDash(dt, dx, dd)) return;   // 突进 (Enemy.Dash.cs)
+            if (TryBlink(dx)) return;   // 闪现 (Enemy.Blink.cs)
+            if (TryAmbush(dx)) return;   // 绕后偷袭 (Enemy.Ambush.cs)
+            if (TryPounce(dx, dd)) return;   // 扑击 (Enemy.Pounce.cs)
+            if (TryHook(dt, dx, dd)) return;   // 钩人 (Enemy.Hook.cs)
+            if (TrySpit(dx, dd)) return;   // 吐酸 (Enemy.Spit.cs)
+            WalkToTarget(.85f * visualScale, Stats.Get(Stat.MoveSpeed), dt);
         }
 
         // ---------------------------------------------------------------- boss brain
@@ -502,18 +645,18 @@ namespace ScholayGame
         void BossChase(float dt)
         {
             anim.Tick(dt);
-            if (AiPaused || !target || !target.IsAlive) { anim.Play(idle); return; }
+            if (AiPaused || !target || !target.IsAlive) { ResetApproach(); anim.Play(idle); return; }
             float dx = target.Body.x - body.x, dd = target.Body.depth - body.depth;
             if (Mathf.Abs(dx) > 0.05f) facing = Mathf.Sign(dx);
             float haste = Enraged ? 0.65f : 1f, adx = Mathf.Abs(dx), add = Mathf.Abs(dd);
             if (Enraged && !enrageAnnounced)
             {
                 enrageAnnounced = true;
+                if (enragedIdle) idle = enragedIdle;
                 FxClip.Play("charge-" + BossCatalog.Theme(clipPrefix), Center, body.SortingOrder + 6, width: halfWidth * 3.6f,
                     seconds: 1.2f, fade: .25f, follow: transform, share: true);
                 GameFeel.Shake(0.3f, 0.3f);
                 GameAudio.Action(GameAudio.Cue.BossEnrage, body.x);
-                if (!string.IsNullOrEmpty(bossDef.enrageLine) && level) level.Announce(bossDef.enrageLine, 2.2f);
             }
             if (attackCd <= 0)
             {
@@ -531,7 +674,7 @@ namespace ScholayGame
                     if (adx < near || adx > m.maxDx * far || add > m.maxDd) continue;
                     if (m.kind == BossMoveKind.Summon)
                     {
-                        int adds = 0; foreach (var o in All) if (!o.isBoss && o.Alive) adds++;
+                        int adds = 0; foreach (var o in All) if (!o.isBoss && o.Living) adds++;
                         if (adds >= 3) continue;
                     }
                     if (m.cooldown <= 0) { if (fallback < 0) fallback = i; continue; }
@@ -542,53 +685,69 @@ namespace ScholayGame
                 {
                     var m = moves[pick];
                     moveCd[pick] = m.cooldown * haste;
-                    repeatsLeft = m.Repeat(Enraged);
-                    StartBoss(m, m.windup * haste);
+                    BeginBossMove(m);
                     return;
                 }
             }
-            float wantX = target.Body.x - facing * (1.5f + Girth), ms = Stats.Get(Stat.MoveSpeed) * (Enraged ? 1.3f : 1f);
-            float step = Mathf.Clamp(wantX - body.x, -moveSpeed * ms * dt, moveSpeed * ms * dt);
-            float dstep = Mathf.Clamp(dd, -depthSpeed * ms * dt, depthSpeed * ms * dt);
-            body.x = Mathf.Clamp(body.x + step, minX, maxX);
-            body.depth = Mathf.Clamp(body.depth + dstep, DepthBody.MinDepth, DepthBody.MaxDepth);
-            anim.Play(Mathf.Abs(step) + Mathf.Abs(dstep) > 0.0005f ? move : idle);
+            if (bossDef.stationary) { anim.Play(idle); return; }   // turns to face the target (above), never walks
+            WalkToTarget(1.5f + Girth, Stats.Get(Stat.MoveSpeed) * (Enraged ? 1.3f : 1f), dt, ChargeWantsLane(adx));
+        }
+
+        // A charge runs along one depth line, so it is picked only when the target is on (almost) the same line. The
+        // approach arc would keep the boss off that line until it is too close to charge; while a charge is ready and the
+        // target is in its range, the boss holds its distance and steps onto the target's line instead.
+        bool ChargeWantsLane(float adx)
+        {
+            var moves = bossDef.moves;
+            for (int i = 0; i < moves.Length; i++)
+            {
+                var m = moves[i];
+                if (m.kind != BossMoveKind.Charge || moveCd[i] > 0 || (m.enragedOnly && !Enraged)) continue;
+                if (adx >= m.minDx + Girth && adx <= m.maxDx) return true;
+            }
+            return false;
         }
 
         static readonly Color TeleRed = new Color(1f, 0.3f, 0.25f, 0.6f), TeleOrange = new Color(1f, 0.65f, 0.2f, 0.6f),
                               TeleViolet = new Color(0.8f, 0.45f, 1f, 0.6f), TeleBlue = new Color(0.4f, 0.8f, 1f, 0.6f);
-        // three lanes over the floor's depth, one of them safe
-        static readonly float[] LaneDepths = { DepthBody.Stretch(0.5f), DepthBody.Stretch(1.5f), DepthBody.Stretch(2.5f) };
-        static readonly float LaneHalf = DepthBody.Stretch(0.5f);
+        const int LaneCount = 3;
+        const float LaneWidth = (DepthBody.MaxDepth - DepthBody.MinDepth) / LaneCount;
+        const float LaneMargin = .28f; // inset only internal edges, leaving a traversable seam
+
+        internal void BeginBossMove(BossMove m)
+        {
+            repeatsLeft = m.Repeat(Enraged);
+            StartBoss(m, m.windup * (Enraged ? .65f : 1f));
+        }
 
         void StartBoss(BossMove m, float windup)
         {
             bossMove = m;
             moveClip = (m.clip != null ? assetsRef.Clip(clipPrefix + "-" + m.clip) : null) ?? attack;
-            State = EnemyState.Windup; timer = windupTotal = windup; struck = false; hitSummons.Clear(); hitHeroes.Clear();
+            if (m.kind == BossMoveKind.Lanes) windup = Mathf.Max(1f, windup);
+            State = EnemyState.Windup; timer = windupTotal = windup;
+            hitSummons.Clear(); hitHeroes.Clear(); vx = 0f; attackTail = 0f;
             LastBossMove = m.kind.ToString();
             int dmg = attackDamage + m.bonus;
-            float tx = target ? target.Body.x : body.x, td = target ? target.Body.depth : body.depth;
+            float tx = target ? target.X : body.x, td = target ? target.Depth : body.depth;
             switch (m.kind)
             {
-                case BossMoveKind.Charge:
-                {   // red lane along the depth line it is about to run down
-                    // the run itself plus how far ahead of the centre the (scaled) body hits
-                    float len = Mathf.Min(11f + 1.5f * (visualScale - 1f), facing > 0 ? maxX - body.x : body.x - minX);
-                    ShowTele("tele-line", body.x + facing * len * 0.5f, body.depth, len, 1.0f, TeleRed);
+                case BossMoveKind.Bite:
+                    WarnForward(.52f, .16f, 2f * visualScale, .5f, TeleRed);
                     break;
-                }
+                case BossMoveKind.Charge:
+                    WarnForward(11f * (Enraged ? 1.2f : 1f) * ChargeSeconds, ChargeSeconds, 1.5f * visualScale, .55f, TeleRed);
+                    break;
                 case BossMoveKind.Slam:
                 case BossMoveKind.Spin:
-                    ShowTele("tele-circle", body.x, body.depth, Radius(m) * 2f, m.depthHalf * 2f, TeleOrange);
-                    break;
                 case BossMoveKind.Shockwave:
-                    ShowTele("tele-circle", body.x, body.depth, Radius(m) * 2f, m.depthHalf * 2f, TeleViolet);
+                    ShowTele(new AttackFootprint(body.x, body.depth, Radius(m), m.depthHalf, SpriteFactory.Kind.ThreatEllipse),
+                        m.kind == BossMoveKind.Shockwave ? TeleViolet : TeleOrange);
                     break;
                 case BossMoveKind.Leap:
                     leapFromX = body.x; leapFromD = body.depth;
                     leapToX = Mathf.Clamp(tx, minX, maxX); leapToD = Mathf.Clamp(td, DepthBody.MinDepth, DepthBody.MaxDepth);
-                    ShowTele("tele-circle", leapToX, leapToD, Radius(m) * 2f, m.depthHalf * 2f, TeleRed);
+                    ShowTele(new AttackFootprint(leapToX, leapToD, Radius(m), m.depthHalf, SpriteFactory.Kind.ThreatEllipse), TeleRed);
                     break;
                 case BossMoveKind.Barrage:
                 {   // the first circle lands on the target, the rest scatter around it a beat apart
@@ -602,27 +761,32 @@ namespace ScholayGame
                     {
                         float hx = i == 0 ? tx : tx + Random.Range(-3.4f, 3.4f);
                         float hd = i == 0 ? td : Random.Range(DepthBody.MinDepth + 0.2f, DepthBody.MaxDepth - 0.2f);
-                        Hazard.Circle(this, Mathf.Clamp(hx, minX, maxX), hd, m.radius, m.depthHalf, windup + i * 0.18f, dmg, m.heavy, TeleOrange);
+                        Hazard.Circle(this, Mathf.Clamp(hx, minX, maxX), hd, m.radius, m.depthHalf, windup, dmg, m.heavy, TeleOrange, startAfter: i * .18f);
+                        attackTail = i * .18f;
                     }
                     break;
                 }
                 case BossMoveKind.Lanes:
-                {   // every lane but one lights up; the safe one is never the lane the target stands in
-                    int mine = 0;
-                    for (int i = 1; i < LaneDepths.Length; i++) if (Mathf.Abs(LaneDepths[i] - td) < Mathf.Abs(LaneDepths[mine] - td)) mine = i;
-                    int safe = (mine + Random.Range(1, LaneDepths.Length)) % LaneDepths.Length;
+                {
+                    int mine = Mathf.Clamp(Mathf.FloorToInt((td - DepthBody.MinDepth) / LaneWidth), 0, LaneCount - 1);
+                    int safe = mine == 1 ? 2 * Random.Range(0, 2) : 1;
                     int waves = Enraged ? 2 : 1;
                     for (int w = 0; w < waves; w++)
                     {
+                        float start = w * (windup + LaneBurn);
                         int lit = 0;
-                        for (int i = 0; i < LaneDepths.Length && lit < Mathf.Max(1, m.count); i++)
+                        for (int i = 0; i < LaneCount && lit < Mathf.Max(1, m.count); i++)
                         {
-                            int lane = (mine + i) % LaneDepths.Length;   // the target's own lane first
+                            int lane = (mine + i) % LaneCount;
                             if (lane == safe) continue;
-                            Hazard.Line(this, body.x, LaneDepths[lane], 14f, LaneHalf, windup + w * 0.9f, dmg, m.heavy, TeleBlue, 0.3f);
+                            float low = DepthBody.MinDepth + lane * LaneWidth + (lane > 0 ? LaneMargin : 0f);
+                            float high = DepthBody.MinDepth + (lane + 1) * LaneWidth - (lane < LaneCount - 1 ? LaneMargin : 0f);
+                            Hazard.Line(this, (minX + maxX) * .5f, (low + high) * .5f, (maxX - minX) * .5f,
+                                (high - low) * .5f, windup, dmg, m.heavy, TeleBlue, LaneBurn, start);
                             lit++;
                         }
-                        int old = safe; safe = mine; mine = old;   // second wave: the lane that was safe burns, the first one clears
+                        (mine, safe) = (safe, mine);
+                        attackTail = start + LaneBurn;
                     }
                     break;
                 }
@@ -633,54 +797,99 @@ namespace ScholayGame
                     {   // its own depth line first, then the lines beside it
                         float d = body.depth + (i == 0 ? 0f : i % 2 == 1 ? 0.9f * ((i + 1) / 2) : -0.9f * (i / 2));
                         if (d < DepthBody.MinDepth - 0.3f || d > DepthBody.MaxDepth + 0.3f) continue;
-                        Hazard.Line(this, body.x + facing * 6.5f, d, 6.5f, 0.45f, windup + i * 0.45f, dmg, m.heavy, TeleRed, 0.5f);
+                        float end = Mathf.Clamp(body.x + facing * 13f, minX, maxX);
+                        if (Mathf.Approximately(end, body.x)) continue;
+                        float beamDepth = Mathf.Clamp(d, DepthBody.MinDepth, DepthBody.MaxDepth);
+                        Hazard.Line(this, (body.x + end) * .5f, beamDepth, Mathf.Abs(end - body.x) * .5f, .45f, windup, dmg, m.heavy,
+                            TeleRed, .5f, i * .45f, direction: facing);
+                        attackTail = i * .45f + .5f;
                     }
                     break;
                 }
             }
         }
 
-        void ShowTele(string sprite, float x, float depth, float width, float depthSpan, Color color)
+        void WarnForward(float distance, float duration, float attackReach, float halfDepth, Color tint,
+            SpriteFactory.Kind mark = SpriteFactory.Kind.ThreatArrow)
         {
-            if (!tele)
-            {
-                tele = WorldUtil.Rect(transform.parent, "BossTelegraph", Vector3.zero, Vector2.one, color, 0, SpriteFactory.Kind.Circle);
-            }
-            var sp = GameSprites.Get(sprite);
-            if (sp) tele.sprite = sp;
-            if (!tele.enabled) GameAudio.Action(GameAudio.Cue.BossWarn, x);   // a warning appearing, not one that moves
-            var b = tele.sprite.bounds.size;
-            tele.transform.position = new Vector3(x, DepthBody.FloorY + depth * DepthBody.DepthToScreen, 0);
-            tele.transform.localScale = new Vector3(width / b.x, depthSpan * DepthBody.DepthToScreen / b.y, 1f);
-            tele.color = color;
-            tele.sortingOrder = 1000 - Mathf.RoundToInt((depth + depthSpan * 0.5f) * 100f) - 8;
-            tele.enabled = true;
+            reachMark = mark;
+            travelSpeed = distance / duration;
+            travelEnd = Mathf.Clamp(body.x + facing * distance, minX, maxX);
+            reach = attackReach; reachDepth = halfDepth;
+            ShowTele(ForwardArea(body.x, travelEnd), tint);
         }
 
-        void HideTele() { if (tele) tele.enabled = false; }
+        AttackFootprint ForwardArea(float from, float to)
+            => AttackFootprint.Forward(from, to, facing, reach, body.depth, reachDepth, minX, maxX, reachMark);
+
+        void ShowTele(AttackFootprint area, Color tint)
+        {
+            if (isBoss && (!tele || !tele.enabled)) GameAudio.Action(GameAudio.Cue.BossWarn, area.X);
+            if (!tele) tele = WorldUtil.Rect(transform.parent, "Attack warning", Vector3.zero, Vector2.one, tint, 0);
+            markedArea = area; warningColor = tint;
+            area.Draw(tele, tint, 0f);
+        }
+
+        static void Hide(SpriteRenderer sr)
+        {
+            if (!sr || !sr.enabled) return;
+            LanWorld.EndAttackWarning(sr);
+            sr.enabled = false;
+        }
+
+        void HideTele() { Hide(tele); Hide(contactTele); }
+
+        void CancelAttack()
+        {
+            dashing = false; shooting = false; sealLeft = 0f;
+            EndBlink(); EndAmbush(); EndPounce(); EndHook(); EndSpit();
+            HideTele();
+            for (int i = Hazard.All.Count - 1; i >= 0; i--)   // a glob already spat still comes down (Hazard.Launched)
+                if (Hazard.All[i] && Hazard.All[i].Owner == this && !Hazard.All[i].Launched) Hazard.All[i].Cancel();
+        }
+
+        void StrikeForward(float dt, int damage, bool heavy)
+        {
+            float from = body.x;
+            body.x = Mathf.MoveTowards(from, travelEnd, travelSpeed * dt);
+            var contact = ForwardArea(from, body.x);
+            if (dashing || (isBoss && bossMove.kind == BossMoveKind.Charge))
+            {
+                // The remaining path stays warned. Only the brighter moving front can hit this frame.
+                ForwardArea(body.x, travelEnd).Draw(tele, warningColor, 1f);
+                if (!contactTele)
+                {
+                    contactTele = WorldUtil.Rect(transform.parent, "Charge contact", Vector3.zero, Vector2.one, warningColor, 0);
+                    LanVisual.Track(contactTele);
+                }
+                contact.Draw(contactTele, warningColor, 1f, true);
+                contactTele.sortingOrder++;
+            }
+            else contact.Draw(tele, warningColor, 1f, true);
+            StrikeArea(contact, damage, heavy, facing, hitHeroes, hitSummons);
+        }
 
         void BossWindup(float dt)
         {
             timer -= dt;
-            anim.Hold(moveClip, moveClip.FrameCount >= 4 && timer < windupTotal * 0.5f ? 1 : 0);
+            anim.Hold(moveClip, WindupFrame(moveClip, windupTotal > 0f ? 1f - Mathf.Max(0f, timer) / windupTotal : 1f));
             if (tele && tele.enabled)
-            {   // the warning pulses faster as the move gets close
-                var c = tele.color; c.a = 0.35f + 0.3f * Mathf.Abs(Mathf.Sin((windupTotal - timer) * (6f + 10f * (1f - timer / windupTotal)))); tele.color = c;
-                if (bossMove.kind == BossMoveKind.Spin) tele.transform.position = new Vector3(body.x, DepthBody.FloorY + body.depth * DepthBody.DepthToScreen, 0);
+            {
+                float total = windupTotal + (bossMove.kind == BossMoveKind.Leap ? LeapFlight : 0f);
+                markedArea.Draw(tele, warningColor, Mathf.Clamp01((windupTotal - timer) / total));
             }
-            if (timer > 0) return;
-            HideTele();
+            if (timer > 0f) return;
             BossMoves++;
-            State = EnemyState.Strike; struck = false; hitHeroes.Clear(); hitSummons.Clear();
+            State = EnemyState.Strike;
             int dmg = attackDamage + bossMove.bonus;
             switch (bossMove.kind)
             {
                 case BossMoveKind.Bite:
-                    timer = 0.16f; vx = facing * 5f;
+                    timer = .16f; StrikeForward(0f, dmg, false);
                     GameAudio.Action(GameAudio.Cue.SwingHeavy, body.x, .87f);
                     break;
                 case BossMoveKind.Charge:
-                    timer = 0.8f; GameFeel.Shake(0.12f, 0.1f);
+                    timer = ChargeSeconds; StrikeForward(0f, dmg, true); GameFeel.Shake(0.12f, 0.1f);
                     GameAudio.Action(GameAudio.Cue.SwingHeavy, body.x, .79f);
                     break;
                 case BossMoveKind.Slam:
@@ -690,7 +899,7 @@ namespace ScholayGame
                     GameFeel.Shake(0.35f, 0.3f);
                     FxClip.Play("boss-slam", body.GroundPoint, body.SortingOrder + 6, width: Radius(bossMove) * 2f, seconds: 1.1f, fade: .2f, share: true);
                     LanVisual.Track(Fx.Spawn(SpriteFactory.Kind.Circle, body.GroundPoint + Vector3.up * 0.4f, Color.white, 0.45f, 1.4f, growTo: 2.6f, order: body.SortingOrder + 5, art: "fx-dust"));
-                    BossHitAround(Radius(bossMove), bossMove.depthHalf, dmg, true);
+                    HitMarkedArea(dmg, true);
                     break;
                 case BossMoveKind.Shockwave:
                     timer = 0.35f;
@@ -699,7 +908,7 @@ namespace ScholayGame
                     GameFeel.Shake(0.4f, 0.35f);
                     FxClip.Play("boss-shockwave", body.GroundPoint + Vector3.up * 0.1f, body.SortingOrder + 6, width: Radius(bossMove) * 2.4f, seconds: .7f,
                         tint: BossCatalog.ThemeColour(BossCatalog.Theme(clipPrefix)), share: true);
-                    BossHitAround(Radius(bossMove), bossMove.depthHalf, dmg, bossMove.heavy);
+                    HitMarkedArea(dmg, bossMove.heavy);
                     break;
                 case BossMoveKind.Summon:
                     timer = 0.3f;
@@ -712,14 +921,14 @@ namespace ScholayGame
                     GameAudio.Action(GameAudio.Cue.BossSummon, body.x);
                     break;
                 case BossMoveKind.Leap:
-                    timer = strikeTotal = 0.5f;
+                    timer = strikeTotal = LeapFlight;
                     GameAudio.Action(GameAudio.Cue.Jump, body.x, .7f);
                     break;
                 case BossMoveKind.Spin:
                     timer = bossMove.Count(Enraged) / 10f; spinTick = 0f;
                     break;
                 default:   // Barrage / Lanes / Beam: the areas placed at the wind-up go off by themselves
-                    timer = 0.5f;
+                    timer = Mathf.Max(.5f, attackTail);
                     GameAudio.Action(GameAudio.Cue.Magic, body.x, .8f);
                     break;
             }
@@ -727,25 +936,28 @@ namespace ScholayGame
 
         void BossStrike(float dt)
         {
-            anim.Hold(moveClip, moveClip.FrameCount >= 4 ? 2 : Mathf.Min(1, moveClip.FrameCount - 1));
+            anim.Hold(moveClip, StrikeFrame(moveClip));
+            float step = Mathf.Min(timer, dt);
             timer -= dt;
             int dmg = attackDamage + bossMove.bonus;
             switch (bossMove.kind)
             {
-                case BossMoveKind.Bite: BossHitAhead(2.0f * visualScale, 0.5f, dmg, false); break;
+                case BossMoveKind.Slam:
+                case BossMoveKind.Shockwave:
+                    HideTele(); // single impact, the remaining animation is recovery
+                    break;
+                case BossMoveKind.Bite: StrikeForward(step, dmg, false); break;
                 case BossMoveKind.Charge:
                 {
-                    float nx = Mathf.Clamp(body.x + facing * 11f * (Enraged ? 1.2f : 1f) * dt, minX, maxX);
-                    bool wall = Mathf.Approximately(nx, body.x);
-                    body.x = nx;
-                    BossHitAhead(1.5f * visualScale, 0.55f, dmg, true);
+                    StrikeForward(step, dmg, true);
+                    bool wall = Mathf.Approximately(body.x, travelEnd);
                     if ((dustClock -= dt) <= 0)
                     {
                         dustClock = 0.14f;
                         FxClip.Play("dash-dust", body.GroundPoint + new Vector3(-facing * 0.6f, 0f, 0), body.SortingOrder - 1,
                                     width: 1.7f, flip: facing > 0f, share: true);
                     }
-                    if (wall) { timer = 0; GameFeel.Shake(0.3f, 0.2f); }
+                    if (wall && (body.x == minX || body.x == maxX)) { timer = 0; GameFeel.Shake(0.3f, 0.2f); }
                     break;
                 }
                 case BossMoveKind.Leap:
@@ -754,6 +966,7 @@ namespace ScholayGame
                     body.x = Mathf.Lerp(leapFromX, leapToX, t);
                     body.depth = Mathf.Lerp(leapFromD, leapToD, t);
                     body.height = 4f * 2.4f * t * (1f - t);
+                    markedArea.Draw(tele, warningColor, (windupTotal + t * strikeTotal) / (windupTotal + strikeTotal));
                     if (timer <= 0)
                     {
                         body.height = 0;
@@ -762,7 +975,7 @@ namespace ScholayGame
                         GameFeel.Shake(0.3f, 0.25f);
                         FxClip.Play("boss-slam", body.GroundPoint, body.SortingOrder + 6, width: Radius(bossMove) * 2f, seconds: 1.1f, fade: .2f, share: true);
                         LanVisual.Track(Fx.Spawn(SpriteFactory.Kind.Circle, body.GroundPoint + Vector3.up * 0.4f, Color.white, 0.45f, 1.2f, growTo: 2.2f, order: body.SortingOrder + 5, art: "fx-dust"));
-                        BossHitAround(Radius(bossMove), bossMove.depthHalf, dmg, true);
+                        HitMarkedArea(dmg, true);
                     }
                     break;
                 }
@@ -772,96 +985,79 @@ namespace ScholayGame
                     {
                         float sp = 3.4f * (Enraged ? 1.25f : 1f);
                         float sdx = target.Body.x - body.x, sdd = target.Body.depth - body.depth;
-                        if (Mathf.Abs(sdx) > 0.3f) body.x = Mathf.Clamp(body.x + Mathf.Sign(sdx) * sp * dt, minX, maxX);
-                        body.depth = Mathf.Clamp(body.depth + Mathf.Clamp(sdd, -1.6f * dt, 1.6f * dt), DepthBody.MinDepth, DepthBody.MaxDepth);
+                        if (Mathf.Abs(sdx) > 0.3f) body.x = Mathf.Clamp(body.x + Mathf.Sign(sdx) * sp * step, minX, maxX);
+                        body.depth = Mathf.Clamp(body.depth + Mathf.Clamp(sdd, -1.6f * step, 1.6f * step), DepthBody.MinDepth, DepthBody.MaxDepth);
                     }
                     facing = Mathf.Repeat(timer, 0.24f) < 0.12f ? 1f : -1f;   // flipping every beat reads as spinning
-                    if ((spinTick -= dt) <= 0)
+                    markedArea = new AttackFootprint(body.x, body.depth, Radius(bossMove), bossMove.depthHalf, SpriteFactory.Kind.ThreatEllipse);
+                    spinTick -= step;
+                    markedArea.Draw(tele, warningColor, 1f - Mathf.Clamp01(spinTick / .35f));
+                    if (spinTick <= 0f)
                     {
                         spinTick = 0.35f; hitHeroes.Clear(); hitSummons.Clear();
                         GameAudio.Action(GameAudio.Cue.SwingHeavy, body.x, 1.05f);
                         FxClip.Play("boss-spin", body.GroundPoint + Vector3.up * 0.45f, body.SortingOrder - 1, width: Radius(bossMove) * 2f,
                                     seconds: .4f, squash: .6f, share: true);
-                        BossHitAround(Radius(bossMove), bossMove.depthHalf, dmg, false);
+                        HitMarkedArea(dmg, false);
                     }
                     break;
                 }
             }
             if (timer > 0) return;
+            HideTele();
             if (repeatsLeft > 0 && (bossMove.kind == BossMoveKind.Charge || bossMove.kind == BossMoveKind.Leap) && target && target.IsAlive)
             {   // chained: turn to the target and go again after a short wind-up
                 repeatsLeft--;
                 float cdx = target.Body.x - body.x;
                 if (Mathf.Abs(cdx) > 0.05f) facing = Mathf.Sign(cdx);
-                StartBoss(bossMove, 0.45f * (Enraged ? 0.8f : 1f));
+                StartBoss(bossMove, Enraged ? .45f : .55f);
                 return;
             }
             float rest = bossMove.kind == BossMoveKind.Charge ? 1.0f : bossMove.kind == BossMoveKind.Leap ? 0.8f : bossMove.kind == BossMoveKind.Spin ? 1.2f
                        : bossMove.kind == BossMoveKind.Shockwave ? 0.9f : 0.6f;
-            State = EnemyState.Recover; timer = rest * (Enraged ? 0.75f : 1f);
+            State = EnemyState.Recover; timer = recoverTotal = rest * (Enraged ? 0.75f : 1f);
         }
 
-        void BossHitAhead(float reach, float depthRange, int damage, bool heavy)
+        void HitMarkedArea(int damage, bool heavy)
         {
-            HitHeroes(reach, depthRange, damage, heavy, false);
-            foreach (var sm in Summon.All.ToArray())
-                if (sm.CanBeHitBy(body.x, body.depth, facing, reach, depthRange) && hitSummons.Add(sm))
-                    DamageSystem.Deal(new DamagePacket { attacker = this, owner = this, source = DamageSource.Enemy, min = damage, max = damage, noCrit = true,
-                                                         reaction = new HitInfo { type = HitType.Light, dirX = facing } }, sm);
+            markedArea.Draw(tele, warningColor, 1f, true);
+            StrikeArea(markedArea, damage, heavy, 0f, hitHeroes, hitSummons);
         }
 
-        void BossHitAround(float reach, float depthRange, int damage, bool heavy)
+        /// Returns how many it was stopped by (an enemy shot bursts on the first, EnemyShot): heroes it hit or that caught it
+        /// or stood their ground under it, and summons it hit. A hero rolling through or lying on the floor lets it pass.
+        /// hurt: told of each hero the blow hurt (a hook drags them in, EnemyShot).
+        internal int StrikeArea(AttackFootprint area, int damage, bool heavy, float direction,
+                                HashSet<PlayerController> heroes, HashSet<Summon> summons, System.Action<PlayerController> hurt = null)
         {
-            HitHeroes(reach, depthRange, damage, heavy, true);
-            foreach (var sm in Summon.All.ToArray())
-                if (Mathf.Abs(sm.X - body.x) <= reach && Mathf.Abs(sm.Depth - body.depth) <= depthRange && hitSummons.Add(sm))
-                    DamageSystem.Deal(new DamagePacket { attacker = this, owner = this, source = DamageSource.Enemy, min = damage, max = damage, noCrit = true,
-                                                         reaction = new HitInfo { type = HitType.Light, dirX = sm.X >= body.x ? 1f : -1f } }, sm);
-        }
-
-        void HitHeroes(float reach, float depthRange, int damage, bool heavy, bool radial)
-        {
-            if (level)
-            {
-                foreach (var hero in level.Heroes)
-                    if (LanWorld.Available(hero)) HitHero(hero, reach, depthRange, damage, heavy, radial);
-            }
-            else if (target) HitHero(target, reach, depthRange, damage, heavy, radial);
-        }
-
-        /// A warned area of this boss went off (Hazard): every available hero standing in the box (and not in the air) is hit.
-        internal void HazardHit(float x, float depth, float halfW, float halfD, int damage, bool heavy, float lineDir)
-        {
-            void One(PlayerController hero)
-            {
-                if (!hero || !hero.IsAlive || hero.Body.height >= 0.7f) return;
-                if (Mathf.Abs(hero.X - x) > halfW || Mathf.Abs(hero.Depth - depth) > halfD) return;
-                float dir = lineDir != 0 ? lineDir : (hero.X >= x ? 1f : -1f);
-                var ev = DamageSystem.Deal(new DamagePacket
-                {
-                    attacker = this, owner = this, source = DamageSource.Enemy, min = damage, max = damage, noCrit = true,
-                    reaction = new HitInfo { type = heavy ? HitType.Heavy : HitType.Light, dirX = dir },
-                }, hero);
-                if (ev.target != null && ev.damage > 0) attacksLanded++;
-            }
-            if (level) { foreach (var hero in level.Heroes) if (LanWorld.Available(hero)) One(hero); }
-            else One(target);
-            foreach (var sm in Summon.All.ToArray())
-                if (Mathf.Abs(sm.X - x) <= halfW && Mathf.Abs(sm.Depth - depth) <= halfD)
-                    DamageSystem.Deal(new DamagePacket { attacker = this, owner = this, source = DamageSource.Enemy, min = damage, max = damage, noCrit = true,
-                                                         reaction = new HitInfo { type = HitType.Light, dirX = sm.X >= x ? 1f : -1f } }, sm);
-        }
-
-        void HitHero(PlayerController hero, float reach, float depthRange, int damage, bool heavy, bool radial)
-        {
-            float dir = radial ? (hero.X >= body.x ? 1f : -1f) : facing;
-            if (!hero.CanBeHitBy(body.x, body.depth, dir, reach, depthRange) || !hitHeroes.Add(hero)) return;
-            var ev = DamageSystem.Deal(new DamagePacket
+            int stopped = 0;
+            DamagePacket Packet(float x, bool knockDown) => new DamagePacket
             {
                 attacker = this, owner = this, source = DamageSource.Enemy, min = damage, max = damage, noCrit = true,
-                reaction = new HitInfo { type = heavy ? HitType.Heavy : HitType.Light, dirX = dir },
-            }, hero);
-            if (ev.target != null && ev.damage > 0) attacksLanded++;
+                reaction = new HitInfo { type = knockDown ? HitType.Heavy : HitType.Light,
+                    dirX = direction != 0f ? direction : x >= area.X ? 1f : -1f },
+            };
+            void Hit(PlayerController hero)
+            {
+                if (!LanWorld.Available(hero) || hero.Body.height >= AttackFootprint.ClearHeight || !area.Contains(hero.X, hero.Depth)) return;
+                // Contact consumes this swing/wave even when the player dodges. A later entrant is still at risk.
+                if (!heroes.Add(hero)) return;
+                int caught = hero.PreciseCatches;
+                var before = hero.State;
+                var ev = DamageSystem.Deal(Packet(hero.X, heavy), hero);
+                if (ev.target != null && ev.damage > 0) { attacksLanded++; hurt?.Invoke(hero); }
+                if (dashing && hero.PreciseCatches > caught) dashCaught = true;   // 精准接招 stops a charge (DashStrike)
+                if (ev.damage > 0 || hero.PreciseCatches > caught ||
+                    (before != PlayerState.Dodge && before != PlayerState.Down && before != PlayerState.Dead)) stopped++;
+            }
+            if (level) { foreach (var hero in level.Heroes) Hit(hero); }
+            else Hit(target);
+            if (Summon.All.Count == 0) return stopped;
+            foreach (var sm in Summon.All.ToArray())
+                if (sm.Alive && LanWorld.Available(sm.Owner) && area.Contains(sm.X, sm.Depth) && summons.Add(sm) &&
+                    DamageSystem.Deal(Packet(sm.X, false), sm).damage > 0)
+                    stopped++;
+            return stopped;
         }
 
         void Refresh()
@@ -870,15 +1066,17 @@ namespace ScholayGame
             body.Sync();
             view.sortingOrder = body.SortingOrder;
             if (aura) aura.Order(body.SortingOrder - 1);   // the aura keeps behind the elite as it moves in depth
+            if (crackle) crackle.Order(body.SortingOrder + 1);   // a cloak's crackle keeps in front of it (Enemy.Ambush.cs)
             view.flash = flash > 0 ? flashStrength : 0f;
             var t = Status ? Status.Tint : Color.white;
-            view.tint = new Color(t.r, t.g, t.b, fade);
+            view.tint = new Color(t.r, t.g, t.b, fade * blinkAlpha * cloakAlpha);   // a blink's or a cloak's fade (co-op guests read the tint)
             view.Apply();
         }
 
         /// Test helper: put the enemy somewhere and reset it to standing.
         public void Teleport(float x, float depth)
         {
+            CancelAttack();
             body.x = x; body.depth = depth; body.height = 0; vx = vz = 0;
             transform.rotation = Quaternion.identity;
             if (Alive) { State = EnemyState.Chase; anim.Play(idle, true, false, true); }

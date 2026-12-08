@@ -185,7 +185,7 @@ namespace ScholayGame
         public readonly Overlay overlay = new Overlay();
         public static readonly Color ColDepth = new Color(1f, 1f, 1f, 0.22f), ColBand = new Color(1f, 0.85f, 0.2f, 0.16f),
             ColBandLine = new Color(1f, 0.85f, 0.2f, 0.9f), ColHurt = new Color(0.3f, 1f, 0.45f, 0.95f), ColHurtOff = new Color(0.6f, 0.6f, 0.6f, 0.8f),
-            ColEnemyAtk = new Color(1f, 0.55f, 0.1f, 0.95f), ColEnemyStrike = new Color(1f, 0.15f, 0.15f, 0.95f), ColMelee = new Color(0.8f, 0.4f, 1f, 0.95f),
+            ColMelee = new Color(0.8f, 0.4f, 1f, 0.95f),
             ColShot = new Color(1f, 1f, 1f, 0.95f), ColAim = new Color(0.4f, 0.9f, 1f, 0.9f), ColFeet = new Color(0.4f, 0.9f, 1f, 1f);
 
         void DrawHitboxes()
@@ -194,7 +194,7 @@ namespace ScholayGame
             if (!cam) return;
             float halfW = cam.orthographicSize * cam.aspect + 1f;
             float left = cam.transform.position.x - halfW, right = cam.transform.position.x + halfW;
-            float Y(float depth) => DepthBody.FloorY + depth * DepthBody.DepthToScreen;
+            float Y(float depth) => DepthBody.ScreenY(depth);
 
             for (int d = 0; d <= (int)DepthBody.MaxDepth; d++)
                 overlay.Line(new Vector2(left, Y(d)), new Vector2(right, Y(d)), ColDepth, 0.02f);
@@ -238,12 +238,7 @@ namespace ScholayGame
                 // exact hurt box (Shot.Update): x +- halfWidth, height .. height + bodyHeight, on its own depth line
                 overlay.Box(new Vector2(e.X - e.halfWidth, eg.y + e.Height), new Vector2(e.X + e.halfWidth, eg.y + e.Height + e.bodyHeight),
                             inLine ? ColHurt : ColHurtOff);
-                if (e.State == EnemyState.Windup || e.State == EnemyState.Strike)
-                {   // exact attack box (PlayerController.CanBeHitBy): ahead -0.2..1.15, player height < 0.7, depth +-0.42
-                    float f = e.Facing, x0 = e.X - 0.2f * f, x1 = e.X + 1.15f * f;
-                    overlay.Box(new Vector2(Mathf.Min(x0, x1), eg.y), new Vector2(Mathf.Max(x0, x1), eg.y + 0.7f),
-                                e.State == EnemyState.Strike ? ColEnemyStrike : ColEnemyAtk, 0.05f);
-                }
+
             }
 
             foreach (var s in FindObjectsByType<Shot>(FindObjectsSortMode.None))

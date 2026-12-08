@@ -1,7 +1,7 @@
 // Renders every frame of the given clips, plus loose sprites matched by name prefix, to one PNG at game scale (1 px = 1 px),
 // so a freshly generated art batch can be checked inside Unity without opening the editor.
 // CLI: Unity -batchmode -quit -projectPath unity/ScholayGame -executeMethod ScholayGame.EditorTools.ArtBatchVerify.Render
-//        -clips shieldmech-idle,chest-common -sprites affix-,item- -out batch0
+//        -clips shieldmech-idle,shieldmech-attack -sprites affix-,item- -out batch0
 //        optional: -weapon bow-leaf   draws that weapon in every clip that has a weapon slot (with the hold table)
 // For a clip outside Data/Actions, pass its Resources key, e.g. BuckSkills/Clips/rig-shot.
 // Output: <repo>/outputs/art-check/<out>.png

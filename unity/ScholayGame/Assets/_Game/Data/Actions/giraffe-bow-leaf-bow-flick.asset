@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: giraffe-bow-leaf-bow-flick
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: giraffe-bow-leaf-bow-flick
+  body:
+  - {fileID: 5514251242548751778, guid: f930d77e32a1544e2a663ddcd9fae205, type: 3}
+  - {fileID: -6213139146803308975, guid: f930d77e32a1544e2a663ddcd9fae205, type: 3}
+  - {fileID: -273140111491145714, guid: f930d77e32a1544e2a663ddcd9fae205, type: 3}
+  - {fileID: 8698162616994750245, guid: f930d77e32a1544e2a663ddcd9fae205, type: 3}
+  - {fileID: -5839219554131675228, guid: f930d77e32a1544e2a663ddcd9fae205, type: 3}
+  - {fileID: 3075379944165634968, guid: f930d77e32a1544e2a663ddcd9fae205, type: 3}
+  - {fileID: -6884842299223189081, guid: f930d77e32a1544e2a663ddcd9fae205, type: 3}
+  - {fileID: 8198711740287804848, guid: f930d77e32a1544e2a663ddcd9fae205, type: 3}
+  - {fileID: -6017790296866307601, guid: f930d77e32a1544e2a663ddcd9fae205, type: 3}
+  over: []
+  frameSeconds:
+  - 0.055
+  - 0.055
+  - 0.055
+  - 0.055
+  - 0.055
+  - 0.055
+  - 0.055
+  - 0.055
+  - 0.055
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: 4
+  weaponVariant: []

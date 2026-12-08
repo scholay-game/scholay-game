@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: rhino-schoolbag-air-melee
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: rhino-schoolbag-air-melee
+  body:
+  - {fileID: 7799083567980411636, guid: 81ee7671a2710714cba8f0abf0575dee, type: 3}
+  - {fileID: -5713870731987132478, guid: 81ee7671a2710714cba8f0abf0575dee, type: 3}
+  - {fileID: 8229871611557679644, guid: 81ee7671a2710714cba8f0abf0575dee, type: 3}
+  - {fileID: -6538680021577432475, guid: 81ee7671a2710714cba8f0abf0575dee, type: 3}
+  - {fileID: -4544350244414698129, guid: 81ee7671a2710714cba8f0abf0575dee, type: 3}
+  - {fileID: -8552345311352238498, guid: 81ee7671a2710714cba8f0abf0575dee, type: 3}
+  - {fileID: 5420522285882385243, guid: 81ee7671a2710714cba8f0abf0575dee, type: 3}
+  over: []
+  frameSeconds:
+  - 0.045
+  - 0.045
+  - 0.045
+  - 0.045
+  - 0.045
+  - 0.045
+  - 0.045
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: 3
+  weaponVariant: []

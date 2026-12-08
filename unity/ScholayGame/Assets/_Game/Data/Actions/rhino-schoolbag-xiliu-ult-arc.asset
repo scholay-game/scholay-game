@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: rhino-schoolbag-xiliu-ult-arc
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: rhino-schoolbag-xiliu-ult-arc
+  body:
+  - {fileID: 8152444103420761620, guid: 1da35b0be1cd94c12ae7b7db26207394, type: 3}
+  - {fileID: 2726464654133338992, guid: 1da35b0be1cd94c12ae7b7db26207394, type: 3}
+  - {fileID: -1404112049363526491, guid: 1da35b0be1cd94c12ae7b7db26207394, type: 3}
+  - {fileID: 8758764596369446148, guid: 1da35b0be1cd94c12ae7b7db26207394, type: 3}
+  - {fileID: 1736207934943039381, guid: 1da35b0be1cd94c12ae7b7db26207394, type: 3}
+  - {fileID: 1651970541383540254, guid: 1da35b0be1cd94c12ae7b7db26207394, type: 3}
+  - {fileID: -8388026440667566130, guid: 1da35b0be1cd94c12ae7b7db26207394, type: 3}
+  - {fileID: -4203437580354676064, guid: 1da35b0be1cd94c12ae7b7db26207394, type: 3}
+  - {fileID: 738960767075659081, guid: 1da35b0be1cd94c12ae7b7db26207394, type: 3}
+  over: []
+  frameSeconds:
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: 5
+  weaponVariant: []

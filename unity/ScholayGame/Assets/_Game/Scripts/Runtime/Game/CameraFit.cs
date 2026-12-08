@@ -3,10 +3,12 @@ using UnityEngine.Rendering.Universal;
 
 namespace ScholayGame
 {
-    /// Keeps the whole 1920x1080 reference view on screen at any window size.
-    /// At or above the reference resolution the Pixel Perfect Camera stays in charge (crisp 1:1 or integer zoom).
-    /// Below it (a small editor Game view, a laptop window, a phone) the Pixel Perfect Camera can't zoom out,
-    /// so it would crop the room; then we switch it off and fit the reference view into the window instead.
+    /// Frames the 1920x1080 reference view (19.2 x 10.8 world units) to fill the window at any size and shape.
+    /// The view never shows more than the reference frame: the rooms, the camera follow (LevelDirector.CameraTarget) and
+    /// the painted backdrops are all laid out for exactly that frame, so anything outside it is blank. A window wider than
+    /// 16:9 crops a little top and bottom, a narrower one a little at the sides.
+    /// The Pixel Perfect Camera stays off: its integer zoom shows more than the frame at sizes between the multiples of
+    /// 1080p (2560x1440 showed 25.6 x 14.4 units, blank all around the room; seen 2026-12-04).
     [RequireComponent(typeof(Camera))]
     public class CameraFit : MonoBehaviour
     {
@@ -25,14 +27,12 @@ namespace ScholayGame
 
         void LateUpdate()
         {
+            if (ppc && ppc.enabled) ppc.enabled = false;
             if (Screen.width == lastW && Screen.height == lastH) return;
             lastW = Screen.width; lastH = Screen.height;
-            bool small = Screen.width < RefW || Screen.height < RefH;
-            if (ppc) ppc.enabled = !small;
-            if (!small) return;
             float aspect = (float)Screen.width / Mathf.Max(1, Screen.height);
-            // show at least the full reference width and height
-            cam.orthographicSize = Mathf.Max(RefH / 2f / Ppu, RefW / 2f / Ppu / aspect);
+            // fill the window from inside the reference frame (cover, never contain)
+            cam.orthographicSize = Mathf.Min(RefH / 2f / Ppu, RefW / 2f / Ppu / aspect);
             cam.rect = new Rect(0, 0, 1, 1);
         }
     }

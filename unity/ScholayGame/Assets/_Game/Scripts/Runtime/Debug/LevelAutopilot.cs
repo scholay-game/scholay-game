@@ -12,11 +12,14 @@ namespace ScholayGame
 {
     /// Automated playtest of Level01. Stages each locked rule in isolation (AI paused), then lets a simple
     /// bot clear both waves and walk through the exit. Screenshots go to <repo>/outputs/unity-level/.
-    public class LevelAutopilot : MonoBehaviour
+    public partial class LevelAutopilot : MonoBehaviour
     {
         public static bool Requested;
         public static bool Done;
         public static string Report = "", Partial = "";
+        /// Optional: run only these sections (comma separated, see Sections) instead of the whole scenario; empty = all.
+        public static string Only = "";
+        public const string SectionNames = "throw,dev,systems,inputs,devices,kits,boss";
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         static void Boot()
@@ -54,15 +57,49 @@ namespace ScholayGame
             Dev.ResetAll();
             Tuning.ResetToDefaults();   // the rules are checked against the code defaults, not a saved tuning file
             yield return null;
-            IEnumerator run = Scenario();
-            while (true)
+            var stack = new Stack<IEnumerator>();
+            stack.Push(string.IsNullOrEmpty(Only) ? Scenario() : Sections(Only));
+            while (stack.Count > 0)
             {
-                bool more;
-                try { more = run.MoveNext(); }
-                catch (Exception ex) { Check(false, "exception: " + ex); Finish("FAIL"); yield break; }
-                if (!more) break;
-                yield return run.Current;
+                var current = stack.Peek();
+                object step;
+                try
+                {
+                    if (!current.MoveNext()) { stack.Pop(); continue; }
+                    step = current.Current;
+                }
+                catch (Exception ex)
+                {
+                    Check(false, $"exception in {current.GetType().Name}: {ex}");
+                    stack.Pop();
+                    if (stack.Count == 0) Finish("FAILED CHECKS");
+                    continue;   // an independent parent section can still report its remaining checks
+                }
+                if (step is IEnumerator nested) stack.Push(nested);
+                else yield return step;
             }
+        }
+
+        /// The self-contained parts of the scenario, for a quick single check from the editor (tools/unity check level <names>).
+        IEnumerator Sections(string names)
+        {
+            foreach (var raw in names.Split(','))
+            {
+                string name = raw.Trim();
+                log.AppendLine("SECTION " + name);
+                switch (name)
+                {
+                    case "throw": p.Teleport(4f, 1.0f, 1f); d.SnapCamera(); yield return Wait(0.2f); yield return SchoolbagThrowChecks(); break;
+                    case "dev": yield return DevModeChecks(); break;
+                    case "systems": yield return SystemsChecks(); break;
+                    case "inputs": yield return UniversalInputChecks(); break;
+                    case "devices": yield return DeviceInputChecks(); break;
+                    case "kits": yield return KitChecks(); break;
+                    case "boss": yield return BossChecks(); break;
+                    default: Check(false, $"unknown section '{name}' (have {SectionNames})"); break;
+                }
+            }
+            Finish("OK");
         }
 
         IEnumerator Scenario()
@@ -129,26 +166,30 @@ namespace ScholayGame
             near.Teleport(p.Body.x + 2.7f, p.Body.depth);
             float depthBefore = p.Body.depth; int hitsBefore = near.hitsTaken;
             Check(p.Jump(), "jump accepted");
-            yield return Until(() => p.Body.height > 1.2f, 1f);
+            yield return Until(() => p.Body.height > .1f, 1f);   // first rendered jump pose precedes the throw
             Check(p.View.clip && p.View.clip.id == "rhino-schoolbag-jump", "Rhino uses the schoolbag jump before the aerial attack");
-            float shotAngle = 999f; bool captured = false; float hoverHeld = 0f;
+            float? shotAngle = null;
+            int fans0 = RhinoBatSpark.Fans;
+            float nextRightTap = Time.time, hoverHeld = 0f, stationary = 0f;
             float tEnd = Time.unscaledTime + 3f;
             while (p.State == PlayerState.Air && Time.unscaledTime < tEnd)
             {
-                float hBefore = p.Body.height;
-                if (p.TryAttack())
-                {
-                    yield return null;
-                    if (shotAngle > 900f) shotAngle = MeanShotAngle();
-                    if (!captured) { captured = true; Capture("02_air_shot"); }
-                    float t0 = Time.time;
-                    while (p.State == PlayerState.Air && Mathf.Abs(p.Body.height - hBefore) < 0.01f && Time.time - t0 < 0.5f) yield return null;
-                    hoverHeld = Mathf.Max(hoverHeld, Time.time - t0);
+                float height = p.Body.height;
+                TapWhenDue(ref nextRightTap);
+                yield return null;
+                if (!shotAngle.HasValue && RhinoBatSpark.Fans > fans0)
+                {   // 打铁花: the middle of the first fan of iron sparks, taken when it left the bat
+                    shotAngle = RhinoBatSpark.LastFanAngle;
+                    Capture("02_air_shot");
                 }
-                else yield return null;
+                stationary = p.State == PlayerState.Air && height > 0f && Mathf.Abs(p.Body.height - height) < .001f
+                    ? stationary + Time.deltaTime : 0f;
+                hoverHeld = Mathf.Max(hoverHeld, stationary);
             }
-            Check(p.AirShotsThisJump == PlayerController.MaxAirShots, $"air shots this jump: {p.AirShotsThisJump} (limit 3)");
-            Check(Mathf.Abs(shotAngle + 40f) < 3f, $"air shot angle {shotAngle:0.0} degrees (rule: about 40 down)");
+            p.CancelRangedInput();
+            Check(p.AirShotsThisJump == PlayerController.MaxAirShots, $"air shots this jump: {p.AirShotsThisJump} (limit {PlayerController.MaxAirShots})");
+            Check(shotAngle.HasValue && Mathf.Abs(shotAngle.Value + PlayerController.AirShotAngle) < 3f,
+                $"rightward air shot angle {shotAngle?.ToString("0.0") ?? "not observed"} degrees");
             Check(hoverHeld > 0.1f && hoverHeld < 0.3f, $"hover per air shot {hoverHeld:0.00} s (rule 0.15)");
             yield return Until(() => p.State == PlayerState.Free, 2f);
             Check(Mathf.Abs(p.Body.depth - depthBefore) < 0.001f && p.Body.height == 0, "landed on the same depth line");
@@ -169,23 +210,21 @@ namespace ScholayGame
                 if (holdLeft) { p.autoMove = new Vector2(-1, 0); yield return Wait(0.15f); }
                 Check(p.Jump(), $"left jump {(holdLeft ? "while holding left" : "standing")}: jump accepted (facing {p.Facing:+0;-0})");
                 float nextAirTap = Time.time;
-                float leftAngle = 999f, spawnDx = 999f, travel = 0f, firstShotHeight = -1f; bool capturedLeft = false;
-                Shot first = null; float firstX = 0f;
+                float leftAngle = 999f, spawnDx = 999f, travel = 0f, firstShotHeight = -1f; bool capturedLeft = false, first = false;
+                int fansBefore = RhinoBatSpark.Fans;
                 float tl = Time.unscaledTime + 3f;
                 while (p.State == PlayerState.Air && Time.unscaledTime < tl)
                 {
                     TapWhenDue(ref nextAirTap);
                     yield return null;
-                    if (!first)
-                        foreach (var s in FindObjectsByType<Shot>(FindObjectsSortMode.None))
-                        {
-                            first = s; firstX = s.transform.position.x;
-                            leftAngle = MeanShotAngle();
-                            spawnDx = firstX - p.transform.position.x;
-                            firstShotHeight = p.Body.height;
-                            break;
-                        }
-                    else travel = first.transform.position.x - firstX;
+                    if (!first && RhinoBatSpark.Fans > fansBefore)
+                    {   // the first fan of 打铁花's sparks, as it left the bat
+                        first = true;
+                        leftAngle = RhinoBatSpark.LastFanAngle;
+                        spawnDx = RhinoBatSpark.LastFanX - p.transform.position.x;
+                        firstShotHeight = p.Body.height;
+                    }
+                    foreach (var s in FindObjectsByType<RhinoBatSpark>(FindObjectsSortMode.None)) travel = Mathf.Min(travel, s.Flight);
                     if (first && !capturedLeft) { capturedLeft = true; Capture(holdLeft ? "02c_air_shot_left_moving" : "02b_air_shot_left"); }
                 }
                 p.CancelRangedInput(); p.autoMove = Vector2.zero;
@@ -243,12 +282,18 @@ namespace ScholayGame
             string rclip = p.View.clip ? p.View.clip.id : "none";
             Check(p.Reloading && p.ReloadMoving && p.Body.x > rx + 0.4f && rclip.EndsWith("reload-walk"),
                   $"walked {p.Body.x - rx:0.00} units while reloading ({rclip})");
+            string loading = Lamps();   // Buck's two shells are two lamps: the one going in fills orange, a loaded one is gold
             Capture("03b_reload_walk");
             p.autoMove = Vector2.zero;
-            yield return Wait(0.45f);
-            Capture("03_reload");
+            // Loaded, the two lamps stay gold only ReloadSettleTime (0.14 s). The bar is drawn at the end of his Update,
+            // before this coroutine resumes, so read it in the frame the reload ends and take the screenshot after: on a
+            // busy machine a screenshot alone can take longer than that, and the read used to wait behind one.
             yield return Until(() => !p.Reloading, 2f);
+            string loaded = Lamps();
+            Capture("03_reload");
             Check(p.Ammo == p.Def.ammo, "reloaded to " + p.Ammo);
+            Check(loading.Split(' ').Length == 2 && loading.Contains("Orange") && loaded == "Gold Gold",
+                $"meter: Buck's two shells are two lamps over his head, filling as they go in ({loading}) and gold once loaded ({loaded})");
             Check(p.SwitchTo(0), "return to rhino for the horn combo");
 
             // ---- 6 dodge with invulnerability
@@ -263,39 +308,47 @@ namespace ScholayGame
             Check(xd - p.Body.x > 1.2f, $"dodge moved {xd - p.Body.x:0.00} units");
 
             // ---- 7 melee launch, juggle, knock-down, get-up (enemy reactions)
-            yield return Wait(0.3f);
-            p.Teleport(-4f, 1.0f, 1f);
-            near.Teleport(p.Body.x + 1.0f, p.Body.depth);
-            d.SnapCamera();
-            int h7 = near.hitsTaken, m7 = p.MeleeCount;
-            Check(p.Melee(), "melee accepted");
-            // K mashed: two light hits chain into the third, the horn butt, which launches
-            float tCombo = Time.unscaledTime + 2f;
-            bool launchedEarly = false;
-            while (Time.unscaledTime < tCombo && !near.Airborne)
+            // The launch-to-follow-up window is short. Rendering the editor proof frame must not
+            // advance the combat clock by a variable fraction of the enemy's flight time.
+            float priorCaptureDelta = Time.captureDeltaTime;
+            Time.captureDeltaTime = 1f / 60f;
+            try
             {
-                p.Melee();
-                yield return null;
+                yield return Wait(0.3f);
+                p.Teleport(-4f, 1.0f, 1f);
+                near.Teleport(p.Body.x + 1.0f, p.Body.depth);
+                d.SnapCamera();
+                int h7 = near.hitsTaken, m7 = p.MeleeCount;
+                Check(p.Melee(), "melee accepted");
+                // K mashed: two light hits chain into the third, the horn butt, which launches
+                float tCombo = Time.unscaledTime + 2f;
+                bool launchedEarly = false;
+                while (Time.unscaledTime < tCombo && !near.Airborne)
+                {
+                    p.Melee();
+                    yield return null;
+                }
+                launchedEarly = p.MeleeCount - m7 < 3;
+                Check(near.Airborne && !launchedEarly && near.hitsTaken - h7 >= 3,
+                      $"three-hit combo ends in the horn butt that launched the enemy ({p.MeleeCount - m7} swings, {near.hitsTaken - h7} hits)");
+                Check(p.View.clip && p.View.clip.id == "rhino-schoolbag-horn-butt", $"third hit plays the horn butt ({(p.View.clip ? p.View.clip.id : "none")})");
+                int shotsBeforeJuggle = p.ShotsFired;
+                bool sawDown = false, sawGetUp = false; int jug = 0;
+                tEnd = Time.unscaledTime + 5f;
+                while (Time.unscaledTime < tEnd && near && near.Alive)
+                {
+                    if (near.Airborne) p.TryAttack();
+                    if (jug == 0 && near.juggle > 0) Capture("05_melee_launch");
+                    jug = Mathf.Max(jug, near.juggle);
+                    sawDown |= near.State == EnemyState.Down;
+                    sawGetUp |= near.State == EnemyState.GetUp;
+                    if (sawGetUp && near.State == EnemyState.Chase) break;
+                    yield return null;
+                }
+                Check(jug >= 1, $"shots juggled the airborne enemy ({jug} juggle hits from {p.ShotsFired - shotsBeforeJuggle} follow-up shots)");
+                Check(!near || !near.Alive || (sawDown && sawGetUp), near && near.Alive ? "enemy landed, lay down and got up again" : "enemy was defeated in the air");
             }
-            launchedEarly = p.MeleeCount - m7 < 3;
-            Check(near.Airborne && !launchedEarly && near.hitsTaken - h7 >= 3,
-                  $"three-hit combo ends in the horn butt that launched the enemy ({p.MeleeCount - m7} swings, {near.hitsTaken - h7} hits)");
-            Check(p.View.clip && p.View.clip.id == "rhino-horn-butt", $"third hit plays the horn butt ({(p.View.clip ? p.View.clip.id : "none")})");
-            yield return Until(() => p.State == PlayerState.Free, 1f);
-            Capture("05_melee_launch");
-            bool sawDown = false, sawGetUp = false; int jug = 0;
-            tEnd = Time.unscaledTime + 5f;
-            while (Time.unscaledTime < tEnd && near && near.Alive)
-            {
-                if (near.Airborne) p.TryAttack();
-                jug = Mathf.Max(jug, near.juggle);
-                sawDown |= near.State == EnemyState.Down;
-                sawGetUp |= near.State == EnemyState.GetUp;
-                if (sawGetUp && near.State == EnemyState.Chase) break;
-                yield return null;
-            }
-            Check(jug >= 1, $"shots juggled the airborne enemy ({jug} juggle hits)");
-            Check(!near || !near.Alive || (sawDown && sawGetUp), near && near.Alive ? "enemy landed, lay down and got up again" : "enemy was defeated in the air");
+            finally { Time.captureDeltaTime = priorCaptureDelta; }
 
             // ---- 8 player hurt, knock-down, get-up, and a real enemy attack
             yield return Until(() => p.State == PlayerState.Free, 1f);
@@ -342,10 +395,10 @@ namespace ScholayGame
                 Check(!p.WeaponVisible && p.View.clip && p.View.clip.id == (def.idleClipId ?? def.id + "-idle"), $"{def.id}: unarmed idle ({(p.View.clip ? p.View.clip.id : "none")})");
                 var targets = new List<Enemy>();
                 if (def.pellets > 1)
-                {   // shotgun: three depth lines at once
-                    targets.Add(d.SpawnEnemy(p.Body.x + 3.6f, 1.5f, 9000));
-                    targets.Add(d.SpawnEnemy(p.Body.x + 3.6f, 2.1f, 9000));
-                    targets.Add(d.SpawnEnemy(p.Body.x + 3.6f, 0.9f, 9000));
+                {   // The shotgun fan widens in flight. Put the centre target behind its side lanes.
+                    targets.Add(d.SpawnEnemy(p.Body.x + 6.1f, 1.5f, 9000));
+                    targets.Add(d.SpawnEnemy(p.Body.x + 5.0f, 2.15f, 9000));
+                    targets.Add(d.SpawnEnemy(p.Body.x + 5.0f, 0.85f, 9000));
                 }
                 else if (def.pierce > 1)
                 {   // rifle: three in a row
@@ -359,7 +412,10 @@ namespace ScholayGame
                 int shots = p.ShotsFired;
                 p.TryAttack();
                 yield return Until(() => p.ShotsFired > shots, 1f);
-                bool restShown = p.View.clip && p.View.clip.weaponVariant.Length > p.View.frame && p.View.clip.weaponVariant[p.View.frame] == "rest";
+                var shotClip = p.View.clip;
+                bool releasedBowPose = shotClip && shotClip.id == "giraffe-bow-leaf-shoot" && shotClip.HasBakedWeapon
+                    && shotClip.projectileReleaseFrame > 0 && p.View.frame >= shotClip.projectileReleaseFrame
+                    && p.View.transform.Find("Body").GetComponent<SpriteRenderer>().sprite == shotClip.body[p.View.frame];
                 yield return Until(() => targets[0].hitsTaken > 0, 1.5f);
                 Capture($"1{i}_{def.id}_fire");
                 yield return Wait(0.5f);
@@ -370,7 +426,7 @@ namespace ScholayGame
                 if (def.Unlimited)
                 {
                     Check(p.Ammo == -1 && !p.StartReload(), $"{def.id}: unlimited ({def.weaponName}), no reload");
-                    if (def.id == "giraffe") Check(restShown, $"{def.id}: empty bow (variant 'rest') shown right after the release");
+                    if (def.id == "giraffe") Check(releasedBowPose, $"{def.id}: baked empty bow release pose ({shotClip?.id}, frame {p.View.frame})");
                     yield return Until(() => p.State == PlayerState.Free, 1f);
                 }
                 else
@@ -405,6 +461,12 @@ namespace ScholayGame
 
             // ---- 9c shared combat systems (SYSTEMS.md): stats, triggers, statuses, currency, reagents, gauges, forms
             yield return SystemsChecks();
+
+            // ---- 9c' the skill row's universal inputs: J+L, K+L, L at the jump's peak, held K, the passive, keys 1-3
+            yield return UniversalInputChecks();
+
+            // ---- 9c'' the same inputs pressed on a keyboard and a gamepad the Input System takes for real ones
+            yield return DeviceInputChecks();
 
             // ---- 9d character kits: three starting skills each, used from the skills page (U + 1-0)
             yield return KitChecks();
@@ -500,43 +562,39 @@ namespace ScholayGame
             p.autoMove = m;
         }
 
+        /// 打铁花 (0.2.0 M3): J swings the bat and knocks a fan of iron sparks off a ball from the schoolbag.
         IEnumerator SchoolbagThrowChecks()
         {
             var fixtures = new GameObject("SchoolbagThrowTargets");
             fixtures.transform.SetParent(d.transform, false);
             var dummy = CampTrainingDummy.Spawn(fixtures.transform, "试投木桩", p.X + 3.5f, p.Depth).GetComponent<Enemy>();
-            var ballArt = GameSprites.Get("shot-schoolbag-ball");
             var existing = new HashSet<Shot>(FindObjectsByType<Shot>());
-            int shots = p.ShotsFired, releases = 0, releaseFrame = -1, newShots = 0;
-            bool fromHand = false;
+            int shots = p.ShotsFired, releases = 0, releaseFrame = -1, sparksBefore = RhinoBatSpark.Alive, newSparks = 0;
+            float muzzleAhead = -1f;
             void ObserveRelease(AttackEvent attack)
             {
                 if (!ReferenceEquals(attack.attacker, p) || attack.source != DamageSource.Weapon) return;
                 releases++;
                 releaseFrame = p.View.frame;
-                var spawned = FindObjectsByType<Shot>().Where(s => !existing.Contains(s)).ToArray();
-                newShots = spawned.Length;
-                var hand = p.View.MuzzleWorld();
-                fromHand = spawned.Length == 1 && ballArt && hand.HasValue
-                    && spawned[0].GetComponent<SpriteRenderer>().sprite == ballArt
-                    && Vector2.Distance(spawned[0].transform.position, hand.Value) < .01f
-                    && Vector2.Distance(p.LastGroundMuzzle, hand.Value) < .01f;
+                newSparks = RhinoBatSpark.Alive - sparksBefore;
+                muzzleAhead = (p.LastGroundMuzzle.x - p.X) * p.Facing;
             }
             CombatEvents.Attacked += ObserveRelease;
             try
             {
-                Check(p.TryAttack(), "Rhino starts a single ground throw");
+                p.ResetBatSwings();
+                Check(p.TryAttack(), "Rhino starts a single bat swing");
                 var clip = p.View.clip;
-                Check(clip && clip.id == "rhino-schoolbag-shoot" && clip.projectileReleaseFrame == 5
-                    && clip.HasBakedWeapon && p.View.frame == 0 && !clip.near.present && !clip.far.present,
-                    "a full schoolbag throw starts with the ball in hand and has its release at pose six");
-                Check(p.ShotsFired == shots && releases == 0 && Shot.Alive == existing.Count,
-                    "starting the throw creates no projectile");
+                Check(clip && clip.id == "rhino-schoolbag-bat-sweep" && clip.projectileReleaseFrame == 5 && p.View.frame == 0,
+                    $"the first swing of 打铁花 is the low sweep with its hit at pose six ({(clip ? clip.id : "none")})");
+                Check(p.ShotsFired == shots && releases == 0 && Shot.Alive == existing.Count && RhinoBatSpark.Alive == sparksBefore,
+                    "starting the swing creates no sparks");
                 yield return Until(() => p.State == PlayerState.Free, 1.5f);
                 yield return Until(() => dummy.hitsTaken > 0, 1f);
-                Check(releaseFrame == 5 && releases == 1 && newShots == 1 && p.ShotsFired == shots + 1 && fromHand,
-                    $"one visible ball leaves the hand on pose six (pose {releaseFrame + 1}, {releases} releases, {newShots} projectiles)");
-                Check(dummy.hitsTaken > 0 && p.Ammo == -1 && !p.Reloading, "the thrown ball strikes a wooden camp dummy with unlimited ammo");
+                Check(releaseFrame == 5 && releases == 1 && newSparks == RhinoBatSpark.Sparks && p.ShotsFired == shots + 1
+                      && Shot.Alive == existing.Count && muzzleAhead > .3f && muzzleAhead < 1.4f,
+                    $"one fan of iron sparks leaves the bat on pose six (pose {releaseFrame + 1}, {releases} releases, {newSparks} sparks, bat {muzzleAhead:0.00} ahead)");
+                Check(dummy.hitsTaken > 0 && p.Ammo == -1 && !p.Reloading, "the sparks strike a wooden camp dummy with unlimited ammo");
             }
             finally
             {
@@ -581,15 +639,15 @@ namespace ScholayGame
             Check(p.SwitchTo(0), "dev: return to Rhino before the live tuning checks");
 
             // live tuning + save / load round trip (to a temp file, never the real tuning.json)
-            float fiDefault = CharacterDef.Roster[0].fireInterval;
-            Check(Tuning.Set("rhino.fireInterval", 0.5f) && Mathf.Approximately(p.Def.fireInterval, 0.5f), "dev: tuning changes the live character value");
+            float fiDefault = CharacterDef.Roster[0].fireInterval, fiTuned = fiDefault + .15f;
+            Check(Tuning.Set("rhino.fireInterval", fiTuned) && Mathf.Approximately(p.Def.fireInterval, fiTuned), "dev: tuning changes the live character value");
             string tmp = Path.Combine(Application.temporaryCachePath, "tuning-test.json");
             Tuning.SaveTo(tmp);
             string saved = File.ReadAllText(tmp);
             Tuning.ResetToDefaults();
             Check(Mathf.Approximately(p.Def.fireInterval, fiDefault), $"dev: reset to default ({fiDefault})");
             Tuning.LoadFrom(tmp);
-            Check(Mathf.Approximately(p.Def.fireInterval, 0.5f) && saved.Contains("rhino.fireInterval") && !saved.Contains("zebra"),
+            Check(Mathf.Approximately(p.Def.fireInterval, fiTuned) && saved.Contains("rhino.fireInterval") && !saved.Contains("zebra"),
                   "dev: save/load round trip keeps only the changed value");
             Tuning.ResetToDefaults();
             Check(Tuning.All.Count > 60, $"dev: {Tuning.All.Count} tunable values registered");
@@ -597,7 +655,8 @@ namespace ScholayGame
             // a global feel value takes effect: one air shot per jump
             Tuning.Set("air.max", 1);
             p.SetAmmo(p.Def.ammo);
-            p.Jump();
+            yield return Until(() => p.State == PlayerState.Free, 2f);
+            Check(p.Jump(), "dev: jump started with the live tuning applied");
             yield return TapUntil(() => p.State != PlayerState.Air, 3f);
             Check(p.AirShotsThisJump == 1, $"dev: tuned 'air shots per jump' = 1 took effect ({p.AirShotsThisJump})");
             Tuning.ResetToDefaults();
@@ -700,17 +759,6 @@ namespace ScholayGame
         static bool Near(float a, float b, float eps = 0.001f) => Mathf.Abs(a - b) <= eps;
 
         /// Average flight angle of the shots in the air (a scatter volley fans out around the aim).
-        static float MeanShotAngle()
-        {
-            Vector2 sum = Vector2.zero;
-            foreach (var s in FindObjectsByType<Shot>(FindObjectsSortMode.None))
-            {
-                float a = s.transform.eulerAngles.z * Mathf.Deg2Rad;
-                sum += new Vector2(Mathf.Cos(a), Mathf.Sin(a));
-            }
-            return sum == Vector2.zero ? 999f : Mathf.Atan2(sum.y, sum.x) * Mathf.Rad2Deg;
-        }
-
         IEnumerator SystemsChecks()
         {
             d.ClearEnemies();
@@ -777,6 +825,7 @@ namespace ScholayGame
             run.ClearTreasures();
             target.Status.ClearAll();
             yield return Until(() => p.State == PlayerState.Free, 2f);
+            yield return Until(() => RhinoBatSpark.Alive == 0, 2f);   // 打铁花's sparks still in the air would land on the target
 
             // ---- statuses: burn ticks, ticks never proc, chill freezes, shock detonates
             count.n = 0;
@@ -868,10 +917,10 @@ namespace ScholayGame
             p.autoPage = PlayerController.PageSkills; yield return null;
             Check(p.Page == PlayerController.PageSkills, "sys: U turns back to the skills page");
             yield return Wait(0.2f);
-            var sk0 = p.Skills != null && p.Skills.Count > 0 ? p.Skills[0] : null;
+            var sk0 = p.CampSkillBar != null ? p.CampSkillBar.At(0)?.skill : p.Skills?[0];
             int uses0 = sk0 != null ? sk0.Uses : 0;
             if (sk0 != null) sk0.ReadyAt = 0f;
-            p.autoSlot = 0; yield return null; yield return null;
+            p.autoSlot = 0; yield return null; yield return Until(() => sk0 != null && sk0.Uses > uses0, 1.5f);
             Check(sk0 != null && sk0.Uses == uses0 + 1, $"sys: on the skills page key 1 uses the first skill ({sk0?.name})");
             string said = null; System.Action<string> listen = m => said = m;
             p.Notice += listen;
@@ -972,19 +1021,19 @@ namespace ScholayGame
             yield return null;
         }
 
-        /// Soulslike death (SYSTEMS.md 四): the carried currency drops where the player fell, the room really reloads,
-        /// treasures are kept, walking over the drop gives it back; dying again first loses the older drop for good.
+        /// Death in the legacy room: the room really reloads, the carried 经费 and the treasures stay (no camp to return to).
+        /// Returning to camp (campaign defeat, co-op wipe) clears the 经费; nothing is dropped on the floor any more.
         IEnumerator SoulsChecks(int carried, float deathX, float deathDepth, ItemDef treasure)
         {
             var data = RunData.Current;
-            Check(data != null && data.Currency == 0 && data.Dropped != null && data.Dropped.amount == carried && Mathf.Abs(data.Dropped.x - deathX) < 0.01f,
-                  $"souls: death dropped {(data?.Dropped != null ? data.Dropped.amount : 0)} of {carried} 经费 where the player fell");
+            Check(data != null && data.Currency == carried && data.Dropped == null,
+                  $"funding: a legacy-room death keeps the {carried} 经费 and leaves nothing on the floor");
             var oldD = d;
             d.RestartEnabled = true;
             yield return Until(() => { var nd = FindFirstObjectByType<LevelDirector>(); return nd && nd != oldD; }, 8f);
             yield return Wait(0.4f);
             d = FindFirstObjectByType<LevelDirector>();
-            Check(d && d != oldD && d.Player && d.Player.IsAlive, "souls: the room restarted after the death");
+            Check(d && d != oldD && d.Player && d.Player.IsAlive, "funding: the room restarted after the death");
             if (!d || d == oldD || !d.Player) yield break;
             p = d.Player;
             d.AutoWaves = false; d.RestartEnabled = false;
@@ -992,31 +1041,14 @@ namespace ScholayGame
             Enemy.AiPaused = true;
             p.keyboardEnabled = false;
             var run = RunState.Current;
-            Check(run != null && run.Currency == 0 && run.Treasures.Contains(treasure) && Near(p.FireInterval, p.Def.fireInterval / 1.2f),
-                  $"souls: after the restart: 0 经费 carried, treasure kept (fire interval {p.FireInterval:0.###})");
-            var cache = CurrencyCache.Active;
-            Check(cache && Mathf.Abs(cache.X - deathX) < 0.01f && Mathf.Abs(cache.Depth - deathDepth) < 0.01f && cache.Amount == carried,
-                  "souls: the dropped currency lies where the player fell");
-            p.Teleport(deathX - 2.5f, deathDepth, 1f);
-            d.SnapCamera();
-            yield return Wait(0.3f);
-            Capture("33_currency_drop");
-            p.autoMove = new Vector2(1, 0);
-            yield return Until(() => !CurrencyCache.Active, 4f);
-            p.autoMove = Vector2.zero;
-            Check(!CurrencyCache.Active && run.Currency == carried && RunData.Current.Dropped == null, $"souls: walked over it and got back {run.Currency} 经费");
-
-            // dying again before picking it up: the older drop is lost for good (logic level, no second reload)
-            run.Spend(run.Currency);
-            run.AddCurrency(30);
-            run.OnDeath(LevelDirector.RoomId, 1f, 1f);
-            run.AddCurrency(20);
+            Check(run != null && run.Currency == carried && run.Treasures.Contains(treasure) && Near(p.FireInterval, p.Def.fireInterval / 1.2f),
+                  $"funding: after the restart: {carried} 经费 carried, treasure kept (fire interval {p.FireInterval:0.###})");
+            Capture("33_currency_kept");
             int lost0 = RunData.Current.LostTotal;
-            var second = run.OnDeath(LevelDirector.RoomId, 2f, 1f);
-            Check(second != null && second.amount == 20 && run.LastLost == 30 && RunData.Current.LostTotal == lost0 + 30,
-                  "souls: dying again before recovering loses the older 30 for good; the new 20 is dropped");
-            run.Recover();
-            Check(run.LastLost == 0 && run.Currency == 20, "souls: picking up clears the lost notice");
+            int lost = run.ReturnToCamp();
+            Check(lost == carried && run.Currency == 0 && run.LastLost == carried && RunData.Current.LostTotal == lost0 + carried && run.Treasures.Contains(treasure),
+                  "funding: returning to camp clears the 经费 and keeps the treasure");
+            run.AddCurrency(carried);
         }
 
         void TapWhenDue(ref float nextTap)
@@ -1093,6 +1125,7 @@ namespace ScholayGame
             Check(bt.hitsTaken > bh, "boss: the tough grunt can be shot");
             d.ClearEnemies();
             yield return null;
+            yield return Until(() => RhinoBatSpark.Alive == 0, 2f);   // or they would land on the boss
 
             // the legacy boss
             var boss = d.SpawnBoss(p.X + 6f, p.Depth);
@@ -1342,8 +1375,14 @@ namespace ScholayGame
             p.SwitchTo(2);
             yield return Until(() => p.State == PlayerState.Free, 2f);
             var yk = p.Kit as YamiKit;
+            if (yk != null && p.AllGuideSkills)
+            {
+                Check(yk.Summons.Count == 0, "kit: developer skill mode enters without automatic owls");
+                // Summon by cycling the same starter skill a player uses. Return to its original flock.
+                for (int style = 0; style < YamiKit.Styles.Length; style++) yield return UseSkillNow(0);
+            }
             Check(yk != null && Summon.All.Count == 3 && yk.Style == YamiKit.Flock, $"kit: Yami brings 3 owls ({Summon.All.Count})");
-            if (yk != null)
+            if (yk != null && yk.Summons.Count == 3)
             {
                 p.Teleport(2f, 1.2f, 1f);
                 d.SnapCamera();
@@ -1424,7 +1463,9 @@ namespace ScholayGame
             yield return Until(() => p.State == PlayerState.Free, 2f);
             Check(Summon.All.Count == 0, "kit: switching away from Yami sends the owls away");
             var wk = p.Kit as WizardKit;
-            Check(wk != null && p.Def.Unlimited && p.Skills?.Count == 3, "kit: Zebra has the staff (unlimited orbs) and 3 skills");
+            Check(wk != null && p.Def.Unlimited && p.Skills != null && p.Skills.Select(skill => skill.id).SequenceEqual(
+                new[] { "zebra-homing", "zebra-sweep", "zebra-shield", "re-ustadi-rapid-core" }),
+                "kit: Zebra has unlimited staff orbs and the four starter skills");
             if (wk != null)
             {
                 p.Teleport(2f, 1.2f, 1f);

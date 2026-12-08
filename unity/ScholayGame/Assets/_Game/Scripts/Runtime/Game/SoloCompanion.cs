@@ -54,6 +54,13 @@ namespace ScholayGame
             if (Time.time >= nextSkill)
             {
                 int skill = actor.Kit switch { RhinoKit => 2, WizardKit => 0, _ => 1 };
+                if (actor.UsesRunSkills)
+                {
+                    var skills = actor.Skills;
+                    // Prefer an available advanced move, falling back to the main route's core.
+                    for (int i = skills.Count - 1; i >= 0; i--)
+                        if (skills[i] != null && !skills[i].passive && skills[i].CooldownLeft <= 0f) { skill = i; break; }
+                }
                 nextSkill = Time.time + 5f + Slot * .5f;
                 if (actor.UseSkill(skill)) return;
             }

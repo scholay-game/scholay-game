@@ -1,0 +1,358 @@
+fileFormatVersion: 2
+guid: 62b12deb9fb1c43599cf7ad7d4bc8a14
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6803405216952948937
+    second: prince-attack-body_0
+  - first:
+      213: 7506282562998781207
+    second: prince-attack-body_1
+  - first:
+      213: 4829029235195313748
+    second: prince-attack-body_2
+  - first:
+      213: 6216071795263950055
+    second: prince-attack-body_3
+  - first:
+      213: 3428131276734310764
+    second: prince-attack-body_4
+  - first:
+      213: 6516555631419903646
+    second: prince-attack-body_5
+  - first:
+      213: 5628755450506618073
+    second: prince-attack-body_6
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: prince-attack-body_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 463
+        height: 463
+      alignment: 9
+      pivot: {x: 0.5101512, y: 0.116630666}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c81583bffc8a6e50800000000000000
+      internalID: 6803405216952948937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince-attack-body_1
+      rect:
+        serializedVersion: 2
+        x: 463
+        y: 0
+        width: 463
+        height: 463
+      alignment: 9
+      pivot: {x: 0.5101512, y: 0.116630666}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7154047983cab2860800000000000000
+      internalID: 7506282562998781207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince-attack-body_2
+      rect:
+        serializedVersion: 2
+        x: 926
+        y: 0
+        width: 463
+        height: 463
+      alignment: 9
+      pivot: {x: 0.5101512, y: 0.116630666}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45efacd0188240340800000000000000
+      internalID: 4829029235195313748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince-attack-body_3
+      rect:
+        serializedVersion: 2
+        x: 1389
+        y: 0
+        width: 463
+        height: 463
+      alignment: 9
+      pivot: {x: 0.5101512, y: 0.116630666}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ec48071d5ce34650800000000000000
+      internalID: 6216071795263950055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince-attack-body_4
+      rect:
+        serializedVersion: 2
+        x: 1852
+        y: 0
+        width: 463
+        height: 463
+      alignment: 9
+      pivot: {x: 0.5101512, y: 0.116630666}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: afde7200a68d04d3c9b8a75408820309
+      internalID: 1711917204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince-attack-body_5
+      rect:
+        serializedVersion: 2
+        x: 2315
+        y: 0
+        width: 463
+        height: 463
+      alignment: 9
+      pivot: {x: 0.5101512, y: 0.116630666}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3204adbaccd0544be8830fe5c2acbd7d
+      internalID: -1019535967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince-attack-body_6
+      rect:
+        serializedVersion: 2
+        x: 2778
+        y: 0
+        width: 463
+        height: 463
+      alignment: 9
+      pivot: {x: 0.5101512, y: 0.116630666}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 89bd2e95497d946d2a28182e14deced0
+      internalID: 117605703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince-attack-body_7
+      rect:
+        serializedVersion: 2
+        x: 3241
+        y: 0
+        width: 463
+        height: 463
+      alignment: 9
+      pivot: {x: 0.5101512, y: 0.116630666}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fee5e6bdb572347b7b93b0787f752c56
+      internalID: 2071837972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prince-attack-body_8
+      rect:
+        serializedVersion: 2
+        x: 3704
+        y: 0
+        width: 463
+        height: 463
+      alignment: 9
+      pivot: {x: 0.5101512, y: 0.116630666}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2283b05732567401e936f95399a58df5
+      internalID: 1554405894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 3e1ab8d30ba0640edab2d0c53da29f5c
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      prince-attack-body_0: 6803405216952948937
+      prince-attack-body_1: 7506282562998781207
+      prince-attack-body_2: 4829029235195313748
+      prince-attack-body_3: 6216071795263950055
+      prince-attack-body_4: 1711917204
+      prince-attack-body_5: -1019535967
+      prince-attack-body_6: 117605703
+      prince-attack-body_7: 2071837972
+      prince-attack-body_8: 1554405894
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

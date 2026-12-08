@@ -15,6 +15,7 @@ namespace ScholayGame
             internal Enemy engaged;       // the enemy it is closing on; pets on the same enemy take separate slots
             internal Vector2 position;
             internal float next;
+            internal bool follower;       // added by the passive (AddFollower); the core's own cast leaves it alone
         }
         readonly List<Pet> pets = new();
 
@@ -40,8 +41,11 @@ namespace ScholayGame
         static readonly Vector2[] Boar={new(-.97f,.57f),new(-.78f,.95f),new(-.12f,1.16f),new(.39f,.93f),new(.45f,1.14f),new(.68f,.93f),new(.89f,.68f),new(1.08f,.81f),new(1.02f,.56f),new(.62f,.42f),new(.43f,.41f),new(.39f,.03f),new(.21f,.03f),new(.10f,.41f),new(-.51f,.37f),new(-.64f,.03f),new(-.82f,.03f),new(-.8f,.39f)};
         static readonly Vector2[] Hyena={new(-1.18f,.48f),new(-.84f,.8f),new(-.15f,1.15f),new(.3f,1.23f),new(.42f,1.45f),new(.52f,1.24f),new(.72f,1.33f),new(.72f,1.09f),new(1.04f,.96f),new(.78f,.82f),new(.48f,.76f),new(.45f,.06f),new(.25f,.06f),new(.11f,.62f),new(-.53f,.49f),new(-.77f,.06f),new(-.92f,.06f),new(-.74f,.55f)};
 
+        /// A card form, or the arrow that carries her to it, stands in for her: co-op guests hide their copy of her too.
+        internal bool Concealed { get; private set; }
         void HideArcher()
         {
+            Concealed=true;
             foreach(var sr in p.View.GetComponentsInChildren<SpriteRenderer>())
             {
                 if(sr.forceRenderingOff) continue;
@@ -50,6 +54,7 @@ namespace ScholayGame
         }
         void ShowArcher()
         {
+            Concealed=false;
             foreach(var sr in hidden) if(sr) sr.forceRenderingOff=false;
             hidden.Clear();
         }
@@ -61,6 +66,7 @@ namespace ScholayGame
             var from = p.YamiCardReleasePose(facing);
             var to = Floor.Point(destination.x, destination.y, .07f);
             var arrow=GameSprites.World(effects,"化形箭","shot-arrow",from,.75f,Gold,p.Body.SortingOrder+8,SpriteFactory.Kind.Bullet,new Vector2(.65f,.12f));
+            LanVisual.Track(arrow);
             Sound(GameAudio.Cue.Shot);
             for(float t=0;p.IsAlive;t=Mathf.Min(1f,t+Time.deltaTime/.28f))
             {
@@ -72,7 +78,7 @@ namespace ScholayGame
                 if(t>=1f) break;
                 yield return null;
             }
-            Destroy(arrow.gameObject); performing=false; ShowArcher();
+            LanVisual.End(arrow); Destroy(arrow.gameObject); performing=false; ShowArcher();
             if(!p.IsAlive) yield break;
             p.Teleport(destination.x,destination.y,facing);
             BeginForm(slot);
@@ -80,14 +86,18 @@ namespace ScholayGame
 
         void BeginForm(int slot)
         {
+            float height=p.Body.height;
             EndForm(); form=slot; formTime=slot==0?.78f:slot==3?15f:10f;
             p.Teleport(p.X,p.Depth,p.Facing);
+            diveFrom=slot==0 ? height : 0f;   // 空格+L at the jump's peak: the archerfish dives from there
+            p.Body.height=diveFrom; p.Body.Sync();
             fieldBeat=jumpSpeed=0; start=At;
             HideArcher();
             var color=slot switch {0=>Water,1=>Ember,2=>Gold,_=>Frost};
             formVisual=new GameObject(FormNames[slot]).AddComponent<SpriteRenderer>();
             formVisual.transform.SetParent(effects,false);
-            gaitFrame=0f;
+            LanVisual.Track(formVisual);   // co-op guests draw the form too; they find its frames by name (ResolveSprite)
+            gait=0f; mountAttackAt=mountHurtAt=float.NegativeInfinity; mountBlow=true; formHits=p.HitsTaken;
             lastTrail=At; yakSpeed=0; yakVictims.Clear();
             PlaceForm(0f); Pulse(p.Center,color,1.6f); Sound(GameAudio.Cue.Magic);
         }
@@ -95,16 +105,16 @@ namespace ScholayGame
         void EndForm()
         {
             if(rider) Dismount();
-            if(formVisual) Destroy(formVisual.gameObject);
+            if(formVisual) { LanVisual.End(formVisual); Destroy(formVisual.gameObject); }
             formVisual=null;
             if(form>=0 && p) { p.Body.height=0; p.Body.Sync(); }
             form=-1; ShowArcher();
         }
 
         Vector2 lastTrail;
-        float yakSpeed;
+        float yakSpeed, diveFrom;
         readonly HashSet<Enemy> yakVictims = new();
-        void FormControls(float dt,Vector2 move,bool jump)
+        void FormControls(float dt,Vector2 move,bool jump,bool melee)
         {
             p.CancelRangedInput();
             Vector2 previous=At;
@@ -113,6 +123,7 @@ namespace ScholayGame
             if(form==0)
             {
                 p.Body.x=Clamp(start+Vector2.right*p.Facing*3.3f*Mathf.Clamp01((.78f-formTime)/.62f)).x;
+                if(formVisual.enabled && Submerged) LanVisual.End(formVisual);   // under the floor: off the guests' screens at once
                 formVisual.enabled=!Submerged;
                 if(previousTime>.58f && formTime<=.58f) Pulse(p.Body.GroundPoint,Water,1.1f);
                 if(formTime<.25f && fieldBeat==0f)
@@ -120,11 +131,12 @@ namespace ScholayGame
                     fieldBeat=1; Area(At,1.05f,.68f,36,HitType.Launch,Element.Ice);
                     FxClip.Play("water-splash",Floor.Point(p.X,p.Depth),p.Body.SortingOrder+4,width:2.1f,share:true);
                     for(int i=-3;i<=3;i++)
-                        Fx.Spawn(SpriteFactory.Kind.Circle,Floor.Point(p.X,p.Depth,.1f),i%2==0?Water:Color.white,
-                            .33f,.16f,new Vector2(i*.69f,7.4f-Mathf.Abs(i)*.84f),16f,.035f,order:p.Body.SortingOrder+4);
+                        LanVisual.Track(Fx.Spawn(SpriteFactory.Kind.Circle,Floor.Point(p.X,p.Depth,.1f),i%2==0?Water:Color.white,
+                            .33f,.16f,new Vector2(i*.69f,7.4f-Mathf.Abs(i)*.84f),16f,.035f,order:p.Body.SortingOrder+4));
                     Pulse(p.Body.GroundPoint,Water,1.6f);
                 }
-                p.Body.height=formTime<.2f?Mathf.Sin(Mathf.PI*Mathf.Clamp01(formTime/.2f))*.68f:0;
+                float dive=Mathf.Clamp01((.78f-formTime)/.2f);   // forward and down into the floor, gathering speed
+                p.Body.height=formTime>.58f ? diveFrom*(1f-dive*dive) : formTime<.2f?Mathf.Sin(Mathf.PI*Mathf.Clamp01(formTime/.2f))*.68f:0;
             }
             else
             {
@@ -139,12 +151,24 @@ namespace ScholayGame
                 {
                     lastTrail=At; StartCoroutine(FireTrail(At,1.7f));
                 }
+                float attackLength=MountMotion[form][5]*AttackSeconds[form];
                 if(form==2)
                 {
                     if(yakSpeed<1f) yakVictims.Clear();
+                    bool tossed=false;
                     foreach(var e in Enemy.AttackTargets.ToArray())
                         if(Valid(e) && yakSpeed>3 && Mathf.Abs(e.X-p.X)<1.1f && Mathf.Abs(e.Depth-p.Depth)<.65f && yakVictims.Add(e))
-                            Deal(e,50,HitType.Launch);
+                            { Deal(e,50,HitType.Launch); tossed=true; }
+                    if(tossed && Time.time-mountAttackAt>=attackLength) mountAttackAt=Time.time;   // its horns toss what it runs into
+                }
+                else
+                {   // K: the deer tosses its antlers, the giraffe swings its neck, about as hard as her own K strike
+                    if(melee && Time.time-mountAttackAt>=attackLength)
+                    {
+                        mountAttackAt=Time.time; mountBlow=false;
+                        Sound(form==1?GameAudio.Cue.SwingHoof:GameAudio.Cue.SwingHeavy);
+                    }
+                    if(!mountBlow && Time.time-mountAttackAt>=AttackHitFrame[form]*AttackSeconds[form]) { mountBlow=true; MountBlow(); }
                 }
                 if(form==3 && (fieldBeat-=dt)<=0)
                 {
@@ -155,13 +179,26 @@ namespace ScholayGame
                 }
             }
             p.Body.Sync(); PlaceForm(Vector2.Distance(previous,At));
-            if(formTime<=0) EndForm();
+            // not while a skill winds up: it may be the card that turns her back (Cast), which must still find her in the form
+            if(formTime<=0 && p.CastingSkill==null) EndForm();
+        }
+        void MountBlow()
+        {
+            float reach=p.MeleeReach(0);
+            foreach(var e in Enemy.AttackTargets.ToArray())
+            {
+                if(!Valid(e)) continue;
+                float ahead=(e.X-p.X)*p.Facing;
+                if(ahead<-.3f || ahead>reach || Mathf.Abs(e.Depth-p.Depth)>.55f || Mathf.Abs(e.Height-p.Body.height)>1.9f) continue;
+                Deal(e,p.Def.meleeDamage,form==1?HitType.Launch:HitType.Heavy,source:DamageSource.Melee);
+            }
         }
         IEnumerator FireTrail(Vector2 pos,float duration)
         {
             emberFrames ??= LoadFrames("embers");
             var fire=new GameObject("梅花鹿 · 蹄火").AddComponent<SpriteRenderer>();
             fire.transform.SetParent(effects,false);
+            LanVisual.Track(fire);
             fire.transform.position=Floor.Point(pos.x,pos.y,.025f);
             fire.sortingOrder=Floor.Order(pos.y)+1;
             float nextHit=0f;
@@ -230,9 +267,11 @@ namespace ScholayGame
             }
         }
         void PlaceRider()
-        {
-            rider.Body.x=p.X-.09f*p.Facing; rider.Body.depth=p.Depth-.04f;
-            rider.Body.seatLift=p.Body.height+(116f-SaddleTop[formFrame])/32f-.51f-rider.Body.height;
+        {   // on the giraffe's saddle in this frame (SaddleX/Y), at its size for this depth
+            int f=Mathf.Clamp(formFrame,0,SaddleX.Length-1);
+            float k=DepthBody.Scale(p.Depth);
+            rider.Body.x=p.X+SaddleX[f]/100f*k*p.Facing; rider.Body.depth=p.Depth-.04f;
+            rider.Body.seatLift=p.Body.height+(SaddleY[f]/100f-.51f)*k-rider.Body.height;
             rider.Body.Sync();
             rider.YamiSaddlePose(p.Facing);
         }
@@ -246,8 +285,8 @@ namespace ScholayGame
 
         void SummonPet(int type)
         {
-            for(int i=pets.Count-1;i>=0;i--) if(pets[i].type==type)
-            { Destroy(pets[i].visual); pets.RemoveAt(i); }
+            for(int i=pets.Count-1;i>=0;i--) if(pets[i].type==type && !pets[i].follower)
+            { LanVisual.End(pets[i].visual.transform); Destroy(pets[i].visual); pets.RemoveAt(i); }
             int count=type==3?4:1;
             for(int i=0;i<count;i++)
             {
@@ -260,6 +299,32 @@ namespace ScholayGame
                 if (art) { art.Place(obj.transform.position,Floor.Order(pos.y)+6); art.Face(p.Facing); }
             }
             Pulse(p.Center,Leaf,1.5f); Sound(GameAudio.Cue.Magic);
+        }
+
+        // 被动「多一个随从」(PlayerController.AddFollower): one more 枯木之手 of the summon core, rising where the enemy fell.
+        internal int Followers
+        {
+            get { int count=0; foreach(var pet in pets) if(pet.follower) count++; return count; }
+        }
+
+        internal bool AddFollower(Enemy victim)
+        {
+            if(!p || !effects) return false;
+            int rank=Followers;
+            var pos=Clamp(victim ? new Vector2(victim.X,victim.Depth) : At+new Vector2(-p.Facing*(.6f+.35f*rank),(rank%2==0?.18f:-.18f)));
+            var art=SummonSprite.Create(effects,p.assets,PetArt[0],"雅美随从 被动");
+            var obj=art ? art.gameObject : Spirit("雅美随从 被动",Hand,Leaf,.87f);
+            var pet=new Pet{type=0,index=rank,visual=obj,art=art,position=pos,next=Time.time+.3f,follower=true};
+            pets.Add(pet); obj.transform.position=Floor.Point(pos.x,pos.y,0);
+            if (art) { art.Place(obj.transform.position,Floor.Order(pos.y)+6); art.Face(p.Facing); }
+            Pulse(Floor.Point(pos.x,pos.y,.5f),Leaf,1.1f);
+            return true;
+        }
+
+        internal void ClearFollowers()
+        {
+            for(int i=pets.Count-1;i>=0;i--) if(pets[i].follower)
+            { LanVisual.End(pets[i].visual.transform); Destroy(pets[i].visual); pets.RemoveAt(i); }
         }
 
         void OnHit(HitEvent hit)

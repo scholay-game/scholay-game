@@ -94,7 +94,7 @@ namespace ScholayGame
                 if (LanSession.Slots.Single().character != -1 || LanSession.Ready(true) || LanSession.CanStart)
                 { Exit(false,"unchosen host was eligible"); yield break; }
                 Marker("host");
-                yield return Wait(()=>Marked("guest-race"),"guest ready to claim");
+                yield return Wait(()=>Marked("guest-race"),"guest ready to claim",60f);
                 if (completed || LanSession.StartGame() || !LanSession.Configure(0)) { Exit(false,"unselected lobby allowed start"); yield break; }
                 Marker("host-claimed");
                 yield return Wait(()=>Marked("go"),"room tests",100f);
@@ -116,9 +116,15 @@ namespace ScholayGame
             }
             if (role=="guest")
             {
+                bool FoundHost() => LanSession.Discovered.Any(r=>r.name=="Probe" && r.port==port);
                 LanSession.Discover();
-                yield return Wait(()=>LanSession.Discovered.Any(r=>r.name=="Probe" && r.port==port),"LAN discovery",10f);
+                yield return Wait(FoundHost,"LAN discovery",10f);
                 if (completed) yield break;
+                // Stay past the former 12s browsing window plus the 4s room expiry.
+                yield return new WaitForSecondsRealtime(18f);
+                if (!FoundHost()) { Exit(false,"online room disappeared while browsing"); yield break; }
+                LanSession.StopDiscovery();
+                if (FoundHost()) { Exit(false,"room retained after discovery closed"); yield break; }
             }
             if (!LanSession.Join("127.0.0.1",role=="guest" || role=="return" ? "Guest" : role,port))
             { Exit(false,LanSession.Status); yield break; }
@@ -196,7 +202,9 @@ namespace ScholayGame
                 {
                     yield return Wait(() => studyRequestDone, "guest sent its unearned request");
                     if (LanProgress.CanChainRoll(actor)) { Exit(false,"accepted unsigned guest claim"); yield break; }
-                    LanProgress.Campaign.chapter = 1; LanProgress.Campaign.step = 1;
+                    var campaign = LanProgress.Campaign;
+                    // Exercise the signed one-point purchase at the fixed second-chapter elite.
+                    campaign.chapter = 2; campaign.step = 1;
                     LanProgress.RoomCleared();
                 }
                 yield return Wait(() => LanProgress.CanChainRoll(actor), "host verified the guest unlock");

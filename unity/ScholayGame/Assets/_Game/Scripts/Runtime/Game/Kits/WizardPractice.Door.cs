@@ -41,24 +41,31 @@ namespace ScholayGame
                 }
             }
 
+            internal const string StripMark = "-strip-";
+
+            /// The frame cut into its strips. Each has a name, so a co-op guest can cut the same one (ResolveSprite).
+            internal static Sprite[] Strips(Sprite frame)
+            {
+                // parts cut at runtime can be destroyed under the kept cache (leaving play mode in the editor): cut them again
+                if (slices.TryGetValue(frame, out var parts) && parts[0]) return parts;
+                parts = new Sprite[BandCount];
+                var rect = frame.rect;
+                float width = rect.width / BandCount;
+                for (int i = 0; i < BandCount; i++)
+                {
+                    var part = new Rect(rect.x + i * width, rect.y, width, rect.height);
+                    parts[i] = Sprite.Create(frame.texture, part, new Vector2(.5f, .5f),
+                        frame.pixelsPerUnit, 0, SpriteMeshType.FullRect);
+                    parts[i].name = frame.name + StripMark + i.ToString("00");
+                }
+                return slices[frame] = parts;
+            }
+
             internal void SetPose(int index)
             {
                 if (pose == index || index >= frames.Length) return;
                 pose = index;
-                var frame = frames[index];
-                if (!slices.TryGetValue(frame, out var parts))
-                {
-                    parts = new Sprite[BandCount];
-                    var rect = frame.rect;
-                    float width = rect.width / BandCount;
-                    for (int i = 0; i < BandCount; i++)
-                    {
-                        var part = new Rect(rect.x + i * width, rect.y, width, rect.height);
-                        parts[i] = Sprite.Create(frame.texture, part, new Vector2(.5f, .5f),
-                            frame.pixelsPerUnit, 0, SpriteMeshType.FullRect);
-                    }
-                    slices.Add(frame, parts);
-                }
+                var parts = Strips(frames[index]);
                 for (int i = 0; i < BandCount; i++) bands[i].sprite = parts[i];
             }
         }

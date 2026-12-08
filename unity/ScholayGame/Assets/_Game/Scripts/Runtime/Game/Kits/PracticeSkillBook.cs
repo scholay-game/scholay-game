@@ -4,7 +4,8 @@ using UnityEngine;
 
 namespace ScholayGame
 {
-    // One fixed row of nine cards (SkillLoadout): the six route cores, then the main route's middle A, B and ultimate.
+    // One row of nine cards (SkillLoadout): the six route cores, then the main route's middle A, B and ultimate on the
+    // number keys in the player's dragged order.
     // The full book (camp trial) resolves every card; the limited book (campaign) shows what the character has learned.
     // A character's live Skill stays with the kit, including its cooldown.
     internal sealed class PracticeSkillBook
@@ -93,8 +94,7 @@ namespace ScholayGame
                     string id = path + "." + Stages[stage];
                     var skill = limited ? null : kit.PracticeSkill(id);
                     Guide.TryGetValue(id, out var entry);
-                    string runtimeId = hero == "gorilla" ? "buck." + BuckSpecialization.Get(route,stage).id :
-                        hero == "zebra" && route == 2 && stage == 0 ? "re-ustadi-rapid-core" : id;
+                    string runtimeId = hero == "gorilla" ? "buck." + BuckSpecialization.Get(route,stage).id : id;
                     var icon = SkillIconArt.Get(id) ?? GameSprites.Get("skill-" + (skill?.id ?? runtimeId).Replace('.', '-'));
                     if (!icon && entry != null) icon = entry.art;
                     string name = branch?.slotNames != null && stage < branch.slotNames.Length ? branch.slotNames[stage] : "";
@@ -116,12 +116,14 @@ namespace ScholayGame
         /// The route on keys 7-9: the open route in play, the player's pick (技能配置) in the camp trial.
         internal int MainRoute => Limited ? SkillLoadout.OpenRoute(hero) : SkillLoadout.PracticeRoute(hero);
 
-        /// The card on key slot+1, or null when the slot has nothing (no open route in play).
+        /// The card on row slot `slot` (SkillLoadout.Locate), or null when the slot has nothing. In play a move that
+        /// opens but is not learned yet keeps its card, without a skill (drawn greyed).
         internal Card At(int slot)
         {
-            if (slot < 0 || slot >= Slots) return null;
-            int route = SkillLoadout.Route(slot, MainRoute);
-            return route < 0 ? null : authored[route * Stages.Length + SkillLoadout.Stage(slot)];
+            var growth = Limited && kit.UsesRunSkills ? kit.RunGrowth : null;
+            if (!SkillLoadout.Locate(hero, slot, MainRoute, growth, out int route, out int stage)) return null;
+            if (growth != null && !SkillLoadout.Playable(hero, route, stage)) return null;
+            return authored[route * Stages.Length + stage];
         }
 
         internal void RefreshCamp()

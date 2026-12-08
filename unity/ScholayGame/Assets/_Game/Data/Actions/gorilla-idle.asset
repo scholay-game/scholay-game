@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: gorilla-idle
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: gorilla-idle
+  body:
+  - {fileID: 1829691146295678999, guid: 490bde2c5a4ff4f7a8996071242fc4ea, type: 3}
+  - {fileID: 6802771751218372060, guid: 490bde2c5a4ff4f7a8996071242fc4ea, type: 3}
+  - {fileID: 9052115518026066427, guid: 490bde2c5a4ff4f7a8996071242fc4ea, type: 3}
+  - {fileID: -4218730811735713810, guid: 490bde2c5a4ff4f7a8996071242fc4ea, type: 3}
+  - {fileID: -1429762975, guid: 490bde2c5a4ff4f7a8996071242fc4ea, type: 3}
+  - {fileID: 1230732566, guid: 490bde2c5a4ff4f7a8996071242fc4ea, type: 3}
+  - {fileID: 493912384, guid: 490bde2c5a4ff4f7a8996071242fc4ea, type: 3}
+  - {fileID: -438980573, guid: 490bde2c5a4ff4f7a8996071242fc4ea, type: 3}
+  over:
+  - {fileID: -5195525063509977840, guid: b03524c04938f4c80931814b4fd85b28, type: 3}
+  - {fileID: -708740661, guid: b03524c04938f4c80931814b4fd85b28, type: 3}
+  - {fileID: -987644200, guid: b03524c04938f4c80931814b4fd85b28, type: 3}
+  - {fileID: -859118531, guid: b03524c04938f4c80931814b4fd85b28, type: 3}
+  - {fileID: -1947911946, guid: b03524c04938f4c80931814b4fd85b28, type: 3}
+  - {fileID: 1352546003, guid: b03524c04938f4c80931814b4fd85b28, type: 3}
+  - {fileID: -1969786075, guid: b03524c04938f4c80931814b4fd85b28, type: 3}
+  - {fileID: -259113109, guid: b03524c04938f4c80931814b4fd85b28, type: 3}
+  frameSeconds:
+  - 0.175
+  - 0.175
+  - 0.175
+  - 0.175
+  - 0.175
+  - 0.175
+  - 0.175
+  - 0.175
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  weaponVariant: []

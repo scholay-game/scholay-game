@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: zebra-rescue
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: zebra-rescue
+  body:
+  - {fileID: 926137734856623124, guid: 73f48a05a4a9e4bb7af6d62db8b2bddb, type: 3}
+  - {fileID: -8685169709355264262, guid: 73f48a05a4a9e4bb7af6d62db8b2bddb, type: 3}
+  - {fileID: -5054796150900682433, guid: 73f48a05a4a9e4bb7af6d62db8b2bddb, type: 3}
+  - {fileID: 2524870914429137874, guid: 73f48a05a4a9e4bb7af6d62db8b2bddb, type: 3}
+  - {fileID: -2219568796625866938, guid: 73f48a05a4a9e4bb7af6d62db8b2bddb, type: 3}
+  - {fileID: -4065353602467979895, guid: 73f48a05a4a9e4bb7af6d62db8b2bddb, type: 3}
+  - {fileID: -6822024244833509035, guid: 73f48a05a4a9e4bb7af6d62db8b2bddb, type: 3}
+  - {fileID: 5866820444585682847, guid: 73f48a05a4a9e4bb7af6d62db8b2bddb, type: 3}
+  - {fileID: -846106686891573007, guid: 73f48a05a4a9e4bb7af6d62db8b2bddb, type: 3}
+  - {fileID: 2111816236550070025, guid: 73f48a05a4a9e4bb7af6d62db8b2bddb, type: 3}
+  - {fileID: 3850344231532630974, guid: 73f48a05a4a9e4bb7af6d62db8b2bddb, type: 3}
+  over: []
+  frameSeconds:
+  - 0.085
+  - 0.085
+  - 0.085
+  - 0.085
+  - 0.085
+  - 0.085
+  - 0.085
+  - 0.085
+  - 0.085
+  - 0.085
+  - 0.085
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible:
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible:
+  bakedMuzzle: []
+  firstShellPoses:
+  nextShellPoses:
+  settleShellPoses:
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  weaponVariant: []

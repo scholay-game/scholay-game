@@ -30,7 +30,9 @@ namespace ScholayGame
             int i = 0;
             foreach (var g in art.lights)
             {
-                var anim = PointLight(root, $"Glow_{g.mode}_{i}", g.pos, g.radius, g.color, g.intensity).gameObject.AddComponent<GlowAnim>();
+                var point = PointLight(root, $"Glow_{g.mode}_{i}", g.pos, g.radius, g.color, g.intensity);
+                RoomSpill.Build(point, g);
+                var anim = point.gameObject.AddComponent<GlowAnim>();
                 anim.Init(g.mode, g.intensity, i++ * 1.37f);
                 glows.Add(anim);
             }
@@ -96,7 +98,11 @@ namespace ScholayGame
         }
 
         // ---------------------------------------------------------------- soft sprites
-        static Sprite soft, bubble;
+        static Sprite soft, bubble, contact;
+
+        /// Grounded core with a soft edge that spreads as the caster rises.
+        public static Sprite Contact => contact ? contact : contact = MakeSprite(40, (r, _) =>
+            1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.48f, 1f, r)));
 
         /// Radial falloff dot (dust, steam, glints).
         public static Sprite Soft => soft ? soft : soft = MakeSprite(64, (r, _) => Mathf.Pow(Mathf.Clamp01(1f - r), 2.2f));

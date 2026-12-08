@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: gorilla-interact
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: gorilla-interact
+  body:
+  - {fileID: -5255762000188177699, guid: 18069bf6fc07f49dfa0c9130d248e958, type: 3}
+  - {fileID: 3571015537803150706, guid: 18069bf6fc07f49dfa0c9130d248e958, type: 3}
+  - {fileID: 7252839945469480882, guid: 18069bf6fc07f49dfa0c9130d248e958, type: 3}
+  - {fileID: 1453985025, guid: 18069bf6fc07f49dfa0c9130d248e958, type: 3}
+  - {fileID: -25490957, guid: 18069bf6fc07f49dfa0c9130d248e958, type: 3}
+  - {fileID: -1781068582, guid: 18069bf6fc07f49dfa0c9130d248e958, type: 3}
+  - {fileID: -291608167, guid: 18069bf6fc07f49dfa0c9130d248e958, type: 3}
+  over:
+  - {fileID: -8721913253472428994, guid: f039fab8ab62644f29d2e22d0d00ab98, type: 3}
+  - {fileID: -916809593, guid: f039fab8ab62644f29d2e22d0d00ab98, type: 3}
+  - {fileID: -1136131111, guid: f039fab8ab62644f29d2e22d0d00ab98, type: 3}
+  - {fileID: -1744111596, guid: f039fab8ab62644f29d2e22d0d00ab98, type: 3}
+  - {fileID: 1401587037, guid: f039fab8ab62644f29d2e22d0d00ab98, type: 3}
+  - {fileID: 1746110678, guid: f039fab8ab62644f29d2e22d0d00ab98, type: 3}
+  - {fileID: -3387680, guid: f039fab8ab62644f29d2e22d0d00ab98, type: 3}
+  frameSeconds:
+  - 0.086
+  - 0.086
+  - 0.086
+  - 0.086
+  - 0.086
+  - 0.086
+  - 0.086
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  weaponVariant: []

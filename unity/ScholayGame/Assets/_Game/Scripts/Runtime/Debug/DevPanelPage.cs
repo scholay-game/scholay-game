@@ -66,8 +66,9 @@ button.small{padding:3px 7px;font-size:12px}
 <div class='row'><button id='pause' onclick='act(`pause`)'>暂停 F4</button><button onclick='act(`step`)'>前进一帧 F5</button><button onclick='act(`fullscreen`)'>全屏 / 窗口 F10</button></div>
 </section>
 <section><h2>战役</h2>
-<div class='row'><button onclick='act(`campaignskip`)'>跳过这个房间</button><button onclick='act(`campaign`,{v:0})'>回据点</button><button onclick='act(`campaignreset`)'>清空存档</button></div>
-<div class='row'><button onclick='act(`campaign`,{v:1})'>第 1 章</button><button onclick='act(`campaign`,{v:2})'>第 2 章</button><button onclick='act(`campaign`,{v:3})'>第 3 章</button><button onclick='act(`campaign`,{v:4})'>第 4 章</button><button onclick='act(`campaign`,{v:5})'>第 5 章</button><button onclick='act(`campaign`,{v:6})'>第 6 章</button></div>
+<div class='row'>跳到 <select id='cycle'><option value=''>沿用当前周目</option><option value='1'>一周目</option><option value='2'>二周目</option><option value='3'>三周目</option></select><span class='hint'>换了周目，局内技能和资源从头算</span></div>
+<div class='row'><button onclick='act(`campaignskip`)'>跳过这个房间</button><button onclick='act(`campaign`,cyc({v:0}))'>回据点</button><button onclick='act(`campaignreset`)'>清空存档</button></div>
+<div class='row'><button onclick='act(`campaign`,cyc({v:1}))'>第 1 章</button><button onclick='act(`campaign`,cyc({v:2}))'>第 2 章</button><button onclick='act(`campaign`,cyc({v:3}))'>第 3 章</button><button onclick='act(`campaign`,cyc({v:4}))'>第 4 章</button><button onclick='act(`campaign`,cyc({v:5}))'>第 5 章</button><button onclick='act(`campaign`,cyc({v:6}))'>第 6 章</button></div>
 <div class='row'><button onclick='act(`campaign`,{v:7,k:1})'>一周目终战</button><button onclick='act(`campaign`,{v:7,k:2})'>二周目终战</button><button onclick='act(`campaign`,{v:7,k:3})'>三周目终战</button><button onclick='act(`campaign`,{v:8,k:3})'>隐藏战</button></div>
 <div class='hint'>每章：普通房 → 精英房 →（第 1 章一周目有趣味关）→ 关底 Boss（池内随机）。通关一章回据点看记忆碎片。</div>
 </section>
@@ -103,6 +104,7 @@ async function api(p){const r=await fetch(p,{cache:'no-store'});return r.json();
 async function act(a,extra){let u='/api/do?a='+a;if(extra)for(const k in extra)u+='&'+k+'='+encodeURIComponent(extra[k]);
  try{const r=await api(u);if(!r.ok&&r.msg)toast(r.msg);else if(r.ok&&r.msg&&(a==='save'||a==='reload'))toast(r.msg);}catch(e){toast('游戏没响应');}
  refresh();if(a.startsWith('reset')||a==='reload'||a==='save')loadTuning();}
+function cyc(o){const c=$('#cycle').value;if(c)o.k=c;return o;}
 function esc(s){return String(s??'').replace(/[&<>']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\u0027':'&#39;'}[c]));}
 function render(){
  const p=st.player||{};

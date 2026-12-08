@@ -94,6 +94,9 @@ namespace ScholayGame
 
         public static void Act(ICombatant actor, ActionKind kind) => Acted?.Invoke(new ActionEvent { actor = actor, kind = kind });
 
-        public static void Clear() { Attacked = null; Hit = null; Killed = null; Hurt = null; Acted = null; }
+        /// How many times Clear ran: a long-lived listener hooks itself again after a clear.
+        public static int Clears { get; private set; }
+
+        public static void Clear() { Attacked = null; Hit = null; Killed = null; Hurt = null; Acted = null; Clears++; }
     }
 }

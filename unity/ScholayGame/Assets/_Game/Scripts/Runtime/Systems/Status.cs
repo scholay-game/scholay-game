@@ -12,6 +12,7 @@ namespace ScholayGame
         public Color color = Color.white;
         public Element element;
         public int maxStacks = 5;
+        public int pips = 5;                     // at most this many stacks shown over the head
         public float duration = 4f;              // refreshed on every application
         public float tickInterval;               // 0 = no ticks
         public float tickPerStack;               // damage per stack per tick (negative = heal)
@@ -223,12 +224,12 @@ namespace ScholayGame
         void LateUpdate()
         {
             int used = 0;
-            if (self != null && self.Alive)
+            if (self != null && self.Alive && !(self is Enemy e && e.Vanished))   // a vanished enemy's icons go with it
             {
                 int row = 0;
                 foreach (var i in list)
                 {
-                    int n = Mathf.Min(i.stacks, 5);
+                    int n = Mathf.Min(i.stacks, i.def.pips);
                     var icon = GameSprites.Get("status-" + i.def.id);
                     if (icon)
                     {   // drawn icon, stacks as small pips beside it

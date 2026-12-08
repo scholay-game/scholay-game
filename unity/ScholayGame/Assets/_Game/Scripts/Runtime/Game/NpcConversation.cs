@@ -4,10 +4,11 @@ using UnityEngine.InputSystem;
 namespace ScholayGame
 {
     // None: a story NPC (interlude rooms, the meerkat children) nobody talks to. Tapir stays in the list for the LAN
-    // numbering but no longer lives in the camp.
-    internal enum Resident { None, Tapir, Lookout, Scout }
+    // numbering but no longer lives in the camp. Merchant: the mute tribe trader of a cleared elite room (gestures only).
+    internal enum Resident { None, Tapir, Lookout, Scout, Merchant }
 
-    // One local interaction prompt owns E / LT. Vehicles in LAN are operated by the host.
+    // One local interaction prompt: E talks and trades, F gets on and off vehicles and mounts (lead, 2026-12-05); a
+    // gamepad's LT does whichever is shown. Vehicles in LAN are operated by the host.
     internal sealed class NpcConversation : MonoBehaviour
     {
         LevelDirector level;
@@ -58,11 +59,20 @@ namespace ScholayGame
             var key = Keyboard.current?.eKey;
             var pad = Gamepad.current?.leftTrigger;
             bool pressed = key?.wasPressedThisFrame == true || pad?.wasPressedThisFrame == true;
+            bool ride = Keyboard.current?.fKey.wasPressedThisFrame == true || pad?.wasPressedThisFrame == true;
             if (!string.IsNullOrEmpty(interactionHint))
             {
                 Select(null);
+                interactionLabelPosition = Floor.Point(at.x, at.y, 2.45f + LocalLift());   // above a hero standing in a car
+                if (ride && !LanSession.InGame) RhinoMachines.TryInteract(level.Player);
+                return;
+            }
+            if (available && Merchant.Near(at))
+            {   // the trader gestures: one panel to sell and buy resources
+                Select(null);
+                interactionHint = "E 交易";
                 interactionLabelPosition = Floor.Point(at.x, at.y, 2.45f);
-                if (pressed && !LanSession.InGame) RhinoMachines.TryInteract(level.Player);
+                if (pressed) LanMenu.OpenMerchant(level);
                 return;
             }
             var near = available ? Nearest(at) : null;
@@ -71,11 +81,11 @@ namespace ScholayGame
             {
                 if (available && !LanSession.InGame)
                 {
-                    interactionHint = YamiPracticeCombat.RideHint(level.Player) ?? WizardPractice.RideHint(level.Player);
+                    interactionHint = OnF(YamiPracticeCombat.RideHint(level.Player) ?? WizardPractice.RideHint(level.Player));
                     if (!string.IsNullOrEmpty(interactionHint))
                     {
                         interactionLabelPosition = Floor.Point(at.x, at.y, 2.45f);
-                        if (pressed && !YamiPracticeCombat.TryRide(level.Player)) WizardPractice.TryRide(level.Player);
+                        if (ride && !YamiPracticeCombat.TryRide(level.Player)) WizardPractice.TryRide(level.Player);
                         return;
                     }
                 }
@@ -99,6 +109,11 @@ namespace ScholayGame
                 pendingTap = -1;
             }
         }
+
+        // The practice mounts (YamiPracticeSpirits, WizardPractice.Forms) still write their prompts with E; mounts are on F.
+        static string OnF(string hint) => hint != null && hint.StartsWith("E ") ? "F" + hint.Substring(1) : hint;
+
+        float LocalLift() => LanSession.InGame ? LanWorld.SeatLift(LanSession.LocalSeat) : level.Player ? level.Player.Body.seatLift : 0f;
 
         void Select(NpcIdle resident)
         {
@@ -143,11 +158,15 @@ namespace ScholayGame
             float height = line < 0 ? 38 : 102;
             float x = Mathf.Clamp(head.x / scale - width / 2, 8, Screen.width / scale - width - 8);
             float y = Mathf.Clamp((Screen.height - head.y) / scale - height, 8, Screen.height / scale - height - 8);
-            string hint = Gamepad.current != null ? "E / LT" : "E";
-            string message = hasHint ? interactionHint.Replace("E ", hint + "  ") : line < 0 ? $"{hint}  逗逗狐獴" :
+            string pad = Gamepad.current != null ? " / LT" : "", hint = "E" + pad;
+            string message = hasHint ? KeyLabel(interactionHint, pad) : line < 0 ? $"{hint}  逗逗狐獴" :
                 $"{Words()}\n{hint}  {(line == 0 ? "继续" : "结束")}";
             GUI.Box(new Rect(x, y, width, height), message, bubble);
             GUI.matrix = old;
         }
+
+        // "F 上车" -> "F / LT  上车"
+        static string KeyLabel(string prompt, string pad) =>
+            prompt.Length > 2 && prompt[1] == ' ' && (prompt[0] == 'E' || prompt[0] == 'F') ? prompt[0] + pad + "  " + prompt.Substring(2) : prompt;
     }
 }

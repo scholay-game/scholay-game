@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: zebra-wand-rainbow-melee
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: zebra-wand-rainbow-melee
+  body:
+  - {fileID: -1871877673032736172, guid: f2e3b839170cbcc4cb0516e3bfd7b06e, type: 3}
+  - {fileID: 4207120089468962568, guid: f2e3b839170cbcc4cb0516e3bfd7b06e, type: 3}
+  - {fileID: -7398375651707625148, guid: f2e3b839170cbcc4cb0516e3bfd7b06e, type: 3}
+  - {fileID: 4081222982590030293, guid: f2e3b839170cbcc4cb0516e3bfd7b06e, type: 3}
+  - {fileID: 8019684920534068969, guid: f2e3b839170cbcc4cb0516e3bfd7b06e, type: 3}
+  - {fileID: 8351761453112330650, guid: f2e3b839170cbcc4cb0516e3bfd7b06e, type: 3}
+  - {fileID: 2788880749734111471, guid: f2e3b839170cbcc4cb0516e3bfd7b06e, type: 3}
+  - {fileID: 3284059487188325423, guid: f2e3b839170cbcc4cb0516e3bfd7b06e, type: 3}
+  - {fileID: -2054369951765663033, guid: f2e3b839170cbcc4cb0516e3bfd7b06e, type: 3}
+  over: []
+  frameSeconds:
+  - 0.062
+  - 0.062
+  - 0.062
+  - 0.062
+  - 0.062
+  - 0.062
+  - 0.062
+  - 0.062
+  - 0.062
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle:
+  - {x: 0.84, y: 0.91}
+  - {x: 0.8, y: 1.03}
+  - {x: 0.7, y: 1.16}
+  - {x: 0.6, y: 1.28}
+  - {x: 0.51, y: 1.34}
+  - {x: 0.77, y: 0.17}
+  - {x: 0.64, y: 0.12}
+  - {x: 0.78, y: 0.26}
+  - {x: 0.83, y: 0.48}
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: 5
+  weaponVariant: []

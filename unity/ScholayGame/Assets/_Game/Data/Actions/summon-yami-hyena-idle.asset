@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: summon-yami-hyena-idle
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: summon-yami-hyena-idle
+  body:
+  - {fileID: 8541296813975245686, guid: 8e79fb100ead64909ab5904d2f77ae4f, type: 3}
+  - {fileID: -8409606809013585725, guid: 8e79fb100ead64909ab5904d2f77ae4f, type: 3}
+  - {fileID: -2141939808632971849, guid: 8e79fb100ead64909ab5904d2f77ae4f, type: 3}
+  - {fileID: 8461796593726719518, guid: 8e79fb100ead64909ab5904d2f77ae4f, type: 3}
+  - {fileID: 8516589520984178795, guid: 8e79fb100ead64909ab5904d2f77ae4f, type: 3}
+  - {fileID: 583358587078457801, guid: 8e79fb100ead64909ab5904d2f77ae4f, type: 3}
+  - {fileID: 2617730972516930643, guid: 8e79fb100ead64909ab5904d2f77ae4f, type: 3}
+  - {fileID: -5416937693042298589, guid: 8e79fb100ead64909ab5904d2f77ae4f, type: 3}
+  - {fileID: -5860719269585872188, guid: 8e79fb100ead64909ab5904d2f77ae4f, type: 3}
+  over:
+  - {fileID: -3992700436432168875, guid: f9dea17b41f2b4780ab8a8e2dbb648a0, type: 3}
+  - {fileID: 1790938928, guid: f9dea17b41f2b4780ab8a8e2dbb648a0, type: 3}
+  - {fileID: -1657344082, guid: f9dea17b41f2b4780ab8a8e2dbb648a0, type: 3}
+  - {fileID: -1395784918, guid: f9dea17b41f2b4780ab8a8e2dbb648a0, type: 3}
+  - {fileID: -826274911, guid: f9dea17b41f2b4780ab8a8e2dbb648a0, type: 3}
+  - {fileID: -1247994004, guid: f9dea17b41f2b4780ab8a8e2dbb648a0, type: 3}
+  - {fileID: 1133883988, guid: f9dea17b41f2b4780ab8a8e2dbb648a0, type: 3}
+  - {fileID: 624768383, guid: f9dea17b41f2b4780ab8a8e2dbb648a0, type: 3}
+  - {fileID: 1553060806, guid: f9dea17b41f2b4780ab8a8e2dbb648a0, type: 3}
+  frameSeconds:
+  - 0.12
+  - 0.12
+  - 0.12
+  - 0.12
+  - 0.12
+  - 0.12
+  - 0.12
+  - 0.12
+  - 0.12
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  weaponVariant: []

@@ -1,0 +1,87 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: rhino-walk-shoot
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: rhino-walk-shoot
+  body:
+  - {fileID: 5486681827678314405, guid: 526651c94ec653c478050ebe3100de6d, type: 3}
+  - {fileID: 753008024617878162, guid: 526651c94ec653c478050ebe3100de6d, type: 3}
+  - {fileID: -4327890510320777761, guid: 526651c94ec653c478050ebe3100de6d, type: 3}
+  - {fileID: -4406371893928434644, guid: 526651c94ec653c478050ebe3100de6d, type: 3}
+  - {fileID: 419332128, guid: 526651c94ec653c478050ebe3100de6d, type: 3}
+  - {fileID: 641248942, guid: 526651c94ec653c478050ebe3100de6d, type: 3}
+  - {fileID: 194371265, guid: 526651c94ec653c478050ebe3100de6d, type: 3}
+  - {fileID: 546755429, guid: 526651c94ec653c478050ebe3100de6d, type: 3}
+  over:
+  - {fileID: 5152719476741906286, guid: 69536f55fba608948a27d99ffc6d8d5a, type: 3}
+  - {fileID: 5774711186352588806, guid: 69536f55fba608948a27d99ffc6d8d5a, type: 3}
+  - {fileID: 9216070770931646311, guid: 69536f55fba608948a27d99ffc6d8d5a, type: 3}
+  - {fileID: -5780909583081890096, guid: 69536f55fba608948a27d99ffc6d8d5a, type: 3}
+  - {fileID: 1308138128, guid: 69536f55fba608948a27d99ffc6d8d5a, type: 3}
+  - {fileID: 2127531199, guid: 69536f55fba608948a27d99ffc6d8d5a, type: 3}
+  - {fileID: 259851779, guid: 69536f55fba608948a27d99ffc6d8d5a, type: 3}
+  - {fileID: 150752675, guid: 69536f55fba608948a27d99ffc6d8d5a, type: 3}
+  frameSeconds:
+  - 0.12
+  - 0.12
+  - 0.12
+  - 0.12
+  - 0.12
+  - 0.12
+  - 0.12
+  - 0.12
+  near:
+    present: 1
+    grip:
+    - {x: 0.365, y: 0.655}
+    - {x: 0.37, y: 0.66300005}
+    - {x: 0.375, y: 0.672}
+    - {x: 0.38100007, y: 0.68600005}
+    - {x: 0.37300003, y: 0.67}
+    - {x: 0.38600007, y: 0.67300004}
+    - {x: 0.38899994, y: 0.68899995}
+    - {x: 0.37199998, y: 0.665}
+    frontGrip:
+    - {x: 0.40399992, y: 0.68}
+    - {x: 0.395, y: 0.68}
+    - {x: 0.39199996, y: 0.692}
+    - {x: 0.39100006, y: 0.70100003}
+    - {x: 0.38100007, y: 0.685}
+    - {x: 0.39399993, y: 0.68600005}
+    - {x: 0.39800003, y: 0.708}
+    - {x: 0.38800004, y: 0.69100004}
+    angle:
+    - 6
+    - 6
+    - 6
+    - 6
+    - 6
+    - 6
+    - 6
+    - 6
+    visible: 0101010101010101
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  weaponVariant: []

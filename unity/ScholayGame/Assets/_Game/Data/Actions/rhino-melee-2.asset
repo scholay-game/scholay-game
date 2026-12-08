@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: rhino-melee-2
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: rhino-melee-2
+  body:
+  - {fileID: 2475509066081997539, guid: ca7b6ee96568d407c96ac3dded0b182a, type: 3}
+  - {fileID: 8385756031496128306, guid: ca7b6ee96568d407c96ac3dded0b182a, type: 3}
+  - {fileID: 3307692105372773036, guid: ca7b6ee96568d407c96ac3dded0b182a, type: 3}
+  - {fileID: 4556490100617400254, guid: ca7b6ee96568d407c96ac3dded0b182a, type: 3}
+  over:
+  - {fileID: 6071938715053556857, guid: 9d2a29395b5bc4da3b3a2e86551ee057, type: 3}
+  - {fileID: -2034268087, guid: 9d2a29395b5bc4da3b3a2e86551ee057, type: 3}
+  - {fileID: 1892481498, guid: 9d2a29395b5bc4da3b3a2e86551ee057, type: 3}
+  - {fileID: 1623418137, guid: 9d2a29395b5bc4da3b3a2e86551ee057, type: 3}
+  frameSeconds:
+  - 0.1
+  - 0.1
+  - 0.1
+  - 0.1
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  weaponVariant: []

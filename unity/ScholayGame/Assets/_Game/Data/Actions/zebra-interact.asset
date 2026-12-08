@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: zebra-interact
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: zebra-interact
+  body:
+  - {fileID: 2540799768925940376, guid: af029cb16e12a44cb8a69d3fd4f383c2, type: 3}
+  - {fileID: 4242388508218491618, guid: af029cb16e12a44cb8a69d3fd4f383c2, type: 3}
+  - {fileID: 4352410890924865556, guid: af029cb16e12a44cb8a69d3fd4f383c2, type: 3}
+  - {fileID: -179016623, guid: af029cb16e12a44cb8a69d3fd4f383c2, type: 3}
+  - {fileID: 2119203499, guid: af029cb16e12a44cb8a69d3fd4f383c2, type: 3}
+  - {fileID: 2000714878, guid: af029cb16e12a44cb8a69d3fd4f383c2, type: 3}
+  - {fileID: 1162598215, guid: af029cb16e12a44cb8a69d3fd4f383c2, type: 3}
+  over:
+  - {fileID: 687147754954190526, guid: 4ff5b4178dd2443959c5f9e18f1e79ab, type: 3}
+  - {fileID: -2088077956, guid: 4ff5b4178dd2443959c5f9e18f1e79ab, type: 3}
+  - {fileID: 2055899015, guid: 4ff5b4178dd2443959c5f9e18f1e79ab, type: 3}
+  - {fileID: -1440410605, guid: 4ff5b4178dd2443959c5f9e18f1e79ab, type: 3}
+  - {fileID: 1126246680, guid: 4ff5b4178dd2443959c5f9e18f1e79ab, type: 3}
+  - {fileID: -38255227, guid: 4ff5b4178dd2443959c5f9e18f1e79ab, type: 3}
+  - {fileID: -1481749713, guid: 4ff5b4178dd2443959c5f9e18f1e79ab, type: 3}
+  frameSeconds:
+  - 0.086
+  - 0.086
+  - 0.086
+  - 0.086
+  - 0.086
+  - 0.086
+  - 0.086
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  weaponVariant: []

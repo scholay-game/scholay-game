@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: gorilla-shotgun-basic-armed-hurt
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: gorilla-shotgun-basic-armed-hurt
+  body:
+  - {fileID: 1659384395956055014, guid: db9347c8d9132314787cff0251c7df4d, type: 3}
+  - {fileID: -685860253148496851, guid: db9347c8d9132314787cff0251c7df4d, type: 3}
+  - {fileID: 4771542865414873863, guid: db9347c8d9132314787cff0251c7df4d, type: 3}
+  - {fileID: 6818068172530926257, guid: db9347c8d9132314787cff0251c7df4d, type: 3}
+  - {fileID: 4670736862183172639, guid: db9347c8d9132314787cff0251c7df4d, type: 3}
+  over: []
+  frameSeconds:
+  - 0.043
+  - 0.043
+  - 0.043
+  - 0.043
+  - 0.043
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle:
+  - {x: 0.95, y: 1.19}
+  - {x: 0.98, y: 1.17}
+  - {x: 0.97, y: 1.18}
+  - {x: 0.96, y: 1.22}
+  - {x: 0.95, y: 1.19}
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  weaponVariant: []

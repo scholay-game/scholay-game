@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7ffec6fe2e38344d0924be2d3a595c1b, type: 3}
+  m_Name: campa
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.SceneArt
+  backdrop:
+  - sprite: {fileID: 21300000, guid: ca03f9440fa6245ae80c72b0750ada46, type: 3}
+    x: -9.6
+    y: -5.4
+    depth: 0
+    parallax: 1
+  - sprite: {fileID: 21300000, guid: d44cc84f50dde4cc68906c11187b038c, type: 3}
+    x: 14.4
+    y: -5.4
+    depth: 0
+    parallax: 1
+  perspectiveFloor: {fileID: 0}
+  floorTile: {fileID: 0}
+  floorTilePhase: 0
+  overlays:
+  - sprite: {fileID: 21300000, guid: 48e3ffdd24db5624b135f85c7fc783df, type: 3}
+    x: 2.4
+    y: -5.4
+    depth: 0
+    parallax: 1
+  - sprite: {fileID: 21300000, guid: f43e6fb3618f56f18e6546bd7de6097c, type: 3}
+    x: 26.4
+    y: -5.4
+    depth: 0
+    parallax: 1
+  props: []
+  foreground: []
+  doorLamp: {x: 34.75, y: 0.42}
+  floorPeriod: 5
+  lights:
+  - pos: {x: -4.56, y: 1.27}
+    radius: 2.6
+    intensity: 1.1
+    color: {r: 1, g: 0.78, b: 0.45, a: 1}
+    spillEnd: {x: -4.05, y: -5.15}
+    spillWidths: {x: 0.32, y: 3.25}
+    spillGain: 0.85
+    blocker: {x: -3.4, y: -2.95, z: -1.45}
+    mode: flicker
+  - pos: {x: 34.75, y: 0.07}
+    radius: 1.6
+    intensity: 0.9
+    color: {r: 1, g: 0.8, b: 0.5, a: 1}
+    spillEnd: {x: 0, y: 0}
+    spillWidths: {x: 0, y: 0}
+    spillGain: 0
+    blocker: {x: 0, y: 0, z: 0}
+    mode: flicker
+  emitters:
+  - kind: dust
+    pos: {x: 0, y: 0}
+    size: {x: 1, y: 1}
+    order: 0
+  - kind: dust
+    pos: {x: 2.4, y: -0.2}
+    size: {x: 6, y: 1.2}
+    order: -29
+  - kind: dust
+    pos: {x: 25.4, y: -0.2}
+    size: {x: 6, y: 1.2}
+    order: -29

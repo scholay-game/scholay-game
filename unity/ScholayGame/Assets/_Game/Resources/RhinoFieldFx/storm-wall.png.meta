@@ -1,0 +1,481 @@
+fileFormatVersion: 2
+guid: 0a1c9e070ab054778a76b6c74175e869
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5893267004423102590
+    second: rhino-field-storm-wall-00
+  - first:
+      213: 4257718663970803584
+    second: rhino-field-storm-wall-01
+  - first:
+      213: -4740036758748476692
+    second: rhino-field-storm-wall-02
+  - first:
+      213: -8256602793786659240
+    second: rhino-field-storm-wall-03
+  - first:
+      213: -2629832787736486264
+    second: rhino-field-storm-wall-04
+  - first:
+      213: -9210016504359091497
+    second: rhino-field-storm-wall-05
+  - first:
+      213: 7088199650824282067
+    second: rhino-field-storm-wall-06
+  - first:
+      213: -4445944872377579312
+    second: rhino-field-storm-wall-07
+  - first:
+      213: -7122424067208642215
+    second: rhino-field-storm-wall-08
+  - first:
+      213: 2551305593780323218
+    second: rhino-field-storm-wall-09
+  - first:
+      213: -5171830521763782187
+    second: rhino-field-storm-wall-10
+  - first:
+      213: -514036134432981935
+    second: rhino-field-storm-wall-11
+  - first:
+      213: 5725318048277656889
+    second: rhino-field-storm-wall-12
+  - first:
+      213: 2988397156440185890
+    second: rhino-field-storm-wall-13
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 4096
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: rhino-field-storm-wall-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 124
+        height: 98
+      alignment: 9
+      pivot: {x: 0.483870968, y: 0.142857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bcb6eec4a385cfdbe16637228e62065
+      internalID: 5893267004423102590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rhino-field-storm-wall-01
+      rect:
+        serializedVersion: 2
+        x: 124
+        y: 0
+        width: 124
+        height: 98
+      alignment: 9
+      pivot: {x: 0.483870968, y: 0.142857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4242b3fddf7509da0d4cc9a6cdbb55d
+      internalID: 4257718663970803584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rhino-field-storm-wall-02
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 0
+        width: 124
+        height: 98
+      alignment: 9
+      pivot: {x: 0.483870968, y: 0.142857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fef6bf28b555f48829f4db1fecb837c
+      internalID: -4740036758748476692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rhino-field-storm-wall-03
+      rect:
+        serializedVersion: 2
+        x: 372
+        y: 0
+        width: 124
+        height: 98
+      alignment: 9
+      pivot: {x: 0.483870968, y: 0.142857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0c5a9d9341853719bdc5cb63ab2cc7b
+      internalID: -8256602793786659240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rhino-field-storm-wall-04
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 0
+        width: 124
+        height: 98
+      alignment: 9
+      pivot: {x: 0.483870968, y: 0.142857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc87dfe1d96956e0b61127e9c80b635e
+      internalID: -2629832787736486264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rhino-field-storm-wall-05
+      rect:
+        serializedVersion: 2
+        x: 620
+        y: 0
+        width: 124
+        height: 98
+      alignment: 9
+      pivot: {x: 0.483870968, y: 0.142857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f22e41eee2895c869832b81169540162
+      internalID: -9210016504359091497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rhino-field-storm-wall-06
+      rect:
+        serializedVersion: 2
+        x: 744
+        y: 0
+        width: 124
+        height: 98
+      alignment: 9
+      pivot: {x: 0.483870968, y: 0.142857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2559e5bf6b85c1fad287514ab6c0821
+      internalID: 7088199650824282067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rhino-field-storm-wall-07
+      rect:
+        serializedVersion: 2
+        x: 868
+        y: 0
+        width: 124
+        height: 98
+      alignment: 9
+      pivot: {x: 0.483870968, y: 0.142857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3c84b0ad8ed53329bfa57b0828df96d
+      internalID: -4445944872377579312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rhino-field-storm-wall-08
+      rect:
+        serializedVersion: 2
+        x: 992
+        y: 0
+        width: 124
+        height: 98
+      alignment: 9
+      pivot: {x: 0.483870968, y: 0.142857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd4e6e4756e350dbaf999c9ba92d80e1
+      internalID: -7122424067208642215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rhino-field-storm-wall-09
+      rect:
+        serializedVersion: 2
+        x: 1116
+        y: 0
+        width: 124
+        height: 98
+      alignment: 9
+      pivot: {x: 0.483870968, y: 0.142857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 259a5531a3f153a59cc71f1d3eb9ed21
+      internalID: 2551305593780323218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rhino-field-storm-wall-10
+      rect:
+        serializedVersion: 2
+        x: 1240
+        y: 0
+        width: 124
+        height: 98
+      alignment: 9
+      pivot: {x: 0.483870968, y: 0.142857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f20c2902976559aaa946aa391ca59634
+      internalID: -5171830521763782187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rhino-field-storm-wall-11
+      rect:
+        serializedVersion: 2
+        x: 1364
+        y: 0
+        width: 124
+        height: 98
+      alignment: 9
+      pivot: {x: 0.483870968, y: 0.142857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5a3f39dc3ca5587836a86f79c540729
+      internalID: -514036134432981935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rhino-field-storm-wall-12
+      rect:
+        serializedVersion: 2
+        x: 1488
+        y: 0
+        width: 124
+        height: 98
+      alignment: 9
+      pivot: {x: 0.483870968, y: 0.142857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95d58b46e9ee55589adeb38e2b066077
+      internalID: 5725318048277656889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rhino-field-storm-wall-13
+      rect:
+        serializedVersion: 2
+        x: 1612
+        y: 0
+        width: 124
+        height: 98
+      alignment: 9
+      pivot: {x: 0.483870968, y: 0.142857143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54c4a8d6e01456dd8799f28dc0676037
+      internalID: 2988397156440185890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 48280ac870c15f668bf7ac38fe64f419
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      rhino-field-storm-wall-00: 5893267004423102590
+      rhino-field-storm-wall-01: 4257718663970803584
+      rhino-field-storm-wall-02: -4740036758748476692
+      rhino-field-storm-wall-03: -8256602793786659240
+      rhino-field-storm-wall-04: -2629832787736486264
+      rhino-field-storm-wall-05: -9210016504359091497
+      rhino-field-storm-wall-06: 7088199650824282067
+      rhino-field-storm-wall-07: -4445944872377579312
+      rhino-field-storm-wall-08: -7122424067208642215
+      rhino-field-storm-wall-09: 2551305593780323218
+      rhino-field-storm-wall-10: -5171830521763782187
+      rhino-field-storm-wall-11: -514036134432981935
+      rhino-field-storm-wall-12: 5725318048277656889
+      rhino-field-storm-wall-13: 2988397156440185890
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

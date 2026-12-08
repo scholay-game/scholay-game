@@ -46,13 +46,14 @@ case $platform in
 esac
 [[ ! -e $archive ]] || die "Output already exists: $archive"
 mkdir -p "$stage/LICENSES"
-cp "$repo/LICENSE" "$repo/LICENSE-IP.md" "$stage/LICENSES/"
+cp "$repo/LICENSE" "$repo/LICENSE-IP.md" "$repo/ASSETS-LICENSE.md" "$stage/LICENSES/"
+cp "$repo/unity/ScholayGame/Assets/_Game/Resources/Fonts/LXGWWenKai-OFL.txt" "$stage/LICENSES/"
 if [[ $platform == windows ]]; then
     (cd "$stage" && zip -q -r "$archive" .)
 else
     ditto -c -k --sequesterRsrc "$stage" "$archive"
 fi
 unzip -tq "$archive"
-for notice in LICENSE LICENSE-IP.md; do
+for notice in LICENSE LICENSE-IP.md ASSETS-LICENSE.md; do
     unzip -p "$archive" "LICENSES/$notice" | cmp -s - "$repo/$notice" || die "Packaged $notice differs from source."
 done

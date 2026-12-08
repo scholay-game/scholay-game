@@ -1,0 +1,1073 @@
+fileFormatVersion: 2
+guid: 23b831c0b4e64ab08a4c19012a9c9013
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: yak-hd_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 930
+        width: 256
+        height: 186
+      alignment: 9
+      pivot: {x: 0.46484375, y: 0.01075269}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cab8393ac15d4a7483fed03220782de8
+      internalID: 2210340648810810867
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yak-hd_01
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 930
+        width: 256
+        height: 186
+      alignment: 9
+      pivot: {x: 0.46484375, y: 0.01075269}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ddecbaddacaf45028fb0cbab6c3160f5
+      internalID: -3408178717394228801
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yak-hd_02
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 930
+        width: 256
+        height: 186
+      alignment: 9
+      pivot: {x: 0.46484375, y: 0.01075269}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ba6f714bc45435dbd189fd1477669e0
+      internalID: 7754941862038046841
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yak-hd_03
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 930
+        width: 256
+        height: 186
+      alignment: 9
+      pivot: {x: 0.46484375, y: 0.01075269}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d099649fcb14478ea22d890519b21c8e
+      internalID: -4263931801849175613
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yak-hd_04
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 930
+        width: 256
+        height: 186
+      alignment: 9
+      pivot: {x: 0.46484375, y: 0.01075269}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b33bd55292ac41adba72c7e76f2b1fb0
+      internalID: 4442229455923686890
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yak-hd_05
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 930
+        width: 256
+        height: 186
+      alignment: 9
+      pivot: {x: 0.46484375, y: 0.01075269}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ae5df1cf4b041149d4bab16a95703a0
+      internalID: 5764803187921858676
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yak-hd_06
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 930
+        width: 256
+        height: 186
+      alignment: 9
+      pivot: {x: 0.46484375, y: 0.01075269}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ffca94aabb9d430b9e7c0121c4aa604c
+      internalID: 385488036095164157
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yak-hd_07
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 930
+        width: 256
+        height: 186
+      alignment: 9
+      pivot: {x: 0.46484375, y: 0.01075269}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 26051d83bc4e46fb988a61e6edcefd53
+      internalID: 2779748802772863590
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yak-hd_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 744
+        width: 256
+        height: 186
+      alignment: 9
+      pivot: {x: 0.46484375, y: 0.01075269}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4a5d4ff3a3ee4b29981684334ac4181b
+      internalID: -2398565956153262413
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yak-hd_09
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 744
+        width: 256
+        height: 186
+      alignment: 9
+      pivot: {x: 0.46484375, y: 0.01075269}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1ef1c8e5594e4c1e91252cda9acf6e8e
+      internalID: 1923777126175007987
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yak-hd_10
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 744
+        width: 256
+        height: 186
+      alignment: 9
+      pivot: {x: 0.46484375, y: 0.01075269}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7aef1e8cf6b3401d90e9017147fc1605
+      internalID: 5687007838958867691
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yak-hd_11
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 744
+        width: 256
+        height: 186
+      alignment: 9
+      pivot: {x: 0.46484375, y: 0.01075269}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 251cba9152344a1fbe6b725d1a0f7f03
+      internalID: -434351660776238176
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yak-hd_12
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 744
+        width: 256
+        height: 186
+      alignment: 9
+      pivot: {x: 0.46484375, y: 0.01075269}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 46bb80802361449194f2a4f386866fbd
+      internalID: 400100733498916003
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yak-hd_13
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 744
+        width: 256
+        height: 186
+      alignment: 9
+      pivot: {x: 0.46484375, y: 0.01075269}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2d9abf404f39463a9106c885fd4ec2e6
+      internalID: 3947795644782418605
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yak-hd_14
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 744
+        width: 256
+        height: 186
+      alignment: 9
+      pivot: {x: 0.46484375, y: 0.01075269}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e2f2c958159c49a1887a025b0428ff26
+      internalID: -2636789166769589889
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yak-hd_15
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 744
+        width: 256
+        height: 186
+      alignment: 9
+      pivot: {x: 0.46484375, y: 0.01075269}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 17824545f33742ab92aafe5b384a24e4
+      internalID: -8104883015749233167
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yak-hd_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 558
+        width: 256
+        height: 186
+      alignment: 9
+      pivot: {x: 0.46484375, y: 0.01075269}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b9bedf57835e47bea5ea8d67c34f007f
+      internalID: 1018234882426043684
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yak-hd_17
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 558
+        width: 256
+        height: 186
+      alignment: 9
+      pivot: {x: 0.46484375, y: 0.01075269}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d36a1e7621642c3b4fa2ba42b914e83
+      internalID: -8009362507836522115
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yak-hd_18
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 558
+        width: 256
+        height: 186
+      alignment: 9
+      pivot: {x: 0.46484375, y: 0.01075269}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 113f5eada9fd4af0bcb330f46e715409
+      internalID: -3138749626517604158
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yak-hd_19
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 558
+        width: 256
+        height: 186
+      alignment: 9
+      pivot: {x: 0.46484375, y: 0.01075269}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ccb1625cff9443509d908834f8527ea6
+      internalID: -6543255404202268692
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yak-hd_20
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 558
+        width: 256
+        height: 186
+      alignment: 9
+      pivot: {x: 0.46484375, y: 0.01075269}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f8a63b54e2f14a30af3469c9c4df0537
+      internalID: -2876915413797133478
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yak-hd_21
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 558
+        width: 256
+        height: 186
+      alignment: 9
+      pivot: {x: 0.46484375, y: 0.01075269}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4dd937e6661f49fc94f2c90705bcc325
+      internalID: -7105434736449307038
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yak-hd_22
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 558
+        width: 256
+        height: 186
+      alignment: 9
+      pivot: {x: 0.46484375, y: 0.01075269}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3b821ea35726462ca03868ad95f80acd
+      internalID: 9039781715545948581
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yak-hd_23
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 558
+        width: 256
+        height: 186
+      alignment: 9
+      pivot: {x: 0.46484375, y: 0.01075269}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bea770a72bc8477db905ec99b221f587
+      internalID: 6695245041391166554
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yak-hd_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 372
+        width: 256
+        height: 186
+      alignment: 9
+      pivot: {x: 0.46484375, y: 0.01075269}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bfc5a6e15d224cb49e4029294f68d456
+      internalID: 7425289124115302122
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yak-hd_25
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 372
+        width: 256
+        height: 186
+      alignment: 9
+      pivot: {x: 0.46484375, y: 0.01075269}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f76080fda3c470a8b902b303e63c409
+      internalID: -3977600227621938561
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yak-hd_26
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 372
+        width: 256
+        height: 186
+      alignment: 9
+      pivot: {x: 0.46484375, y: 0.01075269}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d761732e8d0840348a497908564cdb96
+      internalID: -4524120420360645098
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yak-hd_27
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 372
+        width: 256
+        height: 186
+      alignment: 9
+      pivot: {x: 0.46484375, y: 0.01075269}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d145f9702d0847a7ae903f52d85a2df7
+      internalID: -4458901958447684873
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yak-hd_28
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 372
+        width: 256
+        height: 186
+      alignment: 9
+      pivot: {x: 0.46484375, y: 0.01075269}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a8f51e045d36465aa063f6ca5e0638b7
+      internalID: -946671401681295545
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yak-hd_29
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 372
+        width: 256
+        height: 186
+      alignment: 9
+      pivot: {x: 0.46484375, y: 0.01075269}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a172f962ec1a4b149d8f831a7403691f
+      internalID: 4567187724716064981
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yak-hd_30
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 372
+        width: 256
+        height: 186
+      alignment: 9
+      pivot: {x: 0.46484375, y: 0.01075269}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 35bb9637c18548f6aaf9b4d68892685c
+      internalID: 7425306659143845303
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yak-hd_31
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 372
+        width: 256
+        height: 186
+      alignment: 9
+      pivot: {x: 0.46484375, y: 0.01075269}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 09c2614fac554d9986cdd9225afecf5d
+      internalID: 7918196589902061041
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yak-hd_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 186
+        width: 256
+        height: 186
+      alignment: 9
+      pivot: {x: 0.46484375, y: 0.01075269}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eef29da85b9641b7a02e579303b199b7
+      internalID: 5194469395523217246
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yak-hd_33
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 186
+        width: 256
+        height: 186
+      alignment: 9
+      pivot: {x: 0.46484375, y: 0.01075269}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9d3973d3890541ccaa0d0dbfe4a2a3f5
+      internalID: -2480402716655966166
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yak-hd_34
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 186
+        width: 256
+        height: 186
+      alignment: 9
+      pivot: {x: 0.46484375, y: 0.01075269}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 12af73f7cde94575a572f1de82aeb41b
+      internalID: 7506960124756342194
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yak-hd_35
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 186
+        width: 256
+        height: 186
+      alignment: 9
+      pivot: {x: 0.46484375, y: 0.01075269}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b55286e8a3f548cd95bc587a4cfde889
+      internalID: 7896607388242805387
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yak-hd_36
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 186
+        width: 256
+        height: 186
+      alignment: 9
+      pivot: {x: 0.46484375, y: 0.01075269}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c43ebcfff14844d4a5978885f9c2976c
+      internalID: -1865328357615405408
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yak-hd_37
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 186
+        width: 256
+        height: 186
+      alignment: 9
+      pivot: {x: 0.46484375, y: 0.01075269}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 81bacc9940b642df8176709c620c0264
+      internalID: -4919010035421365780
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yak-hd_38
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 186
+        width: 256
+        height: 186
+      alignment: 9
+      pivot: {x: 0.46484375, y: 0.01075269}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d4999ebf851841b9a7274eb1903a0d90
+      internalID: -3817056098869478598
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yak-hd_39
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 186
+        width: 256
+        height: 186
+      alignment: 9
+      pivot: {x: 0.46484375, y: 0.01075269}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 13c3318440d34a29a0eaedbb34e1184d
+      internalID: 6257384009809253726
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yak-hd_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 256
+        height: 186
+      alignment: 9
+      pivot: {x: 0.46484375, y: 0.01075269}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 12bd48646d6146a8a59faec759763c11
+      internalID: 3134402115140952268
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 966c46f71457454ca1f25906b5493e53
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      yak-hd_00: 2210340648810810867
+      yak-hd_01: -3408178717394228801
+      yak-hd_02: 7754941862038046841
+      yak-hd_03: -4263931801849175613
+      yak-hd_04: 4442229455923686890
+      yak-hd_05: 5764803187921858676
+      yak-hd_06: 385488036095164157
+      yak-hd_07: 2779748802772863590
+      yak-hd_08: -2398565956153262413
+      yak-hd_09: 1923777126175007987
+      yak-hd_10: 5687007838958867691
+      yak-hd_11: -434351660776238176
+      yak-hd_12: 400100733498916003
+      yak-hd_13: 3947795644782418605
+      yak-hd_14: -2636789166769589889
+      yak-hd_15: -8104883015749233167
+      yak-hd_16: 1018234882426043684
+      yak-hd_17: -8009362507836522115
+      yak-hd_18: -3138749626517604158
+      yak-hd_19: -6543255404202268692
+      yak-hd_20: -2876915413797133478
+      yak-hd_21: -7105434736449307038
+      yak-hd_22: 9039781715545948581
+      yak-hd_23: 6695245041391166554
+      yak-hd_24: 7425289124115302122
+      yak-hd_25: -3977600227621938561
+      yak-hd_26: -4524120420360645098
+      yak-hd_27: -4458901958447684873
+      yak-hd_28: -946671401681295545
+      yak-hd_29: 4567187724716064981
+      yak-hd_30: 7425306659143845303
+      yak-hd_31: 7918196589902061041
+      yak-hd_32: 5194469395523217246
+      yak-hd_33: -2480402716655966166
+      yak-hd_34: 7506960124756342194
+      yak-hd_35: 7896607388242805387
+      yak-hd_36: -1865328357615405408
+      yak-hd_37: -4919010035421365780
+      yak-hd_38: -3817056098869478598
+      yak-hd_39: 6257384009809253726
+      yak-hd_40: 3134402115140952268
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

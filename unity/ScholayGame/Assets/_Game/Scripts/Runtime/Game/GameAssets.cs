@@ -44,10 +44,23 @@ namespace ScholayGame
                 }
                 var buck = BuckSkillCombat.ResolveSkillClip(id);
                 if (buck && buck.FrameCount > 0) return clipMap[id] = buck;
-                var preview = SourcePreviewShapes.ForAction(id);
-                if (preview) return clipMap[id] = preview;
             }
             return null;
+        }
+
+        Dictionary<string, Sprite> frameMap;
+
+        /// A body frame of any clip, by the frame's own sprite name. Co-op guests are sent the name of the frame a
+        /// summon, a pet or a captured enemy shows (LanVisual), and take the same frame from their own copy of the clip.
+        public Sprite BodyFrame(string name)
+        {
+            if (frameMap == null)
+            {
+                frameMap = new Dictionary<string, Sprite>();
+                foreach (var c in clips)
+                    if (c) foreach (var frame in c.body) if (frame) frameMap.TryAdd(frame.name, frame);
+            }
+            return name != null && frameMap.TryGetValue(name, out var found) ? found : null;
         }
 
         public WeaponData Weapon(string id)

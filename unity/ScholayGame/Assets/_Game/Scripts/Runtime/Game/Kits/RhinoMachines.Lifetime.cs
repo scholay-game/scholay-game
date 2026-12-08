@@ -5,7 +5,9 @@ namespace ScholayGame
     internal sealed partial class RhinoMachines
     {
         internal const float MachineLifetime=30f;
-        const int WarningSeconds=3;
+        /// The 老爷车 is a platform for 5 s, then falls apart and blows up; it counts down its last 2 s.
+        internal const float RoadsterLifetime=5f;
+        const int WarningSeconds=3, RoadsterWarningSeconds=2;
         const float ExitTime=.22f;
         static readonly Color WarningColor=new Color32(255,131,75,255);
         bool evacuating;
@@ -25,6 +27,7 @@ namespace ScholayGame
                 Strike(at,2.2f,1.1f,42,HitType.Down,Element.Life,true,true);
             }
             if(vehicle==null || !CheckExpiry(vehicle,vehicle.Body,true))return;
+            if(vehicle.Kind==0){ EndRoadster(); return; }
             if(!evacuating && (driving || passenger))
             {
                 var driverWas=driving ? owner : null;
@@ -42,6 +45,23 @@ namespace ScholayGame
             ClearVehicle();
         }
 
+        /// 老爷车 at 5 s: its rider jumps out behind it, it falls apart (RhinoRideArt.Break), then it blows up.
+        void EndRoadster()
+        {
+            var v=vehicle;
+            if(!v.Breaking)
+            {
+                v.Breaking=true;   // first, so its riders jump clear of the falling parts (Behind)
+                if(driving) Dismount(true);
+                if(passenger) EjectPassenger(true);
+                evacuating=true;
+                evacuationEnds=Time.time+Mathf.Max(v.BreakSeconds,hopsOff.Count>0 ? HopSeconds : 0f);
+            }
+            if(Time.time<evacuationEnds)return;
+            Explode(v,2.2f,42,Chem);
+            ClearVehicle();
+        }
+
         void ClearBlastZone(PlayerController actor,float side)
         {
             if(!actor)return;
@@ -54,7 +74,7 @@ namespace ScholayGame
         bool CheckExpiry(Machine machine,SpriteRenderer body,bool ride)
         {
             float left=machine.expiresAt-Time.time;
-            if(left>WarningSeconds)return false;
+            if(left>(machine.Ride && machine.Kind==0 ? RoadsterWarningSeconds : WarningSeconds))return false;
             int seconds=Mathf.CeilToInt(left);
             if(seconds>0 && seconds<machine.lastWarning)
             {
@@ -64,7 +84,7 @@ namespace ScholayGame
                 LanWorld.MachineWarning(point,seconds);
                 if(seconds==WarningSeconds)owner.Say((ride?"载具":"机关")+"将在 3 秒后自毁");
             }
-            if(body)body.color=Mathf.Repeat(Mathf.Max(0f,left),.32f)<.15f ? WarningColor : Color.white;
+            if(body)body.color=!machine.Breaking && Mathf.Repeat(Mathf.Max(0f,left),.32f)<.15f ? WarningColor : Color.white;
             return left<=0f;
         }
 

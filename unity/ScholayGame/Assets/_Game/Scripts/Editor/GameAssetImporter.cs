@@ -144,6 +144,9 @@ namespace ScholayGame.EditorTools
             clip.projectileReleaseFrame = (int?)m["projectile_release_frame"] ?? -1;
             clip.chargeHoldFrame = (int?)m["charge_hold_frame"] ?? -1;
             clip.impactFrame = (int?)m["impact_frame"] ?? -1;
+            clip.airFrame = (int?)m["air_frame"] ?? -1;
+            clip.downFrame = (int?)m["down_frame"] ?? -1;
+            clip.riseFrame = (int?)m["rise_frame"] ?? -1;
             clip.bakedMuzzle = m["baked_muzzle"] is JArray tips && tips.Count == n
                 ? tips.Select(tip => new Vector2(((float)tip[0] - ax) / PPU, (fy - (float)tip[1]) / PPU)).ToArray()
                 : System.Array.Empty<Vector2>();

@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: gorilla-unarmed-hurt
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: gorilla-unarmed-hurt
+  body:
+  - {fileID: 7378253921060987636, guid: e6af575c99ee040849b8e7344f66bf49, type: 3}
+  - {fileID: -3243640213886260870, guid: e6af575c99ee040849b8e7344f66bf49, type: 3}
+  - {fileID: -8699310037412064757, guid: e6af575c99ee040849b8e7344f66bf49, type: 3}
+  - {fileID: 4138425024693138506, guid: e6af575c99ee040849b8e7344f66bf49, type: 3}
+  over: []
+  frameSeconds:
+  - 0.07
+  - 0.07
+  - 0.07
+  - 0.07
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible:
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible:
+  bakedMuzzle: []
+  firstShellPoses:
+  nextShellPoses:
+  settleShellPoses:
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  weaponVariant: []

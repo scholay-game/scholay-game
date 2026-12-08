@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: zebra-walk
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: zebra-walk
+  body:
+  - {fileID: 769898841111173744, guid: 8471b878b9e054e2aad59e96f6f7b757, type: 3}
+  - {fileID: -4168437651270082255, guid: 8471b878b9e054e2aad59e96f6f7b757, type: 3}
+  - {fileID: -3434653071482604452, guid: 8471b878b9e054e2aad59e96f6f7b757, type: 3}
+  - {fileID: 4389597281632748743, guid: 8471b878b9e054e2aad59e96f6f7b757, type: 3}
+  - {fileID: 239018971693229689, guid: 8471b878b9e054e2aad59e96f6f7b757, type: 3}
+  - {fileID: -7560627317753004474, guid: 8471b878b9e054e2aad59e96f6f7b757, type: 3}
+  - {fileID: 1189637179, guid: 8471b878b9e054e2aad59e96f6f7b757, type: 3}
+  - {fileID: -1660348027, guid: 8471b878b9e054e2aad59e96f6f7b757, type: 3}
+  over:
+  - {fileID: 1832267215735692828, guid: c8ddbee4ca5cb4d9da364b3ed2b04440, type: 3}
+  - {fileID: 475829471, guid: c8ddbee4ca5cb4d9da364b3ed2b04440, type: 3}
+  - {fileID: -163724634, guid: c8ddbee4ca5cb4d9da364b3ed2b04440, type: 3}
+  - {fileID: 47507304, guid: c8ddbee4ca5cb4d9da364b3ed2b04440, type: 3}
+  - {fileID: -315501316, guid: c8ddbee4ca5cb4d9da364b3ed2b04440, type: 3}
+  - {fileID: -2039986847, guid: c8ddbee4ca5cb4d9da364b3ed2b04440, type: 3}
+  - {fileID: 199604015, guid: c8ddbee4ca5cb4d9da364b3ed2b04440, type: 3}
+  - {fileID: -317039454, guid: c8ddbee4ca5cb4d9da364b3ed2b04440, type: 3}
+  frameSeconds:
+  - 0.12
+  - 0.12
+  - 0.12
+  - 0.12
+  - 0.12
+  - 0.12
+  - 0.12
+  - 0.12
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  weaponVariant: []

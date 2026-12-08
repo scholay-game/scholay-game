@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: giraffe-bow-leaf-air-shot-down
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: giraffe-bow-leaf-air-shot-down
+  body:
+  - {fileID: 5488358814172410545, guid: 38b3cb2c60f00f545a6fe5a6b31a7066, type: 3}
+  - {fileID: -8862603852470024334, guid: 38b3cb2c60f00f545a6fe5a6b31a7066, type: 3}
+  - {fileID: -1522748202725800958, guid: 38b3cb2c60f00f545a6fe5a6b31a7066, type: 3}
+  - {fileID: 173366498224492185, guid: 38b3cb2c60f00f545a6fe5a6b31a7066, type: 3}
+  - {fileID: -8420315336662005690, guid: 38b3cb2c60f00f545a6fe5a6b31a7066, type: 3}
+  - {fileID: 5761230524622365366, guid: 38b3cb2c60f00f545a6fe5a6b31a7066, type: 3}
+  over: []
+  frameSeconds:
+  - 0.054
+  - 0.054
+  - 0.054
+  - 0.054
+  - 0.054
+  - 0.054
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle:
+  - {x: 0.7, y: 0.57}
+  - {x: 0.68, y: 0.59}
+  - {x: 0.69, y: 0.57}
+  - {x: 0.7, y: 0.57}
+  - {x: 0.73, y: 0.59}
+  - {x: 0.73, y: 0.59}
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: 3
+  chargeHoldFrame: -1
+  impactFrame: -1
+  weaponVariant: []

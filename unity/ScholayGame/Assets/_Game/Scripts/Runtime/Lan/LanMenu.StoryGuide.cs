@@ -81,6 +81,7 @@ namespace ScholayGame
 
         void DrawAchievements(RectTransform panel)
         {
+            StoryCollection.RestoreSoloFinaleReward();
             var all = StoryScript.Main ? StoryScript.Main.achievements : null;
             if (all == null || all.Length == 0)
             {

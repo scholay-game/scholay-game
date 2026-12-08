@@ -1,0 +1,1541 @@
+{
+  "ppu": 100,
+  "sheets": [
+    {
+      "id": "base-idle",
+      "group": "Actions",
+      "w": 155,
+      "h": 189,
+      "cols": 1,
+      "rows": 1,
+      "count": 1,
+      "px": 76,
+      "py": 184,
+      "ms": [
+        115
+      ],
+      "impact": -1,
+      "hold": -1,
+      "release": -1
+    },
+    {
+      "id": "relay-amber",
+      "group": "Props",
+      "w": 81,
+      "h": 33,
+      "cols": 1,
+      "rows": 1,
+      "count": 1,
+      "px": 38,
+      "py": 17,
+      "ms": [
+        115
+      ],
+      "impact": -1,
+      "hold": -1,
+      "release": -1
+    },
+    {
+      "id": "relay-blue",
+      "group": "Props",
+      "w": 62,
+      "h": 38,
+      "cols": 1,
+      "rows": 1,
+      "count": 1,
+      "px": 29,
+      "py": 20,
+      "ms": [
+        115
+      ],
+      "impact": -1,
+      "hold": -1,
+      "release": -1
+    },
+    {
+      "id": "armor-knight",
+      "group": "Actions",
+      "w": 267,
+      "h": 273,
+      "cols": 2,
+      "rows": 2,
+      "count": 4,
+      "px": 109,
+      "py": 266,
+      "ms": [
+        160,
+        165,
+        80,
+        155
+      ],
+      "impact": 2,
+      "hold": -1,
+      "release": -1
+    },
+    {
+      "id": "armor-king",
+      "group": "Actions",
+      "w": 394,
+      "h": 254,
+      "cols": 2,
+      "rows": 2,
+      "count": 4,
+      "px": 107,
+      "py": 247,
+      "ms": [
+        145,
+        145,
+        95,
+        150
+      ],
+      "impact": 2,
+      "hold": -1,
+      "release": -1
+    },
+    {
+      "id": "armor-rig",
+      "group": "Actions",
+      "w": 395,
+      "h": 323,
+      "cols": 3,
+      "rows": 2,
+      "count": 6,
+      "px": 167,
+      "py": 315,
+      "ms": [
+        165,
+        135,
+        130,
+        95,
+        145,
+        180
+      ],
+      "impact": 3,
+      "hold": -1,
+      "release": -1
+    },
+    {
+      "id": "world-shield",
+      "group": "Actions",
+      "w": 60,
+      "h": 83,
+      "cols": 2,
+      "rows": 2,
+      "count": 4,
+      "px": 30,
+      "py": 41,
+      "ms": [
+        115,
+        115,
+        115,
+        115
+      ],
+      "impact": -1,
+      "hold": -1,
+      "release": -1
+    },
+    {
+      "id": "pet-harmonica",
+      "group": "Actions",
+      "w": 140,
+      "h": 119,
+      "cols": 2,
+      "rows": 2,
+      "count": 4,
+      "px": 66,
+      "py": 113,
+      "ms": [
+        115,
+        115,
+        115,
+        115
+      ],
+      "impact": -1,
+      "hold": -1,
+      "release": -1
+    },
+    {
+      "id": "pet-recorder",
+      "group": "Actions",
+      "w": 160,
+      "h": 136,
+      "cols": 3,
+      "rows": 2,
+      "count": 6,
+      "px": 110,
+      "py": 130,
+      "ms": [
+        130,
+        115,
+        125,
+        310,
+        150,
+        135
+      ],
+      "impact": -1,
+      "hold": -1,
+      "release": -1
+    },
+    {
+      "id": "pet-orangutan",
+      "group": "Actions",
+      "w": 248,
+      "h": 164,
+      "cols": 2,
+      "rows": 2,
+      "count": 4,
+      "px": 106,
+      "py": 158,
+      "ms": [
+        115,
+        115,
+        115,
+        115
+      ],
+      "impact": -1,
+      "hold": -1,
+      "release": -1
+    },
+    {
+      "id": "pet-sage",
+      "group": "Actions",
+      "w": 187,
+      "h": 169,
+      "cols": 2,
+      "rows": 2,
+      "count": 4,
+      "px": 72,
+      "py": 163,
+      "ms": [
+        115,
+        115,
+        115,
+        115
+      ],
+      "impact": -1,
+      "hold": -1,
+      "release": -1
+    },
+    {
+      "id": "pet-retinue",
+      "group": "Actions",
+      "w": 104,
+      "h": 67,
+      "cols": 2,
+      "rows": 2,
+      "count": 4,
+      "px": 46,
+      "py": 61,
+      "ms": [
+        115,
+        115,
+        115,
+        115
+      ],
+      "impact": -1,
+      "hold": -1,
+      "release": -1
+    },
+    {
+      "id": "pet-zombie",
+      "group": "Actions",
+      "w": 131,
+      "h": 104,
+      "cols": 2,
+      "rows": 2,
+      "count": 4,
+      "px": 58,
+      "py": 98,
+      "ms": [
+        115,
+        115,
+        115,
+        115
+      ],
+      "impact": -1,
+      "hold": -1,
+      "release": -1
+    },
+    {
+      "id": "move-iron-shoulder",
+      "group": "Actions",
+      "w": 246,
+      "h": 227,
+      "cols": 3,
+      "rows": 2,
+      "count": 6,
+      "px": 112,
+      "py": 220,
+      "ms": [
+        110,
+        115,
+        115,
+        45,
+        115,
+        145
+      ],
+      "impact": 4,
+      "hold": -1,
+      "release": -1
+    },
+    {
+      "id": "move-one-hand-flip",
+      "group": "Actions",
+      "w": 235,
+      "h": 245,
+      "cols": 5,
+      "rows": 3,
+      "count": 14,
+      "px": 81,
+      "py": 242,
+      "ms": [
+        40,
+        35,
+        30,
+        30,
+        30,
+        30,
+        35,
+        40,
+        35,
+        50,
+        80,
+        60,
+        50,
+        40
+      ],
+      "impact": 9,
+      "hold": -1,
+      "release": -1
+    },
+    {
+      "id": "move-thomas-flare",
+      "group": "Actions",
+      "w": 307,
+      "h": 219,
+      "cols": 3,
+      "rows": 2,
+      "count": 6,
+      "px": 158,
+      "py": 212,
+      "ms": [
+        82,
+        75,
+        85,
+        75,
+        86,
+        79
+      ],
+      "impact": 3,
+      "hold": -1,
+      "release": -1
+    },
+    {
+      "id": "move-giant-circle",
+      "group": "Actions",
+      "w": 279,
+      "h": 268,
+      "cols": 3,
+      "rows": 2,
+      "count": 6,
+      "px": 109,
+      "py": 261,
+      "ms": [
+        100,
+        82,
+        88,
+        75,
+        92,
+        98
+      ],
+      "impact": 3,
+      "hold": -1,
+      "release": -1
+    },
+    {
+      "id": "move-inch-punch",
+      "group": "Actions",
+      "w": 198,
+      "h": 199,
+      "cols": 3,
+      "rows": 2,
+      "count": 6,
+      "px": 86,
+      "py": 192,
+      "ms": [
+        120,
+        110,
+        120,
+        42,
+        105,
+        150
+      ],
+      "impact": 3,
+      "hold": -1,
+      "release": -1
+    },
+    {
+      "id": "move-steel-back",
+      "group": "Actions",
+      "w": 211,
+      "h": 231,
+      "cols": 2,
+      "rows": 2,
+      "count": 4,
+      "px": 112,
+      "py": 224,
+      "ms": [
+        115,
+        115,
+        115,
+        115
+      ],
+      "impact": -1,
+      "hold": 2,
+      "release": -1
+    },
+    {
+      "id": "move-arm-counter",
+      "group": "Actions",
+      "w": 243,
+      "h": 197,
+      "cols": 2,
+      "rows": 2,
+      "count": 4,
+      "px": 103,
+      "py": 191,
+      "ms": [
+        115,
+        115,
+        115,
+        115
+      ],
+      "impact": 3,
+      "hold": 1,
+      "release": -1
+    },
+    {
+      "id": "move-ape-roar",
+      "group": "Actions",
+      "w": 254,
+      "h": 209,
+      "cols": 2,
+      "rows": 2,
+      "count": 4,
+      "px": 125,
+      "py": 202,
+      "ms": [
+        115,
+        115,
+        115,
+        115
+      ],
+      "impact": 2,
+      "hold": -1,
+      "release": -1
+    },
+    {
+      "id": "move-harmonica",
+      "group": "Actions",
+      "w": 173,
+      "h": 197,
+      "cols": 2,
+      "rows": 2,
+      "count": 4,
+      "px": 88,
+      "py": 191,
+      "ms": [
+        115,
+        115,
+        115,
+        115
+      ],
+      "impact": -1,
+      "hold": -1,
+      "release": 2
+    },
+    {
+      "id": "move-recorder",
+      "group": "Actions",
+      "w": 166,
+      "h": 200,
+      "cols": 2,
+      "rows": 2,
+      "count": 4,
+      "px": 83,
+      "py": 194,
+      "ms": [
+        115,
+        115,
+        115,
+        115
+      ],
+      "impact": -1,
+      "hold": -1,
+      "release": 2
+    },
+    {
+      "id": "move-leaf-flute",
+      "group": "Actions",
+      "w": 209,
+      "h": 200,
+      "cols": 2,
+      "rows": 2,
+      "count": 4,
+      "px": 93,
+      "py": 194,
+      "ms": [
+        115,
+        115,
+        115,
+        115
+      ],
+      "impact": -1,
+      "hold": -1,
+      "release": 2
+    },
+    {
+      "id": "move-golden-hair",
+      "group": "Actions",
+      "w": 243,
+      "h": 200,
+      "cols": 2,
+      "rows": 2,
+      "count": 4,
+      "px": 88,
+      "py": 194,
+      "ms": [
+        115,
+        115,
+        115,
+        115
+      ],
+      "impact": -1,
+      "hold": -1,
+      "release": 3
+    },
+    {
+      "id": "move-relay",
+      "group": "Actions",
+      "w": 208,
+      "h": 198,
+      "cols": 3,
+      "rows": 2,
+      "count": 6,
+      "px": 84,
+      "py": 191,
+      "ms": [
+        115,
+        115,
+        115,
+        115,
+        115,
+        115
+      ],
+      "impact": -1,
+      "hold": -1,
+      "release": -1,
+      "muzzles": [
+        {
+          "x": 0.914,
+          "y": 0.951
+        },
+        {
+          "x": 0.656,
+          "y": 0.837
+        },
+        {
+          "x": 0.97,
+          "y": 0.822
+        },
+        {
+          "x": 0.988,
+          "y": 0.784
+        },
+        {
+          "x": 0.555,
+          "y": 0.568
+        },
+        {
+          "x": 0.918,
+          "y": 0.963
+        }
+      ]
+    },
+    {
+      "id": "move-sixgun",
+      "group": "Actions",
+      "w": 253,
+      "h": 238,
+      "cols": 3,
+      "rows": 2,
+      "count": 6,
+      "px": 139,
+      "py": 232,
+      "ms": [
+        115,
+        115,
+        115,
+        115,
+        115,
+        115
+      ],
+      "impact": -1,
+      "hold": -1,
+      "release": 2,
+      "muzzles": [
+        {
+          "x": 1.136,
+          "y": 0.887
+        },
+        {
+          "x": 1.11,
+          "y": 0.99
+        },
+        {
+          "x": 1.119,
+          "y": 1.179
+        },
+        {
+          "x": 1.007,
+          "y": 0.939
+        },
+        {
+          "x": 0.999,
+          "y": 0.904
+        },
+        {
+          "x": 0.999,
+          "y": 0.836
+        }
+      ]
+    },
+    {
+      "id": "move-origin-12",
+      "group": "Actions",
+      "w": 241,
+      "h": 218,
+      "cols": 2,
+      "rows": 2,
+      "count": 4,
+      "px": 110,
+      "py": 212,
+      "ms": [
+        115,
+        115,
+        115,
+        115
+      ],
+      "impact": -1,
+      "hold": -1,
+      "release": 1,
+      "muzzles": [
+        {
+          "x": 1.12,
+          "y": 0.9
+        },
+        {
+          "x": 1.18,
+          "y": 0.87
+        },
+        {
+          "x": 1.1,
+          "y": 0.94
+        },
+        {
+          "x": 1.21,
+          "y": 0.86
+        }
+      ]
+    },
+    {
+      "id": "move-ts-12",
+      "group": "Actions",
+      "w": 205,
+      "h": 226,
+      "cols": 3,
+      "rows": 2,
+      "count": 6,
+      "px": 87,
+      "py": 219,
+      "ms": [
+        115,
+        115,
+        115,
+        115,
+        115,
+        115
+      ],
+      "impact": -1,
+      "hold": -1,
+      "release": 1,
+      "muzzles": [
+        {
+          "x": 0.95,
+          "y": 0.89
+        },
+        {
+          "x": 0.95,
+          "y": 1.0
+        },
+        {
+          "x": 0.91,
+          "y": 1.0
+        },
+        {
+          "x": 0.82,
+          "y": 1.01
+        },
+        {
+          "x": 0.98,
+          "y": 0.94
+        },
+        {
+          "x": 0.95,
+          "y": 0.93
+        }
+      ]
+    },
+    {
+      "id": "move-twin-uzi",
+      "group": "Actions",
+      "w": 196,
+      "h": 203,
+      "cols": 2,
+      "rows": 2,
+      "count": 4,
+      "px": 83,
+      "py": 197,
+      "ms": [
+        115,
+        115,
+        115,
+        115
+      ],
+      "impact": -1,
+      "hold": -1,
+      "release": 2,
+      "muzzles": [
+        {
+          "x": 1.02,
+          "y": 1.19
+        },
+        {
+          "x": 1.04,
+          "y": 1.11
+        },
+        {
+          "x": 0.91,
+          "y": 0.93
+        },
+        {
+          "x": 0.87,
+          "y": 0.89
+        }
+      ],
+      "secondaryMuzzles": [
+        {
+          "x": 0.32,
+          "y": 0.7
+        },
+        {
+          "x": 0.4,
+          "y": 0.72
+        },
+        {
+          "x": 0.62,
+          "y": 0.75
+        },
+        {
+          "x": 0.63,
+          "y": 0.81
+        }
+      ]
+    },
+    {
+      "id": "move-double-barrel",
+      "group": "Actions",
+      "w": 217,
+      "h": 215,
+      "cols": 3,
+      "rows": 3,
+      "count": 9,
+      "px": 111,
+      "py": 212,
+      "ms": [
+        80,
+        80,
+        100,
+        50,
+        60,
+        70,
+        70,
+        70,
+        80
+      ],
+      "impact": -1,
+      "hold": 2,
+      "release": 3,
+      "muzzles": [
+        {
+          "x": 0.95,
+          "y": 1.19
+        },
+        {
+          "x": 0.98,
+          "y": 1.13
+        },
+        {
+          "x": 0.98,
+          "y": 1.11
+        },
+        {
+          "x": 0.91,
+          "y": 1.29
+        },
+        {
+          "x": 0.02,
+          "y": 2.04
+        },
+        {
+          "x": 0.1,
+          "y": 2.01
+        },
+        {
+          "x": 0.31,
+          "y": 1.88
+        },
+        {
+          "x": 0.94,
+          "y": 1.24
+        },
+        {
+          "x": 0.95,
+          "y": 1.19
+        }
+      ]
+    },
+    {
+      "id": "move-science-cannon",
+      "group": "Actions",
+      "w": 222,
+      "h": 203,
+      "cols": 2,
+      "rows": 2,
+      "count": 4,
+      "px": 98,
+      "py": 197,
+      "ms": [
+        115,
+        115,
+        115,
+        115
+      ],
+      "impact": -1,
+      "hold": -1,
+      "release": 2,
+      "muzzles": [
+        {
+          "x": 0.93,
+          "y": 0.66
+        },
+        {
+          "x": 0.92,
+          "y": 1.02
+        },
+        {
+          "x": 0.75,
+          "y": 1.26
+        },
+        {
+          "x": 0.91,
+          "y": 0.79
+        }
+      ]
+    },
+    {
+      "id": "move-rail-cannon",
+      "group": "Actions",
+      "w": 270,
+      "h": 210,
+      "cols": 2,
+      "rows": 2,
+      "count": 4,
+      "px": 105,
+      "py": 204,
+      "ms": [
+        115,
+        115,
+        115,
+        115
+      ],
+      "impact": -1,
+      "hold": 1,
+      "release": 2,
+      "muzzles": [
+        {
+          "x": 1.221,
+          "y": 0.304
+        },
+        {
+          "x": 1.5,
+          "y": 0.915
+        },
+        {
+          "x": 1.564,
+          "y": 0.904
+        },
+        {
+          "x": 1.5,
+          "y": 0.904
+        }
+      ]
+    },
+    {
+      "id": "move-flamethrower",
+      "group": "Actions",
+      "w": 192,
+      "h": 197,
+      "cols": 3,
+      "rows": 2,
+      "count": 6,
+      "px": 84,
+      "py": 191,
+      "ms": [
+        115,
+        115,
+        115,
+        115,
+        115,
+        115
+      ],
+      "impact": -1,
+      "hold": 2,
+      "release": 1,
+      "muzzles": [
+        {
+          "x": 0.908,
+          "y": 0.458
+        },
+        {
+          "x": 1.016,
+          "y": 0.566
+        },
+        {
+          "x": 0.741,
+          "y": 0.547
+        },
+        {
+          "x": 0.839,
+          "y": 0.498
+        },
+        {
+          "x": 0.898,
+          "y": 0.458
+        },
+        {
+          "x": 0.908,
+          "y": 0.458
+        }
+      ]
+    },
+    {
+      "id": "fx-orbit-shield",
+      "group": "Effects",
+      "w": 35,
+      "h": 36,
+      "cols": 2,
+      "rows": 2,
+      "count": 4,
+      "px": 17,
+      "py": 18,
+      "ms": [
+        115,
+        115,
+        115,
+        115
+      ],
+      "impact": -1,
+      "hold": -1,
+      "release": -1
+    },
+    {
+      "id": "fx-ape-knight",
+      "group": "Effects",
+      "w": 220,
+      "h": 162,
+      "cols": 2,
+      "rows": 2,
+      "count": 4,
+      "px": 110,
+      "py": 81,
+      "ms": [
+        115,
+        115,
+        115,
+        115
+      ],
+      "impact": -1,
+      "hold": -1,
+      "release": -1
+    },
+    {
+      "id": "fx-cudgel-king",
+      "group": "Effects",
+      "w": 256,
+      "h": 85,
+      "cols": 2,
+      "rows": 2,
+      "count": 4,
+      "px": 128,
+      "py": 43,
+      "ms": [
+        115,
+        115,
+        115,
+        115
+      ],
+      "impact": -1,
+      "hold": -1,
+      "release": -1
+    },
+    {
+      "id": "fx-ape-rig",
+      "group": "Effects",
+      "w": 201,
+      "h": 100,
+      "cols": 2,
+      "rows": 2,
+      "count": 4,
+      "px": 101,
+      "py": 78,
+      "ms": [
+        115,
+        115,
+        115,
+        115
+      ],
+      "impact": -1,
+      "hold": -1,
+      "release": -1
+    },
+    {
+      "id": "fx-harmonica",
+      "group": "Effects",
+      "w": 74,
+      "h": 60,
+      "cols": 2,
+      "rows": 2,
+      "count": 4,
+      "px": 37,
+      "py": 30,
+      "ms": [
+        115,
+        115,
+        115,
+        115
+      ],
+      "impact": -1,
+      "hold": -1,
+      "release": -1
+    },
+    {
+      "id": "fx-recorder",
+      "group": "Effects",
+      "w": 88,
+      "h": 63,
+      "cols": 2,
+      "rows": 2,
+      "count": 4,
+      "px": 44,
+      "py": 32,
+      "ms": [
+        115,
+        115,
+        115,
+        115
+      ],
+      "impact": -1,
+      "hold": -1,
+      "release": -1
+    },
+    {
+      "id": "fx-leaf-flute",
+      "group": "Effects",
+      "w": 98,
+      "h": 68,
+      "cols": 2,
+      "rows": 2,
+      "count": 4,
+      "px": 49,
+      "py": 34,
+      "ms": [
+        115,
+        115,
+        115,
+        115
+      ],
+      "impact": -1,
+      "hold": -1,
+      "release": -1
+    },
+    {
+      "id": "fx-golden-hair",
+      "group": "Effects",
+      "w": 146,
+      "h": 111,
+      "cols": 2,
+      "rows": 2,
+      "count": 4,
+      "px": 73,
+      "py": 56,
+      "ms": [
+        115,
+        115,
+        115,
+        115
+      ],
+      "impact": -1,
+      "hold": -1,
+      "release": -1
+    },
+    {
+      "id": "fx-sixgun",
+      "group": "Effects",
+      "w": 75,
+      "h": 56,
+      "cols": 2,
+      "rows": 2,
+      "count": 4,
+      "px": 6,
+      "py": 28,
+      "ms": [
+        115,
+        115,
+        115,
+        115
+      ],
+      "impact": -1,
+      "hold": -1,
+      "release": -1
+    },
+    {
+      "id": "fx-origin-12",
+      "group": "Effects",
+      "w": 89,
+      "h": 57,
+      "cols": 2,
+      "rows": 2,
+      "count": 4,
+      "px": 6,
+      "py": 29,
+      "ms": [
+        115,
+        115,
+        115,
+        115
+      ],
+      "impact": -1,
+      "hold": -1,
+      "release": -1
+    },
+    {
+      "id": "fx-ts-12",
+      "group": "Effects",
+      "w": 47,
+      "h": 33,
+      "cols": 2,
+      "rows": 2,
+      "count": 4,
+      "px": 6,
+      "py": 16,
+      "ms": [
+        115,
+        115,
+        115,
+        115
+      ],
+      "impact": -1,
+      "hold": -1,
+      "release": -1
+    },
+    {
+      "id": "fx-twin-uzi",
+      "group": "Effects",
+      "w": 79,
+      "h": 76,
+      "cols": 2,
+      "rows": 2,
+      "count": 4,
+      "px": 6,
+      "py": 38,
+      "ms": [
+        115,
+        115,
+        115,
+        115
+      ],
+      "impact": -1,
+      "hold": -1,
+      "release": -1
+    },
+    {
+      "id": "uzi-upper",
+      "group": "Effects",
+      "w": 64,
+      "h": 36,
+      "cols": 2,
+      "rows": 2,
+      "count": 4,
+      "px": 6,
+      "py": 18,
+      "ms": [
+        115,
+        115,
+        115,
+        115
+      ],
+      "impact": -1,
+      "hold": -1,
+      "release": -1
+    },
+    {
+      "id": "uzi-lower",
+      "group": "Effects",
+      "w": 64,
+      "h": 46,
+      "cols": 2,
+      "rows": 2,
+      "count": 4,
+      "px": 6,
+      "py": 23,
+      "ms": [
+        115,
+        115,
+        115,
+        115
+      ],
+      "impact": -1,
+      "hold": -1,
+      "release": -1
+    },
+    {
+      "id": "fx-double-barrel",
+      "group": "Effects",
+      "w": 126,
+      "h": 85,
+      "cols": 2,
+      "rows": 2,
+      "count": 4,
+      "px": 6,
+      "py": 42,
+      "ms": [
+        115,
+        115,
+        115,
+        115
+      ],
+      "impact": -1,
+      "hold": -1,
+      "release": -1
+    },
+    {
+      "id": "fx-science-cannon",
+      "group": "Effects",
+      "w": 102,
+      "h": 82,
+      "cols": 2,
+      "rows": 2,
+      "count": 4,
+      "px": 6,
+      "py": 41,
+      "ms": [
+        115,
+        115,
+        115,
+        115
+      ],
+      "impact": -1,
+      "hold": -1,
+      "release": -1
+    },
+    {
+      "id": "fx-rail-cannon",
+      "group": "Effects",
+      "w": 476,
+      "h": 226,
+      "cols": 2,
+      "rows": 2,
+      "count": 4,
+      "px": 7,
+      "py": 113,
+      "ms": [
+        115,
+        115,
+        115,
+        115
+      ],
+      "impact": -1,
+      "hold": -1,
+      "release": -1
+    },
+    {
+      "id": "fx-flamethrower",
+      "group": "Effects",
+      "w": 291,
+      "h": 106,
+      "cols": 2,
+      "rows": 2,
+      "count": 4,
+      "px": 6,
+      "py": 53,
+      "ms": [
+        115,
+        115,
+        115,
+        115
+      ],
+      "impact": -1,
+      "hold": -1,
+      "release": -1
+    },
+    {
+      "id": "fx-iron-shoulder",
+      "group": "Effects",
+      "w": 128,
+      "h": 62,
+      "cols": 2,
+      "rows": 2,
+      "count": 4,
+      "px": 64,
+      "py": 47,
+      "ms": [
+        115,
+        115,
+        115,
+        115
+      ],
+      "impact": -1,
+      "hold": -1,
+      "release": -1
+    },
+    {
+      "id": "fx-steel-back",
+      "group": "Effects",
+      "w": 80,
+      "h": 66,
+      "cols": 2,
+      "rows": 2,
+      "count": 4,
+      "px": 40,
+      "py": 33,
+      "ms": [
+        115,
+        115,
+        115,
+        115
+      ],
+      "impact": -1,
+      "hold": -1,
+      "release": -1
+    },
+    {
+      "id": "fx-arm-counter",
+      "group": "Effects",
+      "w": 100,
+      "h": 87,
+      "cols": 2,
+      "rows": 2,
+      "count": 4,
+      "px": 50,
+      "py": 44,
+      "ms": [
+        115,
+        115,
+        115,
+        115
+      ],
+      "impact": -1,
+      "hold": -1,
+      "release": -1
+    },
+    {
+      "id": "fx-ape-roar",
+      "group": "Effects",
+      "w": 420,
+      "h": 398,
+      "cols": 2,
+      "rows": 2,
+      "count": 4,
+      "px": 210,
+      "py": 199,
+      "ms": [
+        115,
+        115,
+        115,
+        115
+      ],
+      "impact": -1,
+      "hold": -1,
+      "release": -1
+    },
+    {
+      "id": "fx-one-hand-flip",
+      "group": "Effects",
+      "w": 126,
+      "h": 172,
+      "cols": 2,
+      "rows": 2,
+      "count": 4,
+      "px": 63,
+      "py": 86,
+      "ms": [
+        115,
+        115,
+        115,
+        115
+      ],
+      "impact": -1,
+      "hold": -1,
+      "release": -1
+    },
+    {
+      "id": "fx-thomas-flare",
+      "group": "Effects",
+      "w": 214,
+      "h": 66,
+      "cols": 2,
+      "rows": 2,
+      "count": 4,
+      "px": 107,
+      "py": 50,
+      "ms": [
+        115,
+        115,
+        115,
+        115
+      ],
+      "impact": -1,
+      "hold": -1,
+      "release": -1
+    },
+    {
+      "id": "fx-giant-circle",
+      "group": "Effects",
+      "w": 216,
+      "h": 207,
+      "cols": 2,
+      "rows": 2,
+      "count": 4,
+      "px": 108,
+      "py": 103,
+      "ms": [
+        115,
+        115,
+        115,
+        115
+      ],
+      "impact": -1,
+      "hold": -1,
+      "release": -1
+    },
+    {
+      "id": "fx-inch-punch",
+      "group": "Effects",
+      "w": 58,
+      "h": 53,
+      "cols": 2,
+      "rows": 2,
+      "count": 4,
+      "px": 6,
+      "py": 27,
+      "ms": [
+        115,
+        115,
+        115,
+        115
+      ],
+      "impact": -1,
+      "hold": -1,
+      "release": -1
+    },
+    {
+      "id": "rig-punch",
+      "group": "Actions",
+      "w": 418,
+      "h": 351,
+      "cols": 2,
+      "rows": 2,
+      "count": 4,
+      "px": 161,
+      "py": 344,
+      "ms": [
+        115,
+        115,
+        115,
+        115
+      ],
+      "impact": -1,
+      "hold": -1,
+      "release": -1
+    },
+    {
+      "id": "rig-dive",
+      "group": "Actions",
+      "w": 327,
+      "h": 410,
+      "cols": 2,
+      "rows": 2,
+      "count": 4,
+      "px": 170,
+      "py": 404,
+      "ms": [
+        115,
+        115,
+        115,
+        115
+      ],
+      "impact": -1,
+      "hold": -1,
+      "release": -1
+    },
+    {
+      "id": "rig-shot",
+      "group": "Actions",
+      "w": 368,
+      "h": 341,
+      "cols": 2,
+      "rows": 2,
+      "count": 4,
+      "px": 170,
+      "py": 334,
+      "ms": [
+        115,
+        115,
+        115,
+        115
+      ],
+      "impact": -1,
+      "hold": -1,
+      "release": -1,
+      "muzzles": [
+        {
+          "x": 1.67,
+          "y": 1.04
+        },
+        {
+          "x": 1.89,
+          "y": 1.92
+        },
+        {
+          "x": 1.79,
+          "y": 2.62
+        },
+        {
+          "x": 1.67,
+          "y": 1.04
+        }
+      ]
+    }
+  ]
+}

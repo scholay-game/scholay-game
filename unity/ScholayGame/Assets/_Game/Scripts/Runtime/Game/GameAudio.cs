@@ -28,8 +28,17 @@ namespace ScholayGame
             VoiceBuckRecorder, VoiceBuckDraw, VoiceBuckIronHill, VoiceBuckFlipKick, VoiceBuckCounter, VoiceBuckApeRoar,
             VoiceYamiCard, VoiceYamiDeadWood, VoiceYamiTriple, VoiceYamiBow, VoiceYamiBackKick, VoiceYamiHoming, VoiceYamiSword,
             VoiceRelieWater, VoiceRelieBall, VoiceRelieColourRain, VoiceRelieCharm, VoiceReliePalm,
-            VoiceRelieCats, VoiceRelieDogs, VoiceRelieGate }
-        const Cue LastCue = Cue.VoiceRelieGate;
+            VoiceRelieCats, VoiceRelieDogs, VoiceRelieGate,
+            // 打铁花 (after the 0.2.0 playtest): the bat cracking the molten ball, and the sparks crackling as they burst.
+            // Both sides play them from the shower itself (RhinoIronShower), so they are never sent.
+            IronCrack, IronCrackle,
+            // Buck's mechanical wings unfolding (BuckMechWings), sent to guests like any host action.
+            MechWings,
+            // the bell a cloaked 拟色伏击机甲 rings as it comes out at a hero's back (Enemy.Ambush.cs), sent to guests.
+            AmbushBell,
+            // 拖索机's hook biting into a hero it drags in (Enemy.Hook.cs).
+            HookBite }
+        const Cue LastCue = Cue.HookBite;
         // name (Resources/GameAudio; name-b, name-c... are more takes of the cue), gain, minimum seconds between two
         // plays, pitch jitter (a random share up or down), priority (when every voice is busy a cue takes over the
         // oldest voice playing something of lower or equal priority: 0 footsteps and swishes ... 3 UI and stingers)
@@ -74,7 +83,11 @@ namespace ScholayGame
             ("voice-yami-sword", .66f, .3f, 0f, 3),
             ("voice-relie-water", .62f, .3f, 0f, 3), ("voice-relie-ball", .62f, .3f, 0f, 3), ("voice-relie-colour-rain", .62f, .3f, 0f, 3),
             ("voice-relie-charm", .62f, .3f, 0f, 3), ("voice-relie-palm", .62f, .3f, 0f, 3), ("voice-relie-cats", .62f, .3f, 0f, 3),
-            ("voice-relie-dogs", .62f, .3f, 0f, 3), ("voice-relie-gate", .66f, .3f, 0f, 3)
+            ("voice-relie-dogs", .62f, .3f, 0f, 3), ("voice-relie-gate", .66f, .3f, 0f, 3),
+            ("iron-crack", .62f, .05f, .04f, 2), ("iron-crack", .16f, .03f, .12f, 0),
+            ("mech-wings", .66f, .1f, .03f, 2),
+            ("ambush-bell", .5f, .15f, .03f, 3),
+            ("hook-bite", .55f, .08f, .04f, 2)
         };
 
         /// Route skill (guide ID) -> incantation, for every active skill in the nine-slot row. Passives stay silent.
@@ -82,12 +95,14 @@ namespace ScholayGame
         {
             ["rhino.fumbo.ride.core"] = Cue.VoiceRhinoRide, ["rhino.fumbo.summon.core"] = Cue.VoiceRhinoCow,
             ["rhino.ustadi.rapid.core"] = Cue.VoiceRhinoThrow, ["rhino.tajriba.technique.core"] = Cue.VoiceRhinoKick,
-            ["rhino.tajriba.combo.core"] = Cue.VoiceRhinoLotus, ["rhino.tajriba.combo.a"] = Cue.VoiceRhinoThunderFist,
-            ["rhino.tajriba.combo.b"] = Cue.VoiceRhinoFlameFist, ["rhino.tajriba.combo.ult"] = Cue.VoiceRhinoFury,
-            ["gorilla.fumbo.ride.core"] = Cue.VoiceBuckShield, ["gorilla.fumbo.summon.core"] = Cue.VoiceBuckRecorder,
+            // 0.2.0 M3: 犀流 keeps only 万犀's line (Kifaru, ghadhabu!); the lines of the old 雷拳 and 火拳, 巴克's 机械护盾,
+            // 臂反 and 猿鸣 named those moves, so 推山, 掀天, 机械翅膀, 破城拳 and 崩天拳 stay silent until they get their
+            // own. 撼地锤 takes the old 跳跃砸 line (Ardhi, tetemeka!). 勃朗宁小猴 is passive; 竖笛 keeps its line on its new
+            // slot, the summon route's A (on keys 7-9 when the camp trial picks that route).
+            ["rhino.tajriba.combo.core"] = Cue.VoiceRhinoLotus, ["rhino.tajriba.combo.ult"] = Cue.VoiceRhinoFury,
             ["gorilla.ustadi.rapid.core"] = Cue.VoiceBuckDraw, ["gorilla.tajriba.technique.core"] = Cue.VoiceBuckIronHill,
-            ["gorilla.tajriba.combo.core"] = Cue.VoiceBuckFlipKick, ["gorilla.tajriba.technique.b"] = Cue.VoiceBuckCounter,
-            ["gorilla.tajriba.technique.ult"] = Cue.VoiceBuckApeRoar,
+            ["gorilla.tajriba.combo.core"] = Cue.VoiceBuckFlipKick, ["gorilla.tajriba.technique.a"] = Cue.VoiceBuckSlam,
+            ["gorilla.fumbo.summon.a"] = Cue.VoiceBuckRecorder,
             ["giraffe.fumbo.transform.core"] = Cue.VoiceYamiCard, ["giraffe.fumbo.summon.core"] = Cue.VoiceYamiDeadWood,
             ["giraffe.ustadi.rapid.core"] = Cue.VoiceYamiTriple, ["giraffe.tajriba.technique.core"] = Cue.VoiceYamiBow,
             ["giraffe.tajriba.combo.core"] = Cue.VoiceYamiBackKick, ["giraffe.ustadi.rapid.a"] = Cue.VoiceYamiHoming,

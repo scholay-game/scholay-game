@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: owl-move
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: owl-move
+  body:
+  - {fileID: 5528989791484399238, guid: f2c32f376702044ca94d3995da4c937a, type: 3}
+  - {fileID: -348445347935759572, guid: f2c32f376702044ca94d3995da4c937a, type: 3}
+  - {fileID: 443863294302413428, guid: f2c32f376702044ca94d3995da4c937a, type: 3}
+  - {fileID: -6966202615424088997, guid: f2c32f376702044ca94d3995da4c937a, type: 3}
+  over:
+  - {fileID: -1714486971006383216, guid: d2fa4008b2ff1467fa084e8f2859f0c0, type: 3}
+  - {fileID: 1835759224, guid: d2fa4008b2ff1467fa084e8f2859f0c0, type: 3}
+  - {fileID: 348571682, guid: d2fa4008b2ff1467fa084e8f2859f0c0, type: 3}
+  - {fileID: 1567422767, guid: d2fa4008b2ff1467fa084e8f2859f0c0, type: 3}
+  frameSeconds:
+  - 0.09
+  - 0.09
+  - 0.09
+  - 0.09
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  weaponVariant: []

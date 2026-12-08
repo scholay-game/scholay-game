@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: rhino-schoolbag-air-shot-forward
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: rhino-schoolbag-air-shot-forward
+  body:
+  - {fileID: 676410925344880807, guid: 0fb2c1e84e5daca4084f1b970431cb75, type: 3}
+  - {fileID: 3637963047150476279, guid: 0fb2c1e84e5daca4084f1b970431cb75, type: 3}
+  - {fileID: -781760940358300256, guid: 0fb2c1e84e5daca4084f1b970431cb75, type: 3}
+  - {fileID: 4008406307965653526, guid: 0fb2c1e84e5daca4084f1b970431cb75, type: 3}
+  - {fileID: 5192886541438003258, guid: 0fb2c1e84e5daca4084f1b970431cb75, type: 3}
+  - {fileID: -6125011849387442614, guid: 0fb2c1e84e5daca4084f1b970431cb75, type: 3}
+  - {fileID: -3782659862336784441, guid: 0fb2c1e84e5daca4084f1b970431cb75, type: 3}
+  over: []
+  frameSeconds:
+  - 0.042
+  - 0.042
+  - 0.042
+  - 0.042
+  - 0.042
+  - 0.042
+  - 0.042
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle:
+  - {x: -0.44, y: 1.09}
+  - {x: -0.46, y: 1.07}
+  - {x: 0.59, y: 0.97}
+  - {x: 0.75, y: 0.79}
+  - {x: 0.67, y: 0.75}
+  - {x: 0.62, y: 0.63}
+  - {x: 0.51, y: 0.55}
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: 3
+  chargeHoldFrame: -1
+  impactFrame: -1
+  weaponVariant: []

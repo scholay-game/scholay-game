@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: meerkat-talk
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: meerkat-talk
+  body:
+  - {fileID: 7281841994037181853, guid: 28b2828ebaff148c1b81ecc855adbf82, type: 3}
+  - {fileID: 7534126246968010520, guid: 28b2828ebaff148c1b81ecc855adbf82, type: 3}
+  - {fileID: -3472149984310659795, guid: 28b2828ebaff148c1b81ecc855adbf82, type: 3}
+  - {fileID: -2967401197621543782, guid: 28b2828ebaff148c1b81ecc855adbf82, type: 3}
+  - {fileID: 2084729831, guid: 28b2828ebaff148c1b81ecc855adbf82, type: 3}
+  - {fileID: -991323988, guid: 28b2828ebaff148c1b81ecc855adbf82, type: 3}
+  - {fileID: -1643495320, guid: 28b2828ebaff148c1b81ecc855adbf82, type: 3}
+  - {fileID: -1332340985, guid: 28b2828ebaff148c1b81ecc855adbf82, type: 3}
+  - {fileID: -1069633338, guid: 28b2828ebaff148c1b81ecc855adbf82, type: 3}
+  over:
+  - {fileID: 258768627461898234, guid: 0a264b6603379498b82d0f9250faab32, type: 3}
+  - {fileID: 875211598, guid: 0a264b6603379498b82d0f9250faab32, type: 3}
+  - {fileID: -210186441, guid: 0a264b6603379498b82d0f9250faab32, type: 3}
+  - {fileID: -108820528, guid: 0a264b6603379498b82d0f9250faab32, type: 3}
+  - {fileID: 1278652312, guid: 0a264b6603379498b82d0f9250faab32, type: 3}
+  - {fileID: -1913945792, guid: 0a264b6603379498b82d0f9250faab32, type: 3}
+  - {fileID: 1599264454, guid: 0a264b6603379498b82d0f9250faab32, type: 3}
+  - {fileID: -1396968076, guid: 0a264b6603379498b82d0f9250faab32, type: 3}
+  - {fileID: 1368852739, guid: 0a264b6603379498b82d0f9250faab32, type: 3}
+  frameSeconds:
+  - 0.09
+  - 0.09
+  - 0.09
+  - 0.09
+  - 0.09
+  - 0.09
+  - 0.09
+  - 0.09
+  - 0.09
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  weaponVariant: []

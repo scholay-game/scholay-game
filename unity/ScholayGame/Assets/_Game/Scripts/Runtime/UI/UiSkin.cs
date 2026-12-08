@@ -126,7 +126,7 @@ namespace ScholayGame
 
         internal static Sprite FadeSprite(Fade fade)
         {
-            if (fades.TryGetValue(fade, out var s)) return s;
+            if (fades.TryGetValue(fade, out var s) && s) return s;  // Unity's null check: see FrameSprite
             const int n = 256;
             bool horizontal = fade is Fade.FromLeft or Fade.Center;
             var tex = new Texture2D(horizontal ? n : 1, horizontal ? 1 : n, TextureFormat.RGBA32, false)
@@ -164,12 +164,17 @@ namespace ScholayGame
         };
         static readonly System.Collections.Generic.Dictionary<string, Sprite> frames = new();
 
+        // Play mode starts without a domain reload (EditorSettings), so these caches outlive the editor play session whose
+        // sprites they hold, and leaving play mode destroys those sprites. A destroyed sprite still passes `is { }` and `??=`
+        // (they skip Unity's null check), and an Image drawing one shows a solid white block: test the cached sprite itself,
+        // and hand out a real null when the art is missing.
         internal static Sprite FrameSprite(string name)
         {
-            if (frames.TryGetValue(name, out var s)) return s;
+            if (frames.TryGetValue(name, out var s) && s) return s;
             var src = Resources.Load<Sprite>("Sprites/" + name);
-            if (src && FrameArt.TryGetValue(name, out var art))
-                s = Sprite.Create(src.texture, src.rect, new Vector2(.5f, .5f), 100, 0, SpriteMeshType.FullRect, art.border);
+            s = src && FrameArt.TryGetValue(name, out var art)
+                ? Sprite.Create(src.texture, src.rect, new Vector2(.5f, .5f), 100, 0, SpriteMeshType.FullRect, art.border)
+                : null;
             return frames[name] = s;
         }
 
@@ -267,12 +272,16 @@ namespace ScholayGame
             return tex;
         }
 
+        // A kept style still points at the textures and font it was built with; once one is destroyed (leaving play mode,
+        // see FrameSprite), build it again. The fallback textures are made together, so the normal state stands for all.
+        static bool Alive(GUIStyle style) => style != null && style.normal.background && style.font;
+
         internal static GUIStyle GuiBox
         {
             get
             {
-                if (guiBox != null) return guiBox;
-                guiFill ??= GuiTexture(PanelFill, RimGold);
+                if (Alive(guiBox)) return guiBox;
+                if (!guiFill) guiFill = GuiTexture(PanelFill, RimGold);
                 var art = Resources.Load<Texture2D>("Sprites/uikit-gui-box");  // baked by scripts/ui_kit.py
                 guiBox = new GUIStyle(GUI.skin.box) { border = art ? new RectOffset(12, 12, 11, 11) : new RectOffset(9, 9, 9, 9),
                     padding = art ? new RectOffset(14, 14, 8, 8) : new RectOffset(10, 10, 6, 6),
@@ -286,10 +295,10 @@ namespace ScholayGame
         {
             get
             {
-                if (guiButton != null) return guiButton;
-                guiFill ??= GuiTexture(PanelFill, RimGold);
-                guiHover ??= GuiTexture(new Color32(46, 86, 72, 240), Accent);
-                guiPress ??= GuiTexture(new Color32(120, 92, 46, 245), Accent);
+                if (Alive(guiButton)) return guiButton;
+                if (!guiFill) guiFill = GuiTexture(PanelFill, RimGold);
+                if (!guiHover) guiHover = GuiTexture(new Color32(46, 86, 72, 240), Accent);
+                if (!guiPress) guiPress = GuiTexture(new Color32(120, 92, 46, 245), Accent);
                 var art = Resources.Load<Texture2D>("Sprites/uikit-gui-button");  // baked by scripts/ui_kit.py
                 var artHover = Resources.Load<Texture2D>("Sprites/uikit-gui-button-hover");
                 var artPress = Resources.Load<Texture2D>("Sprites/uikit-gui-button-press");

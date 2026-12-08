@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: rhino-air-shot-down
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: rhino-air-shot-down
+  body:
+  - {fileID: 3031174099725964199, guid: 87dfef18aedf54ff293b77d7c5ea7a8f, type: 3}
+  over:
+  - {fileID: 8890887831912110295, guid: 7c0a5365043fc4304a851f25a524275f, type: 3}
+  frameSeconds:
+  - 0.1
+  near:
+    present: 1
+    grip:
+    - {x: -0.11, y: 0.46100006}
+    frontGrip:
+    - {x: 0.41300002, y: 0.605}
+    angle:
+    - -25
+    visible: 01
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  weaponVariant: []

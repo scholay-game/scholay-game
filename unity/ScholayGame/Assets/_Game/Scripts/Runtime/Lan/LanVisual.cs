@@ -26,7 +26,19 @@ namespace ScholayGame
             if (component && component.TryGetComponent(out LanVisual marker))
                 marker.Sprites = component.GetComponentsInChildren<SpriteRenderer>(true);
         }
-        internal static Sprite Resolve(string name)
+        /// The effect is gone, or out of sight from now on: guests drop their copy at once. Without this it stays until
+        /// no frame of it has arrived for a moment, which is too long for a form that ends and gives the hero back.
+        /// Covers everything tracked on the object or under it (a pet's root holds the tracked body).
+        internal static void End(Component component)
+        {
+            if (!component || !LanWorld.HostWorld) return;
+            foreach (var marker in component.GetComponentsInChildren<LanVisual>(true))
+                foreach (var sr in marker.Sprites) if (sr) LanWorld.EndAttackWarning(sr);
+        }
+        internal static Sprite Resolve(string name) => Resolve(name, LanWorld.Assets);
+
+        /// The picture a name stands for, or a plain circle. assets: the room's clips (LanWorld.Assets in play).
+        internal static Sprite Resolve(string name, GameAssets assets)
         {
             if (string.IsNullOrEmpty(name)) return SpriteFactory.Get(SpriteFactory.Kind.Circle);
             if (sprites.TryGetValue(name,out var found) && found) return found;
@@ -38,6 +50,10 @@ namespace ScholayGame
             if (!s) s = RhinoEelFx.Resolve(name);
             if (!s) s = RhinoRideArt.Resolve(name);
             if (!s) s = RhinoFieldFx.Resolve(name);
+            if (!s) s = YamiPracticeCombat.ResolveSprite(name);
+            if (!s) s = WizardPractice.ResolveSprite(name);
+            // a summon, a pet or a captured enemy: a body frame of one of the room's clips
+            if (!s && assets) s = assets.BodyFrame(name);
             return sprites[name] = s ? s : SpriteFactory.Get(SpriteFactory.Kind.Circle);
         }
     }

@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: gorilla-armed-air
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: gorilla-armed-air
+  body:
+  - {fileID: 2612791285773314779, guid: a22a90b1bc8694b8b81ef55d33debd6e, type: 3}
+  - {fileID: 229035201811259411, guid: a22a90b1bc8694b8b81ef55d33debd6e, type: 3}
+  over:
+  - {fileID: 7603855532023714050, guid: 84544ea2d3d70426fac1bdf5763d39c3, type: 3}
+  - {fileID: 3083563942370481819, guid: 84544ea2d3d70426fac1bdf5763d39c3, type: 3}
+  frameSeconds:
+  - 0.1
+  - 0.1
+  near:
+    present: 1
+    grip:
+    - {x: 0.26600006, y: 0.864}
+    - {x: 0.25399995, y: 0.855}
+    frontGrip:
+    - {x: 0.385, y: 0.83199996}
+    - {x: 0.405, y: 0.834}
+    angle:
+    - -6
+    - -6
+    visible: 0101
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  weaponVariant: []

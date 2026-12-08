@@ -24,8 +24,10 @@ Shader "Scholay/SpriteFlash"
             #pragma fragment frag
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
 
+            #include "RoomSpill.hlsl"
+
             struct Attributes { float4 positionOS : POSITION; float4 color : COLOR; float2 uv : TEXCOORD0; };
-            struct Varyings { float4 positionCS : SV_POSITION; float4 color : COLOR; float2 uv : TEXCOORD0; float2 positionWS : TEXCOORD1; };
+            struct Varyings { float4 positionCS : SV_POSITION; float4 color : COLOR; float2 uv : TEXCOORD0; float2 positionWS : TEXCOORD1; float2 local : TEXCOORD2; };
 
             TEXTURE2D(_MainTex);
             SAMPLER(sampler_MainTex);
@@ -40,11 +42,14 @@ Shader "Scholay/SpriteFlash"
             float4 _ActorLightPos[8];    // xy world position, z radius, w intensity
             float4 _ActorLightCol[8];
 
+            float4 _ActorLightFootprint[8], _ActorLightOcclusion[8];
+
             Varyings vert (Attributes i)
             {
                 Varyings o;
                 o.positionCS = TransformObjectToHClip(i.positionOS.xyz);
                 o.positionWS = TransformObjectToWorld(i.positionOS.xyz).xy;
+                o.local = o.positionWS - TransformObjectToWorld(float3(0,0,0)).xy;
                 o.color = i.color;
                 o.uv = i.uv;
                 return o;
@@ -63,7 +68,15 @@ Shader "Scholay/SpriteFlash"
                         if (j >= n) break;
                         float4 l = _ActorLightPos[j];
                         float f = saturate(1 - distance(i.positionWS, l.xy) / l.z);
-                        light += _ActorLightCol[j].rgb * (f * f * l.w * k);
+                        float gain = f * f;
+                        if (_ActorLightOcclusion[j].w > 0)
+                        {
+                            float reflected = RoomSpillWeight(i.positionWS, l.xy, _ActorLightFootprint[j], _ActorLightOcclusion[j]);
+                            float side = clamp((l.x - i.positionWS.x) * i.local.x, -0.35, 0.35);
+                            float face = saturate(0.52 + i.local.y * 0.28 + side);
+                            gain += reflected * face;
+                        }
+                        light += _ActorLightCol[j].rgb * (gain * l.w * k);
                     }
                     half grey = dot(c.rgb, half3(0.299, 0.587, 0.114));
                     c.rgb = lerp(c.rgb, grey.xxx, _ActorDesat * k) * light;

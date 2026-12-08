@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: gorilla-shotgun-basic-air-shot-down
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: gorilla-shotgun-basic-air-shot-down
+  body:
+  - {fileID: -716001455045458906, guid: a036b54514e7666468f859c70a7c8fd5, type: 3}
+  - {fileID: 7156643760153258495, guid: a036b54514e7666468f859c70a7c8fd5, type: 3}
+  - {fileID: -8111951030288654453, guid: a036b54514e7666468f859c70a7c8fd5, type: 3}
+  - {fileID: -6309836118213699986, guid: a036b54514e7666468f859c70a7c8fd5, type: 3}
+  - {fileID: 1027214573006563470, guid: a036b54514e7666468f859c70a7c8fd5, type: 3}
+  - {fileID: 5431917070403505411, guid: a036b54514e7666468f859c70a7c8fd5, type: 3}
+  - {fileID: 4434135308445752875, guid: a036b54514e7666468f859c70a7c8fd5, type: 3}
+  over: []
+  frameSeconds:
+  - 0.035
+  - 0.035
+  - 0.035
+  - 0.035
+  - 0.035
+  - 0.035
+  - 0.035
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle:
+  - {x: 0.95, y: 0.4}
+  - {x: 0.98, y: 0.41}
+  - {x: 0.99, y: 0.45}
+  - {x: 0.99, y: 0.51}
+  - {x: 0.96, y: 0.52}
+  - {x: 0.96, y: 0.45}
+  - {x: 0.95, y: 0.4}
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  weaponVariant: []

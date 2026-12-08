@@ -168,7 +168,7 @@ namespace ScholayGame
             SkillFx.Play("magma-spikes",foot,order+4+pulse,turn,fade:.25f);
             SkillFx.Play("magma-spurt",foot,order+6+pulse,turn,brightness:final?1.25f:1f);
             SkillFx.Play("magma-sparks",foot,order+8+pulse,!turn);
-            SkillFx.Flash(Floor.Point(x,depth,.6f),LavaLight,final?3.2f:2.5f,final?2.4f:1.5f,final?.6f:.4f);
+            SkillFx.Flash(Floor.Point(x,depth,.6f),LavaLight,final?3.2f:2.5f,final?2.4f:1.5f,final?.6f:.4f, share: true);
             GameFeel.Shake(final?.26f:.09f,final?.32f:.12f);
         }
 

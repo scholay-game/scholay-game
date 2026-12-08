@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: gorilla-vajra-charge-wave
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: gorilla-vajra-charge-wave
+  body:
+  - {fileID: -433451716252782082, guid: 08eab83f91b2823458b2a96f8ff11372, type: 3}
+  - {fileID: -3814519535440231305, guid: 08eab83f91b2823458b2a96f8ff11372, type: 3}
+  - {fileID: 4148747285100347698, guid: 08eab83f91b2823458b2a96f8ff11372, type: 3}
+  - {fileID: 4758012641925685848, guid: 08eab83f91b2823458b2a96f8ff11372, type: 3}
+  - {fileID: -6713473011789927233, guid: 08eab83f91b2823458b2a96f8ff11372, type: 3}
+  - {fileID: -3559293698622220552, guid: 08eab83f91b2823458b2a96f8ff11372, type: 3}
+  - {fileID: 5693055299061665738, guid: 08eab83f91b2823458b2a96f8ff11372, type: 3}
+  - {fileID: -1235445277546959325, guid: 08eab83f91b2823458b2a96f8ff11372, type: 3}
+  - {fileID: 7658839105601380516, guid: 08eab83f91b2823458b2a96f8ff11372, type: 3}
+  - {fileID: 7574950414659710383, guid: 08eab83f91b2823458b2a96f8ff11372, type: 3}
+  over: []
+  frameSeconds:
+  - 0.055
+  - 0.055
+  - 0.055
+  - 0.055
+  - 0.055
+  - 0.055
+  - 0.055
+  - 0.055
+  - 0.055
+  - 0.055
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle:
+  - {x: 0.89, y: 0.67}
+  - {x: 0.21, y: 1.11}
+  - {x: -0.45, y: 1.18}
+  - {x: 0.21, y: 1.11}
+  - {x: 1.8, y: 1.41}
+  - {x: 1.98, y: 1.64}
+  - {x: 1.99, y: 1.6}
+  - {x: 1.5, y: 0.93}
+  - {x: 1.37, y: 1.09}
+  - {x: 0.89, y: 0.67}
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: 5
+  chargeHoldFrame: 2
+  impactFrame: -1
+  weaponVariant: []

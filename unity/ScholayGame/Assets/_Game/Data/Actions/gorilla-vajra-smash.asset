@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: gorilla-vajra-smash
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: gorilla-vajra-smash
+  body:
+  - {fileID: -1522843408721021329, guid: 6c47621b46872024fbc7ecea97c389df, type: 3}
+  - {fileID: -7786247379015998904, guid: 6c47621b46872024fbc7ecea97c389df, type: 3}
+  - {fileID: 1183308481032715919, guid: 6c47621b46872024fbc7ecea97c389df, type: 3}
+  - {fileID: 1706653535214828548, guid: 6c47621b46872024fbc7ecea97c389df, type: 3}
+  - {fileID: -1507362843198165034, guid: 6c47621b46872024fbc7ecea97c389df, type: 3}
+  over: []
+  frameSeconds:
+  - 0.055
+  - 0.055
+  - 0.055
+  - 0.055
+  - 0.055
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: 0
+  weaponVariant: []

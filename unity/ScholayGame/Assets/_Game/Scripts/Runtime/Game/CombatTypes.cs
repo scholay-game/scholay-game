@@ -63,9 +63,9 @@ namespace ScholayGame
         public static readonly List<CharacterDef> Roster = new List<CharacterDef>
         {
             new CharacterDef {
-                id = "rhino", displayName = "牛犀犀", weaponId = "schoolbag", weaponName = "书包圆球",
+                id = "rhino", displayName = "牛犀犀", weaponId = "schoolbag", weaponName = "球棒铁花",
                 idleClipId = "rhino-schoolbag-idle", walkClipId = "rhino-schoolbag-walk", groundRunId = "rhino-schoolbag-run", jumpClipId = "rhino-schoolbag-jump", meleeClip = "horn-butt",
-                ammo = 0, fireInterval = 0.32f, jumpThrowInterval = 0.42f, dmgMin = 44, dmgMax = 60,
+                ammo = 0, fireInterval = 0.5f, jumpThrowInterval = 0.42f, dmgMin = 44, dmgMax = 60,
                 range = 7f, bulletSpeed = 17.5f, shotSprite = SpriteFactory.Kind.Circle, shotArt = "shot-schoolbag-ball", shotArtLength = 0.36f,
                 hit = HitType.Light, knock = 4.5f, pushback = 0, recoil = 0,
                 meleeHit = HitType.Launch, meleeDamage = 38 },
@@ -154,12 +154,13 @@ namespace ScholayGame
         {
             var go = new GameObject(owner.name + "Shadow");
             go.transform.SetParent(owner.parent);
-            go.transform.localScale = new Vector3(width / 0.32f, 0.16f / 0.32f, 1);
+            go.transform.localScale = new Vector3(width, 0.16f, 1);
             var sr = go.AddComponent<SpriteRenderer>();
-            sr.sprite = SpriteFactory.Get(SpriteFactory.Kind.Circle);
+            sr.sprite = SceneAmbience.Contact;
             sr.color = new Color32(0x1E, 0x33, 0x2C, 0x66);
             sr.sortingOrder = -10;
-            sr.material = new Material(sr.sharedMaterial);
+            if (owner.TryGetComponent<DepthBody>(out var body))
+                go.AddComponent<ContactShadow>().Init(body, sr, width);
             return go.transform;
         }
 

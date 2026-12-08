@@ -12,11 +12,15 @@ namespace ScholayGame
     {
         internal static LanWorld Current { get; private set; }
         internal static bool HostWorld => Current && LanSession.Active && LanSession.IsHost;
+        /// The room's imported clips, on the host and on guests alike (guests look frames up in it by name).
+        internal static GameAssets Assets => Current && Current.level ? Current.level.assets : null;
         bool developerStudyRoom;
         internal static bool DeveloperStudyRoom => LanSession.Active &&
             (LanSession.IsHost ? DeveloperSkillAccess.Enabled : Current && Current.baseline ? Current.developerStudyRoom : LanSession.DeveloperStudyLobby);
         public bool Playing { get; private set; }
-        public float EnemyHealthScale { get; private set; } = 1f;
+        /// The players online when the room began. Its enemies are counted and scaled for this many (CoopScaling),
+        /// and that does not change if someone drops or joins before the room is left.
+        public int PartySize { get; private set; } = 1;
         readonly PlayerController[] players = new PlayerController[4];
         readonly SeatInput[] controls = { new(), new(), new(), new() };
         readonly bool[] loaded = new bool[4], confirmed = new bool[4], connected = new bool[4];
@@ -31,7 +35,7 @@ namespace ScholayGame
         readonly HashSet<int> knownOnline = new();
 
         [Serializable] sealed class RoomData { public int epoch; public string room, label, progress; public bool developerStudy; }
-        [Serializable] sealed class Stamp { public int epoch, index, rhinoSkills, buckSkills, studySkills; }
+        [Serializable] sealed class Stamp { public int epoch, index; }
         [Serializable] sealed class InputData
         {
             public int epoch, seq, page = -1, slot = -1, pad;
@@ -39,12 +43,14 @@ namespace ScholayGame
             public int holds;
             public bool cursor,cancelAim;
             public Vector2 ground;
-            public bool fire, firePress, fireRelease, fireCancel, help, interact, jump, hop, melee, meleeHeld;
+            public bool fire, firePress, fireRelease, fireCancel, help, interact, ride, jump, hop, melee, meleeHeld;
+            public bool assist;   // this player's 连点辅助 setting
+            public int chord = -1;   // J+L or K+L judged on the sender's machine: the row slot, sent with the second key
         }
         sealed class SeatInput
         {
             internal int moveSeq, edgeSeq;
-            internal Vector2 move; internal bool fire, help, meleeHeld, vehicleUsedForHold;
+            internal Vector2 move; internal bool fire, help, meleeHeld, assist, vehicleUsedForHold;
             internal int holds;
             internal Vector2? ground;
             internal float lastMove;
@@ -102,9 +108,6 @@ namespace ScholayGame
                 int seat = slot.seat;
                 p.Notice += msg => { notices[seat] = msg; noticeSeqs[seat]++; };
                 LanProgress.Bind(slot.seat, p);
-                if (!DeveloperStudyRoom)
-                    p.Kit?.Equip(slot.seat == LanSession.LocalSeat ?
-                        LanProgress.StudyChoice(slot.character) : RhinoSpecialization.Modern);
                 SetPresence(p, slot.online);
             }
         }
@@ -145,23 +148,10 @@ namespace ScholayGame
                     players[seat].ResetLanInput();
                     LanSession.SendSeat(seat,"world.room",JsonUtility.ToJson(RoomMessage()));
                 }
-                else if (kind == "world.loaded" || kind == "world.rhino.skills" || kind == "world.buck.skills" || kind == "world.study.skills")
+                else if (kind == "world.loaded")
                 {
-                    var settings = JsonUtility.FromJson<Stamp>(json);
-                    if (settings == null || settings.epoch != LanSession.RoomEpoch) return;
-                    if (DeveloperStudyRoom)
-                    {
-                        if (kind=="world.loaded") loaded[seat]=true;
-                        return;
-                    }
-                    if (settings.rhinoSkills >= 1 && settings.rhinoSkills <= RhinoSpecialization.MaxChoice + 1 &&
-                        players[seat].Kit is RhinoKit rhino)
-                        rhino.Equip(settings.rhinoSkills - 1);
-                    if (settings.buckSkills >= 1 && settings.buckSkills <= RhinoSpecialization.MaxChoice + 1 &&
-                        players[seat].Kit is BuckKit buck) buck.Equip(settings.buckSkills - 1);
-                    if (settings.studySkills > 0 && settings.studySkills <= RhinoSpecialization.MaxChoice + 1)
-                        players[seat].Kit?.Equip(settings.studySkills - 1);
-                    if (kind == "world.loaded") loaded[seat] = true;
+                    var stamp = JsonUtility.FromJson<Stamp>(json);
+                    if (stamp != null && stamp.epoch == LanSession.RoomEpoch) loaded[seat] = true;
                 }
                 else if (kind == "world.story")
                 {
@@ -190,8 +180,7 @@ namespace ScholayGame
                     level.LoadRemoteRoom(data.room, data.label);
                     baseline = true;
                 }
-                LanSession.SendHost("world.loaded",JsonUtility.ToJson(new Stamp {
-                    epoch=data.epoch, studySkills=developerStudyRoom ? 0 : LocalStudyChoice()+1 }));
+                LanSession.SendHost("world.loaded",JsonUtility.ToJson(new Stamp { epoch=data.epoch }));
             }
             else if (kind == "world.change")
             {
@@ -214,48 +203,6 @@ namespace ScholayGame
             LoadingScreen.CoverNow();
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }
-        static int LocalStudyChoice()
-        {
-            var mine = Array.Find(LanSession.Slots,s=>s.seat==LanSession.LocalSeat);
-            return mine != null && LanSession.ValidCharacter(mine.character) ? LanProgress.StudyChoice(mine.character) : -1;
-        }
-        internal static void SetLocalStudySkills(int choice)
-        {
-            var world = Current;
-            if (!world || !LanSession.InGame || choice < 0 || choice > RhinoSpecialization.MaxChoice) return;
-            int seat = LanSession.LocalSeat;
-            if (!Valid(seat)) return;
-            if (LanSession.IsHost) world.players[seat]?.Kit?.Equip(choice);
-            else LanSession.SendHost("world.study.skills", JsonUtility.ToJson(new Stamp {
-                epoch=LanSession.RoomEpoch, studySkills=choice+1 }));
-        }
-
-        internal static void SetLocalBuckSkills(int choice)
-        {
-            if (!Current || !LanSession.InGame || choice < 0 || choice > RhinoSpecialization.MaxChoice) return;
-            int seat = LanSession.LocalSeat;
-            if (!Valid(seat)) return;
-            if (LanSession.IsHost)
-            {
-                if (Current.players[seat] && Current.players[seat].Kit is BuckKit buck) buck.Equip(choice);
-            }
-            else LanSession.SendHost("world.buck.skills", JsonUtility.ToJson(new Stamp {
-                epoch=LanSession.RoomEpoch, buckSkills=choice+1 }));
-        }
-
-        internal static void SetLocalRhinoSkills(int choice)
-        {
-            if (!Current || !LanSession.InGame || choice < 0 || choice > RhinoSpecialization.MaxChoice) return;
-            int seat = LanSession.LocalSeat;
-            if (!Valid(seat)) return;
-            if (LanSession.IsHost)
-            {
-                if (Current.players[seat] && Current.players[seat].Kit is RhinoKit rhino) rhino.Equip(choice);
-            }
-            else LanSession.SendHost("world.rhino.skills", JsonUtility.ToJson(new Stamp {
-                epoch=LanSession.RoomEpoch, rhinoSkills=choice+1 }));
-        }
-
         void Update()
         {
             if (!started || !LanSession.Active || sceneLeaving) return;
@@ -265,8 +212,7 @@ namespace ScholayGame
                 SyncPresence();
                 if (!Playing && AllOnline(loaded))
                 {
-                    int n = knownOnline.Count;
-                    EnemyHealthScale = 1f + .65f * Mathf.Max(0,n-1);
+                    PartySize = Mathf.Clamp(knownOnline.Count,1,4);
                     Playing = true; level.BeginRoom();
                 }
                 if (Playing) StoryTick();
@@ -342,12 +288,13 @@ namespace ScholayGame
                     if(kb.dKey.isPressed || kb.rightArrowKey.isPressed) m.x++;
                     if(kb.wKey.isPressed || kb.upArrowKey.isPressed) m.y++;
                     if(kb.sKey.isPressed || kb.downArrowKey.isPressed) m.y--;
-                    // one skill row, keys 1-9 (SkillLoadout); there are no item pages in co-op
-                    for(int i=0;i<PracticeSkillBook.Slots;i++) if(kb[SlotKeys[i]].wasPressedThisFrame)d.slot=i;
+                    // one skill row (SkillLoadout): keys 1-3 are slots 7-9, the six cores answer to universal inputs;
+                    // there are no item pages in co-op
+                    for(int i=0;i<PlayerController.NumberKeys;i++) if(kb[SlotKeys[i]].wasPressedThisFrame)d.slot=SkillLoadout.Cores+i;
                 }
-                int slots=PracticeSkillBook.Slots;
-                if(gp?.dpad.left.wasPressedThisFrame==true)padSlot=(padSlot+slots-1)%slots;
-                if(gp?.dpad.right.wasPressedThisFrame==true)padSlot=(padSlot+1)%slots;
+                if(padSlot<SkillLoadout.Cores)padSlot=SkillLoadout.Cores;
+                if(gp?.dpad.left.wasPressedThisFrame==true)padSlot=PlayerController.StepPadSlot(padSlot,-1);
+                if(gp?.dpad.right.wasPressedThisFrame==true)padSlot=PlayerController.StepPadSlot(padSlot,1);
                 if(gp?.rightShoulder.wasPressedThisFrame==true)d.slot=padSlot;
                 d.pad=padSlot;
                 m=Vector2.ClampMagnitude(m,1); d.x=m.x; d.d=m.y;
@@ -355,10 +302,14 @@ namespace ScholayGame
                 d.firePress=kb?.jKey.wasPressedThisFrame==true || gp?.buttonWest.wasPressedThisFrame==true || gp?.rightTrigger.wasPressedThisFrame==true;
                 d.help=kb?.eKey.isPressed==true || gp?.leftTrigger.isPressed==true;
                 d.interact=kb?.eKey.wasPressedThisFrame==true || gp?.leftTrigger.wasPressedThisFrame==true;
+                d.ride=kb?.fKey.wasPressedThisFrame==true || gp?.leftTrigger.wasPressedThisFrame==true;   // vehicles: F
                 d.jump=kb?.spaceKey.wasPressedThisFrame==true || gp?.buttonSouth.wasPressedThisFrame==true;
                 d.hop=kb?.lKey.wasPressedThisFrame==true || gp?.buttonEast.wasPressedThisFrame==true;
                 d.melee=kb?.kKey.wasPressedThisFrame==true || gp?.buttonNorth.wasPressedThisFrame==true;
                 d.meleeHeld=kb?.kKey.isPressed==true || gp?.buttonNorth.isPressed==true;
+                d.assist=GameSettings.TapAssist;
+                // J+L and K+L are judged here, where the keys are; the host takes back what the first key started
+                d.chord=chords.Read(Time.unscaledTime,d.firePress,d.melee,d.hop,gp?.leftShoulder.isPressed==true);
                 if (hudSlot>=0) {d.slot=hudSlot;hudSlot=-1;}
                 d.holds=PlayerController.PhysicalSkillHolds();
                 if ((d.holds&(1<<RhinoMachines.MouseControl))!=0 || (sentHolds&(1<<RhinoMachines.MouseControl))!=0)
@@ -392,13 +343,14 @@ namespace ScholayGame
                 nextInput=Time.unscaledTime+.05f; sentFire=d.fire; sentHelp=d.help; sentMeleeHeld=d.meleeHeld; sentMove=localMove; sentDirectionAxes=directionAxes;
                 sentHolds=d.holds;
             }
-            if(d.firePress||d.fireRelease||d.fireCancel||d.interact||d.jump||d.hop||d.melee||d.page>=0||d.slot>=0)
+            if(d.firePress||d.fireRelease||d.fireCancel||d.interact||d.ride||d.jump||d.hop||d.melee||d.page>=0||d.slot>=0||d.chord>=0)
             {
                 d.seq=++myEdgeSeq;
                 if(LanSession.IsHost)Input(0,d,true); else LanSession.SendHost("world.edge",JsonUtility.ToJson(d));
             }
         }
         static readonly Key[] SlotKeys={Key.Digit1,Key.Digit2,Key.Digit3,Key.Digit4,Key.Digit5,Key.Digit6,Key.Digit7,Key.Digit8,Key.Digit9,Key.Digit0};
+        readonly ChordReader chords=new();
         Vector2 localMove, sentMove; bool sentFire,sentHelp,sentMeleeHeld;
         int sentDirectionAxes;
         int sentHolds;
@@ -416,9 +368,10 @@ namespace ScholayGame
                 if(d.seq<=s.edgeSeq)return; s.edgeSeq=d.seq;
                 p.NetworkSkillHolds=d.holds;
                 p.SampleCombatDirections(new Vector2(d.x,d.d));
-                if (d.interact && NearbyDownedSeat(p) < 0)
+                if ((d.ride || d.interact) && NearbyDownedSeat(p) < 0)
                 {
-                    string hint = RhinoMachines.InteractionHint(p);
+                    // F (LT on a gamepad) gets on and off the rhino's cars; E (or LT) talks
+                    string hint = d.ride ? RhinoMachines.InteractionHint(p) : null;
                     if (!string.IsNullOrEmpty(hint) && RhinoMachines.TryInteract(p))
                     {
                         s.vehicleUsedForHold = true;
@@ -428,8 +381,10 @@ namespace ScholayGame
                             handledVehicleHint = hint;
                         }
                     }
-                    else if (NpcConversation.Nearest(new Vector2(p.X, p.Depth))) p.InteractPose();
+                    else if (d.interact && NpcConversation.Nearest(new Vector2(p.X, p.Depth))) p.InteractPose();
                 }
+                // a chord the hero can start replaces the second key, which came in the same packet
+                if (d.chord>=0 && p.QueueLanChord(d.chord)) d.firePress=d.hop=d.melee=false;
                 if (d.fireCancel) p.ClearHeldAttack();
                 else
                 {
@@ -448,7 +403,7 @@ namespace ScholayGame
                 if(d.cancelAim && p.TryGetComponent<RhinoMachines>(out var machine)) machine.CancelDetonationAim();
                 p.SampleCombatDirections(new Vector2(d.x,d.d));
                 s.move=Vector2.ClampMagnitude(new Vector2(d.x,d.d),1f);
-                s.fire=d.fire;s.help=d.help;s.meleeHeld=d.meleeHeld;s.lastMove=Time.unscaledTime; p.padSlot=Mathf.Clamp(d.pad,0,9);
+                s.fire=d.fire;s.help=d.help;s.meleeHeld=d.meleeHeld;s.assist=d.assist;s.lastMove=Time.unscaledTime; p.padSlot=Mathf.Clamp(d.pad,0,9);
                 s.holds=d.holds&0x3fff;
                 s.ground=d.cursor && float.IsFinite(d.ground.x) && float.IsFinite(d.ground.y) ? d.ground : null;
                 if (!d.help) s.vehicleUsedForHold = false;
@@ -466,7 +421,7 @@ namespace ScholayGame
                     s.Clear();
                     p.CancelRangedInput();
                 }
-                p.autoMove=s.move; p.autoFire=s.fire; p.NetworkMeleeHeld=s.meleeHeld; p.keyboardEnabled=false;
+                p.autoMove=s.move; p.autoFire=s.fire; p.NetworkMeleeHeld=s.meleeHeld; p.NetworkTapAssist=s.assist; p.keyboardEnabled=false;
                 p.NetworkSkillHolds=s.holds; p.NetworkVehiclePointer=s.ground;
                 Rescue(seat,p,s);
             }
@@ -478,7 +433,8 @@ namespace ScholayGame
             {rescueTime[seat]=0;rescueTarget[seat]=target;rescueHits[seat]=p.HitsTaken;}
             p.SetRescuing(target >= 0, target >= 0 ? players[target].X : p.X);
             if(target<0)return;
-            rescueTime[seat]+=Time.deltaTime;
+            // 塔吉巴 specialists help a fallen teammate up faster.
+            rescueTime[seat]+=Time.deltaTime*GrowthBonuses.RescueScale(p.RunGrowth);
             if (rescueTime[seat] >= 2f)
             {
                 p.SetRescuing(false);
@@ -545,19 +501,21 @@ namespace ScholayGame
         {
             if (sceneLeaving) return true;
             if (wipe) { if (Time.unscaledTime >= wipeAt) Reload(); return true; }
-            bool any=false, atDoor=true;
+            bool any = false, gathered = true, entered = false;
             foreach(var p in players)
             {
                 if(!Available(p))continue;
                 any=true;
-                if(p.X<LevelDirector.ExitX-.9f)atDoor=false;
+                if (p.X < LevelDirector.ExitX - .9f) gathered = false;
+                if (level.AtRoomExit(p.X, p.Depth)) entered = true;
             }
             if(!any)
             {
                 if(LanProgress.TeamWipe()){wipe=true;wipeAt=Time.unscaledTime+2f;}
                 return true;
             }
-            if (level.Cleared && atDoor && !(level.Story && level.Story.Showing) && AllOnline(loaded) && LanProgress.CanAdvance && LanProgress.Advance()) Reload();
+            bool canExit = level.Cleared && !(level.Story && level.Story.Showing) && AllOnline(loaded) && LanProgress.CanAdvance;
+            if (canExit && gathered && entered && LanProgress.Advance()) Reload();
             return sceneLeaving;
         }
     }

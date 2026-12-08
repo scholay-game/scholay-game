@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: summon-relie-doberman-death
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: summon-relie-doberman-death
+  body:
+  - {fileID: -6737472024233750959, guid: 9f081836a466d4620b39c53087bded61, type: 3}
+  - {fileID: -2273777748374008802, guid: 9f081836a466d4620b39c53087bded61, type: 3}
+  - {fileID: 8311846679127356039, guid: 9f081836a466d4620b39c53087bded61, type: 3}
+  - {fileID: 5973950599367834429, guid: 9f081836a466d4620b39c53087bded61, type: 3}
+  - {fileID: -385745136788025661, guid: 9f081836a466d4620b39c53087bded61, type: 3}
+  - {fileID: 1265590519730745454, guid: 9f081836a466d4620b39c53087bded61, type: 3}
+  - {fileID: 7166351304466371662, guid: 9f081836a466d4620b39c53087bded61, type: 3}
+  - {fileID: 6129457809038018179, guid: 9f081836a466d4620b39c53087bded61, type: 3}
+  - {fileID: 3807651224329938092, guid: 9f081836a466d4620b39c53087bded61, type: 3}
+  over:
+  - {fileID: -3284210214093198010, guid: 744ed565154da4bf3876765f9a58e23f, type: 3}
+  - {fileID: -680100985, guid: 744ed565154da4bf3876765f9a58e23f, type: 3}
+  - {fileID: 1285725454, guid: 744ed565154da4bf3876765f9a58e23f, type: 3}
+  - {fileID: -1060557199, guid: 744ed565154da4bf3876765f9a58e23f, type: 3}
+  - {fileID: 458273461, guid: 744ed565154da4bf3876765f9a58e23f, type: 3}
+  - {fileID: 34781904, guid: 744ed565154da4bf3876765f9a58e23f, type: 3}
+  - {fileID: 579463986, guid: 744ed565154da4bf3876765f9a58e23f, type: 3}
+  - {fileID: 360155, guid: 744ed565154da4bf3876765f9a58e23f, type: 3}
+  - {fileID: -2060294020, guid: 744ed565154da4bf3876765f9a58e23f, type: 3}
+  frameSeconds:
+  - 0.095
+  - 0.095
+  - 0.095
+  - 0.095
+  - 0.095
+  - 0.095
+  - 0.095
+  - 0.095
+  - 0.095
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  weaponVariant: []

@@ -118,8 +118,10 @@ namespace ScholayGame
         }
 
         /// A short point light that flares and dies away: lava lighting up the floor and the fighters next to it.
-        internal static void Flash(Vector3 pos, Color color, float radius, float intensity, float seconds)
+        internal static void Flash(Vector3 pos, Color color, float radius, float intensity, float seconds,
+                                   bool share = false, float peakAt = .15f)
         {
+            if (share) LanWorld.ShareLight(pos, color, radius, intensity, seconds, peakAt);
             var go = new GameObject("SkillFx light");
             go.transform.position = pos;
             var light = go.AddComponent<Light2D>();
@@ -128,21 +130,31 @@ namespace ScholayGame
             light.pointLightInnerRadius = radius * .15f;
             light.falloffIntensity = .65f;
             light.color = color;
-            light.intensity = intensity;
-            go.AddComponent<LightFade>().Init(light, intensity, seconds);
+            light.intensity = 0;
+            go.AddComponent<LightFade>().Init(light, intensity, seconds, peakAt);
             ActorLighting.Notice(light);
         }
 
         sealed class LightFade : MonoBehaviour
         {
-            Light2D light; float peak, seconds, age;
-            internal void Init(Light2D l, float i, float s) { light = l; peak = i; seconds = s; }
+            Light2D light;
+            SpriteRenderer surface;
+            float peak, seconds, peakAt, age;
+            internal void Init(Light2D l, float i, float s, float peakTime)
+            {
+                light = l;
+                surface = RoomSpill.FlashSurface(l.transform, l.pointLightOuterRadius);
+                peak = i; seconds = s; peakAt = Mathf.Clamp(peakTime, .01f, .99f);
+            }
             void Update()
             {
                 age += Time.deltaTime;
                 float t = age / seconds;
                 if (t >= 1f) { Destroy(gameObject); return; }
-                light.intensity = peak * (t < .15f ? t / .15f : 1f - (t - .15f) / .85f);   // quick in, slow out
+                light.intensity = peak * (t < peakAt ? t / peakAt : (1f - t) / (1f - peakAt));   // quick in, slow out
+                var tint = light.color;
+                tint.a = Mathf.Clamp01(light.intensity * .68f);
+                surface.color = tint;
             }
         }
     }

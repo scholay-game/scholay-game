@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: giraffe-roll
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: giraffe-roll
+  body:
+  - {fileID: 2900435714162917970, guid: 22066f6a12915e645a14c60f51511aca, type: 3}
+  - {fileID: -4052827639956889362, guid: 22066f6a12915e645a14c60f51511aca, type: 3}
+  - {fileID: 3300156231694565946, guid: 22066f6a12915e645a14c60f51511aca, type: 3}
+  - {fileID: -4617344966346593804, guid: 22066f6a12915e645a14c60f51511aca, type: 3}
+  - {fileID: 5850338160549594097, guid: 22066f6a12915e645a14c60f51511aca, type: 3}
+  - {fileID: -7148421588633314316, guid: 22066f6a12915e645a14c60f51511aca, type: 3}
+  - {fileID: 6026043517656415210, guid: 22066f6a12915e645a14c60f51511aca, type: 3}
+  - {fileID: 6050718975122536522, guid: 22066f6a12915e645a14c60f51511aca, type: 3}
+  - {fileID: 4056169180499727644, guid: 22066f6a12915e645a14c60f51511aca, type: 3}
+  - {fileID: -7527529979209956211, guid: 22066f6a12915e645a14c60f51511aca, type: 3}
+  over:
+  - {fileID: 5467536628406240612, guid: 885851d45cdcbc243a4a70cfd2e872c5, type: 3}
+  - {fileID: -2008053934, guid: 885851d45cdcbc243a4a70cfd2e872c5, type: 3}
+  - {fileID: -1405466436, guid: 885851d45cdcbc243a4a70cfd2e872c5, type: 3}
+  - {fileID: -459405496, guid: 885851d45cdcbc243a4a70cfd2e872c5, type: 3}
+  - {fileID: -469099436, guid: 885851d45cdcbc243a4a70cfd2e872c5, type: 3}
+  - {fileID: -18803521, guid: 885851d45cdcbc243a4a70cfd2e872c5, type: 3}
+  - {fileID: 940442538, guid: 885851d45cdcbc243a4a70cfd2e872c5, type: 3}
+  - {fileID: 660542632, guid: 885851d45cdcbc243a4a70cfd2e872c5, type: 3}
+  - {fileID: -2033085367, guid: 885851d45cdcbc243a4a70cfd2e872c5, type: 3}
+  - {fileID: -1727628158, guid: 885851d45cdcbc243a4a70cfd2e872c5, type: 3}
+  frameSeconds:
+  - 0.1
+  - 0.1
+  - 0.1
+  - 0.1
+  - 0.1
+  - 0.1
+  - 0.1
+  - 0.1
+  - 0.1
+  - 0.1
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  weaponVariant: []

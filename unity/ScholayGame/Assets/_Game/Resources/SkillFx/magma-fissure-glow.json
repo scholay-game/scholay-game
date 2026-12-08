@@ -1,0 +1,21 @@
+{
+ "id": "magma-fissure-glow",
+ "kind": "fx",
+ "frames": 8,
+ "cell": [
+  714,
+  164
+ ],
+ "anchor_px": [
+  2,
+  82.0
+ ],
+ "anchor_mode": "left",
+ "frame_ms": 70,
+ "scale": 2.8063,
+ "source": "outputs/codex-gen/vfx-magma-v2/magma-fissure-glow.png",
+ "pivot": [
+  0.0028011204481792717,
+  0.5
+ ]
+}

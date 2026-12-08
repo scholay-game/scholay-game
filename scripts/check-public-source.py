@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Check the staged public source tree, including the actual Git blobs behind LFS filters.
 
-To publish a media file, register its exact repository path in .github/public-media.json
+Media inside the Unity project's Assets folder is published under ASSETS-LICENSE.md, which must be present.
+Effect and sound packs that may not be redistributed as files must not appear there (RESTRICTED_PACKS).
+To publish any other media file, register its exact repository path in .github/public-media.json
 with nonempty "source" and "license" strings and the "sha256" of its licensed bytes.
 Keep the corresponding license notice in the repository when its terms require it.
 Run from the repository root with Python 3 and Bash. No Unity installation is needed.
@@ -14,7 +16,11 @@ import sys
 from pathlib import PurePosixPath as Path
 
 PROJECT = "unity/ScholayGame/"
+ASSETS = PROJECT + "Assets/"
+ASSETS_NOTICE = "ASSETS-LICENSE.md"
 MEDIA_LIST = ".github/public-media.json"
+# Packs the desktop release uses that may ship in a built game but not as files.
+RESTRICTED_PACKS = (b"KanaWorks", b"Walrus Sound Queen", b"DeerwCat", b"alamRooth", b'"source": "kana:', b'"source": "walrus:')
 MIT_BODY_SHA256 = "fe2a9817987f862eaced948f0468c7f51d2fedfc48c5c505b246a49a3870e9a5"
 MEDIA = set("""
 .png .jpg .jpeg .gif .bmp .webp .tga .psd .tif .tiff .exr .svg .ico .icns .avif .heic .dds .ktx
@@ -72,6 +78,10 @@ def check_tree():
     body = " ".join(license_text[license_text.index(grant):].split())
     require(hashlib.sha256(body.encode()).hexdigest() == MIT_BODY_SHA256, "MIT license text is incomplete or modified")
     require("社区创作许可" in text("LICENSE-IP.md"), "Missing community creation license")
+    notice = text(ASSETS_NOTICE)
+    require("社区创作许可" in notice and "CC0" in notice and "Open Font License" in notice,
+            f"{ASSETS_NOTICE} must state the licences of the project's art, audio and font")
+    require(ASSETS + "_Game/Resources/Fonts/LXGWWenKai-OFL.txt" in files, "Missing the LXGW WenKai font licence")
     media = json.loads(text(MEDIA_LIST))
     require(isinstance(media, dict), f"{MEDIA_LIST} must map exact paths to media notices")
     for name, notice in media.items():
@@ -99,7 +109,10 @@ def check_tree():
             require(not data.startswith((b"PK\x03\x04", b"PK\x05\x06", b"PK\x07\x08", b"7z\xbc\xaf\x27\x1c", b"Rar!")),
                     f"{name}: archive content")
             require(not CREDENTIAL.search(data), f"{name}: possible credential or private key")
-            if suffix in MEDIA or b"\0" in data or name in media:
+            if name.startswith(ASSETS):
+                for pack in RESTRICTED_PACKS:
+                    require(pack not in data, f"{name}: names or is built from a pack that may not be redistributed")
+            elif suffix in MEDIA or b"\0" in data or name in media:
                 require(name in media, f"{name}: licensed media notice and hash required in {MEDIA_LIST}")
                 require(hashlib.sha256(data).hexdigest() == media[name]["sha256"], f"{name}: media hash differs")
             if suffix == ".py":

@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: zebra-wand-rainbow-walk-fire
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: zebra-wand-rainbow-walk-fire
+  body:
+  - {fileID: -1363112576612286955, guid: 0f7f0a2d10e99a24ba937f98818d30a9, type: 3}
+  - {fileID: 3085134551200756725, guid: 0f7f0a2d10e99a24ba937f98818d30a9, type: 3}
+  - {fileID: -8545939989014197861, guid: 0f7f0a2d10e99a24ba937f98818d30a9, type: 3}
+  - {fileID: -3649323778133185745, guid: 0f7f0a2d10e99a24ba937f98818d30a9, type: 3}
+  - {fileID: -3476166220228914504, guid: 0f7f0a2d10e99a24ba937f98818d30a9, type: 3}
+  over: []
+  frameSeconds:
+  - 0.048
+  - 0.048
+  - 0.048
+  - 0.048
+  - 0.048
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle:
+  - {x: 0.84, y: 0.91}
+  - {x: 0.89, y: 0.84}
+  - {x: 0.93, y: 0.75}
+  - {x: 0.79, y: 0.53}
+  - {x: 0.77, y: 0.74}
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: 3
+  chargeHoldFrame: -1
+  impactFrame: -1
+  weaponVariant: []

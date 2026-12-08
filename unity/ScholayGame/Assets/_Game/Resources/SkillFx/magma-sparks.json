@@ -1,0 +1,21 @@
+{
+ "id": "magma-sparks",
+ "kind": "fx",
+ "frames": 8,
+ "cell": [
+  157,
+  204
+ ],
+ "anchor_px": [
+  78.5,
+  202
+ ],
+ "anchor_mode": "bottom",
+ "frame_ms": 70,
+ "scale": 0.7353,
+ "source": "outputs/codex-gen/vfx-magma-v2/magma-sparks.png",
+ "pivot": [
+  0.5,
+  0.009803921568627416
+ ]
+}

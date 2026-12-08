@@ -1,6 +1,5 @@
 // One-time project setup for Scholay Game. Safe to run again (idempotent).
 // Menu: Scholay > Bootstrap Project
-// Auto: runs once on the first editor load (while the WeaponLab scene doesn't exist yet).
 // CLI:  Unity -batchmode -quit -projectPath unity/ScholayGame -executeMethod ScholayGame.EditorTools.ProjectBootstrap.Run
 using System.IO;
 using UnityEditor;
@@ -18,7 +17,6 @@ namespace ScholayGame.EditorTools
         public const int RefWidth = 1920;
         public const int RefHeight = 1080;
         public const string Root = "Assets/_Game";
-        public const string LabScene = Root + "/Scenes/WeaponLab.unity";
 
         static readonly string[] Folders =
         {
@@ -33,8 +31,8 @@ namespace ScholayGame.EditorTools
             foreach (var f in Folders) Directory.CreateDirectory(Path.Combine(Root, f));
             AssetDatabase.Refresh();
 
-            PlayerSettings.companyName = "Scholay Community";
-            PlayerSettings.productName = "Scholay Tales Community";
+            PlayerSettings.companyName = "Scholay";
+            PlayerSettings.productName = "Scholay Game";
             PlayerSettings.defaultInterfaceOrientation = UIOrientation.AutoRotation;
             PlayerSettings.allowedAutorotateToPortrait = false;
             PlayerSettings.allowedAutorotateToPortraitUpsideDown = false;
@@ -44,63 +42,8 @@ namespace ScholayGame.EditorTools
             PlayerSettings.defaultScreenHeight = RefHeight;
             EditorSettings.defaultBehaviorMode = EditorBehaviorMode.Mode2D;
 
-            CreateLabScene();
             AssetDatabase.SaveAssets();
             Debug.Log("[Bootstrap] done");
-        }
-
-        static void CreateLabScene()
-        {
-            if (File.Exists(LabScene))
-            {
-                Debug.Log("[Bootstrap] scene exists, keeping it: " + LabScene);
-            }
-            else
-            {
-                var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-
-                var camGo = new GameObject("Main Camera") { tag = "MainCamera" };
-                var cam = camGo.AddComponent<Camera>();
-                cam.orthographic = true;
-                cam.orthographicSize = RefHeight / 2f / PixelsPerUnit; // 5.4
-                cam.clearFlags = CameraClearFlags.SolidColor;
-                cam.backgroundColor = new Color32(0xA4, 0xC1, 0xA6, 0xFF);
-                camGo.transform.position = new Vector3(0, 0, -10);
-                camGo.AddComponent<UniversalAdditionalCameraData>();
-                var ppc = camGo.AddComponent<PixelPerfectCamera>();
-                ppc.assetsPPU = PixelsPerUnit;
-                ppc.refResolutionX = RefWidth;
-                ppc.refResolutionY = RefHeight;
-                ppc.gridSnapping = PixelPerfectCamera.GridSnapping.PixelSnapping;
-
-                var light = new GameObject("Global Light 2D").AddComponent<Light2D>();
-                light.lightType = Light2D.LightType.Global;
-
-                new GameObject("World");
-                new GameObject("Actors");
-
-                EditorSceneManager.SaveScene(scene, LabScene);
-                Debug.Log("[Bootstrap] created " + LabScene);
-            }
-
-            var scenes = new System.Collections.Generic.List<EditorBuildSettingsScene> { new EditorBuildSettingsScene(LabScene, true) };
-            foreach (var s in EditorBuildSettings.scenes)
-                if (s.path != LabScene) scenes.Add(s);
-            EditorBuildSettings.scenes = scenes.ToArray();
-        }
-    }
-
-    [InitializeOnLoad]
-    static class AutoBootstrap
-    {
-        static AutoBootstrap()
-        {
-            if (Application.isBatchMode || File.Exists(LanMenu.LobbyPath) || File.Exists(ProjectBootstrap.LabScene)) return;
-            EditorApplication.delayCall += () =>
-            {
-                ProjectBootstrap.Run();
-                EditorSceneManager.OpenScene(ProjectBootstrap.LabScene);
-            };
         }
     }
 
@@ -115,6 +58,18 @@ namespace ScholayGame.EditorTools
 
         void OnPreprocessTexture()
         {
+            if (assetPath.StartsWith(ProjectBootstrap.Root + "/Resources/FloorDecals/"))
+            {   // floor marks (FloorDecal): repeated along bands and shrunk with depth, so smooth and mipmapped
+                var decal = (TextureImporter)assetImporter;
+                decal.textureType = TextureImporterType.Default;
+                decal.filterMode = FilterMode.Bilinear;
+                decal.wrapMode = TextureWrapMode.Repeat;
+                decal.mipmapEnabled = true;
+                decal.alphaIsTransparency = true;
+                decal.npotScale = TextureImporterNPOTScale.None;
+                decal.textureCompression = TextureImporterCompression.Uncompressed;
+                return;
+            }
             if (!assetPath.StartsWith(ProjectBootstrap.Root + "/Art/")) return;
             var ti = (TextureImporter)assetImporter;
             ti.textureType = TextureImporterType.Sprite;

@@ -52,7 +52,7 @@ namespace ScholayGame
             var main = Camera.main;
             var shader = Resources.Load<Shader>("EdgeBlur");
             if (!main || !shader) return;
-            blurRt = new RenderTexture(Mathf.Max(64, Screen.width / 5), Mathf.Max(36, Screen.height / 5), 0) { filterMode = FilterMode.Bilinear };
+            blurRt = new RenderTexture(Mathf.Max(64, Screen.width / 5), Mathf.Max(36, Screen.height / 5), 24) { filterMode = FilterMode.Bilinear };
             var cg = new GameObject("HitBlurCam");
             cg.transform.SetParent(main.transform, false);
             blurCam = cg.AddComponent<Camera>();

@@ -6,11 +6,52 @@ namespace ScholayGame
 {
     internal sealed partial class YamiPracticeCombat
     {
-        bool RapidSupply(Skill skill,bool tracking)
+        // 浮空追踪箭 is a J supply (see FireSupply): 15 arrows, one per tap.
+        bool RapidSupply(Skill skill)
         {
             if (!p || !p.IsAlive || performing || aimRoute>=0 || form>=0) return false;
-            return FireSupply.Begin(p,skill,"giraffe.ustadi.rapid",tracking?15:8,tracking?"支":"组",15f,tracking?.11f:.42f,
-                _=>{ if(tracking) TrackingArrow(); else StartCoroutine(Volley(false)); });
+            return FireSupply.Begin(p,skill,"giraffe.ustadi.rapid",15,"支",15f,.11f,_=>TrackingArrow());
+        }
+
+        // 古式居合 (J+L 居合, M3): one heavy arrow, loosed fast, while she hops back a small step (IaiHop) without
+        // turning her head. The arrow stays the thin pixel arrow; its weight is in the wind trailing it and the blow.
+        const string AncientIaiClip = "giraffe-bow-leaf-ancient-iai";
+        static readonly Vector2Int AncientIaiStep = new(3, 7), AncientIaiHop = new(4, 6);
+        internal const int HeavyArrowDamage = 44;
+
+        bool AncientIai()
+        {
+            if (!p || !p.IsAlive || performing || aimRoute>=0 || form>=0) return false;
+            var clip = p.assets.Clip(AncientIaiClip);
+            if (!clip) return false;
+            StartCoroutine(AncientIaiMove(clip));
+            return true;
+        }
+
+        IEnumerator AncientIaiMove(LayeredClip clip)
+        {
+            performing=true; p.CancelRangedInput();
+            float face=p.Facing, end=clip.FrameStart(clip.FrameCount), release=clip.FrameStart(Mathf.Max(0,clip.projectileReleaseFrame));
+            var hop=new IaiHop(p,clip,AncientIaiStep,AncientIaiHop);
+            bool loosed=false;
+            Sound(GameAudio.Cue.SwingBow);
+            for(float t=0f;t<end;t+=Time.deltaTime)
+            {
+                if(!Steady) { performing=false; yield break; }   // a hit: the hurt or knockdown takes over
+                hop.Tick(t);
+                p.PracticePose(clip,t/end);
+                if(!loosed && t>=release)
+                {
+                    loosed=true;
+                    StartCoroutine(Flight(At,At+Vector2.right*face*13f,RapidDamage(RunSkillTuning.AncientIai,HeavyArrowDamage),Gold,
+                        initialHeight:.82f+p.Body.height,speed:27f,hit:HitType.Heavy,knock:4.2f,trail:"wind-blade"));
+                    Sound(GameAudio.Cue.Shot);
+                }
+                yield return null;
+            }
+            hop.Finish();
+            performing=false;
+            if(Steady) p.Teleport(p.X,p.Depth,face);
         }
 
         // One tracking arrow; from the ground Yami springs up first, so holding J keeps her hopping and shooting.
@@ -18,37 +59,44 @@ namespace ScholayGame
         {
             if (p.State!=PlayerState.Air && p.Body.height<.05f) { p.Teleport(p.X,p.Depth,p.Facing); p.Leap(0f,8.9f); }
             var target=Nearest(At,22f);
-            StartCoroutine(Flight(At,At+Vector2.right*p.Facing*12f,11,Leaf,homing:target,loft:.55f,initialHeight:.79f+p.Body.height));
+            StartCoroutine(Flight(At,At+Vector2.right*p.Facing*12f,RapidDamage(RunSkillTuning.TrackingArrow, 11),Leaf,homing:target,loft:.55f,initialHeight:.79f+p.Body.height));
         }
 
-        IEnumerator Volley(bool tracking)
+        int RapidDamage(string guide, int damage) =>
+            Mathf.RoundToInt(damage * RunSkillTuning.Power(p.RunSkillLevel(guide)));
+
+        // 15 tracking arrows in one go, from a hop
+        IEnumerator TrackingVolley()
         {
-            if(tracking)
+            p.Teleport(p.X,p.Depth,p.Facing);
+            p.Leap(0f,8.9f);
+            int damage=RapidDamage(RunSkillTuning.TrackingArrow, 11);
+            for(int i=0;i<15 && p.IsAlive;i++)
             {
-                p.Teleport(p.X,p.Depth,p.Facing);
-                p.Leap(0f,8.9f);
-            }
-            int count=tracking?15:3;
-            for(int i=0;i<count && p.IsAlive;i++)
-            {
-                var target=tracking?Nearest(At,22f):null;
-                StartCoroutine(Flight(At,At+Vector2.right*p.Facing*12f,tracking?11:16,tracking?Leaf:Gold,
-                    homing:target,loft:tracking?.55f:0f,initialHeight:.79f+p.Body.height));
-                yield return new WaitForSeconds(tracking?.048f:.11f);
+                StartCoroutine(Flight(At,At+Vector2.right*p.Facing*12f,damage,Leaf,
+                    homing:Nearest(At,22f),loft:.55f,initialHeight:.79f+p.Body.height));
+                yield return new WaitForSeconds(.048f);
             }
         }
 
         IEnumerator Flight(Vector2 from,Vector2 to,int damage,Color color,bool pierce=false,Enemy homing=null,
-            float loft=0f,float initialHeight=.8f,bool mortar=false,float speed=18f)
+            float loft=0f,float initialHeight=.8f,bool mortar=false,float speed=18f,HitType hit=HitType.Light,float knock=-1f,
+            string trail=null)
         {
             var arrow=GameSprites.World(effects,"雅美箭矢","shot-arrow",Floor.Point(from.x,from.y,initialHeight),
                 pierce?.98f:.61f,color,1600,SpriteFactory.Kind.Bullet,new Vector2(.55f,.12f));
+            LanVisual.Track(arrow);   // co-op guests see the arrow fly
             var struck=new HashSet<Enemy>();
             if(Valid(homing)) to=new Vector2(homing.X,homing.Depth);
             float duration=Mathf.Clamp(Vector2.Distance(from,to)/speed,.09f,1.4f);
             float age=0f;
             Vector2 prev=from;
             var oldScreen=arrow.transform.position;
+            // a wake of wind around the arrow (古式居合's heavy arrow): the blade frames of the clip, looping, riding on
+            // the arrow, which turns it along the flight (so it is never flipped itself); the clip's burst where it hits
+            if(trail!=null)
+                FxClip.Play(trail,oldScreen,1599,width:1.15f,loop:true,first:2,stopAt:6,duration:duration,fade:.08f,
+                    follow:arrow.transform,share:true);
             while(age<duration && p.IsAlive)
             {
                 yield return null;
@@ -71,13 +119,15 @@ namespace ScholayGame
                     var delta=target-(prev+line*f);
                     if(Mathf.Abs(delta.x)>e.halfWidth+.18f || Mathf.Abs(delta.y)>.42f ||
                         (!pierce && h>e.Height+e.bodyHeight+.22f)) continue;
-                    struck.Add(e); Deal(e,damage,HitType.Light,Element.None,null,DamageSource.Skill,true,pierce);
+                    struck.Add(e); Deal(e,damage,hit,Element.None,null,DamageSource.Skill,true,pierce,knock);
                     if(!pierce) {stop=true;break;}
                 }
                 oldScreen=screen; prev=pos;
                 if(stop) break;
             }
             Destroy(arrow.gameObject);
+            if(trail!=null && struck.Count>0)
+                FxClip.Play(trail,oldScreen,1601,width:1.15f,flip:to.x<from.x,first:7,share:true);
             if(mortar && p.IsAlive)
             {
                 Area(to,1.85f,.95f,59,HitType.Down,Element.Fire);
@@ -88,15 +138,16 @@ namespace ScholayGame
 
         IEnumerator HolyRain(Vector2 center)
         {
+            int damage = RapidDamage(RunSkillTuning.ArrowRain, 12);
             Pulse(Floor.Point(center.x,center.y,.03f),Gold,3.8f,.55f);
             for(int i=0;i<18 && p.IsAlive;i++)
             {
                 var pos=i%4==0?center:Clamp(center+new Vector2(Random.Range(-1.5f,1.5f),Random.Range(-.66f,.66f)));
-                Fx.Spawn(SpriteFactory.Kind.Bullet,Floor.Point(pos.x,pos.y,2.6f),Gold,.16f,.76f,Vector2.down*16f,angle:-90,order:1600,art:"shot-arrow");
+                LanVisual.Track(Fx.Spawn(SpriteFactory.Kind.Bullet,Floor.Point(pos.x,pos.y,2.6f),Gold,.16f,.76f,Vector2.down*16f,angle:-90,order:1600,art:"shot-arrow"));
                 yield return new WaitForSeconds(.09f);
                 foreach(var e in Enemy.AttackTargets.ToArray())
                     if(Valid(e) && Mathf.Abs(e.X-pos.x)<.7f+e.halfWidth && Mathf.Abs(e.Depth-pos.y)<.56f)
-                        Deal(e,12,arrow:true);
+                        Deal(e,damage,arrow:true);
             }
         }
 
@@ -161,6 +212,7 @@ namespace ScholayGame
 
         IEnumerator Seal(Enemy target,bool stone)
         {
+            int lightningDamage = stone ? 0 : RapidDamage(RunSkillTuning.SwordStorm, 18);
             var center=new Vector2(target.X,target.Depth);
             var pillars=new List<GameObject>();
             for(int i=0;i<6;i++)
@@ -201,10 +253,10 @@ namespace ScholayGame
                 else for(int j=0;j<8 && Valid(target) && p.IsAlive;j++)
                 {
                     var pos=target.Center+Vector3.right*((j%3-1)*.28f);
-                    Fx.Spawn(SpriteFactory.Kind.Bullet,pos+Vector3.up*1.7f,Gold,.13f,1.2f,Vector2.down*16f,angle:-90,order:1600,art:"shot-arrow");
+                    LanVisual.Track(Fx.Spawn(SpriteFactory.Kind.Bullet,pos+Vector3.up*1.7f,Gold,.13f,1.2f,Vector2.down*16f,angle:-90,order:1600,art:"shot-arrow"));
                     if(j%3==0 && !FxClip.Play("lightning-strike",Floor.Point(pos.x,target.Depth),target.Body.SortingOrder+6,width:.9f,seconds:.32f,share:true))
                         {var bolt=Shape("落雷",pos+Vector3.up*.9f,new Vector2(.15f,2.2f),Water);Destroy(bolt.gameObject,.11f);}
-                    Deal(target,18,HitType.Light,Element.Shock);yield return new WaitForSeconds(.085f);
+                    Deal(target,lightningDamage,HitType.Light,Element.Shock);yield return new WaitForSeconds(.085f);
                 }
             }
             if(target) target.Stats.RemoveSource(sealToken);

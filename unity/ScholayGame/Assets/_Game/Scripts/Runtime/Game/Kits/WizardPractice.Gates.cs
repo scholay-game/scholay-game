@@ -36,6 +36,7 @@ namespace ScholayGame
                 return Mouth(index%3==0?castDepth:at.y+(index%3==1?-.28f:.28f)*Span);
             }
         }
+        const string GateArt="spirit-gate";
         readonly Dictionary<WizardSpell,GateState> gates=new();
         IEnumerator Gate(WizardSpell spell)
         {
@@ -45,9 +46,10 @@ namespace ScholayGame
                 WizardSpell.TalismanGate=>new Color32(192,155,73,255),WizardSpell.TrigramGate=>Bone,
                 WizardSpell.ElementGate=>Tide,_=>Violet};
             var door=NewVisual(spell+" · 移动的门");
-            var art=new GateView(door.transform,g,Motion("spirit-gate"),Color.Lerp(Color.white,color,.30f));
+            var art=new GateView(door.transform,g,Motion(GateArt),Color.Lerp(Color.white,color,.30f));
             float time=0f,beat=.32f;
             var recalled=spell==WizardSpell.Recall?RecallPets():null;
+            LanVisual.Track(door.transform);   // co-op guests draw the door too; they cut its strips by name (ResolveSprite)
             if(spell==WizardSpell.Wood) StartForm(spell,14f,g);
             int released=0,volley=0;
             bool driven=spell==WizardSpell.ElementGate;   // the element gate fires only while J is held or mashed
@@ -106,8 +108,7 @@ namespace ScholayGame
             const float top=5.2f;
             Color color=lava?Ember:Violet;
             var root=NewVisual(lava?"地火喷发":"天外陨石");
-            var mark=DrawLoop(root.transform,"落点","reticle","tele-ring",color,2f,SpriteFactory.Kind.Ring,.42f);
-            Place(mark,at,.025f,3);
+            TargetMark(root.transform,color,2f,at,3);
             if(lava) yield return new WaitForSeconds(.55f);
             if(!Active) { RemoveVisual(root); yield break; }
 
@@ -198,16 +199,37 @@ namespace ScholayGame
             }
         }
 
-        IEnumerator BlastSeal()
+        // 爆炸符 (长按 K 接招·化, M3): let go untouched, she slaps a talisman on the one in front, steps back and it goes
+        // off. 硬扛: the talisman took the blow and goes off bigger, catching those around the target. 精准: the
+        // talisman turned the blow aside (a bullet too) and goes back onto whoever struck, wherever they stand.
+        internal const float SealBlastRadius = 1.5f;
+        /// The catch outcome of the last 爆炸符 and whom it went on, for tests.
+        internal CatchResult LastSeal { get; private set; }
+        internal Enemy LastSealTarget { get; private set; }
+
+        IEnumerator BlastSeal(CatchResult caught,float power)
         {
-            var e=Nearest(At+Vector2.right*hero.Facing*.65f,1.9f);
+            LastSeal=caught;
+            Enemy e=null;
+            if(caught==CatchResult.Precise && hero.CatchAttacker is Enemy striker && striker && striker.Alive) e=striker;
+            if(!e) e=Nearest(At+Vector2.right*hero.Facing*.65f,1.9f);
+            LastSealTarget=e;
             if(!e){Flash(At,Bone,.7f);yield break;}
-            Fx.Spawn(SpriteFactory.Kind.Square,e.Center,Bone,.24f,.4f,angle:12,order:e.Body.SortingOrder+8);
+            LanVisual.Track(Fx.Spawn(SpriteFactory.Kind.Square,e.Center,Bone,.24f,.4f,angle:12,order:e.Body.SortingOrder+8));
+            if(caught==CatchResult.Precise) hero.Say("精准接招 · 符贴回去");
+            else if(caught==CatchResult.Tanked) hero.Say("攒劲 · 爆炸符");
             float facing=hero.Facing;
             var back=Clamp(At-Vector2.right*facing*.94f);
             hero.Body.x=back.x;hero.Body.Sync();
             yield return new WaitForSeconds(.12f);
-            if(e&&e.Alive){Flash(AtEnemy(e),Ember,1.6f);Hit(e,48,Element.Fire,HitType.Heavy);}
+            if(!e || !e.Alive) yield break;
+            int damage=Mathf.RoundToInt(48*power);
+            if(caught==CatchResult.Tanked)
+            {   // the bigger blast: everyone around the talisman
+                Flash(AtEnemy(e),Ember,2.7f);
+                Area(AtEnemy(e),SealBlastRadius,.8f,damage,Element.Fire,HitType.Heavy);
+            }
+            else {Flash(AtEnemy(e),Ember,1.6f);Hit(e,damage,Element.Fire,HitType.Heavy);}
         }
         IEnumerator Gather()
         {

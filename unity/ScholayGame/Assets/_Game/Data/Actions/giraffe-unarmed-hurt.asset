@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: giraffe-unarmed-hurt
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: giraffe-unarmed-hurt
+  body:
+  - {fileID: -7687420131293817622, guid: 14324b2d92a7b4195955012c52821ea7, type: 3}
+  - {fileID: 1411467919762649840, guid: 14324b2d92a7b4195955012c52821ea7, type: 3}
+  - {fileID: -344169059776995254, guid: 14324b2d92a7b4195955012c52821ea7, type: 3}
+  - {fileID: -618646676728026989, guid: 14324b2d92a7b4195955012c52821ea7, type: 3}
+  over: []
+  frameSeconds:
+  - 0.07
+  - 0.07
+  - 0.07
+  - 0.07
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible:
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible:
+  bakedMuzzle: []
+  firstShellPoses:
+  nextShellPoses:
+  settleShellPoses:
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  weaponVariant: []

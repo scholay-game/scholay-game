@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: walk
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: walk
+  body:
+  - {fileID: -8296385383580801948, guid: 70a959166e290401b94a4f3fbe715572, type: 3}
+  - {fileID: 3218353051568008401, guid: 70a959166e290401b94a4f3fbe715572, type: 3}
+  - {fileID: 6971375644381031630, guid: 70a959166e290401b94a4f3fbe715572, type: 3}
+  - {fileID: -3714987382563562326, guid: 70a959166e290401b94a4f3fbe715572, type: 3}
+  - {fileID: -2044624726750869082, guid: 70a959166e290401b94a4f3fbe715572, type: 3}
+  - {fileID: -1800561202758830752, guid: 70a959166e290401b94a4f3fbe715572, type: 3}
+  - {fileID: -7072565547094396234, guid: 70a959166e290401b94a4f3fbe715572, type: 3}
+  - {fileID: -6780060589664581786, guid: 70a959166e290401b94a4f3fbe715572, type: 3}
+  - {fileID: 2251703588619409307, guid: 70a959166e290401b94a4f3fbe715572, type: 3}
+  over: []
+  frameSeconds:
+  - 0.125
+  - 0.125
+  - 0.125
+  - 0.125
+  - 0.125
+  - 0.125
+  - 0.125
+  - 0.125
+  - 0.125
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  weaponVariant: []

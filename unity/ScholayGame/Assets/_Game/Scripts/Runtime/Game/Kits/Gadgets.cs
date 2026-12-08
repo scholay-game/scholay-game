@@ -6,7 +6,7 @@ namespace ScholayGame
     /// Shared bits for skill objects that live on the depth floor.
     static class Floor
     {
-        public static Vector3 Point(float x, float depth, float h = 0f) => new Vector3(x, DepthBody.FloorY + depth * DepthBody.DepthToScreen + h, 0);
+        public static Vector3 Point(float x, float depth, float h = 0f) => new Vector3(x, DepthBody.ScreenY(depth) + h, 0);
         public static int Order(float depth) => 1000 - Mathf.RoundToInt(depth * 100f);
 
         public static Enemy Nearest(float x, float depth, float maxDx = 12f, float maxDd = 3f, ICollection<Enemy> skip = null)
@@ -156,19 +156,19 @@ namespace ScholayGame
             var r = new GameObject("ArrowRain").AddComponent<ArrowRain>();
             Last = r;
             r.owner = owner; r.cx = x; r.cdepth = depth;
-            r.marker = WorldUtil.Rect(r.transform, "marker", Floor.Point(x, depth), new Vector2(HalfW * 2.2f, HalfD * 2.2f * DepthBody.DepthToScreen),
+            r.marker = WorldUtil.Rect(r.transform, "marker", Floor.Point(x, depth), new Vector2(HalfW * 2.2f, HalfD * 2.2f * DepthBody.ScreenPerDepth(depth)),
                                       new Color(0.6f, 1f, 0.6f, 0.18f), Floor.Order(depth) - 5, SpriteFactory.Kind.Circle);
             var mark = GameSprites.Get("prop-rain-target");
             if (FxClip.Loop(r.marker, "rain-target"))
             {   // animated target mark, laid flat over the area
                 var size = FxClip.Size("rain-target");
                 r.marker.color = new Color(1f, 1f, 1f, 0.85f);
-                r.marker.transform.localScale = new Vector3(HalfW * 2.2f / size.x, HalfD * 2.2f * DepthBody.DepthToScreen / size.y, 1f);
+                r.marker.transform.localScale = new Vector3(HalfW * 2.2f / size.x, HalfD * 2.2f * DepthBody.ScreenPerDepth(depth) / size.y, 1f);
             }
             else if (mark)
             {   // drawn target ellipse, stretched to the area
                 r.marker.sprite = mark; r.marker.color = new Color(1f, 1f, 1f, 0.85f);
-                r.marker.transform.localScale = new Vector3(HalfW * 2.2f / mark.bounds.size.x, HalfD * 2.2f * DepthBody.DepthToScreen / mark.bounds.size.y, 1f);
+                r.marker.transform.localScale = new Vector3(HalfW * 2.2f / mark.bounds.size.x, HalfD * 2.2f * DepthBody.ScreenPerDepth(depth) / mark.bounds.size.y, 1f);
             }
             LanVisual.Track(r);
             return r;
@@ -243,7 +243,7 @@ namespace ScholayGame
             c.owner = owner; c.x = x; c.depth = depth;
             int o = Floor.Order(depth) - 6;
             var g = Floor.Point(x, depth);
-            var flat = new Vector2(HalfW * 2f, HalfD * 2f * DepthBody.DepthToScreen);
+            var flat = new Vector2(HalfW * 2f, HalfD * 2f * DepthBody.ScreenPerDepth(depth));
             c.glow = WorldUtil.Rect(c.transform, "glow", g, flat, new Color(1f, 0.9f, 0.5f, 0.22f), o, SpriteFactory.Kind.Circle);
             c.ring1 = WorldUtil.Rect(c.transform, "ring1", g, flat, new Color(1f, 0.85f, 0.4f, 0.8f), o + 1, SpriteFactory.Kind.Ring);
             c.ring2 = WorldUtil.Rect(c.transform, "ring2", g, flat * 0.65f, new Color(1f, 0.95f, 0.7f, 0.6f), o + 1, SpriteFactory.Kind.Ring);
@@ -280,7 +280,7 @@ namespace ScholayGame
             if (dt <= 0) return;
             t += dt;
             float k = 1f + 0.05f * Mathf.Sin(t * 4f);
-            ring2.transform.localScale = new Vector3(HalfW * 2f * 0.65f / 0.32f * k, HalfD * 2f * DepthBody.DepthToScreen * 0.65f / 0.32f * k, 1);
+            ring2.transform.localScale = new Vector3(HalfW * 2f * 0.65f / 0.32f * k, HalfD * 2f * DepthBody.ScreenPerDepth(depth) * 0.65f / 0.32f * k, 1);
             if ((pulse -= dt) <= 0)
             {
                 pulse = 0.5f;

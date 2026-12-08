@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: yami-rain
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: yami-rain
+  body:
+  - {fileID: 7450540907224951564, guid: d82faee422b2ec64ebda270475f52899, type: 3}
+  - {fileID: -8086635265082701798, guid: d82faee422b2ec64ebda270475f52899, type: 3}
+  - {fileID: 8219202191482761491, guid: d82faee422b2ec64ebda270475f52899, type: 3}
+  - {fileID: 8892166448384834885, guid: d82faee422b2ec64ebda270475f52899, type: 3}
+  - {fileID: -5487258269447363452, guid: d82faee422b2ec64ebda270475f52899, type: 3}
+  - {fileID: -89369780507020410, guid: d82faee422b2ec64ebda270475f52899, type: 3}
+  - {fileID: 4631778827421136774, guid: d82faee422b2ec64ebda270475f52899, type: 3}
+  over: []
+  frameSeconds:
+  - 0.085
+  - 0.085
+  - 0.085
+  - 0.085
+  - 0.085
+  - 0.085
+  - 0.085
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle:
+  - {x: 0.48, y: 1.57}
+  - {x: 0.52, y: 1.56}
+  - {x: 0.51, y: 1.58}
+  - {x: 0.55, y: 1.54}
+  - {x: 0.55, y: 1.5}
+  - {x: 0.6, y: 1.43}
+  - {x: 0.65, y: 1.31}
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 2
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  weaponVariant: []

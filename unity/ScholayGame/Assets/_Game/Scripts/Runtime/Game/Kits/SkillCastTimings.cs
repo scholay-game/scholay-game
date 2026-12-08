@@ -13,10 +13,11 @@ namespace ScholayGame
                 { .35f, .65f, .8f, 1.35f }, { .35f, .6f, .8f, 1.55f },
                 { 0f, 0f, 0f, 0f }, { 0f, 0f, 0f, .9f },
                 { 0f, 0f, 0f, .7f }, { 0f, .15f, .2f, .45f } },
+            // 机械翅膀 opens at the jump's peak and 崩天拳 winds up inside its own move (BuckMelee), so both start at once.
             ["gorilla"] = new float[,] {
-                { .2f, .65f, .8f, 1.25f }, { .35f, .55f, .7f, 1.6f },
+                { 0f, .65f, .8f, 1.25f }, { 0f, .35f, .7f, 1.6f },
                 { 0f, .2f, 0f, .3f }, { 0f, .55f, 0f, .25f },
-                { 0f, 0f, 0f, 1.5f }, { 0f, .12f, .15f, .22f } },
+                { 0f, 0f, 0f, 0f }, { 0f, .12f, .15f, .22f } },
             ["giraffe"] = new float[,] {
                 { 0f, .4f, .55f, 1.5f }, { .35f, .55f, .65f, 1.25f },
                 { 0f, .3f, .85f, 1.8f }, { 0f, 0f, 0f, 2f },

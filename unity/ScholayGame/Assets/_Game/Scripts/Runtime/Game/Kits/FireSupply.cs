@@ -3,18 +3,18 @@ using UnityEngine;
 
 namespace ScholayGame
 {
-    /// A ranged supply (ISkillSupply) for skills that are not Rhino's or Buck's own: the skill loads a number of
-    /// units (a volley, an orb, a falling bolt); holding or mashing J fires one unit per beat until they or the
-    /// time run out, and the cooldown starts then. While it lasts J fires the supply instead of the normal shot.
+    /// A ranged tap buff (ISkillSupply) for skills that are not Rhino's or Buck's own: the skill loads a number of
+    /// units (a volley, an orb, a falling bolt); each tap of J fires one unit, no faster than the cadence (a tap
+    /// that comes early waits PlayerController.TapBuffer). Holding J charges the normal shot instead, unless the
+    /// player turned on 连点辅助. The cooldown starts when the units or the time run out. While it lasts J fires the supply instead of the normal shot.
     /// Another supply of the same route replaces it (its cooldown starts at once).
     internal sealed class FireSupply : MonoBehaviour, ISkillSupply
     {
-        const float MashWindow = .3f;
         PlayerController p;
         Skill skill;
         string group, unitName;
         int capacity, remaining;
-        float expires, cadence, nextUnit, lastPress = float.NegativeInfinity;
+        float expires, cadence, nextUnit, tapUntil = float.NegativeInfinity;
         bool held;
         Action<int> fireUnit;
         Action onEnd;
@@ -47,9 +47,9 @@ namespace ScholayGame
             s.nextUnit = 0f;
             s.fireUnit = fireUnit; s.onEnd = onEnd;
             s.held = p.RapidFireHeld;
-            s.lastPress = float.NegativeInfinity;
+            s.tapUntil = float.NegativeInfinity;
             skill.ReadyAt = 0f;
-            p.Say($"{skill.name} · 按住或连按 J 发射");
+            p.Say($"{skill.name} · 点 J 发射");
             return true;
         }
 
@@ -57,7 +57,7 @@ namespace ScholayGame
         internal bool FireEdge(bool pressed)
         {
             if (skill == null) return false;
-            if (pressed) { lastPress = Time.time; TryFire(); }
+            if (pressed && !TryFire()) tapUntil = Time.time + PlayerController.TapBuffer;
             held = pressed;
             return true;
         }
@@ -67,17 +67,18 @@ namespace ScholayGame
             if (skill == null) return;
             if (!p || !p.IsAlive || Time.time >= expires || remaining <= 0) { End(); return; }
             if (p.State is PlayerState.Hurt or PlayerState.Down) { held = false; return; }
-            if (held || Time.time - lastPress < MashWindow) TryFire();
+            if ((Time.time <= tapUntil || held && p.TapAssist) && TryFire()) tapUntil = float.NegativeInfinity;
         }
 
-        void TryFire()
+        bool TryFire()
         {
-            if (remaining <= 0 || Time.time < nextUnit || p.State is PlayerState.Hurt or PlayerState.Down) return;
+            if (remaining <= 0 || Time.time < nextUnit || p.State is PlayerState.Hurt or PlayerState.Down) return false;
             int n = capacity - remaining;
             remaining--;
             nextUnit = Time.time + cadence;
             fireUnit?.Invoke(n);
             if (remaining <= 0) End();
+            return true;
         }
 
         internal void End()

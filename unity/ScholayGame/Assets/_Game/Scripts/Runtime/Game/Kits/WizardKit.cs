@@ -21,15 +21,19 @@ namespace ScholayGame
         int shot;
         public int SweepHits { get; private set; }
         readonly List<Skill> skills;
-        public override IReadOnlyList<Skill> Skills => GuideSkills ?? skills;
+        public override IReadOnlyList<Skill> Skills => RunSkills ?? (GuideSkills ?? skills);
         protected override IReadOnlyList<Skill> StarterSkills => skills;
         internal WizardPractice Practice { get; private set; }
+        internal override bool AddFollower(Enemy victim) => Practice && Practice.AddFollower(victim);
+        internal override int Followers => Practice ? Practice.Followers : 0;
+        internal override void ClearFollowers() { if (Practice) Practice.ClearFollowers(); }
+        internal override bool Concealed => Practice && Practice.Concealed;
+        internal override bool OccupiesControls => Practice && Practice.OccupiesControls;
 
         internal override Skill PracticeSkill(string id)
         {
             if (!WizardPractice.TrySpell(id, out var spell)) return null;
             if (!Practice) Practice = P.gameObject.AddComponent<WizardPractice>();
-            if (spell == WizardSpell.Barrage) return skills[3];
             return Practice.MakeSkill(spell, id);
         }
 
@@ -43,7 +47,7 @@ namespace ScholayGame
                 new Skill { id = "zebra-sweep", name = "范围挥击", desc = "法杖横扫身前，挑飞近处的敌人", cooldown = 4f, castTime = 0.3f, run = Sweep },
                 new Skill { id = "zebra-shield", name = "魔法护盾", desc = $"获得 {ShieldHp:0} 点护盾，持续 {ShieldSeconds:0} 秒", cooldown = 12f, castTime = 0.35f,
                             run = () => P.GiveShield(ShieldHp, ShieldSeconds, new Color32(200, 160, 255, 255)) },
-                new Skill { id = "re-ustadi-rapid-core", name = "元素倾泻", desc = "装填 8 组法弹，15 秒内按住或连按 J，每次朝面向的方向沿同一条水平线发射 5 颗",
+                new Skill { id = "re-ustadi-rapid-core", name = "元素倾泻", desc = "装填 8 组法弹，15 秒内每点一下 J，朝面向的方向沿同一条水平线发射 5 颗",
                             cooldown = 4f, castAnim = false, cooldownOnEnd = true },
             };
             var barrage = skills[3];
@@ -59,6 +63,7 @@ namespace ScholayGame
             b.color = Rainbow[shot++ % Rainbow.Length];
             if (P.LastRangedPower <= 1f) return;
             // Practice grants the whole book on entry. An unlocked solo skill also works without a hotbar slot.
+            if (P.RunSkillLevel(ChargeSkill) <= 0) return;
             if (P.PracticeBook == null && !KnowsGuide(ChargeSkill) && !(GuideChoice < 0 && P.keyboardEnabled && !LanSession.Active && LanProgress.HasUnlockedSkill(ChargeSkill))) return;
             b.color = ChargedOrb;
             b.extraPierce = int.MaxValue - P.Def.pierce;

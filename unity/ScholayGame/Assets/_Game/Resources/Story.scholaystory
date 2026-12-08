@@ -1,0 +1,2856 @@
+{
+ "version": 1,
+ "scenes": [
+  {
+   "id": "1-0",
+   "title": "开场：不见了的小狐獴",
+   "setting": "",
+   "segments": [
+    {
+     "key": "",
+     "form": "card",
+     "trigger": "新存档第一次进营地之前。卡片 3 张。",
+     "shots": [
+      {
+       "panel": "story-1-0-1",
+       "desc": "无主之地的黄昏，部落营地。一圈狐獴围着四个主角，最前面的老狐獴举着三只小小的空背篓。",
+       "lines": [
+        {
+         "kind": "line",
+         "speaker": "narrator",
+         "name": "",
+         "text": "无主之地的部落不会说话，但四个人看得懂。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "meerkat",
+         "name": "",
+         "text": "吱！吱吱——咕噜。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "zebra",
+         "name": "热烈",
+         "text": "三个孩子，昨天去肖莱的学校送草药，没有回来。",
+         "note": "",
+         "cond": ""
+        }
+       ]
+      },
+      {
+       "panel": "story-1-0-2",
+       "desc": "远景，地平线上肖莱城的灯火；城的一角有烟。近处牛犀犀踮脚张望，巴克背对镜头。",
+       "lines": [
+        {
+         "kind": "line",
+         "speaker": "rhino",
+         "name": "牛犀犀",
+         "text": "学校那边在冒烟。是斯科拉。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "gorilla",
+         "name": "巴克",
+         "text": "……我们念过的那所。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "giraffe",
+         "name": "雅美",
+         "text": "听说在抓人。抓学生，也抓路过的。",
+         "note": "",
+         "cond": ""
+        }
+       ]
+      },
+      {
+       "panel": "story-1-0-3",
+       "desc": "四人背影走向城市，身后一排狐獴站成一条线目送。",
+       "lines": [
+        {
+         "kind": "line",
+         "speaker": "narrator",
+         "name": "",
+         "text": "他们小时候从那座城里逃出来，发过誓不回去。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "zebra",
+         "name": "热烈",
+         "text": "就去把孩子接回来。接到就走。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "narrator",
+         "name": "",
+         "text": "他们是这么打算的。",
+         "note": "",
+         "cond": ""
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1-C1",
+   "title": "第 1 章通关卡片：名册",
+   "setting": "",
+   "segments": [
+    {
+     "key": "",
+     "form": "card",
+     "trigger": "第 1 章首领倒下。卡片 2 张。对应：巴克、牛犀犀。",
+     "shots": [
+      {
+       "panel": "story-1-C1-1",
+       "desc": "校长室的柜子被撞开，一本厚名册摊在地上，封面烫金「天才班」。牛犀犀蹲着翻，巴克站在后面。",
+       "lines": [
+        {
+         "kind": "line",
+         "speaker": "rhino",
+         "name": "牛犀犀",
+         "text": "巴克，这上面有我！还有你！",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "gorilla",
+         "name": "巴克",
+         "text": "念。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "rhino",
+         "name": "牛犀犀",
+         "text": "「去向：调拨 · 拉科拉」。调拨是什么意思？",
+         "note": "",
+         "cond": ""
+        }
+       ]
+      },
+      {
+       "panel": "story-1-C1-2",
+       "desc": "名册特写。两个名字并排，旁边还有第三个名字被墨涂黑；页脚盖着一个红章。",
+       "lines": [
+        {
+         "kind": "line",
+         "speaker": "giraffe",
+         "name": "雅美",
+         "text": "是货物用的词。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "narrator",
+         "name": "",
+         "text": "他们一直以为自己是被「选中」的。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "narrator",
+         "name": "",
+         "text": "名册上，巴克旁边还有一个名字，被涂黑了。",
+         "note": "",
+         "cond": ""
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1-T1",
+   "title": "过渡房间：医务室",
+   "setting": "学校地下的医务室，铁门已经被打开。几张小床，三只小狐獴和几个小角色挤在一起。一个穿白大褂的食梦貘正给其中一只包扎。",
+   "segments": [
+    {
+     "key": "",
+     "form": "room",
+     "trigger": "",
+     "shots": [
+      {
+       "panel": "",
+       "desc": "四人从左侧进门。小狐獴扑向热烈。食梦貘慢慢站起来，举起双手。",
+       "lines": [
+        {
+         "kind": "line",
+         "speaker": "meerkat",
+         "name": "",
+         "text": "吱！！吱吱吱！",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "zebra",
+         "name": "热烈",
+         "text": "好了好了，没事了，回家。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "tapir",
+         "name": "食梦貘医生",
+         "text": "别紧张。我也是被关在这儿的，只是手上多一卷绷带。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "giraffe",
+         "name": "雅美",
+         "text": "你是谁？",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "tapir",
+         "name": "食梦貘医生",
+         "text": "一个研究员。说了几句上面不爱听的话，就被调来看孩子了。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "tapir",
+         "name": "食梦貘医生",
+         "text": "被带走的不止这几个。天才班的孩子，每个月一车，夜里从卢德萨的酒馆后门走。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "gorilla",
+         "name": "巴克",
+         "text": "去哪。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "tapir",
+         "name": "食梦貘医生",
+         "text": "我要是知道，就不会在这儿了。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "tapir",
+         "name": "食梦貘医生",
+         "text": "你们也是天才班出来的？难得。出来的人，很少还记得自己叫什么。",
+         "note": "看着名册",
+         "cond": ""
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1-C2",
+   "title": "第 2 章通关卡片：电解液",
+   "setting": "",
+   "segments": [
+    {
+     "key": "",
+     "form": "card",
+     "trigger": "第 2 章首领倒下。卡片 2 张。对应：牛犀犀（化学）。",
+     "shots": [
+      {
+       "panel": "story-1-C2-1",
+       "desc": "酒馆后门里面不是酒窖，是一间小实验室。一排玻璃罐装着发蓝光的液体，墙边码着贴封条的桶。",
+       "lines": [
+        {
+         "kind": "line",
+         "speaker": "rhino",
+         "name": "牛犀犀",
+         "text": "这不是酒。闻起来像我车里的味道。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "rhino",
+         "name": "牛犀犀",
+         "text": "是电解液。给电鳗电池用的那种。",
+         "note": "",
+         "cond": ""
+        }
+       ]
+      },
+      {
+       "panel": "story-1-C2-2",
+       "desc": "后门外，货车的车辙压向城外；牛犀犀摸着自己变出来的小车的电池仓，表情第一次不那么开心。",
+       "lines": [
+        {
+         "kind": "line",
+         "speaker": "zebra",
+         "name": "热烈",
+         "text": "犀犀？",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "rhino",
+         "name": "牛犀犀",
+         "text": "我的车，一直烧的是这个。我从来没想过它是哪来的。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "narrator",
+         "name": "",
+         "text": "桶上的封条写着：发往拉科拉。",
+         "note": "",
+         "cond": ""
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1-T2",
+   "title": "过渡房间：货运站台",
+   "setting": "卢德萨后巷的货运站台，一辆空货车。食梦貘坐在木箱上，像是在等车。",
+   "segments": [
+    {
+     "key": "",
+     "form": "room",
+     "trigger": "",
+     "shots": [
+      {
+       "panel": "",
+       "desc": "",
+       "lines": [
+        {
+         "kind": "line",
+         "speaker": "tapir",
+         "name": "食梦貘医生",
+         "text": "真巧。我在打听那些孩子的下落，看来我们走的是同一条路。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "giraffe",
+         "name": "雅美",
+         "text": "你消息很灵通。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "tapir",
+         "name": "食梦貘医生",
+         "text": "研究员嘛，认识几个搬货的。电解液全送去拉科拉，那边的水族研究所，以前是个实验中心。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "gorilla",
+         "name": "巴克",
+         "text": "……知道。",
+         "note": "低声",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "tapir",
+         "name": "食梦貘医生",
+         "text": "哦？你们去过。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "tapir",
+         "name": "食梦貘医生",
+         "text": "冒昧问一句，职业习惯。你们现在，还做梦吗？",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "zebra",
+         "name": "热烈",
+         "text": "做啊。昨天还梦见烤红薯。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "tapir",
+         "name": "食梦貘医生",
+         "text": "真好。很多做过改造的人，是不做梦的。",
+         "note": "停了一下，笑",
+         "cond": ""
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1-C3",
+   "title": "第 3 章通关卡片：逃出来的地方",
+   "setting": "",
+   "segments": [
+    {
+     "key": "",
+     "form": "card",
+     "trigger": "第 3 章首领倒下。卡片 3 张。对应：牛犀犀（生物），四人共同。",
+     "shots": [
+      {
+       "panel": "story-1-C3-1",
+       "desc": "水族展廊尽头，一面被水泥草草封住的墙塌了一半，露出后面烧黑的旧走廊。地上有小小的、烧焦的脚印模样的痕迹。",
+       "lines": [
+        {
+         "kind": "line",
+         "speaker": "zebra",
+         "name": "热烈",
+         "text": "这条走廊……",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "giraffe",
+         "name": "雅美",
+         "text": "爆炸那天，我们就是从这里跑出去的。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "narrator",
+         "name": "",
+         "text": "他们把它盖成了水族馆。",
+         "note": "",
+         "cond": ""
+        }
+       ]
+      },
+      {
+       "panel": "story-1-C3-2",
+       "desc": "巨大的能源池。成排的电鳗被固定在架子上，身上接着电极，池边的表盘指针在跳。",
+       "lines": [
+        {
+         "kind": "line",
+         "speaker": "rhino",
+         "name": "牛犀犀",
+         "text": "电池不是「用」电鳗做的。电池就是电鳗。活的。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "gorilla",
+         "name": "巴克",
+         "text": "……一直是。",
+         "note": "",
+         "cond": ""
+        }
+       ]
+      },
+      {
+       "panel": "story-1-C3-3",
+       "desc": "能源池角落，一排小得多的舱，空着，舱门开着。标签特写：一串看不懂的单位，下面一行字「发往：卡尔肯」。",
+       "lines": [
+        {
+         "kind": "line",
+         "speaker": "rhino",
+         "name": "牛犀犀",
+         "text": "这排装不下电鳗啊。单位也不是瓦。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "giraffe",
+         "name": "雅美",
+         "text": "发往卡尔肯。算力中心。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "rhino",
+         "name": "牛犀犀",
+         "text": "给机房供电的小电池吧？",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "narrator",
+         "name": "",
+         "text": "当时，这是唯一说得通的解释。",
+         "note": "",
+         "cond": ""
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1-T3",
+   "title": "过渡房间：研究所后门的堤岸",
+   "setting": "研究所后门，一段堤岸，傍晚。食梦貘背着手看水。",
+   "segments": [
+    {
+     "key": "",
+     "form": "room",
+     "trigger": "",
+     "shots": [
+      {
+       "panel": "",
+       "desc": "",
+       "lines": [
+        {
+         "kind": "line",
+         "speaker": "tapir",
+         "name": "食梦貘医生",
+         "text": "你们看到电鳗了。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "giraffe",
+         "name": "雅美",
+         "text": "你早就知道。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "tapir",
+         "name": "食梦貘医生",
+         "text": "那是我做的。电鳗电池，我的项目。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "stage",
+         "speaker": "",
+         "name": "",
+         "text": "巴克上前一步，热烈拉住他。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "tapir",
+         "name": "食梦貘医生",
+         "text": "我当年只想让这座城的灯亮起来。后来上面要得越来越多，我说不行，就被调去看孩子了。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "rhino",
+         "name": "牛犀犀",
+         "text": "上面是谁？",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "tapir",
+         "name": "食梦貘医生",
+         "text": "电都送去了卡尔肯。批条子的人是谁，你们去机房问问，比我说的可信。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "tapir",
+         "name": "食梦貘医生",
+         "text": "对了。爆炸那天，你们四个，是谁先醒过来的？",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "gorilla",
+         "name": "巴克",
+         "text": "不记得。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "tapir",
+         "name": "食梦貘医生",
+         "text": "没关系。随口一问。",
+         "note": "",
+         "cond": ""
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1-C4",
+   "title": "第 4 章通关卡片：不发热的机房",
+   "setting": "",
+   "segments": [
+    {
+     "key": "",
+     "form": "card",
+     "trigger": "第 4 章首领倒下。卡片 2 张。对应：活体算力主线。",
+     "shots": [
+      {
+       "panel": "story-1-C4-1",
+       "desc": "算力集群大厅。一眼望不到头的机柜，指示灯整齐地闪。四人站在过道里，热烈把手贴在机柜上。",
+       "lines": [
+        {
+         "kind": "line",
+         "speaker": "zebra",
+         "name": "热烈",
+         "text": "是凉的。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "rhino",
+         "name": "牛犀犀",
+         "text": "不可能。这么多显卡，应该烫得能煎蛋。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "narrator",
+         "name": "",
+         "text": "整座大厅没有风扇声。",
+         "note": "",
+         "cond": ""
+        }
+       ]
+      },
+      {
+       "panel": "story-1-C4-2",
+       "desc": "配电间。墙上的电表几乎不走；地上却并排铺着三根粗管子，管壁上是他们见过的封条。",
+       "lines": [
+        {
+         "kind": "line",
+         "speaker": "rhino",
+         "name": "牛犀犀",
+         "text": "电表才走这么一点。可是电解液，三根管子往里灌。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "giraffe",
+         "name": "雅美",
+         "text": "用电对不上，机器不发热，电解液却成吨地进来。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "gorilla",
+         "name": "巴克",
+         "text": "那它到底在烧什么。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "narrator",
+         "name": "",
+         "text": "管子穿过一面没有门的墙，不见了。",
+         "note": "",
+         "cond": ""
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1-T4",
+   "title": "过渡房间：机房外的参观通道",
+   "setting": "算力中心的参观通道，玻璃墙外是机柜。食梦貘站在一块「肖莱 AI：世界领先」的展板前。",
+   "segments": [
+    {
+     "key": "",
+     "form": "room",
+     "trigger": "",
+     "shots": [
+      {
+       "panel": "",
+       "desc": "",
+       "lines": [
+        {
+         "kind": "line",
+         "speaker": "rhino",
+         "name": "牛犀犀",
+         "text": "医生！里面的机器是凉的！电表也不走！",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "tapir",
+         "name": "食梦貘医生",
+         "text": "机房的事我不懂，我是做电池的。",
+         "note": "看展板，语气很淡",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "giraffe",
+         "name": "雅美",
+         "text": "你不好奇？",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "tapir",
+         "name": "食梦貘医生",
+         "text": "我好奇的是钱。这么大一座机房，谁批的地，谁批的电，谁批的我的电鳗。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "tapir",
+         "name": "食梦貘医生",
+         "text": "会堂的档案室里有账。账不会说谎，比机器老实。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "narrator",
+         "name": "",
+         "text": "他们后来才想起，那天是他第一次没有回答问题。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "tapir",
+         "name": "食梦貘医生",
+         "text": "你们四个吵过架吗？",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "zebra",
+         "name": "热烈",
+         "text": "天天吵呀。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "tapir",
+         "name": "食梦貘医生",
+         "text": "吵完呢？",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "zebra",
+         "name": "热烈",
+         "text": "吵完吃饭。",
+         "note": "",
+         "cond": ""
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1-C5",
+   "title": "第 5 章通关卡片：逼问",
+   "setting": "",
+   "segments": [
+    {
+     "key": "",
+     "form": "card",
+     "trigger": "第 5 章首领议长倒下（认输，不死）。卡片 3 张。对应：总统主线。",
+     "shots": [
+      {
+       "panel": "story-1-C5-1",
+       "desc": "档案室。抽屉全被拉开，账本散了一地，门歪在合页上，是刚才被一脚踹开的。四人喘着气站在一片狼藉里。",
+       "lines": [
+        {
+         "kind": "line",
+         "speaker": "narrator",
+         "name": "",
+         "text": "他们本来只是来翻账本的。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "narrator",
+         "name": "",
+         "text": "没想到议长会亲自来拦。",
+         "note": "",
+         "cond": ""
+        }
+       ]
+      },
+      {
+       "panel": "story-1-C5-2",
+       "desc": "议事大厅。长桌翻倒，文件满地。议长（鳄鱼）瘫坐在议席后面，眼镜歪了，两只手举在半空。巴克站在他面前。",
+       "lines": [
+        {
+         "kind": "line",
+         "speaker": "gorilla",
+         "name": "巴克",
+         "text": "说。谁批的。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "speaker",
+         "name": "议长",
+         "text": "电鳗电池是总统亲笔批的，食梦貘的经费也是他批的！出了事，凭什么议会来担？",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "gorilla",
+         "name": "巴克",
+         "text": "那机房呢？账上那笔钱，够点亮三座城。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "speaker",
+         "name": "议长",
+         "text": "谁知道拿去干了什么。我们又看不懂。反正邻国有的，我们也得有。",
+         "note": "",
+         "cond": ""
+        }
+       ]
+      },
+      {
+       "panel": "story-1-C5-3",
+       "desc": "档案室桌上，一张摊开的大图纸，《肖莱市政设施总图》。雅美把它卷起来。",
+       "lines": [
+        {
+         "kind": "line",
+         "speaker": "giraffe",
+         "name": "雅美",
+         "text": "电池、经费、机房，全是一个人签的字。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "gorilla",
+         "name": "巴克",
+         "text": "总统。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "rhino",
+         "name": "牛犀犀",
+         "text": "这张图我要了。上面有全城的管子。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "narrator",
+         "name": "",
+         "text": "地图从此放进图鉴。走过的地方，会亮起来。",
+         "note": "",
+         "cond": ""
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1-T5",
+   "title": "过渡房间：会堂的台阶",
+   "setting": "会堂正门外的长台阶，夜，广场空无一人。食梦貘坐在台阶上。",
+   "segments": [
+    {
+     "key": "",
+     "form": "room",
+     "trigger": "",
+     "shots": [
+      {
+       "panel": "",
+       "desc": "",
+       "lines": [
+        {
+         "kind": "line",
+         "speaker": "giraffe",
+         "name": "雅美",
+         "text": "是总统批的。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "tapir",
+         "name": "食梦貘医生",
+         "text": "我猜也是。可我说了没人信。",
+         "note": "长出一口气",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "gorilla",
+         "name": "巴克",
+         "text": "我们去找他。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "tapir",
+         "name": "食梦貘医生",
+         "text": "你们见不到他。四个从实验室跑出来的孩子，站到他面前，只会多四张调拨单。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "tapir",
+         "name": "食梦貘医生",
+         "text": "把证据交给教堂吧。这座城里，只有他们敢说议会不道德。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "zebra",
+         "name": "热烈",
+         "text": "教堂……我和雅美，是在教堂学校长大的。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "tapir",
+         "name": "食梦貘医生",
+         "text": "那更好。有人会给你们开门。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "tapir",
+         "name": "食梦貘医生",
+         "text": "最后一个问题。你们四个，是不是从来没有分开过？",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "giraffe",
+         "name": "雅美",
+         "text": "你问得太多了，医生。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "tapir",
+         "name": "食梦貘医生",
+         "text": "老毛病。路上小心。",
+         "note": "笑",
+         "cond": ""
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1-C6",
+   "title": "第 6 章通关卡片：朱鹭老师",
+   "setting": "",
+   "segments": [
+    {
+     "key": "",
+     "form": "card",
+     "trigger": "第 6 章首领誓约圣像倒下。卡片 4 张。对应：雅美、热烈。",
+     "shots": [
+      {
+       "panel": "story-1-C6-1",
+       "desc": "大殿。誓约圣像碎成一地石块，半张石脸仰躺在碎石里，空眼眶里最后一缕金光被抽成细线，飘向穹顶高处的暗处。四人站在碎石边，抬头看着。",
+       "lines": [
+        {
+         "kind": "line",
+         "speaker": "zebra",
+         "name": "热烈",
+         "text": "刚才那个声音……",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "giraffe",
+         "name": "雅美",
+         "text": "是大主教。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "narrator",
+         "name": "",
+         "text": "她们小时候在礼拜堂里听过这个声音，听了很多年。",
+         "note": "",
+         "cond": ""
+        }
+       ]
+      },
+      {
+       "panel": "story-1-C6-2",
+       "desc": "教堂回廊的一间小教室，小桌小椅，墙上是孩子画的星星。一位戴眼镜的朱鹭老师捂着嘴，眼泪已经下来了。",
+       "lines": [
+        {
+         "kind": "line",
+         "speaker": "ibis",
+         "name": "朱鹭老师",
+         "text": "雅美？热烈？是你们……长这么高了。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "zebra",
+         "name": "热烈",
+         "text": "老师。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "ibis",
+         "name": "朱鹭老师",
+         "text": "我一直惦记你们。神学研究院那么好的地方，去了就没有信，我想，一定是太忙了。",
+         "note": "",
+         "cond": ""
+        }
+       ]
+      },
+      {
+       "panel": "story-1-C6-3",
+       "desc": "雅美站得笔直，没有上前。热烈握着老师的手。",
+       "lines": [
+        {
+         "kind": "line",
+         "speaker": "giraffe",
+         "name": "雅美",
+         "text": "老师。没有什么研究院。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "giraffe",
+         "name": "雅美",
+         "text": "我们被送去的地方，把人和电鳗关在一样的池子里。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "ibis",
+         "name": "朱鹭老师",
+         "text": "……不会的。那是大主教亲自挑的孩子，是福分。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "narrator",
+         "name": "",
+         "text": "她是真的这么相信。",
+         "note": "",
+         "cond": ""
+        }
+       ]
+      },
+      {
+       "panel": "story-1-C6-4",
+       "desc": "桌上摊着名册的一页、电解液的封条、偷抄的账。朱鹭老师的手在抖，把它们收进圣书的夹层。",
+       "lines": [
+        {
+         "kind": "line",
+         "speaker": "zebra",
+         "name": "热烈",
+         "text": "老师，把这些交给能说话的人，好吗？",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "ibis",
+         "name": "朱鹭老师",
+         "text": "我交给大主教。他会主持公道的。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "ibis",
+         "name": "朱鹭老师",
+         "text": "你们走地下的旧廊，别让守卫看见。小时候罚站的那条，还记得吗？",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "narrator",
+         "name": "",
+         "text": "证据就这样到了教堂手里。",
+         "note": "",
+         "cond": ""
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1-F",
+   "title": "一周目终战：巨型狮虎兽",
+   "setting": "活体实验室（教堂地下旧廊的尽头）。",
+   "segments": [
+    {
+     "key": "pre",
+     "form": "fight",
+     "trigger": "",
+     "shots": [
+      {
+       "panel": "",
+       "desc": "四人从旧廊进来，本以为是出口。铁栅在身后落下。黑暗里先亮起两只眼睛，然后是整头巨兽，颈上套着项圈，项圈的灯是绿的。",
+       "lines": [
+        {
+         "kind": "line",
+         "speaker": "rhino",
+         "name": "牛犀犀",
+         "text": "这不是出口。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "gorilla",
+         "name": "巴克",
+         "text": "退后。",
+         "note": "",
+         "cond": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "phase",
+     "form": "fight",
+     "trigger": "狮虎兽血量归零，倒地。",
+     "shots": [
+      {
+       "panel": "",
+       "desc": "巨兽倒下，四人喘气。项圈的灯由绿转红。巨兽的爪子动了一下，慢慢撑起身体，比刚才更高。",
+       "lines": [
+        {
+         "kind": "line",
+         "speaker": "zebra",
+         "name": "热烈",
+         "text": "它……又站起来了？",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "giraffe",
+         "name": "雅美",
+         "text": "准备——",
+         "note": "",
+         "cond": ""
+        }
+       ]
+      },
+      {
+       "panel": "",
+       "desc": "四声很轻的「噗」。四人后颈各中一针，画面从边缘开始变暗。最后一帧，一双穿皮鞋的脚从暗处走到狮虎兽旁边，巨兽温顺地趴下。",
+       "lines": [
+        {
+         "kind": "line",
+         "speaker": "rhino",
+         "name": "牛犀犀",
+         "text": "……好困……",
+         "note": "",
+         "cond": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "wake",
+     "form": "card",
+     "trigger": "",
+     "shots": [
+      {
+       "panel": "story-1-F-1",
+       "desc": "一间干净的诊室，四张病床。食梦貘在给热烈换额头上的毛巾，白大褂上有一道抓痕。",
+       "lines": [
+        {
+         "kind": "line",
+         "speaker": "tapir",
+         "name": "食梦貘医生",
+         "text": "醒了？别动。麻醉针是守卫打的，冲那头畜生去的，把你们也捎上了。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "tapir",
+         "name": "食梦貘医生",
+         "text": "我拖了四趟，才把你们拖出来。",
+         "note": "",
+         "cond": ""
+        }
+       ]
+      },
+      {
+       "panel": "story-1-F-2",
+       "desc": "食梦貘坐在床边，手里是病历板，笔已经拿好了。",
+       "lines": [
+        {
+         "kind": "line",
+         "speaker": "tapir",
+         "name": "食梦貘医生",
+         "text": "趁你们还躺着，我问几句，算复诊。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "tapir",
+         "name": "食梦貘医生",
+         "text": "做过你们那种改造的孩子，后来都不记得自己了。不哭，不笑，叫名字也不应。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "tapir",
+         "name": "食梦貘医生",
+         "text": "只有你们四个不一样。为什么？",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "gorilla",
+         "name": "巴克",
+         "text": "不知道。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "rhino",
+         "name": "牛犀犀",
+         "text": "我们就是……一直在一块儿啊。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "narrator",
+         "name": "",
+         "text": "他在病历板上写了很久，又全部划掉了。",
+         "note": "",
+         "cond": ""
+        }
+       ]
+      },
+      {
+       "panel": "story-1-F-3",
+       "desc": "食梦貘站在窗边，背光。",
+       "lines": [
+        {
+         "kind": "line",
+         "speaker": "tapir",
+         "name": "食梦貘医生",
+         "text": "总统很快就要倒了。之后这座城需要懂行的人。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "tapir",
+         "name": "食梦貘医生",
+         "text": "留下来，跟我做事。你们不用再躲在无主之地。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "giraffe",
+         "name": "雅美",
+         "text": "做什么事？",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "tapir",
+         "name": "食梦貘医生",
+         "text": "让当年的事故，不再只是事故。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "giraffe",
+         "name": "雅美",
+         "text": "不必了。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "zebra",
+         "name": "热烈",
+         "text": "医生，谢谢你救我们。但我们得回家了，孩子们还等着。",
+         "note": "",
+         "cond": ""
+        }
+       ]
+      },
+      {
+       "panel": "story-1-F-4",
+       "desc": "四人的背影走出诊室的门。食梦貘留在画面里，把病历板合上，脸上没有表情。",
+       "lines": [
+        {
+         "kind": "line",
+         "speaker": "tapir",
+         "name": "食梦貘医生",
+         "text": "天真。……也好。天真的人，不碍事。",
+         "note": "自语",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "narrator",
+         "name": "",
+         "text": "他们回到了无主之地，以为事情结束了。",
+         "note": "",
+         "cond": ""
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2-0",
+   "title": "开场：新总统",
+   "setting": "",
+   "segments": [
+    {
+     "key": "",
+     "form": "card",
+     "trigger": "二周目开始。卡片 3 张，全部旁白，四人只在最后一张开口。",
+     "shots": [
+      {
+       "panel": "story-2-0-1",
+       "desc": "教堂的高台上，大主教高举一张带封条的纸；台下人山人海。",
+       "lines": [
+        {
+         "kind": "line",
+         "speaker": "narrator",
+         "name": "",
+         "text": "教堂公布了电鳗电池的真相。活的电鳗，关在池子里发电。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "narrator",
+         "name": "",
+         "text": "全城哗然。总统在三天之内下了台。",
+         "note": "",
+         "cond": ""
+        }
+       ]
+      },
+      {
+       "panel": "story-2-0-2",
+       "desc": "会堂的讲台上，一只羽毛华丽的孔雀在念稿，稿纸是从幕布后面递出来的。",
+       "lines": [
+        {
+         "kind": "line",
+         "speaker": "narrator",
+         "name": "",
+         "text": "新总统上任，许诺了很多事。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "narrator",
+         "name": "",
+         "text": "电鳗池没有关。学校没有停。抓人的车换了一种颜色。",
+         "note": "",
+         "cond": ""
+        }
+       ]
+      },
+      {
+       "panel": "story-2-0-3",
+       "desc": "营地的篝火边，四人看着狐獴带回来的旧报纸。",
+       "lines": [
+        {
+         "kind": "line",
+         "speaker": "giraffe",
+         "name": "雅美",
+         "text": "软弱，失控，稿子都是别人写的。这是个傀儡。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "gorilla",
+         "name": "巴克",
+         "text": "那到底是谁在牵线。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "rhino",
+         "name": "牛犀犀",
+         "text": "还有机房的事，没人提。凉的机器，不走的电表。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "zebra",
+         "name": "热烈",
+         "text": "再去看一遍吧。这次不是接孩子，是去看清楚。",
+         "note": "",
+         "cond": ""
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2-C1",
+   "title": "斯科拉学校",
+   "setting": "",
+   "segments": [
+    {
+     "key": "",
+     "form": "card",
+     "trigger": "",
+     "shots": [
+      {
+       "panel": "story-2-C1-1",
+       "desc": "校长室换了新牌子，名册换了新封面，烫金字是「英才计划」。",
+       "lines": [
+        {
+         "kind": "line",
+         "speaker": "rhino",
+         "name": "牛犀犀",
+         "text": "天才班没了！",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "giraffe",
+         "name": "雅美",
+         "text": "改名了。名册还在加页。",
+         "note": "",
+         "cond": ""
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2-C2",
+   "title": "卢德萨娱乐城",
+   "setting": "",
+   "segments": [
+    {
+     "key": "",
+     "form": "card",
+     "trigger": "",
+     "shots": [
+      {
+       "panel": "story-2-C2-1",
+       "desc": "酒馆后门，货车照旧排着队，车身上旧徽记被刷掉，喷上了「新政」。",
+       "lines": [
+        {
+         "kind": "line",
+         "speaker": "gorilla",
+         "name": "巴克",
+         "text": "一辆没少。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "zebra",
+         "name": "热烈",
+         "text": "只是换了个标。",
+         "note": "",
+         "cond": ""
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2-C3",
+   "title": "拉科拉水族研究所",
+   "setting": "",
+   "segments": [
+    {
+     "key": "",
+     "form": "card",
+     "trigger": "",
+     "shots": [
+      {
+       "panel": "story-2-C3-1",
+       "desc": "能源池的大门贴着教堂的封条，封条后面的门缝里透出光，表盘的指针还在跳。",
+       "lines": [
+        {
+         "kind": "line",
+         "speaker": "giraffe",
+         "name": "雅美",
+         "text": "教堂封了它。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "rhino",
+         "name": "牛犀犀",
+         "text": "可是里面还在转。封条是贴给外面的人看的。",
+         "note": "",
+         "cond": ""
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2-C4",
+   "title": "卡尔肯算力中心：地图上的空白",
+   "setting": "",
+   "segments": [
+    {
+     "key": "",
+     "form": "card",
+     "trigger": "",
+     "shots": [
+      {
+       "panel": "story-2-C4-1",
+       "desc": "牛犀犀把地图摊在机房地上，用粉笔把走过的大厅一间一间涂掉。",
+       "lines": [
+        {
+         "kind": "line",
+         "speaker": "rhino",
+         "name": "牛犀犀",
+         "text": "这间走过，这间走过，这间上次也走过……",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "rhino",
+         "name": "牛犀犀",
+         "text": "咦。",
+         "note": "",
+         "cond": ""
+        }
+       ]
+      },
+      {
+       "panel": "story-2-C4-2",
+       "desc": "地图特写。算力中心的轮廓里，涂过的部分只占一半；另一半是整块空白，三根管子的线正好通向那里。",
+       "lines": [
+        {
+         "kind": "line",
+         "speaker": "rhino",
+         "name": "牛犀犀",
+         "text": "这栋楼有一半，我们从来没进去过。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "giraffe",
+         "name": "雅美",
+         "text": "没有门的那面墙。电解液的管子，就是穿过它不见的。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "gorilla",
+         "name": "巴克",
+         "text": "凉的机器是摆给人看的。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "zebra",
+         "name": "热烈",
+         "text": "真的那一半，在墙后面。",
+         "note": "",
+         "cond": ""
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2-C5",
+   "title": "库里恩 · 肖莱会堂",
+   "setting": "",
+   "segments": [
+    {
+     "key": "",
+     "form": "card",
+     "trigger": "",
+     "shots": [
+      {
+       "panel": "story-2-C5-1",
+       "desc": "议事大厅，孔雀总统在台上讲话；台下的议员有的打瞌睡，有的在看幕布后面。",
+       "lines": [
+        {
+         "kind": "line",
+         "speaker": "zebra",
+         "name": "热烈",
+         "text": "没有人在听他说话。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "giraffe",
+         "name": "雅美",
+         "text": "他们在等幕布后面的人点头。",
+         "note": "",
+         "cond": ""
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2-C6",
+   "title": "特莫拉 · 肖莱教堂",
+   "setting": "",
+   "segments": [
+    {
+     "key": "",
+     "form": "card",
+     "trigger": "",
+     "shots": [
+      {
+       "panel": "story-2-C6-1",
+       "desc": "还是那间小教室，多了一倍的小桌椅。朱鹭老师胸前多了一枚徽章，笑得很欣慰。",
+       "lines": [
+        {
+         "kind": "line",
+         "speaker": "ibis",
+         "name": "朱鹭老师",
+         "text": "孩子们，多亏你们。事情已经解决了，教堂学校今年还扩招了呢。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "zebra",
+         "name": "热烈",
+         "text": "……老师，扩招的孩子，毕业以后去哪？",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "ibis",
+         "name": "朱鹭老师",
+         "text": "当然是去最好的地方呀。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "narrator",
+         "name": "",
+         "text": "雅美没有说话。她带头走向了地下的旧廊。",
+         "note": "",
+         "cond": ""
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2-F",
+   "title": "二周目终战：猿骑士",
+   "setting": "机甲整备库（教堂地下）。",
+   "segments": [
+    {
+     "key": "pre",
+     "form": "fight",
+     "trigger": "",
+     "shots": [
+      {
+       "panel": "",
+       "desc": "整备库的闸门前，一个披甲的猿站在路中间，长枪拄地。他没有摆架势。",
+       "lines": [
+        {
+         "kind": "line",
+         "speaker": "apeknight",
+         "name": "猿骑士",
+         "text": "巴克。长这么大了。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "gorilla",
+         "name": "巴克",
+         "text": "……教官。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "narrator",
+         "name": "",
+         "text": "当年在实验室里，只有他会偷偷多给孩子们一块糖。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "apeknight",
+         "name": "猿骑士",
+         "text": "回去吧。总统换了，城里好不容易安静下来。你们再掀一次，受苦的是街上的人。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "giraffe",
+         "name": "雅美",
+         "text": "安静不等于没事。墙后面有东西。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "apeknight",
+         "name": "猿骑士",
+         "text": "我知道有。我不问，是因为有些真相，这座城承受不起。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "apeknight",
+         "name": "猿骑士",
+         "text": "秩序比真相重要。这是我的选择。过不去的话，就从我身上过去。",
+         "note": "",
+         "cond": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "post",
+     "form": "fight",
+     "trigger": "",
+     "shots": [
+      {
+       "panel": "",
+       "desc": "猿骑士靠着闸门坐下，长枪断在一边。巴克蹲在他面前。",
+       "lines": [
+        {
+         "kind": "line",
+         "speaker": "apeknight",
+         "name": "猿骑士",
+         "text": "……打得不错。比小时候强。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "gorilla",
+         "name": "巴克",
+         "text": "让开就行了。你不用死。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "apeknight",
+         "name": "猿骑士",
+         "text": "我守了一辈子门，总得有一扇，是守到底的。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "apeknight",
+         "name": "猿骑士",
+         "text": "墙后面……别一个人去看，巴克。带着他们。",
+         "note": "",
+         "cond": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "post",
+     "form": "card",
+     "trigger": "",
+     "shots": [
+      {
+       "panel": "story-2-F-1",
+       "desc": "整备库的灯一盏盏熄灭，四人站在倒下的骑士身边，牛犀犀手里的地图垂着，空白的那一块对着镜头。",
+       "lines": [
+        {
+         "kind": "line",
+         "speaker": "narrator",
+         "name": "",
+         "text": "他们赢了，却没有一个人觉得赢了。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "zebra",
+         "name": "热烈",
+         "text": "下一次，我们去墙后面。",
+         "note": "",
+         "cond": ""
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "3-0",
+   "title": "开场：去看那块空白",
+   "setting": "",
+   "segments": [
+    {
+     "key": "",
+     "form": "card",
+     "trigger": "三周目开始。卡片 2 张。",
+     "shots": [
+      {
+       "panel": "story-3-0-1",
+       "desc": "营地，夜。地图钉在木桩上，空白处被牛犀犀画了一个大大的问号。",
+       "lines": [
+        {
+         "kind": "line",
+         "speaker": "rhino",
+         "name": "牛犀犀",
+         "text": "凉的机器，不走的电表，三根管子，装不下电鳗的小舱。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "giraffe",
+         "name": "雅美",
+         "text": "全都指向同一个地方。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "gorilla",
+         "name": "巴克",
+         "text": "教官说，别一个人去。",
+         "note": "",
+         "cond": ""
+        }
+       ]
+      },
+      {
+       "panel": "story-3-0-2",
+       "desc": "四人出发，这次狐獴们没有站成一排，而是一路跟到了荒原边上。",
+       "lines": [
+        {
+         "kind": "line",
+         "speaker": "zebra",
+         "name": "热烈",
+         "text": "这次回来，就真的结束了。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "meerkat",
+         "name": "",
+         "text": "吱。",
+         "note": "",
+         "cond": ""
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "3-C1",
+   "title": "斯科拉学校：阿魈",
+   "setting": "",
+   "segments": [
+    {
+     "key": "",
+     "form": "card",
+     "trigger": "",
+     "shots": [
+      {
+       "panel": "story-3-C1-1",
+       "desc": "校史陈列柜里一张褪色的合影，一排小孩。小巴克旁边，一只小山魈搂着他的脖子，冲镜头做鬼脸。",
+       "lines": [
+        {
+         "kind": "line",
+         "speaker": "gorilla",
+         "name": "巴克",
+         "text": "阿魈。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "rhino",
+         "name": "牛犀犀",
+         "text": "名册上被涂掉的那个？",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "gorilla",
+         "name": "巴克",
+         "text": "他跑得比我快。爆炸那天，他跑反了方向。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "narrator",
+         "name": "",
+         "text": "巴克把照片从柜子里取出来，放进了帽子里。",
+         "note": "",
+         "cond": ""
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "3-C2",
+   "title": "卢德萨娱乐城：营养液",
+   "setting": "",
+   "segments": [
+    {
+     "key": "",
+     "form": "card",
+     "trigger": "",
+     "shots": [
+      {
+       "panel": "story-3-C2-1",
+       "desc": "酒馆后门实验室的墙上，一张配方表。上半张是电解液，下半张的标题是「营养液 · 舱用」。",
+       "lines": [
+        {
+         "kind": "line",
+         "speaker": "rhino",
+         "name": "牛犀犀",
+         "text": "电鳗不喝这个。这是给……别的东西喝的。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "giraffe",
+         "name": "雅美",
+         "text": "给住在舱里的东西。",
+         "note": "",
+         "cond": ""
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "3-C3",
+   "title": "拉科拉水族研究所：空舱",
+   "setting": "",
+   "segments": [
+    {
+     "key": "",
+     "form": "card",
+     "trigger": "",
+     "shots": [
+      {
+       "panel": "story-3-C3-1",
+       "desc": "能源池角落。一周目见过的那排小舱不见了，地上只剩一排螺栓孔和拖拽的痕迹。",
+       "lines": [
+        {
+         "kind": "line",
+         "speaker": "zebra",
+         "name": "热烈",
+         "text": "全运走了。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "rhino",
+         "name": "牛犀犀",
+         "text": "发往卡尔肯。我当时还说是小电池。",
+         "note": "",
+         "cond": ""
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "3-C4",
+   "title": "第 4 章（隐藏区域）通关卡片：活体算力",
+   "setting": "",
+   "segments": [
+    {
+     "key": "",
+     "form": "card",
+     "trigger": "隐藏区域首领倒下。卡片 5 张。全游戏最重要的一场。",
+     "shots": [
+      {
+       "panel": "story-3-C4-1",
+       "desc": "一道厚重的闸门升起。门后不是机柜，是一座望不到顶的大厅，成千上万只小舱一层层码到黑暗里，每只舱都亮着微弱的暖光。舱按动物体形分规格（1x1、1x2、2x1、2x2……），大小不一地拼在一起。",
+       "lines": [
+        {
+         "kind": "line",
+         "speaker": "narrator",
+         "name": "",
+         "text": "没有显卡。一块都没有。",
+         "note": "",
+         "cond": ""
+        }
+       ]
+      },
+      {
+       "panel": "story-3-C4-2",
+       "desc": "近景，一只舱。舱里灌满导电液，一只小动物蜷着泡在里面，闭着眼，呼吸器罩住口鼻，手臂上插着营养液的管子，头顶开着一扇小玻璃窗，看得见大脑；后脑接着一束细线，线汇进舱顶的总线。舱上有显示生命体征的表，样子是电鳗电池那种肖莱的生物能源设计，不是屏幕。舱上的铭牌只有编号。",
+       "lines": [
+        {
+         "kind": "line",
+         "speaker": "rhino",
+         "name": "牛犀犀",
+         "text": "它们在……睡觉？",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "giraffe",
+         "name": "雅美",
+         "text": "在运算。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "giraffe",
+         "name": "雅美",
+         "text": "肖莱的 AI 不是机器。是它们。脑子连着脑子，一座用活物搭的计算机。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "zebra",
+         "name": "热烈",
+         "text": "这么多……全城的人，都以为那是「人工智能」。",
+         "note": "",
+         "cond": ""
+        }
+       ]
+      },
+      {
+       "panel": "story-3-C4-3",
+       "desc": "大厅中央的工作台。一只还温着的茶杯，一件挂在椅背上的白大褂，一块他们认得的病历板。",
+       "lines": [
+        {
+         "kind": "line",
+         "speaker": "zebra",
+         "name": "热烈",
+         "text": "这个茶杯。这块板子。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "gorilla",
+         "name": "巴克",
+         "text": "医生。",
+         "note": "",
+         "cond": ""
+        }
+       ]
+      },
+      {
+       "panel": "story-3-C4-4",
+       "desc": "病历板特写，手写的字迹。",
+       "lines": [
+        {
+         "kind": "line",
+         "speaker": "log",
+         "name": "日志",
+         "text": "单元 0417，山魈。自我消解完成，算力稳定，现役最强节点。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "log",
+         "name": "日志",
+         "text": "对照组四人：未消解。原因不明。无法复现。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "log",
+         "name": "日志",
+         "text": "若不能复现，至少不能让他们妨碍。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "giraffe",
+         "name": "雅美",
+         "text": "电池是他的。这里也是他的。总统、教堂、我们，都只是他的手。",
+         "note": "",
+         "cond": ""
+        }
+       ]
+      },
+      {
+       "panel": "story-3-C4-5",
+       "desc": "大厅最深处，一只巨大的空舱，舱门敞着，线缆被扯断，还在晃。屏幕上一行字在闪：「调度：单元 0417 → 中枢」。远处的通道里，一个巨大的黑影一闪而过。",
+       "lines": [
+        {
+         "kind": "line",
+         "speaker": "gorilla",
+         "name": "巴克",
+         "text": "阿魈！！",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "narrator",
+         "name": "",
+         "text": "黑影没有回头。它听不见。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "giraffe",
+         "name": "雅美",
+         "text": "不是它自己在跑。是这座机器在调它走。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "rhino",
+         "name": "牛犀犀",
+         "text": "主干线缆从这里出去，穿过会堂底下，一直通到……教堂地下。",
+         "note": "看地图",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "gorilla",
+         "name": "巴克",
+         "text": "走。",
+         "note": "",
+         "cond": ""
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "3-C5",
+   "title": "库里恩 · 肖莱会堂",
+   "setting": "",
+   "segments": [
+    {
+     "key": "",
+     "form": "card",
+     "trigger": "",
+     "shots": [
+      {
+       "panel": "story-3-C5-1",
+       "desc": "议事大厅吵成一团，议员们举着「电鳗也有尊严」的牌子互相指责。镜头下移，穿过地板，地下一束粗线缆静静地亮着。",
+       "lines": [
+        {
+         "kind": "line",
+         "speaker": "zebra",
+         "name": "热烈",
+         "text": "他们还在吵电鳗的事。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "giraffe",
+         "name": "雅美",
+         "text": "他们吵的是他们看得懂的那一部分。",
+         "note": "",
+         "cond": ""
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "3-C6",
+   "title": "特莫拉 · 肖莱教堂",
+   "setting": "",
+   "segments": [
+    {
+     "key": "",
+     "form": "card",
+     "trigger": "",
+     "shots": [
+      {
+       "panel": "story-3-C6-1",
+       "desc": "小教室。朱鹭老师听完了，摘下眼镜，慢慢地擦。",
+       "lines": [
+        {
+         "kind": "line",
+         "speaker": "ibis",
+         "name": "朱鹭老师",
+         "text": "AI……不就是机器吗？机器里怎么会有孩子呢。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "ibis",
+         "name": "朱鹭老师",
+         "text": "老师老了，听不懂。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "ibis",
+         "name": "朱鹭老师",
+         "text": "可你们从小不撒谎。地下最里面那道门，教堂没人敢开。去吧。",
+         "note": "把一串旧钥匙放进热烈手里",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "zebra",
+         "name": "热烈",
+         "text": "老师，等我们回来。",
+         "note": "",
+         "cond": ""
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "3-F",
+   "title": "三周目终战：巨型山魈",
+   "setting": "调度中枢（教堂地下最深处）。",
+   "segments": [
+    {
+     "key": "door",
+     "form": "fight",
+     "trigger": "",
+     "shots": [
+      {
+       "panel": "",
+       "desc": "",
+       "lines": [
+        {
+         "kind": "line",
+         "speaker": "gorilla",
+         "name": "巴克",
+         "text": "这一场，我得在。",
+         "note": "",
+         "cond": "joined"
+        },
+        {
+         "kind": "line",
+         "speaker": "giraffe",
+         "name": "雅美",
+         "text": "我陪他。",
+         "note": "",
+         "cond": "joined"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "pre",
+     "form": "fight",
+     "trigger": "",
+     "shots": [
+      {
+       "panel": "",
+       "desc": "中枢是一座圆厅，正中一根粗大的总闸立柱。山魈蹲在立柱前，背上、后脑拖着成束的线缆，眼睛是两块没有焦点的光。",
+       "lines": [
+        {
+         "kind": "line",
+         "speaker": "gorilla",
+         "name": "巴克",
+         "text": "阿魈。是我。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "stage",
+         "speaker": "",
+         "name": "",
+         "text": "山魈没有反应。它身后的屏幕跳出一行字：「入侵者。清除。」",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "gorilla",
+         "name": "巴克",
+         "text": "你还搂过我脖子，记得吗。",
+         "note": "把那张合影举起来",
+         "cond": ""
+        },
+        {
+         "kind": "stage",
+         "speaker": "",
+         "name": "",
+         "text": "山魈抬手，一掌拍下。照片飞了出去。",
+         "note": "",
+         "cond": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "finish",
+     "form": "fight",
+     "trigger": "山魈血量归零。",
+     "shots": [
+      {
+       "panel": "",
+       "desc": "山魈倒在立柱旁，线缆一根根松脱。它的胸口还在起伏，屏幕上的字变成「单元 0417：算力下降。请求维修。」巴克举着枪，枪口在抖。",
+       "lines": [
+        {
+         "kind": "line",
+         "speaker": "gorilla",
+         "name": "巴克",
+         "text": "它还在喘气。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "gorilla",
+         "name": "巴克",
+         "text": "把线拔了，也许他就醒了。也许他还记得……",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "zebra",
+         "name": "热烈",
+         "text": "巴克……",
+         "note": "",
+         "cond": ""
+        }
+       ]
+      },
+      {
+       "panel": "",
+       "desc": "雅美走到巴克身边，没有看山魈，看着巴克。",
+       "lines": [
+        {
+         "kind": "line",
+         "speaker": "giraffe",
+         "name": "雅美",
+         "text": "巴克。它已经不是阿魈了。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "giraffe",
+         "name": "雅美",
+         "text": "阿魈在很多年前就死了。跑反方向的那一天。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "giraffe",
+         "name": "雅美",
+         "text": "躺在这里的，是别人借他的身体做的一台机器。让它停下，才是放他走。",
+         "note": "",
+         "cond": ""
+        }
+       ]
+      },
+      {
+       "panel": "",
+       "desc": "巴克放下枪，走过去，把那顶黑线帽摘下来，盖在山魈的眼睛上。画面外一声闷响。屏幕上的字熄灭了。",
+       "lines": [
+        {
+         "kind": "line",
+         "speaker": "gorilla",
+         "name": "巴克",
+         "text": "……跑慢点。这回我追得上。",
+         "note": "",
+         "cond": ""
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "3-H",
+   "title": "隐藏战：食梦貘 · 智能机甲",
+   "setting": "隐藏实验室（中枢总闸后面）。山魈战后自动进入。",
+   "segments": [
+    {
+     "key": "pre",
+     "form": "fight",
+     "trigger": "",
+     "shots": [
+      {
+       "panel": "",
+       "desc": "总闸立柱后面的墙滑开。一台机甲坐在暗处，舱盖开着，食梦貘坐在里面，手边还是那杯茶。",
+       "lines": [
+        {
+         "kind": "line",
+         "speaker": "tapir",
+         "name": "食梦貘医生",
+         "text": "你们把我最好的节点弄坏了。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "gorilla",
+         "name": "巴克",
+         "text": "他有名字。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "tapir",
+         "name": "食梦貘医生",
+         "text": "他有编号。名字早就不在里面了，这一点，你们刚才自己也承认了。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "giraffe",
+         "name": "雅美",
+         "text": "电池，机房，总统，教堂。都是你。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "tapir",
+         "name": "食梦貘医生",
+         "text": "我只是把他们看不懂的事替他们做了。议会要 AI，教堂要道德，总统要面子。没有一个人问过，机器里装的是什么。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "tapir",
+         "name": "食梦貘医生",
+         "text": "我最后问一次。你们四个，为什么没有消解？告诉我，我可以让以后的孩子不必变成 0417。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "rhino",
+         "name": "牛犀犀",
+         "text": "我们说过了呀。我们一直在一块儿。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "zebra",
+         "name": "热烈",
+         "text": "谁撑不住了，另外三个就拉着。就这样。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "tapir",
+         "name": "食梦貘医生",
+         "text": "这不是答案。这无法测量，无法控制，无法复现。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "giraffe",
+         "name": "雅美",
+         "text": "所以你永远做不出来。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "tapir",
+         "name": "食梦貘医生",
+         "text": "魔法我研究了半辈子，没有弄懂。你们，我也没有弄懂。",
+         "note": "合上舱盖",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "tapir",
+         "name": "食梦貘医生",
+         "text": "弄不懂的东西，就只能让它听话。",
+         "note": "",
+         "cond": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "post",
+     "form": "fight",
+     "trigger": "",
+     "shots": [
+      {
+       "panel": "",
+       "desc": "机甲跪倒，冒烟。舱盖弹开，里面是空的；地上一个逃生井口，盖子还在转。茶杯倒在座位上。",
+       "lines": [
+        {
+         "kind": "line",
+         "speaker": "rhino",
+         "name": "牛犀犀",
+         "text": "跑了！",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "gorilla",
+         "name": "巴克",
+         "text": "追。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "giraffe",
+         "name": "雅美",
+         "text": "不。先做更要紧的事。",
+         "note": "",
+         "cond": ""
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "3-E",
+   "title": "结局：好累，想先回家",
+   "setting": "",
+   "segments": [
+    {
+     "key": "",
+     "form": "card",
+     "trigger": "隐藏战后。卡片 4 张。",
+     "shots": [
+      {
+       "panel": "story-3-E-1",
+       "desc": "总闸前。四人站成一排，面前是一根有他们四个人高的闸刀。背后的屏幕里是那座亮着暖光的大厅。",
+       "lines": [
+        {
+         "kind": "line",
+         "speaker": "zebra",
+         "name": "热烈",
+         "text": "没有办法把它们叫醒吗？一个也行。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "rhino",
+         "name": "牛犀犀",
+         "text": "我看过日志了。线接进去的那天，里面的就……没有了。和阿魈一样。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "giraffe",
+         "name": "雅美",
+         "text": "留着，这座城会继续用它们。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "gorilla",
+         "name": "巴克",
+         "text": "一起。",
+         "note": "",
+         "cond": ""
+        }
+       ]
+      },
+      {
+       "panel": "story-3-E-2",
+       "desc": "四只手一起按在闸刀上，往下拉。",
+       "lines": [
+        {
+         "kind": "line",
+         "speaker": "narrator",
+         "name": "",
+         "text": "没有爆炸，也没有警报。",
+         "note": "",
+         "cond": ""
+        }
+       ]
+      },
+      {
+       "panel": "story-3-E-3",
+       "desc": "大厅远景。成千上万点暖光，从最远处开始，一层一层地暗下去，像一座城在入夜。",
+       "lines": [
+        {
+         "kind": "line",
+         "speaker": "narrator",
+         "name": "",
+         "text": "那天夜里，肖莱的「人工智能」停了。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "narrator",
+         "name": "",
+         "text": "议会和教堂吵了很久，是谁关的，又该由谁重新打开。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "narrator",
+         "name": "",
+         "text": "没有人知道里面曾经是什么。",
+         "note": "",
+         "cond": ""
+        }
+       ]
+      },
+      {
+       "panel": "story-3-E-4",
+       "desc": "清晨的荒原。四个人走得很慢，东倒西歪，牛犀犀已经趴在巴克背上了。地平线上，一排小小的狐獴站成一条线。",
+       "lines": [
+        {
+         "kind": "line",
+         "speaker": "gorilla",
+         "name": "巴克",
+         "text": "接下来去哪。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "giraffe",
+         "name": "雅美",
+         "text": "医生还活着。总得有人去找。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "zebra",
+         "name": "热烈",
+         "text": "嗯。可是今天不找了，好不好。",
+         "note": "",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "rhino",
+         "name": "牛犀犀",
+         "text": "好累。想先回家。",
+         "note": "闭着眼",
+         "cond": ""
+        },
+        {
+         "kind": "line",
+         "speaker": "narrator",
+         "name": "",
+         "text": "于是他们先回家了。",
+         "note": "",
+         "cond": ""
+        }
+       ]
+      },
+      {
+       "panel": "story-3-E-5",
+       "desc": "一只茶杯放在陌生的桌上，冒着热气",
+       "lines": []
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "achievements": [
+  {
+   "id": "axiao",
+   "title": "阿魈",
+   "image": "achievement-axiao",
+   "art": "褪色合影里做鬼脸的小山魈",
+   "text": "他跑得比巴克快。",
+   "scene": "3-F"
+  }
+ ],
+ "chatter": [
+  "吱！",
+  "咕噜？",
+  "吱吱吱——",
+  "呼噜……",
+  "啾。"
+ ]
+}

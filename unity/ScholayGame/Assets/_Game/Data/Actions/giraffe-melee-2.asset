@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: giraffe-melee-2
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: giraffe-melee-2
+  body:
+  - {fileID: 5466744942389438365, guid: 3964dec299c774b05883fbc6cc3008f8, type: 3}
+  - {fileID: -94772522325442982, guid: 3964dec299c774b05883fbc6cc3008f8, type: 3}
+  - {fileID: 1926341925435280467, guid: 3964dec299c774b05883fbc6cc3008f8, type: 3}
+  - {fileID: 4370991691757851799, guid: 3964dec299c774b05883fbc6cc3008f8, type: 3}
+  over:
+  - {fileID: -4284057776821433187, guid: ed5f5037126ca482e921713968ec4ade, type: 3}
+  - {fileID: -6648557694745739770, guid: ed5f5037126ca482e921713968ec4ade, type: 3}
+  - {fileID: 2778684480723722592, guid: ed5f5037126ca482e921713968ec4ade, type: 3}
+  - {fileID: -3027815623242881268, guid: ed5f5037126ca482e921713968ec4ade, type: 3}
+  frameSeconds:
+  - 0.1
+  - 0.1
+  - 0.1
+  - 0.1
+  near:
+    present: 1
+    grip:
+    - {x: 0.20600006, y: 0.63199997}
+    - {x: 0.20600006, y: 0.63199997}
+    - {x: 0.20600006, y: 0.63199997}
+    - {x: 0.14300004, y: 0.54100007}
+    frontGrip:
+    - {x: 0.20600006, y: 0.63199997}
+    - {x: 0.20600006, y: 0.63199997}
+    - {x: 0.20600006, y: 0.63199997}
+    - {x: 0.14300004, y: 0.54100007}
+    angle:
+    - -45.2
+    - -45.2
+    - -45.2
+    - -110
+    visible: 01010101
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  weaponVariant:
+  - club
+  - club
+  - club
+  - club

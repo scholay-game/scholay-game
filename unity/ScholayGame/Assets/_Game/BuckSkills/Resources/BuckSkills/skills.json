@@ -1,0 +1,333 @@
+{
+  "skills": [
+    {
+      "route": "gorilla.fumbo.ride",
+      "routeName": "机械护甲",
+      "stage": "初始核心",
+      "id": "mech-wings",
+      "name": "机械翅膀",
+      "actor": "gorilla-mech-wings",
+      "effect": "drone-thruster",
+      "icon": "SkillIcons/gorilla.fumbo.ride.core",
+      "description": "空格+L：跳到最高点时，背后弹出一对机械翅膀，滞空约 1 秒，滞空时照常开枪、出拳；翅膀收起后落地。",
+      "rules": {
+        "attachment": "owner",
+        "transformOwner": false
+      }
+    },
+    {
+      "route": "gorilla.fumbo.ride",
+      "routeName": "机械护甲",
+      "stage": "中级 A",
+      "id": "ape-knight",
+      "name": "猿骑重铠",
+      "actor": "armor-knight",
+      "effect": "fx-ape-knight",
+      "icon": "Sprites/skill-buck-ape-knight",
+      "description": "穿中世纪重铠，双手挥重剑。",
+      "rules": {}
+    },
+    {
+      "route": "gorilla.fumbo.ride",
+      "routeName": "机械护甲",
+      "stage": "中级 B",
+      "id": "cudgel-king",
+      "name": "大圣重铠",
+      "actor": "armor-king",
+      "effect": "fx-cudgel-king",
+      "icon": "Sprites/skill-buck-cudgel-king",
+      "description": "大圣重铠挥伸缩棍。",
+      "rules": {}
+    },
+    {
+      "route": "gorilla.fumbo.ride",
+      "routeName": "机械护甲",
+      "stage": "终极技能",
+      "id": "ape-rig",
+      "name": "猿之重械",
+      "actor": "armor-rig",
+      "effect": "fx-ape-rig",
+      "icon": "Sprites/skill-buck-ape-rig",
+      "description": "穿戴式机甲同步巴克的动作。地面和空中按下 J 立即发射大型霰弹枪，按住可连续开火，弹尽后装填；K 在地面挥拳、空中横拳。",
+      "rules": {}
+    },
+    {
+      "route": "gorilla.fumbo.summon",
+      "routeName": "猿猴召唤",
+      "stage": "初始核心",
+      "id": "browning",
+      "name": "勃朗宁小猴",
+      "actor": "summon-buck-harmonica-monkey-idle",
+      "effect": "",
+      "icon": "SkillIcons/gorilla.fumbo.summon.core",
+      "description": "被动。打倒小怪时有机会在它倒下的地方留下一只自带勃朗宁的小猴，跟着巴克独立行动、开火，最多 3 只。",
+      "rules": {
+        "companions": 3,
+        "role": "independent-fighter"
+      }
+    },
+    {
+      "route": "gorilla.fumbo.summon",
+      "routeName": "猿猴召唤",
+      "stage": "中级 A",
+      "id": "recorder",
+      "name": "竖笛",
+      "actor": "move-recorder",
+      "effect": "fx-recorder",
+      "icon": "SkillIcons/gorilla.fumbo.summon.a",
+      "description": "小倭黑猩猩携带第二把双管霰弹枪。巴克打空时，它递来有弹的枪，接过空枪逐壳装填。两把各装两壳，连续快射会等弹。",
+      "rules": {
+        "companions": 1,
+        "role": "relay-loader",
+        "weaponSlots": 2
+      }
+    },
+    {
+      "route": "gorilla.fumbo.summon",
+      "routeName": "猿猴召唤",
+      "stage": "中级 B",
+      "id": "leaf-flute",
+      "name": "叶笛",
+      "actor": "move-leaf-flute",
+      "effect": "fx-leaf-flute",
+      "icon": "Sprites/skill-buck-leaf-flute",
+      "description": "召来狂躁的婆罗洲猩猩。",
+      "rules": {
+        "companions": 1
+      }
+    },
+    {
+      "route": "gorilla.fumbo.summon",
+      "routeName": "猿猴召唤",
+      "stage": "终极技能",
+      "id": "golden-hair",
+      "name": "金色毛发",
+      "actor": "move-golden-hair",
+      "effect": "fx-golden-hair",
+      "icon": "Sprites/skill-buck-golden-hair",
+      "description": "吹金色毛发，召来齐天大圣和猴子猴孙。",
+      "rules": {}
+    },
+    {
+      "route": "gorilla.ustadi.rapid",
+      "routeName": "速射",
+      "stage": "初始核心",
+      "id": "sixgun",
+      "name": "美式居合",
+      "actor": "move-sixgun",
+      "effect": "fx-sixgun",
+      "icon": "Sprites/skill-buck-sixgun",
+      "description": "J+L 居合：从枪套拔出大左轮，枪一放平就开第一枪，同时往后小跳一步；空中一手开枪一手扇击锤，四枪打完，落地转枪插回枪套。",
+      "rules": {
+        "shots": 4,
+        "gun": "大左轮",
+        "backhop": true
+      }
+    },
+    {
+      "route": "gorilla.ustadi.rapid",
+      "routeName": "速射",
+      "stage": "中级 A",
+      "id": "origin-12",
+      "name": "Fostech Origin-12 半自动霰弹枪",
+      "actor": "move-origin-12",
+      "effect": "fx-origin-12",
+      "icon": "Sprites/skill-buck-origin-12",
+      "description": "快速打空 30 发，硬直 3 秒，可后跳取消。",
+      "rules": {
+        "shots": 30,
+        "recoverySeconds": 3,
+        "backhopCancel": true
+      }
+    },
+    {
+      "route": "gorilla.ustadi.rapid",
+      "routeName": "速射",
+      "stage": "中级 B",
+      "id": "ts-12",
+      "name": "TS-12 战术霰弹枪",
+      "actor": "move-ts-12",
+      "effect": "fx-ts-12",
+      "icon": "Sprites/skill-buck-ts-12",
+      "description": "轻声射击，10 秒内最多 20 次，可移动、跳跃射击。",
+      "rules": {
+        "maxShots": 20,
+        "windowSeconds": 10,
+        "movable": true,
+        "jumpable": true
+      }
+    },
+    {
+      "route": "gorilla.ustadi.rapid",
+      "routeName": "速射",
+      "stage": "终极技能",
+      "id": "twin-uzi",
+      "name": "双乌兹",
+      "actor": "move-twin-uzi",
+      "effect": "fx-twin-uzi",
+      "icon": "Sprites/skill-buck-twin-uzi",
+      "description": "双枪朝同一方向扫射，每把 20 发，共 40 发。",
+      "rules": {
+        "guns": 2,
+        "shotsPerGun": 20,
+        "shots": 40,
+        "sameDirection": true
+      }
+    },
+    {
+      "route": "gorilla.ustadi.charge",
+      "routeName": "蓄力",
+      "stage": "初始核心",
+      "id": "double-barrel",
+      "name": "双管齐下",
+      "actor": "move-double-barrel",
+      "effect": "fx-double-barrel",
+      "icon": "Sprites/skill-buck-double-barrel",
+      "description": "被动。点按 J 单发；按住 J 蓄力，松开后将枪里已装填的霰弹全部同时打出，可贯穿敌人，蓄力越足暴击率越高。",
+      "rules": {
+        "hold": true,
+        "simultaneousRelease": true,
+        "criticalBonus": true
+      }
+    },
+    {
+      "route": "gorilla.ustadi.charge",
+      "routeName": "蓄力",
+      "stage": "中级 A",
+      "id": "science-cannon",
+      "name": "科学重炮",
+      "actor": "move-science-cannon",
+      "effect": "fx-science-cannon",
+      "icon": "Sprites/skill-buck-science-cannon",
+      "description": "肩扛发射一枚榴弹。",
+      "rules": {
+        "grenades": 1
+      }
+    },
+    {
+      "route": "gorilla.ustadi.charge",
+      "routeName": "蓄力",
+      "stage": "中级 B",
+      "id": "rail-cannon",
+      "name": "电磁火炮",
+      "actor": "move-rail-cannon",
+      "effect": "fx-rail-cannon",
+      "icon": "Sprites/skill-buck-rail-cannon",
+      "description": "蓄力 2 秒，向前打出巨大的直线激光。",
+      "rules": {
+        "chargeSeconds": 2
+      }
+    },
+    {
+      "route": "gorilla.ustadi.charge",
+      "routeName": "蓄力",
+      "stage": "终极技能",
+      "id": "flamethrower",
+      "name": "喷火器",
+      "actor": "move-flamethrower",
+      "effect": "fx-flamethrower",
+      "icon": "Sprites/skill-buck-flamethrower",
+      "description": "长按持续喷射，最长 15 秒，可移动。",
+      "rules": {
+        "maxChannelSeconds": 15,
+        "movable": true
+      }
+    },
+    {
+      "route": "gorilla.tajriba.technique",
+      "routeName": "近战技",
+      "stage": "初始核心",
+      "id": "iron-shoulder",
+      "name": "铁山靠",
+      "actor": "move-iron-shoulder",
+      "effect": "fx-iron-shoulder",
+      "icon": "Sprites/skill-buck-iron-shoulder",
+      "description": "长按 K 接招·格挡：沉肩架臂。没挨打松手，指节着地往前窜一步肩撞；硬扛攒劲后松手，霸体冲得更远、撞得更重；精准接招，格开对方，一记铁山靠把人撞飞。",
+      "rules": {}
+    },
+    {
+      "route": "gorilla.tajriba.technique",
+      "routeName": "近战技",
+      "stage": "中级 A",
+      "id": "ground-hammer",
+      "name": "撼地锤",
+      "actor": "gorilla-ground-hammer",
+      "effect": "rock-impact",
+      "icon": "SkillIcons/gorilla.tajriba.technique.a",
+      "description": "跳起来双拳合握举过头顶，落地时砸向地面，砸出一圈冲击，把身边一圈的敌人震倒。",
+      "rules": {}
+    },
+    {
+      "route": "gorilla.tajriba.technique",
+      "routeName": "近战技",
+      "stage": "中级 B",
+      "id": "siege-punch",
+      "name": "破城拳",
+      "actor": "gorilla-siege-punch",
+      "effect": "sonic-boom",
+      "icon": "SkillIcons/gorilla.tajriba.technique.b",
+      "description": "沉肩上步一记重直拳，把正前方的敌人打飞；拳风顺着这条线推开后面的敌人。",
+      "rules": {}
+    },
+    {
+      "route": "gorilla.tajriba.technique",
+      "routeName": "近战技",
+      "stage": "终极技能",
+      "id": "sky-breaker",
+      "name": "崩天拳",
+      "actor": "gorilla-sky-breaker-strike",
+      "effect": "wind-impact-heavy",
+      "icon": "SkillIcons/gorilla.tajriba.technique.ult",
+      "description": "抬手约 1 秒，蓄满一拳：伤害极高，破盾（首领的韧性一下打空），把敌人远远打飞；打完自己明显僵直。抬手时挨打会被打断。适合算好时间，打在敌人起身的那一刻。",
+      "rules": {}
+    },
+    {
+      "route": "gorilla.tajriba.combo",
+      "routeName": "体术",
+      "stage": "初始核心",
+      "id": "one-hand-flip",
+      "name": "单臂空翻披挂腿",
+      "actor": "move-one-hand-flip",
+      "effect": "fx-one-hand-flip",
+      "icon": "Sprites/skill-buck-one-hand-flip",
+      "description": "K+L 瞬发：单手撑地往前空翻一小段，披挂腿从上往下劈，把敌人击倒。",
+      "rules": {}
+    },
+    {
+      "route": "gorilla.tajriba.combo",
+      "routeName": "体术",
+      "stage": "中级 A",
+      "id": "thomas-flare",
+      "name": "托马斯",
+      "actor": "move-thomas-flare",
+      "effect": "fx-thomas-flare",
+      "icon": "Sprites/skill-buck-thomas-flare",
+      "description": "交替撑地，髋低位，双腿水平分扫。",
+      "rules": {}
+    },
+    {
+      "route": "gorilla.tajriba.combo",
+      "routeName": "体术",
+      "stage": "中级 B",
+      "id": "giant-circle",
+      "name": "大回环",
+      "actor": "move-giant-circle",
+      "effect": "fx-giant-circle",
+      "icon": "Sprites/skill-buck-giant-circle",
+      "description": "抬髋越头，在倒立与换手之间完成高位回环。",
+      "rules": {}
+    },
+    {
+      "route": "gorilla.tajriba.combo",
+      "routeName": "体术",
+      "stage": "终极技能",
+      "id": "inch-punch",
+      "name": "咏春 - 寸拳",
+      "actor": "move-inch-punch",
+      "effect": "fx-inch-punch",
+      "icon": "Sprites/skill-buck-inch-punch",
+      "description": "近身以极短行程发劲。",
+      "rules": {}
+    }
+  ]
+}

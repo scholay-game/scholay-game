@@ -1,0 +1,280 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e57f9797a00b1485296b3473731d3428, type: 3}
+  m_Name: HoldTable
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.HoldTable
+  entries:
+  - clip: rhino-launcher-shoot
+    weapon: launcher-tube
+    offsetPixels: {x: 0, y: 0}
+    angle: 0
+    scale: 0.81
+  - clip: rhino-armed-idle
+    weapon: launcher-tube
+    offsetPixels: {x: 0, y: 0}
+    angle: 0
+    scale: 0.81
+  - clip: rhino-armed-air
+    weapon: launcher-tube
+    offsetPixels: {x: 0, y: 0}
+    angle: 0
+    scale: 0.81
+  - clip: rhino-air-shot-down
+    weapon: launcher-tube
+    offsetPixels: {x: 0, y: 0}
+    angle: 0
+    scale: 0.81
+  - clip: rhino-dodge
+    weapon: launcher-tube
+    offsetPixels: {x: 0, y: 0}
+    angle: 0
+    scale: 0.81
+  - clip: rhino-horn-butt
+    weapon: launcher-tube
+    offsetPixels: {x: 0, y: 0}
+    angle: 0
+    scale: 0.81
+  - clip: rhino-reload
+    weapon: launcher-tube
+    offsetPixels: {x: 0, y: 0}
+    angle: 0
+    scale: 0.81
+  - clip: rhino-hurt
+    weapon: launcher-tube
+    offsetPixels: {x: 0, y: 0}
+    angle: 0
+    scale: 0.81
+  - clip: gorilla-armed-idle
+    weapon: shotgun-basic
+    offsetPixels: {x: 0, y: 0}
+    angle: 0
+    scale: 1.1
+  - clip: gorilla-shoot
+    weapon: shotgun-basic
+    offsetPixels: {x: 0, y: 0}
+    angle: 0
+    scale: 1.1
+  - clip: gorilla-armed-air
+    weapon: shotgun-basic
+    offsetPixels: {x: 0, y: 0}
+    angle: 0
+    scale: 1.1
+  - clip: gorilla-air-shot-down
+    weapon: shotgun-basic
+    offsetPixels: {x: 0, y: 0}
+    angle: 0
+    scale: 1.1
+  - clip: gorilla-dodge
+    weapon: shotgun-basic
+    offsetPixels: {x: 0, y: 0}
+    angle: 0
+    scale: 1.1
+  - clip: gorilla-melee
+    weapon: shotgun-basic
+    offsetPixels: {x: 0, y: 0}
+    angle: 0
+    scale: 1.1
+  - clip: gorilla-reload
+    weapon: shotgun-basic
+    offsetPixels: {x: 0, y: 0}
+    angle: 0
+    scale: 1.1
+  - clip: gorilla-cast
+    weapon: shotgun-basic
+    offsetPixels: {x: 0, y: 0}
+    angle: 0
+    scale: 1.1
+  - clip: gorilla-hurt
+    weapon: shotgun-basic
+    offsetPixels: {x: 0, y: 0}
+    angle: 0
+    scale: 1.1
+  - clip: zebra-armed-idle
+    weapon: rifle-rainbow
+    offsetPixels: {x: 0, y: 0}
+    angle: 0
+    scale: 0.85
+  - clip: zebra-shoot
+    weapon: rifle-rainbow
+    offsetPixels: {x: 0, y: 0}
+    angle: 0
+    scale: 0.85
+  - clip: zebra-armed-air
+    weapon: rifle-rainbow
+    offsetPixels: {x: 0, y: 0}
+    angle: 0
+    scale: 0.85
+  - clip: zebra-air-shot-down
+    weapon: rifle-rainbow
+    offsetPixels: {x: 0, y: 0}
+    angle: 0
+    scale: 0.85
+  - clip: zebra-dodge
+    weapon: rifle-rainbow
+    offsetPixels: {x: 0, y: 0}
+    angle: 0
+    scale: 0.85
+  - clip: zebra-melee
+    weapon: rifle-rainbow
+    offsetPixels: {x: 0, y: 0}
+    angle: 0
+    scale: 0.85
+  - clip: zebra-cast
+    weapon: rifle-rainbow
+    offsetPixels: {x: 0, y: 0}
+    angle: 0
+    scale: 0.85
+  - clip: zebra-hurt
+    weapon: rifle-rainbow
+    offsetPixels: {x: 0, y: 0}
+    angle: 0
+    scale: 0.85
+  - clip: giraffe-armed-idle
+    weapon: bow-leaf
+    offsetPixels: {x: 0, y: 0}
+    angle: 0
+    scale: 0.75
+  - clip: giraffe-shoot
+    weapon: bow-leaf
+    offsetPixels: {x: 0, y: 0}
+    angle: 0
+    scale: 0.75
+  - clip: giraffe-armed-air
+    weapon: bow-leaf
+    offsetPixels: {x: 0, y: 0}
+    angle: 0
+    scale: 0.75
+  - clip: giraffe-air-shot-down
+    weapon: bow-leaf
+    offsetPixels: {x: 0, y: 0}
+    angle: 0
+    scale: 0.75
+  - clip: giraffe-dodge
+    weapon: bow-leaf
+    offsetPixels: {x: 0, y: 0}
+    angle: 0
+    scale: 0.75
+  - clip: giraffe-melee
+    weapon: bow-leaf
+    offsetPixels: {x: 0, y: 0}
+    angle: 0
+    scale: 0.75
+  - clip: giraffe-cast
+    weapon: bow-leaf
+    offsetPixels: {x: 0, y: 0}
+    angle: 0
+    scale: 0.75
+  - clip: giraffe-hurt
+    weapon: bow-leaf
+    offsetPixels: {x: 0, y: 0}
+    angle: 0
+    scale: 0.75
+  - clip: zebra-armed-idle
+    weapon: wand-rainbow
+    offsetPixels: {x: 0, y: 0}
+    angle: 0
+    scale: 0.6
+  - clip: zebra-shoot
+    weapon: wand-rainbow
+    offsetPixels: {x: 0, y: 0}
+    angle: 0
+    scale: 0.6
+  - clip: zebra-armed-air
+    weapon: wand-rainbow
+    offsetPixels: {x: 0, y: 0}
+    angle: 0
+    scale: 0.6
+  - clip: zebra-air-shot-down
+    weapon: wand-rainbow
+    offsetPixels: {x: 0, y: 0}
+    angle: 0
+    scale: 0.6
+  - clip: zebra-dodge
+    weapon: wand-rainbow
+    offsetPixels: {x: 0, y: 0}
+    angle: 0
+    scale: 0.6
+  - clip: zebra-melee
+    weapon: wand-rainbow
+    offsetPixels: {x: 0, y: 0}
+    angle: 0
+    scale: 0.6
+  - clip: zebra-cast
+    weapon: wand-rainbow
+    offsetPixels: {x: 0, y: 0}
+    angle: 0
+    scale: 0.6
+  - clip: zebra-hurt
+    weapon: wand-rainbow
+    offsetPixels: {x: 0, y: 0}
+    angle: 0
+    scale: 0.6
+  - clip: rhino-reload-walk
+    weapon: launcher-tube
+    offsetPixels: {x: 0, y: 0}
+    angle: 0
+    scale: 0.81
+  - clip: gorilla-reload-walk
+    weapon: shotgun-basic
+    offsetPixels: {x: 0, y: 0}
+    angle: 0
+    scale: 1.1
+  - clip: gorilla-walk-shoot
+    weapon: shotgun-basic
+    offsetPixels: {x: 0, y: 0}
+    angle: 0
+    scale: 1.1
+  - clip: giraffe-walk-shoot
+    weapon: bow-leaf
+    offsetPixels: {x: 0, y: 0}
+    angle: 0
+    scale: 0.75
+  - clip: rhino-walk-shoot
+    weapon: launcher-tube
+    offsetPixels: {x: 0, y: 0}
+    angle: 0
+    scale: 0.81
+  - clip: zebra-walk-shoot
+    weapon: wand-rainbow
+    offsetPixels: {x: 0, y: 0}
+    angle: 0
+    scale: 0.6
+  - clip: giraffe-melee-1
+    weapon: bow-leaf
+    offsetPixels: {x: 0, y: 0}
+    angle: 0
+    scale: 0.75
+  - clip: giraffe-melee-2
+    weapon: bow-leaf
+    offsetPixels: {x: 0, y: 0}
+    angle: 0
+    scale: 0.75
+  - clip: zebra-melee-1
+    weapon: wand-rainbow
+    offsetPixels: {x: 0, y: 0}
+    angle: 0
+    scale: 0.6
+  - clip: zebra-melee-2
+    weapon: wand-rainbow
+    offsetPixels: {x: 0, y: 0}
+    angle: 0
+    scale: 0.6
+  - clip: gorilla-melee-1
+    weapon: shotgun-basic
+    offsetPixels: {x: 0, y: 0}
+    angle: 0
+    scale: 1.1
+  - clip: gorilla-melee-2
+    weapon: shotgun-basic
+    offsetPixels: {x: 0, y: 0}
+    angle: 0
+    scale: 1.1

@@ -1,0 +1,912 @@
+fileFormatVersion: 2
+guid: df5ee3a2ed6d40ea875ea7b9db2a14a4
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: relie-stone-golem-hd_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 776
+        width: 256
+        height: 194
+      alignment: 9
+      pivot: {x: 0.46875, y: 0.01546392}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d12c78e8843e4c48b48c7e53b49f6801
+      internalID: -4086696651006467394
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: relie-stone-golem-hd_01
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 776
+        width: 256
+        height: 194
+      alignment: 9
+      pivot: {x: 0.46875, y: 0.01546392}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 460f4447c76b4026860c026adff84eda
+      internalID: 8351901832691964248
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: relie-stone-golem-hd_02
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 776
+        width: 256
+        height: 194
+      alignment: 9
+      pivot: {x: 0.46875, y: 0.01546392}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aaf0b6950ac1448e9a9d5f9200a7d66f
+      internalID: 3630659577551988172
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: relie-stone-golem-hd_03
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 776
+        width: 256
+        height: 194
+      alignment: 9
+      pivot: {x: 0.46875, y: 0.01546392}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a9641ccb5a634b4a81a57612bd8aa642
+      internalID: 2283661231810187695
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: relie-stone-golem-hd_04
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 776
+        width: 256
+        height: 194
+      alignment: 9
+      pivot: {x: 0.46875, y: 0.01546392}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 557bc1f22e20494f996f3db554e594c2
+      internalID: 143894747179587238
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: relie-stone-golem-hd_05
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 776
+        width: 256
+        height: 194
+      alignment: 9
+      pivot: {x: 0.46875, y: 0.01546392}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dad8bcd6f44f42318e836f45bb9510fd
+      internalID: -5693898123375962359
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: relie-stone-golem-hd_06
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 776
+        width: 256
+        height: 194
+      alignment: 9
+      pivot: {x: 0.46875, y: 0.01546392}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e89bd5ba8e4e4af0a03585026995a276
+      internalID: -8905372092960079283
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: relie-stone-golem-hd_07
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 776
+        width: 256
+        height: 194
+      alignment: 9
+      pivot: {x: 0.46875, y: 0.01546392}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 324e80ac5ff647fb9f870f3fb0bc7d23
+      internalID: -1844960565389359105
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: relie-stone-golem-hd_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 582
+        width: 256
+        height: 194
+      alignment: 9
+      pivot: {x: 0.46875, y: 0.01546392}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 469c5da1873e4e9ab8f8d42acfdb5965
+      internalID: -7419105126302087563
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: relie-stone-golem-hd_09
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 582
+        width: 256
+        height: 194
+      alignment: 9
+      pivot: {x: 0.46875, y: 0.01546392}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 27e7d28d05ed41e0bdd72d4ccc4a8bd4
+      internalID: -8604278612300843096
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: relie-stone-golem-hd_10
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 582
+        width: 256
+        height: 194
+      alignment: 9
+      pivot: {x: 0.46875, y: 0.01546392}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 52119bea55074853a01c0423476950bc
+      internalID: 5684015755655821425
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: relie-stone-golem-hd_11
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 582
+        width: 256
+        height: 194
+      alignment: 9
+      pivot: {x: 0.46875, y: 0.01546392}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9a25648425284bef8768f4342279133a
+      internalID: -8223597762483127058
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: relie-stone-golem-hd_12
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 582
+        width: 256
+        height: 194
+      alignment: 9
+      pivot: {x: 0.46875, y: 0.01546392}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd4f0c248ff44e038c6cd2a04e51c7b9
+      internalID: 4158309690249180896
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: relie-stone-golem-hd_13
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 582
+        width: 256
+        height: 194
+      alignment: 9
+      pivot: {x: 0.46875, y: 0.01546392}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 208a33a7e5714cde810d4f73ca07bd92
+      internalID: 5404093596742426602
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: relie-stone-golem-hd_14
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 582
+        width: 256
+        height: 194
+      alignment: 9
+      pivot: {x: 0.46875, y: 0.01546392}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 113a7bf2709a4279a22971fcbca1c364
+      internalID: 582512747092501671
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: relie-stone-golem-hd_15
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 582
+        width: 256
+        height: 194
+      alignment: 9
+      pivot: {x: 0.46875, y: 0.01546392}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 43926faab183404d9f2ca95e0618f016
+      internalID: 2020283713833004920
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: relie-stone-golem-hd_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 388
+        width: 256
+        height: 194
+      alignment: 9
+      pivot: {x: 0.46875, y: 0.01546392}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96c2f835f25b44889657740d022c97b4
+      internalID: 6980148350552241336
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: relie-stone-golem-hd_17
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 388
+        width: 256
+        height: 194
+      alignment: 9
+      pivot: {x: 0.46875, y: 0.01546392}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 44c47213f91244dba374e634db2348e1
+      internalID: 849915993094620001
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: relie-stone-golem-hd_18
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 388
+        width: 256
+        height: 194
+      alignment: 9
+      pivot: {x: 0.46875, y: 0.01546392}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fcaf8b66d8e9466f8a57544753609400
+      internalID: -5719176601249631464
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: relie-stone-golem-hd_19
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 388
+        width: 256
+        height: 194
+      alignment: 9
+      pivot: {x: 0.46875, y: 0.01546392}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 199ff484a7b34d8b81abc099a3e70be9
+      internalID: -6476147299137667993
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: relie-stone-golem-hd_20
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 388
+        width: 256
+        height: 194
+      alignment: 9
+      pivot: {x: 0.46875, y: 0.01546392}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c0444fd245a840bba8d7ec6baf639c2d
+      internalID: -4900132245558798642
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: relie-stone-golem-hd_21
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 388
+        width: 256
+        height: 194
+      alignment: 9
+      pivot: {x: 0.46875, y: 0.01546392}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 349ec98b94bc4edf9d370702c9281262
+      internalID: 8566295445893483974
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: relie-stone-golem-hd_22
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 388
+        width: 256
+        height: 194
+      alignment: 9
+      pivot: {x: 0.46875, y: 0.01546392}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8df34ba0dd9a44e89dd0c1a83f630853
+      internalID: -9026592461016975161
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: relie-stone-golem-hd_23
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 388
+        width: 256
+        height: 194
+      alignment: 9
+      pivot: {x: 0.46875, y: 0.01546392}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2e1d8c2147b0402ebb27310073cef416
+      internalID: 1367282938767339131
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: relie-stone-golem-hd_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 194
+        width: 256
+        height: 194
+      alignment: 9
+      pivot: {x: 0.46875, y: 0.01546392}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 82aca817e7f54891b04064e93e63872c
+      internalID: -3868449007403018360
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: relie-stone-golem-hd_25
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 194
+        width: 256
+        height: 194
+      alignment: 9
+      pivot: {x: 0.46875, y: 0.01546392}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dc0dcce5c0e34e0b92c303482c9784f5
+      internalID: 5274652880703929302
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: relie-stone-golem-hd_26
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 194
+        width: 256
+        height: 194
+      alignment: 9
+      pivot: {x: 0.46875, y: 0.01546392}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1cfe23e1fc38466db0950adce3e3015a
+      internalID: -4699444550011355407
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: relie-stone-golem-hd_27
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 194
+        width: 256
+        height: 194
+      alignment: 9
+      pivot: {x: 0.46875, y: 0.01546392}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 237a90433e8843abb476f97d528d5cec
+      internalID: -249078804470704049
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: relie-stone-golem-hd_28
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 194
+        width: 256
+        height: 194
+      alignment: 9
+      pivot: {x: 0.46875, y: 0.01546392}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6fbba881da3a4f239cfd1f4f15e91998
+      internalID: 7862862737505296198
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: relie-stone-golem-hd_29
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 194
+        width: 256
+        height: 194
+      alignment: 9
+      pivot: {x: 0.46875, y: 0.01546392}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b6495e9c8b945cabc43061dabad0e2c
+      internalID: -6031149968830371826
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: relie-stone-golem-hd_30
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 194
+        width: 256
+        height: 194
+      alignment: 9
+      pivot: {x: 0.46875, y: 0.01546392}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c54fb6e4cf14f22884e3156772d5704
+      internalID: 534795045900988202
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: relie-stone-golem-hd_31
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 194
+        width: 256
+        height: 194
+      alignment: 9
+      pivot: {x: 0.46875, y: 0.01546392}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d6e6887ead484a50b6cdad00ebe1d9e3
+      internalID: -946849460180574762
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: relie-stone-golem-hd_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 256
+        height: 194
+      alignment: 9
+      pivot: {x: 0.46875, y: 0.01546392}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aa599088905f459fa68ecd0a6e581d41
+      internalID: -6842050332623899244
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: relie-stone-golem-hd_33
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 256
+        height: 194
+      alignment: 9
+      pivot: {x: 0.46875, y: 0.01546392}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b13157f537604de281056726a5ffb1fe
+      internalID: -3518895076999125349
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 437e2740b25b4dcd950f86f8412f9038
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      relie-stone-golem-hd_00: -4086696651006467394
+      relie-stone-golem-hd_01: 8351901832691964248
+      relie-stone-golem-hd_02: 3630659577551988172
+      relie-stone-golem-hd_03: 2283661231810187695
+      relie-stone-golem-hd_04: 143894747179587238
+      relie-stone-golem-hd_05: -5693898123375962359
+      relie-stone-golem-hd_06: -8905372092960079283
+      relie-stone-golem-hd_07: -1844960565389359105
+      relie-stone-golem-hd_08: -7419105126302087563
+      relie-stone-golem-hd_09: -8604278612300843096
+      relie-stone-golem-hd_10: 5684015755655821425
+      relie-stone-golem-hd_11: -8223597762483127058
+      relie-stone-golem-hd_12: 4158309690249180896
+      relie-stone-golem-hd_13: 5404093596742426602
+      relie-stone-golem-hd_14: 582512747092501671
+      relie-stone-golem-hd_15: 2020283713833004920
+      relie-stone-golem-hd_16: 6980148350552241336
+      relie-stone-golem-hd_17: 849915993094620001
+      relie-stone-golem-hd_18: -5719176601249631464
+      relie-stone-golem-hd_19: -6476147299137667993
+      relie-stone-golem-hd_20: -4900132245558798642
+      relie-stone-golem-hd_21: 8566295445893483974
+      relie-stone-golem-hd_22: -9026592461016975161
+      relie-stone-golem-hd_23: 1367282938767339131
+      relie-stone-golem-hd_24: -3868449007403018360
+      relie-stone-golem-hd_25: 5274652880703929302
+      relie-stone-golem-hd_26: -4699444550011355407
+      relie-stone-golem-hd_27: -249078804470704049
+      relie-stone-golem-hd_28: 7862862737505296198
+      relie-stone-golem-hd_29: -6031149968830371826
+      relie-stone-golem-hd_30: 534795045900988202
+      relie-stone-golem-hd_31: -946849460180574762
+      relie-stone-golem-hd_32: -6842050332623899244
+      relie-stone-golem-hd_33: -3518895076999125349
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

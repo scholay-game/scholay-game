@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: zebra-wand-rainbow-yang-palm
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: zebra-wand-rainbow-yang-palm
+  body:
+  - {fileID: -4555673849469831023, guid: 1447bdb18846d4ffb8c9672eb040a624, type: 3}
+  - {fileID: 5513094122636163448, guid: 1447bdb18846d4ffb8c9672eb040a624, type: 3}
+  - {fileID: -8550373861542788409, guid: 1447bdb18846d4ffb8c9672eb040a624, type: 3}
+  - {fileID: 3741821402289375061, guid: 1447bdb18846d4ffb8c9672eb040a624, type: 3}
+  - {fileID: -2971596920958952958, guid: 1447bdb18846d4ffb8c9672eb040a624, type: 3}
+  - {fileID: 6926396431801624000, guid: 1447bdb18846d4ffb8c9672eb040a624, type: 3}
+  - {fileID: -7186764633810846073, guid: 1447bdb18846d4ffb8c9672eb040a624, type: 3}
+  - {fileID: 3943270946581958559, guid: 1447bdb18846d4ffb8c9672eb040a624, type: 3}
+  - {fileID: 317150453695196908, guid: 1447bdb18846d4ffb8c9672eb040a624, type: 3}
+  over: []
+  frameSeconds:
+  - 0.055
+  - 0.055
+  - 0.055
+  - 0.055
+  - 0.055
+  - 0.055
+  - 0.055
+  - 0.055
+  - 0.055
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: 4
+  weaponVariant: []

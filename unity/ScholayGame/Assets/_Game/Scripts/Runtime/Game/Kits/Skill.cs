@@ -22,8 +22,11 @@ namespace ScholayGame
         public bool allowAir;
 
         public float ReadyAt;
+        int castLevel = 1;
+        float castScale = 1f;   // the 符巫姆 specialist bonus at the moment of casting
+        public float EffectiveCooldown => cooldown * RunSkillTuning.Cooldown(castLevel) * castScale;
         public float CooldownLeft => Mathf.Max(0f, ReadyAt - Time.time);
-        public float CooldownFraction => cooldown > 0 ? Mathf.Clamp01(CooldownLeft / cooldown) : 0f;
+        public float CooldownFraction => EffectiveCooldown > 0f ? Mathf.Clamp01(CooldownLeft / EffectiveCooldown) : 0f;
         internal static string CooldownText(float remaining)
         {
             if (remaining <= 0f) return "";
@@ -32,9 +35,16 @@ namespace ScholayGame
         }
         public int Uses { get; private set; }
 
-        public void Used() { Uses++; if (!cooldownOnEnd) BeginCooldown(); }
+        public void Used() => Used(1);
+        internal void Used(int level, float scale = 1f)
+        {
+            castLevel = level;
+            castScale = Mathf.Clamp(scale, .5f, 1f);
+            Uses++;
+            if (!cooldownOnEnd) BeginCooldown();
+        }
         internal void BeginCooldown() => BeginCooldown(Time.time);
-        internal void BeginCooldown(float start) => ReadyAt = Dev.NoCooldown ? Time.time : start + cooldown;
-        public string Describe() => passive ? $"{name}（被动）　{desc}" : $"{name}：{desc}（冷却 {cooldown:0.#} 秒）";
+        internal void BeginCooldown(float start) => ReadyAt = Dev.NoCooldown ? Time.time : start + EffectiveCooldown;
+        public string Describe() => passive ? $"{name}（被动）　{desc}" : $"{name}：{desc}（冷却 {EffectiveCooldown:0.##} 秒）";
     }
 }

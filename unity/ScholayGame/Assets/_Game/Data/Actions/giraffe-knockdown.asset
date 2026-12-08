@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: giraffe-knockdown
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: giraffe-knockdown
+  body:
+  - {fileID: 1449520644053409131, guid: b1a5cdb0f48a04930ab70cf6b44d4753, type: 3}
+  - {fileID: -6280737368851592365, guid: b1a5cdb0f48a04930ab70cf6b44d4753, type: 3}
+  - {fileID: -1103572975851288905, guid: b1a5cdb0f48a04930ab70cf6b44d4753, type: 3}
+  - {fileID: -788020340881284474, guid: b1a5cdb0f48a04930ab70cf6b44d4753, type: 3}
+  over:
+  - {fileID: 4758225055238606651, guid: 38dae4f63b0d046f58c26a7440824b99, type: 3}
+  - {fileID: 484830465, guid: 38dae4f63b0d046f58c26a7440824b99, type: 3}
+  - {fileID: -1002568994, guid: 38dae4f63b0d046f58c26a7440824b99, type: 3}
+  - {fileID: 11243956, guid: 38dae4f63b0d046f58c26a7440824b99, type: 3}
+  frameSeconds:
+  - 0.16
+  - 0.16
+  - 0.16
+  - 0.16
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  weaponVariant: []

@@ -33,8 +33,12 @@ namespace ScholayGame
         float rangedNext, rangedFinishAt, rangedFacing, rangedLastShot;
         bool rangedHeld, rangedStarted, rangedReleaseQueued, tsTap;
         AudioSource tsAudio;
-        const float SixgunInterval = .077f, SixgunAirSeconds = .70f, SixgunRetreat = 1.12f;
-        float drawStartX, drawAt;
+        // 美式居合 (J+L 居合, M3): the quickdraw clip (game-assets/gorilla-quickdraw.json) fires on frames 2, 3, 5 and 6
+        // while Buck hops back a small step over frames 2-6 (IaiHop); he lands for the spin and the holster.
+        static readonly int[] SixgunShots = { 2, 3, 5, 6 };
+        static readonly Vector2Int SixgunStep = new(2, 6);
+        IaiHop sixgunHop;
+        float drawAt, sixgunHopEnd, sixgunEnd;
         int drawFrame;
         bool sixgunAir;
 
@@ -55,11 +59,14 @@ namespace ScholayGame
             rangedActor = Resources.Load<LayeredClip>("BuckSkills/Clips/move-" + id);
             if (id == "sixgun")
             {
-                drawStartX = p.X;
+                var quickdraw = p.assets.Clip("gorilla-quickdraw");
+                if (quickdraw) rangedActor = quickdraw;
                 drawFrame = rangedActor ? Mathf.Clamp(rangedActor.projectileReleaseFrame, 0, rangedActor.FrameCount-1) : 0;
-                drawAt = 0f;
-                for (int frame = 0; frame < drawFrame; frame++) drawAt += rangedActor.frameSeconds[frame];
+                drawAt = rangedActor ? rangedActor.FrameStart(drawFrame) : 0f;
                 rangedNext = drawAt;
+                sixgunHop = new IaiHop(p, rangedActor, SixgunStep, SixgunStep);
+                sixgunHopEnd = rangedActor ? rangedActor.FrameStart(SixgunStep.y + 1) : .37f;
+                sixgunEnd = rangedActor ? rangedActor.FrameStart(rangedActor.FrameCount) : .55f;
             }
             rangedEffect = Resources.Load<LayeredClip>("BuckSkills/Clips/" + (id == "twin-uzi" ? "uzi-upper" : "fx-" + id));
             if (id == "twin-uzi" && !uziLower) uziLower = Resources.Load<LayeredClip>("BuckSkills/Clips/uzi-lower");
@@ -121,6 +128,8 @@ namespace ScholayGame
 
         internal void TickRanged(float dt)
         {
+            // a K move outranks RangedPose, which then is not asked: the recoil it cut must not come back after the move
+            if (MeleeActive) doubleBarrelPhase = -1;
             if (!RangedBusy || dt <= 0f) return;
             if (p && p.Def?.id == "gorilla" && IsSupplyGun(RangedSkillId) && p.State is PlayerState.Down or PlayerState.Hurt)
             {   // a knock pauses the supply instead of throwing it away; the time limit keeps running
@@ -199,47 +208,25 @@ namespace ScholayGame
 
         void TickSixgun()
         {
-            if (RangedElapsed < drawAt) return;
-            if (!sixgunAir)
+            float t = RangedElapsed;
+            if (t >= drawAt && t < sixgunHopEnd && !sixgunAir)
             {
                 sixgunAir = true;
                 p.BeginSixgunHop();
             }
-            while (RangedRounds < 6 && RangedElapsed >= rangedNext)
-            {
-                PlaceSixgun(rangedNext-drawAt);
-                FireGun(rangedFacing, drawFrame);
-                rangedNext += SixgunInterval;
-            }
-            float airborne = RangedElapsed-drawAt;
-            PlaceSixgun(airborne);
-            if (airborne >= SixgunAirSeconds) CancelRangedSkill(true);
-        }
-
-        void PlaceSixgun(float airborne)
-        {
-            float t = Mathf.Clamp01(airborne / SixgunAirSeconds);
-            p.Body.x = Mathf.Clamp(drawStartX-rangedFacing*SixgunRetreat*Mathf.SmoothStep(0f,1f,t), p.minX,p.maxX);
-            p.Body.height = (1f-t)*(.12f+2.95f*t);
+            sixgunHop?.Tick(t);
             p.Body.Sync();
+            while (RangedRounds < SixgunShots.Length && t >= (rangedActor ? rangedActor.FrameStart(SixgunShots[RangedRounds]) : drawAt))
+                FireGun(rangedFacing, SixgunShots[RangedRounds]);
+            if (sixgunAir && t >= sixgunHopEnd)
+            {   // down for the spin and the holster
+                sixgunAir = false;
+                p.FinishSixgunHop(true);
+            }
+            if (t >= sixgunEnd) CancelRangedSkill(true);
         }
 
-        int SixgunPose()
-        {
-            if (RangedRounds==0)
-            {
-                float stop=0f;
-                for(int i=0;i<drawFrame;i++)
-                {
-                    stop+=rangedActor.frameSeconds[i];
-                    if(RangedElapsed<stop)return i;
-                }
-                return drawFrame;
-            }
-            if (RangedRounds<6 || RangedElapsed-rangedLastShot<.055f) return drawFrame;
-            float descent = Mathf.InverseLerp(drawAt + 5*SixgunInterval+.055f, drawAt+SixgunAirSeconds, RangedElapsed);
-            return Mathf.RoundToInt(Mathf.Lerp(drawFrame,rangedActor.FrameCount-1,descent));
-        }
+        int SixgunPose() => rangedActor ? rangedActor.FrameAt(RangedElapsed) : 0;
 
         void TickBurst()
         {
@@ -298,12 +285,40 @@ namespace ScholayGame
 
         LayeredClip doubleBarrelEffect, doubleBarrelActor;
         float doubleBarrelFiredAt = float.NegativeInfinity;
+        int doubleBarrelPhase = -1;   // the recoil: -1 over, 0 in the shot's own attack state, 1 settling in the free state after it
+        int doubleBarrelShot;         // p.ShotsFired with the 双管齐下 itself counted: any shot after it ends the recoil
         internal LayeredClip BeginDoubleBarrelRelease()
         {
             if (!doubleBarrelActor) doubleBarrelActor = FumboClip("move-double-barrel");
             if (!doubleBarrelActor || !doubleBarrelActor.HasBakedWeapon || doubleBarrelActor.projectileReleaseFrame < 0) return null;
             doubleBarrelFiredAt = Time.time;
+            doubleBarrelPhase = 0;
+            doubleBarrelShot = p.ShotsFired;   // EmitGroundShot has counted this shot before it asks for the release
             return doubleBarrelActor;
+        }
+
+        /// 双管齐下's nine-frame recoil from the shot frame on. Standing still it plays out through the shot's own attack state
+        /// (about .26 s) and on into the free state. Moving, jumping, charging, the catch stance (held K), a 非 move, armour,
+        /// a ranged skill, any later shot (one leaving at the .18 s cooldown inside this attack state too) or any other state
+        /// ends it for good: it never resumes before the next 双管齐下. The recorder monkey's relayed gun takes over from .18 s.
+        bool DoubleBarrelRecoil()
+        {
+            if (doubleBarrelPhase < 0 || !doubleBarrelActor) return false;
+            if (p.ShotsFired != doubleBarrelShot) { doubleBarrelPhase = -1; return false; }
+            float age = Time.time - doubleBarrelFiredAt;
+            float recoil = FrameTime(doubleBarrelActor, doubleBarrelActor.FrameCount) - FrameTime(doubleBarrelActor, doubleBarrelActor.projectileReleaseFrame);
+            bool still = age < recoil && !p.Moving && actionClip == null && armor == null;
+            // the relay catch (an empty gun swapped for the spare) shows from .18 s, as it did before the recoil art
+            still &= !(age >= .18f && ShowingRelayCatch);
+            // the first .18 s show the shot as before, whatever else holds (a walking shot, armour)
+            if (doubleBarrelPhase == 0 && p.State == PlayerState.Attack && (age < .18f || still)) return true;
+            if (p.State == PlayerState.Free && still && p.RangedChargeProgress <= 0f && !p.InCatchStance)
+            {
+                doubleBarrelPhase = 1;
+                return true;
+            }
+            doubleBarrelPhase = -1;
+            return false;
         }
 
         internal void DoubleBarrelFlash(Vector3 muzzle)
@@ -330,12 +345,13 @@ namespace ScholayGame
             clip = rangedActor; frame = 0;
             if (!RangedBusy)
             {
-                float age = Time.time - doubleBarrelFiredAt;
-                if (!doubleBarrelActor || p.State != PlayerState.Attack || age >= .18f) return false;
+                if (!DoubleBarrelRecoil()) return false;
                 clip = doubleBarrelActor;
-                frame = FumboFrame(clip, FrameTime(clip, clip.projectileReleaseFrame) + age);
+                // never before the shot frame: at age 0 the float sums can come out a hair short and give the frame before it
+                frame = Mathf.Max(clip.projectileReleaseFrame, FumboFrame(clip, FrameTime(clip, clip.projectileReleaseFrame) + (Time.time - doubleBarrelFiredAt)));
                 return true;
             }
+            doubleBarrelPhase = -1;   // a ranged skill has his hands
             if (!clip) return false;
             float since = RangedElapsed - rangedLastShot;
             frame = RangedSkillId switch {

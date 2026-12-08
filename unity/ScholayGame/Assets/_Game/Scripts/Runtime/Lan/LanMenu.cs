@@ -16,12 +16,13 @@ namespace ScholayGame
         public const string LobbyScene = "LanLobby";
         public const string GameScene = "Level01";
 
-        enum Page { Home, Solo, Browse, Saves, Room, Playing, Pause, Settings, RouteMap, FieldGuide, RhinoSkills, PracticeHeroes }
+        enum Page { Home, Updates, SoloSave, Solo, Browse, Saves, Room, Playing, Pause, Settings, RouteMap, FieldGuide, RhinoSkills, PracticeHeroes, Study, Merchant }
         static LanMenu instance;
         CampaignState practice;
         internal static CampaignState CampPractice => instance ? instance.practice : null;
-        public static bool BlocksInput => instance && (instance.page != Page.Playing || instance.practicePickerClosedFrame == Time.frameCount);
-        public static bool SoloPaused => instance && instance.IsPausePage(instance.page) && !LanSession.InGame;
+        public static bool BlocksInput => instance && (instance.page != Page.Playing || instance.practicePickerClosedFrame == Time.frameCount || instance.growthClosedFrame == Time.frameCount);
+        public static bool SoloPaused => instance && !LanSession.InGame &&
+            (instance.IsPausePage(instance.page) || instance.growthClosedFrame == Time.frameCount);
         Page page;
         Canvas canvas;
         RectTransform panel;
@@ -31,6 +32,7 @@ namespace ScholayGame
         bool startPending, returnPending, startInVajra, startAtRhinoRange;
         float soloSpeed = 1;
         int listPage, soloChoice = -1;
+        bool confirmNewSolo;   // 单人存档页：确认「新的冒险」会清空当前进度
         const int RowsPerPage = 4;
 
         static readonly Color Ink = new Color32(22, 22, 19, 250);
@@ -43,7 +45,8 @@ namespace ScholayGame
         static void Bootstrap()
         {
             if (DevPanelLaunch.IsTool) return;
-            if (!instance && SceneManager.GetActiveScene().name == LobbyScene)
+            string scene = SceneManager.GetActiveScene().name;
+            if (!instance && (scene == LobbyScene || scene == GameScene))
                 new GameObject("Scholay Lobby").AddComponent<LanMenu>();
         }
 
@@ -64,22 +67,37 @@ namespace ScholayGame
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1280, 720);
             scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
-            var eventRoot = new GameObject("Lobby Input", typeof(EventSystem), typeof(InputSystemUIInputModule));
+            // A direct launch of Level01 already created the stand-alone HUD event system.
+            var existingEvents = FindAnyObjectByType<EventSystem>();
+            var eventRoot = existingEvents ? existingEvents.gameObject :
+                new GameObject("Lobby Input", typeof(EventSystem), typeof(InputSystemUIInputModule));
             eventRoot.transform.SetParent(transform, false);
             // Keep pointer and text-entry events in uGUI. A single path dispatches menu moves and
             // confirmation so one Enter cannot also activate the default button on the next page.
             eventRoot.GetComponent<EventSystem>().sendNavigationEvents = false;
             LanSession.Started += OnStarted;
             SceneManager.sceneLoaded += SceneLoaded;
-            LobbyCamera();
-            Show(Page.Home);
+            if (SceneManager.GetActiveScene().name == GameScene)
+            {
+                growthLevel = FindAnyObjectByType<LevelDirector>();
+                Show(Page.Playing);
+            }
+            else
+            {
+                LobbyCamera();
+                Show(Page.Home);
+            }
         }
 
         void OnDestroy()
         {
             LanSession.Started -= OnStarted;
             SceneManager.sceneLoaded -= SceneLoaded;
-            if (instance == this) instance = null;
+            if (instance == this)
+            {
+                if (page == Page.Browse) LanSession.StopDiscovery();
+                instance = null;
+            }
         }
 
         void Start()
@@ -128,15 +146,17 @@ namespace ScholayGame
             cam.cullingMask = 0;
         }
 
-        void OnStarted() { startPending = true; }
+        void OnStarted() { wasNetworkGame = true; startPending = true; }
 
         void SceneLoaded(Scene scene, LoadSceneMode mode)
         {
+            growthLevel = scene.name == GameScene ? FindAnyObjectByType<LevelDirector>() : null;
             if (scene.name == LobbyScene)
             {
                 practice = null;
                 LobbyCamera();
-                Show(string.IsNullOrEmpty(notice) ? Page.Home : Page.Browse);
+                Show(wasNetworkGame ? Page.Browse : Page.Home);
+                wasNetworkGame = false;
             }
         }
 
@@ -154,8 +174,7 @@ namespace ScholayGame
             if (returnPending || ((page == Page.Playing || IsPausePage(page)) && wasNetworkGame && !LanSession.InGame))
             {
                 returnPending = false;
-                wasNetworkGame = false;
-                if (practice == null && string.IsNullOrEmpty(notice)) notice = LanSession.Status;
+                notice = wasNetworkGame ? LanSession.Status : "";
                 LoadingScreen.CoverNow();
                 SceneManager.LoadScene(LobbyScene);
                 return;
@@ -163,9 +182,12 @@ namespace ScholayGame
             if (LanSession.InGame) wasNetworkGame = true;
             var kb = Keyboard.current;
             var pad = Gamepad.current;
-            bool back = KeyPressed(kb?.escapeKey, KeyCode.Escape) || (page != Page.Playing && pad?.buttonEast.wasPressedThisFrame == true);
+            if (SyncGrowthPanel(kb, pad)) return;
+            bool back = KeyPressed(kb?.escapeKey, KeyCode.Escape)
+                || ((page == Page.Playing || page == Page.Pause) && pad?.startButton.wasPressedThisFrame == true)
+                || (page != Page.Playing && pad?.buttonEast.wasPressedThisFrame == true);
             if (page != Page.Playing && !back) Navigate(kb, pad);
-            // P opens 技能配置 for the hero in play and closes it again
+            // P opens 研习 for the hero in play (技能配置 in the camp trial) and closes it again
             // (gamepad: the View / Select button)
             if (!back && (KeyPressed(kb?.pKey, KeyCode.P) || pad?.selectButton.wasPressedThisFrame == true)) ToggleSkillsHotkey();
             if (back)
@@ -181,10 +203,15 @@ namespace ScholayGame
                 else if (page == Page.Playing) Show(Page.Pause);
                 else if (page == Page.Pause) Show(Page.Playing);
                 else if (page == Page.Saves) Show(Page.Browse);
-                else if (page == Page.Solo) Show(Page.Home);
+                else if (page == Page.Updates) Show(Page.Home);
+                else if (page == Page.SoloSave && confirmNewSolo) { confirmNewSolo = false; Draw(); }
+                else if (page == Page.SoloSave) Show(Page.Home);
+                else if (page == Page.Solo) Show(CampaignState.HasSave ? Page.SoloSave : Page.Home);
                 else if (page == Page.Room) { LanSession.Leave(); Browse(); }
                 else if (page == Page.Browse) { LanSession.Leave(); notice = ""; Show(Page.Home); }
             }
+            // 更新内容 breaks its own lines at the canvas's pixel size: a resized window gets them broken again
+            if (page == Page.Updates && canvas && Mathf.Abs(canvas.scaleFactor - updatesScale) > .001f) Draw();
             if (page == Page.Browse && LanSession.Active && !LanSession.Connecting) Show(Page.Room);
             if (page == Page.Room && !LanSession.Active && !LanSession.Connecting)
             {
@@ -215,7 +242,13 @@ namespace ScholayGame
                 soloSpeed = Time.timeScale;
                 Time.timeScale = 0;
             }
-            if (next != page) { RememberFocus(); listPage = 0; }
+            if (next != page)
+            {
+                RememberFocus();
+                listPage = updatesPage = 0;
+                if (next == Page.Browse) LanSession.Discover();
+                else if (page == Page.Browse) LanSession.StopDiscovery();
+            }
             page = next;
             viewKey = null;
             Draw();
@@ -297,7 +330,17 @@ namespace ScholayGame
             bool on = GameSettings.ComboCommands;
             var toggle = Button(on ? "开启" : "关闭", 108, y, 120, () => { GameSettings.ComboCommands = !GameSettings.ComboCommands; Draw(); }, on);
             toggle.name = "Combo commands";   // a fixed name keeps the focus on it after the redraw
-            Label(panel, on ? "方向键 + J/K 放技能" : "只用 1–8 放技能", 15, Muted, 242, y, 300, 40);
+            Label(panel, on ? "方向键 + J/K 放技能" : "只用技能栏的按键放技能", 15, Muted, 242, y, 300, 40);
+        }
+
+        // 连点辅助 (GameSettings.TapAssist): holding J or K taps a tap buff for the player; off, holding J charges.
+        void TapAssistToggle(float y)
+        {
+            Label(panel, "连点辅助", 17, Muted, 34, y, 72, 40);
+            bool on = GameSettings.TapAssist;
+            var toggle = Button(on ? "开启" : "关闭", 108, y, 120, () => { GameSettings.TapAssist = !GameSettings.TapAssist; Draw(); }, on);
+            toggle.name = "Tap assist";
+            Label(panel, on ? "按住 J/K 自动连点" : "点一下出一招，按住 J 蓄力", 15, Muted, 242, y, 300, 40);
         }
 
         void Field(string value, string hint, int limit, float x, float y, float width, Action<string> changed)
@@ -329,6 +372,10 @@ namespace ScholayGame
             if (lastDrawn == page) RememberFocus();
             lastDrawn = page;
             foreach (Transform child in root) { child.gameObject.SetActive(false); Destroy(child.gameObject); }
+            // The focus frame sat on one of those controls and goes with it. Destroy switches a hierarchy's components
+            // off at once; a page redrawn after this frame's Update calls (from a coroutine) still has the old objects
+            // in LateUpdate, and a frame moved from there to the new control stayed switched off and never drew again.
+            focusFrame = null;
             status = null;
             canvas.enabled = page != Page.Playing;
             if (!canvas.enabled) return;
@@ -349,6 +396,12 @@ namespace ScholayGame
                 Scrim(root, "Left shade", UiSkin.Fade.FromLeft, new Color(0, 0, 0, .8f));
                 Scrim(root, "Bottom shade", UiSkin.Fade.FromBottom, new Color(0, 0, 0, .7f));
                 Scrim(root, "Top shade", UiSkin.Fade.FromTop, new Color(0, 0, 0, .45f));
+            }
+            if (page == Page.Study || page == Page.Merchant)
+            {
+                if (page == Page.Study) DrawStudy(root); else DrawMerchant(root);
+                RestoreFocus();
+                return;
             }
             if (page == Page.RouteMap || page == Page.FieldGuide || page == Page.RhinoSkills || page == Page.PracticeHeroes)
             {
@@ -374,7 +427,7 @@ namespace ScholayGame
             string title = page switch
             {
                 Page.Home => "肖莱物语", Page.Settings => "游戏设置", Page.Room => "队伍准备", Page.Saves => "继续合作战役",
-                Page.Solo => "选择角色", Page.Pause => "游戏菜单", _ => "局域网合作"
+                Page.SoloSave => "单人游戏", Page.Updates => "更新内容", Page.Solo => "选择角色", Page.Pause => "游戏菜单", _ => "局域网合作"
             };
             bool home = page == Page.Home;
             Label(panel, title, home ? 58 : 41, Cream, 34, home ? 6 : 18, 520, home ? 70 : 80, true).alignment = TextAnchor.MiddleCenter;
@@ -385,12 +438,17 @@ namespace ScholayGame
                 // a centred column of large buttons that fills the panel down to its frame (no key-hint line on this page)
                 const float w = 470, x = (590 - w) / 2, h = 68, step = 84;
                 const int size = 27;
-                Button("单人游戏", x, 136, w, () => { soloChoice = -1; Show(Page.Solo); }, true, true, h, size);
+                Button("单人游戏", x, 136, w, OpenSolo, true, true, h, size);
                 Button("局域网合作", x, 136 + step, w, Browse, false, true, h, size);
                 Button("游戏设置", x, 136 + 2 * step, w, OpenSettings, false, true, h, size);
                 Button("图鉴", x, 136 + 3 * step, w, OpenFieldGuide, false, true, h, size);
-                Button("退出游戏", (590 - 260) / 2, 136 + 4 * step + 24, 260, Application.Quit, false, true, h, size);
+                Button("更新内容", x, 136 + 4 * step + 24, (w - 14) / 2, () => { listPage = 0; Show(Page.Updates); }, false, true, h, size);
+                Button("退出游戏", x + (w + 14) / 2, 136 + 4 * step + 24, (w - 14) / 2, Application.Quit, false, true, h, size);
+                // which package this is: version, CI build number and day, so a new download is easy to tell apart
+                Label(panel, BuildInfo.Line, 15, Muted, 34, 568, 520, 28).alignment = TextAnchor.MiddleCenter;
             }
+            else if (page == Page.Updates) Updates();
+            else if (page == Page.SoloSave) SoloSave();
             else if (page == Page.Solo)
             {
                 Label(panel, "选择主角出发。想带队友时，可在营地招募。", 19, Muted, 34, 108, 520, 42);
@@ -404,8 +462,8 @@ namespace ScholayGame
                 if (soloChoice >= 0) ShowCharacter(root, CharacterDef.Roster[soloChoice]);
                 Button("出发", 34, 336, 251, () => StartSolo(soloChoice), true, soloChoice >= 0);
                 Button("营地试炼", 300, 336, 251, () => EnterSolo(soloChoice, true), false, soloChoice >= 0);
-                Button("技能配置",34,397,251,()=>OpenSkillTree(soloChoice));
-                Button("返回", 34, 492, 95, () => Show(Page.Home));
+                Button("技能配置",34,397,251,()=>OpenSkillTree(soloChoice), enabled: soloChoice >= 0);
+                Button("返回", 34, 492, 95, () => Show(CampaignState.HasSave ? Page.SoloSave : Page.Home));
             }
             else if (page == Page.Pause)
             {
@@ -419,16 +477,20 @@ namespace ScholayGame
                 var localLevel = LanSession.Active ? null : level;
                 if (localLevel && localLevel.CanManageSoloParty)
                     Button("队伍管理", 342, 282, 178, () => BeginPartyMenu(localLevel));
-                // in the camp trial 技能配置 picks the main route shown on keys 7-9
-                if (LocalStudyHero() >= 0) Button("技能配置",34,340,290,()=>OpenSkillTree(LocalStudyHero()));
+                // a run opens 研习 once the room is clear; in the camp trial 技能配置 picks the main route on keys 7-9
+                pauseStudyReady = StudyReady;
+                if (LocalGrowth != null) Button(growthLevel && growthLevel.StudyOpen ? "研习" : "清场后可研习",34,340,290,OpenStudy, enabled: pauseStudyReady);
+                else if (LocalStudyHero() >= 0) Button("技能配置",34,340,290,()=>OpenSkillTree(LocalStudyHero()));
                 Button(LanSession.IsHost ? "关闭房间并回到大厅" : "返回主菜单", 34, 418, 290, ExitGame);
             }
             else if (page == Page.Settings)
             {
                 Volume(true, 165); Volume(false, 225);
-                ComboToggle(295);
+                ComboToggle(285); TapAssistToggle(338);
                 Button("返回", 34, 408, 140, () => Show(settingsOrigin));
-                Label(panel, "社区源码版 · 程序化演示图形", 13, Muted, 34, 466, 522, 58)
+                // asset credits
+                Label(panel, "素材鸣谢　特效: PVFX Foundry · Kenney\n" +
+                    "音效: Kenney　　音乐: Juhani Junkala", 13, Muted, 34, 466, 522, 58)
                     .alignment = TextAnchor.MiddleCenter;
             }
             else if (page == Page.Browse) Browser();
@@ -442,11 +504,50 @@ namespace ScholayGame
             RestoreFocus();
         }
 
+        /// 单人游戏：有存档时先选「继续冒险」或「新的冒险」，没有存档直接选角。
+        void OpenSolo()
+        {
+            confirmNewSolo = false;
+            if (CampaignState.HasSave) Show(Page.SoloSave);
+            else { soloChoice = -1; Show(Page.Solo); }
+        }
+
+        void SoloSave()
+        {
+            string summary = CampaignState.Current.Summary();
+            if (!confirmNewSolo)
+            {
+                Label(panel, "当前存档", 17, Muted, 34, 118, 520, 30);
+                Label(panel, summary, 22, Cream, 34, 150, 520, 64);
+                Button("继续冒险", 34, 240, 517, () =>
+                {
+                    soloChoice = Mathf.Clamp(CampaignState.Current.soloCharacter, 0, CharacterDef.Roster.Count - 1);
+                    Show(Page.Solo);
+                }, true, true, 60, 22);
+                Button("新的冒险", 34, 316, 517, () => { confirmNewSolo = true; Draw(); }, false, true, 60, 22);
+                Button("返回", 34, 492, 95, () => Show(Page.Home));
+            }
+            else
+            {
+                Label(panel, "开始新的冒险？", 24, Cream, 34, 122, 520, 40);
+                Label(panel, $"当前进度（{summary}）和局内成长会被清空，从一周目营地重新开始。\n图鉴和已获得的成就卡保留。旧存档会另存一份备份。",
+                    18, Muted, 34, 168, 520, 96);
+                Button("取消", 34, 300, 251, () => { confirmNewSolo = false; Draw(); }, true);
+                Button("清空并重新开始", 300, 300, 251, () =>
+                {
+                    CampaignState.StartOver();
+                    confirmNewSolo = false;
+                    soloChoice = -1;
+                    Show(Page.Solo);
+                });
+            }
+        }
+
         void Browse()
         {
+            if (page == Page.Home) LanSession.ClearLobbyStatus();
             notice = "";
             Show(Page.Browse);
-            LanSession.Discover();
         }
 
         void Browser()
@@ -521,7 +622,7 @@ namespace ScholayGame
         void Room()
         {
             Label(panel, (LanSession.IsHost ? "房主地址  " + LanSession.LocalAddress : "已加入房间") + "     版本 " + Application.version,
-                16, Muted, 34, 94, 525, 35);
+                16, Muted, 34, 115, 525, 28);
             var slots = LanSession.Slots;
             var mine = slots.FirstOrDefault(s => s.seat == LanSession.LocalSeat);
             foreach (var s in slots)
@@ -529,7 +630,7 @@ namespace ScholayGame
                 string who = s.seat == LanSession.LocalSeat ? "（我）" : "";
                 string state = !s.online ? "离线" : s.ready ? "已准备" : "未准备";
                 string character = s.character >= 0 && s.character < CharacterDef.Roster.Count ? CharacterDef.Roster[s.character].displayName : "待选角";
-                Label(panel, $"{s.seat + 1}   {s.name}{who}    ·    {character}    ·    {state}", 20, Cream, 34, 139 + 39 * s.seat, 517, 37);
+                Label(panel, $"{s.seat + 1}   {s.name}{who}    ·    {character}    ·    {state}", 20, Cream, 34, 149 + 37 * s.seat, 517, 35);
             }
             Label(panel, "选择角色", 16, Muted, 34, 306, 517, 31);
             for (int i = 0; i < CharacterDef.Roster.Count; i++)
@@ -540,11 +641,12 @@ namespace ScholayGame
                     () => LanSession.Configure(character), mine != null && mine.character == i,
                     available && mine != null && !LanSession.RosterLocked && (!mine.ready || LanSession.IsHost));
             }
-            Button(mine != null && mine.ready ? "取消准备" : "准备", 34, 429, 165,
+            var ready = Button(mine != null && mine.ready ? "取消准备" : "准备", 34, 429, 165,
                 () => LanSession.Ready(mine == null || !mine.ready), true, mine != null && mine.character >= 0);
+            ready.name = "准备开关";   // focus survives a roster redraw while the visible action changes
             if (LanSession.IsHost) Button("出发", 211, 429, 165, () => LanSession.StartGame(), true, LanSession.CanStart);
             Button("离开房间", 34, 492, 120, () => { LanSession.Leave(); Browse(); });
-            if (mine != null) Button("技能配置",382,429,169,()=>OpenSkillTree(mine.character));
+            if (mine != null) Button("技能配置",382,429,169,()=>OpenSkillTree(mine.character), enabled: mine.character >= 0);
         }
 
         internal static void StartSolo(int character) => EnterSolo(character, false);
@@ -567,7 +669,12 @@ namespace ScholayGame
             if (SceneManager.GetActiveScene().name != LobbyScene || LanSession.Active || !LanSession.ValidCharacter(character)) return;
             if (practice && !instance) return;
             if (!practice && !DeveloperSkillAccess.Enabled) LanProgress.SetStudyRoutes(character, LanProgress.StudyChoice(character));
-            if (instance) instance.practice = practice ? new CampaignState { soloCharacter = character } : null;
+            LanSession.ClearLobbyStatus();
+            if (instance)
+            {
+                instance.practice = practice ? new CampaignState { soloCharacter = character } : null;
+                instance.notice = "";
+            }
             if (!practice)
             {
                 CampaignState.Current.soloCharacter = character;

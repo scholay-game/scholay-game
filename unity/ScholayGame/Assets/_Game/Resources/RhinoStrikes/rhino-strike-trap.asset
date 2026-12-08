@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: rhino-strike-trap
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: rhino-strike-trap
+  body:
+  - {fileID: -5049337449640739034, guid: 60b32398592c5c9ab5e7e2d1d83ed1a9, type: 3}
+  - {fileID: -8098173979947823276, guid: 60b32398592c5c9ab5e7e2d1d83ed1a9, type: 3}
+  - {fileID: 8808512260734229898, guid: 60b32398592c5c9ab5e7e2d1d83ed1a9, type: 3}
+  - {fileID: -4347083038921048337, guid: 60b32398592c5c9ab5e7e2d1d83ed1a9, type: 3}
+  - {fileID: -419688097855928668, guid: 60b32398592c5c9ab5e7e2d1d83ed1a9, type: 3}
+  - {fileID: -954239151037340688, guid: 60b32398592c5c9ab5e7e2d1d83ed1a9, type: 3}
+  - {fileID: -1369643126, guid: 60b32398592c5c9ab5e7e2d1d83ed1a9, type: 3}
+  - {fileID: 1991160976, guid: 60b32398592c5c9ab5e7e2d1d83ed1a9, type: 3}
+  - {fileID: 1999697676, guid: 60b32398592c5c9ab5e7e2d1d83ed1a9, type: 3}
+  over: []
+  frameSeconds:
+  - 0.065
+  - 0.065
+  - 0.065
+  - 0.065
+  - 0.065
+  - 0.065
+  - 0.065
+  - 0.065
+  - 0.065
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: 4
+  weaponVariant: []

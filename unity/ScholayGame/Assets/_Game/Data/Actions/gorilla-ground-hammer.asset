@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: gorilla-ground-hammer
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: gorilla-ground-hammer
+  body:
+  - {fileID: 1614049921696042952, guid: 5423ffa77208f44348f2857162c533d6, type: 3}
+  - {fileID: 5526370622872869975, guid: 5423ffa77208f44348f2857162c533d6, type: 3}
+  - {fileID: -7301966664414220875, guid: 5423ffa77208f44348f2857162c533d6, type: 3}
+  - {fileID: -450889169200537304, guid: 5423ffa77208f44348f2857162c533d6, type: 3}
+  - {fileID: 5075471461891693687, guid: 5423ffa77208f44348f2857162c533d6, type: 3}
+  - {fileID: 6081141693047209242, guid: 5423ffa77208f44348f2857162c533d6, type: 3}
+  - {fileID: -3979376853573168935, guid: 5423ffa77208f44348f2857162c533d6, type: 3}
+  - {fileID: 2443080360681403036, guid: 5423ffa77208f44348f2857162c533d6, type: 3}
+  - {fileID: 957536538067231545, guid: 5423ffa77208f44348f2857162c533d6, type: 3}
+  over: []
+  frameSeconds:
+  - 0.06
+  - 0.09
+  - 0.06
+  - 0.07
+  - 0.09
+  - 0.05
+  - 0.14
+  - 0.08
+  - 0.06
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: 5
+  weaponVariant: []

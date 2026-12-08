@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: giraffe-armed-idle
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: giraffe-armed-idle
+  body:
+  - {fileID: 1943539211512564682, guid: 3d375bb90c2bc47d38d9ca81d5624350, type: 3}
+  - {fileID: -4690180454161427124, guid: 3d375bb90c2bc47d38d9ca81d5624350, type: 3}
+  - {fileID: -8418396966579079114, guid: 3d375bb90c2bc47d38d9ca81d5624350, type: 3}
+  - {fileID: 2124153375, guid: 3d375bb90c2bc47d38d9ca81d5624350, type: 3}
+  over:
+  - {fileID: 1922393180855492978, guid: 6cb25c8e2f211404cb50ecc6df44d436, type: 3}
+  - {fileID: -2991957924450316124, guid: 6cb25c8e2f211404cb50ecc6df44d436, type: 3}
+  - {fileID: 6804696389783411827, guid: 6cb25c8e2f211404cb50ecc6df44d436, type: 3}
+  - {fileID: 1203867426, guid: 6cb25c8e2f211404cb50ecc6df44d436, type: 3}
+  frameSeconds:
+  - 0.22
+  - 0.22
+  - 0.22
+  - 0.22
+  near:
+    present: 1
+    grip:
+    - {x: 0.63899994, y: 0.83699995}
+    - {x: 0.643, y: 0.82199997}
+    - {x: 0.645, y: 0.813}
+    - {x: 0.65, y: 0.815}
+    frontGrip:
+    - {x: 0.63899994, y: 0.83699995}
+    - {x: 0.643, y: 0.82199997}
+    - {x: 0.645, y: 0.813}
+    - {x: 0.65, y: 0.815}
+    angle:
+    - 0
+    - 0
+    - 0
+    - 0
+    visible: 01010101
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  weaponVariant: []

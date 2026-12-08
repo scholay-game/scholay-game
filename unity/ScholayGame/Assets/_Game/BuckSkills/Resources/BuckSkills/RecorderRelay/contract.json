@@ -1,0 +1,1272 @@
+{
+  "schemaVersion": 1,
+  "status": "review",
+  "ppu": 100,
+  "pixelOrigin": "top-left",
+  "xAxis": "right",
+  "yAxis": "down",
+  "coordinateUnits": "pixels",
+  "canonicalBuckFacing": "right",
+  "canonicalPetFacing": "left",
+  "resourceRoot": "BuckSkills/RecorderRelay",
+  "positionRule": "Each actor uses its live foot pivot and its own actual flip. When drawn in canonical facing use sign=+1; when flipped use -1. World socket=actor foot pivot+(sign*(point.x-pivot.x),pivot.y-point.y)/ppu. Canonical Buck faces right, canonical pet faces left.",
+  "handoffFlightMs": 160,
+  "settledMs": 190,
+  "shellLoopMs": 670,
+  "shellClock": "RelayShellProgress",
+  "handoffClock": "RelayHandoffAge",
+  "shellCommitClock": "RelayShellsSeated",
+  "flightArcOutPx": 34,
+  "flightArcBackPx": 12,
+  "flightInterpolation": "Live actor socket-to-socket lerp + 4*u*(1-u)*arc in world up",
+  "eventConvention": "roundAdded at the exclusive end of each base loop. Synchronize the authoritative count to RelayShellsSeated. Sample pet-shell at RelayShellProgress, clamp its last frame at progress 1.",
+  "shotgunId": "shotgun-basic",
+  "propSource": "GameAssets.Weapon(\"shotgun-basic\").sprite",
+  "propGrip": {
+    "x": 48,
+    "y": 24
+  },
+  "propSize": {
+    "x": 157,
+    "y": 59
+  },
+  "sources": [
+    {
+      "id": "a",
+      "jobId": "bacab4df-83e8-4278-8bbd-c510f83d1cfe",
+      "animationGroup": "",
+      "receipt": "relay-cloud/bonobo-bag-arc/job.json"
+    },
+    {
+      "id": "t",
+      "jobId": "9c0af8b6-e98a-4a7e-9785-1712b9cbaa50",
+      "animationGroup": "5cd33369-73f9-4258-b1f6-b69becb39282",
+      "receipt": "takes/recorder-relay-buck/release/job.json"
+    },
+    {
+      "id": "r",
+      "jobId": "71ecae98-efb8-4db8-9daf-ce426f791a44",
+      "animationGroup": "6956575d-b41c-485c-b13b-d4cba58ee042",
+      "receipt": "takes/recorder-relay-buck/receive/job.json"
+    },
+    {
+      "id": "c",
+      "jobId": "f68495e3-ca5f-40e3-aa63-8a19f19940ad",
+      "animationGroup": "",
+      "receipt": "relay-cloud/bonobo-catch/job.json"
+    },
+    {
+      "id": "s",
+      "jobId": "d8729b97-4ac1-43db-bf9b-60d6ce9e49cf",
+      "animationGroup": "",
+      "receipt": "relay-cloud/bonobo-bag-loop/job.json"
+    },
+    {
+      "id": "o",
+      "jobId": "2f456f27-b030-40b3-89f3-ee4852877abc",
+      "animationGroup": "",
+      "receipt": "relay-cloud/bonobo-offer/job.json"
+    }
+  ],
+  "clips": [
+    {
+      "id": "buck-throw",
+      "actor": "buck",
+      "ppu": 100,
+      "width": 256,
+      "height": 256,
+      "pivot": {
+        "x": 126,
+        "y": 232
+      },
+      "loop": false,
+      "handoffT0Ms": 100,
+      "frames": [
+        {
+          "atMs": 0,
+          "durationMs": 40,
+          "sprite": "BuckSkills/RecorderRelay/Frames/buck-t01",
+          "primaryHand": {
+            "x": 89,
+            "y": 200
+          },
+          "supportHand": {
+            "x": 180,
+            "y": 202
+          },
+          "grip": {
+            "x": 89,
+            "y": 200
+          },
+          "bag": {
+            "x": 126,
+            "y": 144
+          },
+          "propAngleDeg": -21,
+          "bagOccludesProp": false,
+          "sourceId": "t",
+          "sourceFrame": 1,
+          "frontSprite": "BuckSkills/RecorderRelay/Front/buck-t01"
+        },
+        {
+          "atMs": 40,
+          "durationMs": 40,
+          "sprite": "BuckSkills/RecorderRelay/Frames/buck-t02",
+          "primaryHand": {
+            "x": 64,
+            "y": 193
+          },
+          "supportHand": {
+            "x": 170,
+            "y": 184
+          },
+          "grip": {
+            "x": 64,
+            "y": 193
+          },
+          "bag": {
+            "x": 126,
+            "y": 144
+          },
+          "propAngleDeg": -13,
+          "bagOccludesProp": false,
+          "sourceId": "t",
+          "sourceFrame": 2,
+          "frontSprite": "BuckSkills/RecorderRelay/Front/buck-t02"
+        },
+        {
+          "atMs": 80,
+          "durationMs": 20,
+          "sprite": "BuckSkills/RecorderRelay/Frames/buck-t03",
+          "primaryHand": {
+            "x": 112,
+            "y": 158
+          },
+          "supportHand": {
+            "x": 190,
+            "y": 153
+          },
+          "grip": {
+            "x": 112,
+            "y": 158
+          },
+          "bag": {
+            "x": 126,
+            "y": 144
+          },
+          "propAngleDeg": -4,
+          "bagOccludesProp": false,
+          "sourceId": "t",
+          "sourceFrame": 3,
+          "frontSprite": "BuckSkills/RecorderRelay/Front/buck-t03"
+        },
+        {
+          "atMs": 100,
+          "durationMs": 40,
+          "sprite": "BuckSkills/RecorderRelay/Frames/buck-t04",
+          "primaryHand": {
+            "x": 143,
+            "y": 144
+          },
+          "supportHand": {
+            "x": 201,
+            "y": 138
+          },
+          "grip": {
+            "x": 143,
+            "y": 144
+          },
+          "bag": {
+            "x": 126,
+            "y": 143
+          },
+          "propAngleDeg": 5,
+          "bagOccludesProp": false,
+          "sourceId": "t",
+          "sourceFrame": 4,
+          "frontSprite": "BuckSkills/RecorderRelay/Front/buck-t04"
+        },
+        {
+          "atMs": 140,
+          "durationMs": 60,
+          "sprite": "BuckSkills/RecorderRelay/Frames/buck-t06",
+          "primaryHand": {
+            "x": 139,
+            "y": 155
+          },
+          "supportHand": {
+            "x": 201,
+            "y": 150
+          },
+          "grip": {
+            "x": 139,
+            "y": 155
+          },
+          "bag": {
+            "x": 126,
+            "y": 143
+          },
+          "propAngleDeg": 5,
+          "bagOccludesProp": false,
+          "sourceId": "t",
+          "sourceFrame": 6,
+          "frontSprite": "BuckSkills/RecorderRelay/Front/buck-t06"
+        },
+        {
+          "atMs": 200,
+          "durationMs": 60,
+          "sprite": "BuckSkills/RecorderRelay/Frames/buck-r01",
+          "primaryHand": {
+            "x": 144,
+            "y": 164
+          },
+          "supportHand": {
+            "x": 199,
+            "y": 154
+          },
+          "grip": {
+            "x": 144,
+            "y": 164
+          },
+          "bag": {
+            "x": 126,
+            "y": 143
+          },
+          "propAngleDeg": -1,
+          "bagOccludesProp": false,
+          "sourceId": "r",
+          "sourceFrame": 1,
+          "frontSprite": "BuckSkills/RecorderRelay/Front/buck-r01"
+        },
+        {
+          "atMs": 260,
+          "durationMs": 30,
+          "sprite": "BuckSkills/RecorderRelay/Frames/buck-t03",
+          "primaryHand": {
+            "x": 112,
+            "y": 158
+          },
+          "supportHand": {
+            "x": 190,
+            "y": 153
+          },
+          "grip": {
+            "x": 112,
+            "y": 158
+          },
+          "bag": {
+            "x": 126,
+            "y": 144
+          },
+          "propAngleDeg": -4,
+          "bagOccludesProp": false,
+          "sourceId": "t",
+          "sourceFrame": 3,
+          "frontSprite": "BuckSkills/RecorderRelay/Front/buck-t03"
+        },
+        {
+          "atMs": 290,
+          "durationMs": 60,
+          "sprite": "BuckSkills/RecorderRelay/Frames/buck-t02",
+          "primaryHand": {
+            "x": 64,
+            "y": 193
+          },
+          "supportHand": {
+            "x": 170,
+            "y": 184
+          },
+          "grip": {
+            "x": 64,
+            "y": 193
+          },
+          "bag": {
+            "x": 126,
+            "y": 144
+          },
+          "propAngleDeg": -10,
+          "bagOccludesProp": false,
+          "sourceId": "t",
+          "sourceFrame": 2,
+          "frontSprite": "BuckSkills/RecorderRelay/Front/buck-t02"
+        }
+      ],
+      "events": [
+        {
+          "id": "release",
+          "atMs": 100
+        }
+      ],
+      "durationMs": 350,
+      "frameCount": 8
+    },
+    {
+      "id": "buck-catch",
+      "actor": "buck",
+      "ppu": 100,
+      "width": 256,
+      "height": 256,
+      "pivot": {
+        "x": 126,
+        "y": 232
+      },
+      "loop": false,
+      "handoffT0Ms": 0,
+      "frames": [
+        {
+          "atMs": 0,
+          "durationMs": 50,
+          "sprite": "BuckSkills/RecorderRelay/Frames/buck-t02",
+          "primaryHand": {
+            "x": 64,
+            "y": 193
+          },
+          "supportHand": {
+            "x": 170,
+            "y": 184
+          },
+          "grip": {
+            "x": 64,
+            "y": 193
+          },
+          "bag": {
+            "x": 126,
+            "y": 144
+          },
+          "propAngleDeg": -15,
+          "bagOccludesProp": false,
+          "sourceId": "t",
+          "sourceFrame": 2,
+          "frontSprite": "BuckSkills/RecorderRelay/Front/buck-t02"
+        },
+        {
+          "atMs": 50,
+          "durationMs": 50,
+          "sprite": "BuckSkills/RecorderRelay/Frames/buck-t03",
+          "primaryHand": {
+            "x": 112,
+            "y": 158
+          },
+          "supportHand": {
+            "x": 190,
+            "y": 153
+          },
+          "grip": {
+            "x": 112,
+            "y": 158
+          },
+          "bag": {
+            "x": 126,
+            "y": 144
+          },
+          "propAngleDeg": -5,
+          "bagOccludesProp": false,
+          "sourceId": "t",
+          "sourceFrame": 3,
+          "frontSprite": "BuckSkills/RecorderRelay/Front/buck-t03"
+        },
+        {
+          "atMs": 100,
+          "durationMs": 60,
+          "sprite": "BuckSkills/RecorderRelay/Frames/buck-t06",
+          "primaryHand": {
+            "x": 139,
+            "y": 155
+          },
+          "supportHand": {
+            "x": 201,
+            "y": 150
+          },
+          "grip": {
+            "x": 139,
+            "y": 155
+          },
+          "bag": {
+            "x": 126,
+            "y": 143
+          },
+          "propAngleDeg": 3,
+          "bagOccludesProp": false,
+          "sourceId": "t",
+          "sourceFrame": 6,
+          "frontSprite": "BuckSkills/RecorderRelay/Front/buck-t06"
+        },
+        {
+          "atMs": 160,
+          "durationMs": 30,
+          "sprite": "BuckSkills/RecorderRelay/Frames/buck-r01",
+          "primaryHand": {
+            "x": 144,
+            "y": 164
+          },
+          "supportHand": {
+            "x": 199,
+            "y": 154
+          },
+          "grip": {
+            "x": 144,
+            "y": 164
+          },
+          "bag": {
+            "x": 126,
+            "y": 143
+          },
+          "propAngleDeg": 2,
+          "bagOccludesProp": false,
+          "sourceId": "r",
+          "sourceFrame": 1,
+          "frontSprite": "BuckSkills/RecorderRelay/Front/buck-r01"
+        },
+        {
+          "atMs": 190,
+          "durationMs": 50,
+          "sprite": "BuckSkills/RecorderRelay/Frames/buck-t03",
+          "primaryHand": {
+            "x": 112,
+            "y": 158
+          },
+          "supportHand": {
+            "x": 190,
+            "y": 153
+          },
+          "grip": {
+            "x": 112,
+            "y": 158
+          },
+          "bag": {
+            "x": 126,
+            "y": 144
+          },
+          "propAngleDeg": -3,
+          "bagOccludesProp": false,
+          "sourceId": "t",
+          "sourceFrame": 3,
+          "frontSprite": "BuckSkills/RecorderRelay/Front/buck-t03"
+        },
+        {
+          "atMs": 240,
+          "durationMs": 50,
+          "sprite": "BuckSkills/RecorderRelay/Frames/buck-t02",
+          "primaryHand": {
+            "x": 64,
+            "y": 193
+          },
+          "supportHand": {
+            "x": 170,
+            "y": 184
+          },
+          "grip": {
+            "x": 64,
+            "y": 193
+          },
+          "bag": {
+            "x": 126,
+            "y": 144
+          },
+          "propAngleDeg": -11,
+          "bagOccludesProp": false,
+          "sourceId": "t",
+          "sourceFrame": 2,
+          "frontSprite": "BuckSkills/RecorderRelay/Front/buck-t02"
+        },
+        {
+          "atMs": 290,
+          "durationMs": 90,
+          "sprite": "BuckSkills/RecorderRelay/Frames/buck-r06",
+          "primaryHand": {
+            "x": 95,
+            "y": 203
+          },
+          "supportHand": {
+            "x": 182,
+            "y": 199
+          },
+          "grip": {
+            "x": 95,
+            "y": 203
+          },
+          "bag": {
+            "x": 126,
+            "y": 144
+          },
+          "propAngleDeg": -18,
+          "bagOccludesProp": false,
+          "sourceId": "r",
+          "sourceFrame": 6,
+          "frontSprite": "BuckSkills/RecorderRelay/Front/buck-r06"
+        }
+      ],
+      "events": [
+        {
+          "id": "catch",
+          "atMs": 160
+        },
+        {
+          "id": "settled",
+          "atMs": 190
+        }
+      ],
+      "durationMs": 380,
+      "frameCount": 7
+    },
+    {
+      "id": "pet-catch",
+      "actor": "pet",
+      "ppu": 100,
+      "width": 160,
+      "height": 136,
+      "pivot": {
+        "x": 110,
+        "y": 130
+      },
+      "loop": false,
+      "handoffT0Ms": 0,
+      "frames": [
+        {
+          "atMs": 0,
+          "durationMs": 50,
+          "sprite": "BuckSkills/RecorderRelay/Frames/pet-o02",
+          "primaryHand": {
+            "x": 68,
+            "y": 71
+          },
+          "supportHand": {
+            "x": 95,
+            "y": 70
+          },
+          "grip": {
+            "x": 68,
+            "y": 71
+          },
+          "bag": {
+            "x": 121,
+            "y": 88
+          },
+          "propAngleDeg": 0,
+          "bagOccludesProp": false,
+          "sourceId": "o",
+          "sourceFrame": 2,
+          "frontSprite": "BuckSkills/RecorderRelay/Front/pet-o02"
+        },
+        {
+          "atMs": 50,
+          "durationMs": 50,
+          "sprite": "BuckSkills/RecorderRelay/Frames/pet-o06",
+          "primaryHand": {
+            "x": 44,
+            "y": 56
+          },
+          "supportHand": {
+            "x": 86,
+            "y": 76
+          },
+          "grip": {
+            "x": 44,
+            "y": 56
+          },
+          "bag": {
+            "x": 135,
+            "y": 83
+          },
+          "propAngleDeg": 0,
+          "bagOccludesProp": false,
+          "sourceId": "o",
+          "sourceFrame": 6,
+          "frontSprite": "BuckSkills/RecorderRelay/Front/pet-o06"
+        },
+        {
+          "atMs": 100,
+          "durationMs": 60,
+          "sprite": "BuckSkills/RecorderRelay/Frames/pet-c02",
+          "primaryHand": {
+            "x": 40,
+            "y": 53
+          },
+          "supportHand": {
+            "x": 88,
+            "y": 66
+          },
+          "grip": {
+            "x": 40,
+            "y": 53
+          },
+          "bag": {
+            "x": 129,
+            "y": 76
+          },
+          "propAngleDeg": 2,
+          "bagOccludesProp": false,
+          "sourceId": "c",
+          "sourceFrame": 2,
+          "frontSprite": "BuckSkills/RecorderRelay/Front/pet-c02"
+        },
+        {
+          "atMs": 160,
+          "durationMs": 20,
+          "sprite": "BuckSkills/RecorderRelay/Frames/pet-c03",
+          "primaryHand": {
+            "x": 57,
+            "y": 65
+          },
+          "supportHand": {
+            "x": 119,
+            "y": 80
+          },
+          "grip": {
+            "x": 57,
+            "y": 65
+          },
+          "bag": {
+            "x": 139,
+            "y": 81
+          },
+          "propAngleDeg": 8,
+          "bagOccludesProp": false,
+          "sourceId": "c",
+          "sourceFrame": 3,
+          "frontSprite": "BuckSkills/RecorderRelay/Front/pet-c03"
+        },
+        {
+          "atMs": 180,
+          "durationMs": 10,
+          "sprite": "BuckSkills/RecorderRelay/Frames/pet-c04",
+          "primaryHand": {
+            "x": 77,
+            "y": 75
+          },
+          "supportHand": {
+            "x": 138,
+            "y": 82
+          },
+          "grip": {
+            "x": 77,
+            "y": 75
+          },
+          "bag": {
+            "x": 131,
+            "y": 88
+          },
+          "propAngleDeg": 13,
+          "bagOccludesProp": false,
+          "sourceId": "c",
+          "sourceFrame": 4,
+          "frontSprite": "BuckSkills/RecorderRelay/Front/pet-c04"
+        },
+        {
+          "atMs": 190,
+          "durationMs": 50,
+          "sprite": "BuckSkills/RecorderRelay/Frames/pet-c05",
+          "primaryHand": {
+            "x": 95,
+            "y": 83
+          },
+          "supportHand": {
+            "x": 125,
+            "y": 82
+          },
+          "grip": {
+            "x": 125,
+            "y": 82
+          },
+          "bag": {
+            "x": 107,
+            "y": 88
+          },
+          "propAngleDeg": 15,
+          "bagOccludesProp": false,
+          "sourceId": "c",
+          "sourceFrame": 5,
+          "frontSprite": "BuckSkills/RecorderRelay/Front/pet-c05"
+        },
+        {
+          "atMs": 240,
+          "durationMs": 60,
+          "sprite": "BuckSkills/RecorderRelay/Frames/pet-c06",
+          "primaryHand": {
+            "x": 89,
+            "y": 84
+          },
+          "supportHand": {
+            "x": 116,
+            "y": 76
+          },
+          "grip": {
+            "x": 116,
+            "y": 76
+          },
+          "bag": {
+            "x": 107,
+            "y": 86
+          },
+          "propAngleDeg": 15,
+          "bagOccludesProp": false,
+          "sourceId": "c",
+          "sourceFrame": 6,
+          "frontSprite": "BuckSkills/RecorderRelay/Front/pet-c06"
+        }
+      ],
+      "events": [
+        {
+          "id": "catch",
+          "atMs": 160
+        },
+        {
+          "id": "settled",
+          "atMs": 190
+        }
+      ],
+      "durationMs": 300,
+      "frameCount": 7
+    },
+    {
+      "id": "pet-shell",
+      "actor": "pet",
+      "ppu": 100,
+      "width": 160,
+      "height": 136,
+      "pivot": {
+        "x": 110,
+        "y": 130
+      },
+      "loop": true,
+      "handoffT0Ms": 0,
+      "frames": [
+        {
+          "atMs": 0,
+          "durationMs": 60,
+          "sprite": "BuckSkills/RecorderRelay/Frames/pet-s08",
+          "primaryHand": {
+            "x": 89,
+            "y": 84
+          },
+          "supportHand": {
+            "x": 116,
+            "y": 76
+          },
+          "grip": {
+            "x": 116,
+            "y": 76
+          },
+          "bag": {
+            "x": 107,
+            "y": 86
+          },
+          "propAngleDeg": 15,
+          "bagOccludesProp": true,
+          "sourceId": "s",
+          "sourceFrame": 8,
+          "frontSprite": "BuckSkills/RecorderRelay/Front/pet-s08"
+        },
+        {
+          "atMs": 60,
+          "durationMs": 60,
+          "sprite": "BuckSkills/RecorderRelay/Frames/pet-s01",
+          "primaryHand": {
+            "x": 90,
+            "y": 84
+          },
+          "supportHand": {
+            "x": 115,
+            "y": 74
+          },
+          "grip": {
+            "x": 115,
+            "y": 74
+          },
+          "bag": {
+            "x": 107,
+            "y": 86
+          },
+          "propAngleDeg": 15,
+          "bagOccludesProp": true,
+          "sourceId": "s",
+          "sourceFrame": 1,
+          "frontSprite": "BuckSkills/RecorderRelay/Front/pet-s01"
+        },
+        {
+          "atMs": 120,
+          "durationMs": 70,
+          "sprite": "BuckSkills/RecorderRelay/Frames/pet-s02",
+          "primaryHand": {
+            "x": 94,
+            "y": 86
+          },
+          "supportHand": {
+            "x": 115,
+            "y": 75
+          },
+          "grip": {
+            "x": 115,
+            "y": 75
+          },
+          "bag": {
+            "x": 107,
+            "y": 86
+          },
+          "propAngleDeg": 16,
+          "bagOccludesProp": true,
+          "sourceId": "s",
+          "sourceFrame": 2,
+          "frontSprite": "BuckSkills/RecorderRelay/Front/pet-s02"
+        },
+        {
+          "atMs": 190,
+          "durationMs": 70,
+          "sprite": "BuckSkills/RecorderRelay/Frames/pet-s03",
+          "primaryHand": {
+            "x": 101,
+            "y": 78
+          },
+          "supportHand": {
+            "x": 116,
+            "y": 75
+          },
+          "grip": {
+            "x": 116,
+            "y": 75
+          },
+          "bag": {
+            "x": 107,
+            "y": 86
+          },
+          "propAngleDeg": 16,
+          "bagOccludesProp": true,
+          "sourceId": "s",
+          "sourceFrame": 3,
+          "frontSprite": "BuckSkills/RecorderRelay/Front/pet-s03"
+        },
+        {
+          "atMs": 260,
+          "durationMs": 60,
+          "sprite": "BuckSkills/RecorderRelay/Frames/pet-a03",
+          "primaryHand": {
+            "x": 74,
+            "y": 77
+          },
+          "supportHand": {
+            "x": 114,
+            "y": 75
+          },
+          "grip": {
+            "x": 114,
+            "y": 75
+          },
+          "bag": {
+            "x": 107,
+            "y": 86
+          },
+          "propAngleDeg": 15,
+          "bagOccludesProp": true,
+          "sourceId": "a",
+          "sourceFrame": 3,
+          "frontSprite": "BuckSkills/RecorderRelay/Front/pet-a03"
+        },
+        {
+          "atMs": 320,
+          "durationMs": 50,
+          "sprite": "BuckSkills/RecorderRelay/Frames/pet-s07",
+          "primaryHand": {
+            "x": 59,
+            "y": 65
+          },
+          "supportHand": {
+            "x": 113,
+            "y": 76
+          },
+          "grip": {
+            "x": 113,
+            "y": 76
+          },
+          "bag": {
+            "x": 107,
+            "y": 86
+          },
+          "propAngleDeg": 15,
+          "bagOccludesProp": true,
+          "sourceId": "s",
+          "sourceFrame": 7,
+          "frontSprite": "BuckSkills/RecorderRelay/Front/pet-s07"
+        },
+        {
+          "atMs": 370,
+          "durationMs": 60,
+          "sprite": "BuckSkills/RecorderRelay/Frames/pet-a03",
+          "primaryHand": {
+            "x": 74,
+            "y": 77
+          },
+          "supportHand": {
+            "x": 114,
+            "y": 75
+          },
+          "grip": {
+            "x": 114,
+            "y": 75
+          },
+          "bag": {
+            "x": 107,
+            "y": 86
+          },
+          "propAngleDeg": 15,
+          "bagOccludesProp": true,
+          "sourceId": "a",
+          "sourceFrame": 3,
+          "frontSprite": "BuckSkills/RecorderRelay/Front/pet-a03"
+        },
+        {
+          "atMs": 430,
+          "durationMs": 60,
+          "sprite": "BuckSkills/RecorderRelay/Frames/pet-a04",
+          "primaryHand": {
+            "x": 101,
+            "y": 79
+          },
+          "supportHand": {
+            "x": 115,
+            "y": 75
+          },
+          "grip": {
+            "x": 115,
+            "y": 75
+          },
+          "bag": {
+            "x": 107,
+            "y": 86
+          },
+          "propAngleDeg": 15,
+          "bagOccludesProp": true,
+          "sourceId": "a",
+          "sourceFrame": 4,
+          "frontSprite": "BuckSkills/RecorderRelay/Front/pet-a04"
+        },
+        {
+          "atMs": 490,
+          "durationMs": 80,
+          "sprite": "BuckSkills/RecorderRelay/Frames/pet-s02",
+          "primaryHand": {
+            "x": 94,
+            "y": 86
+          },
+          "supportHand": {
+            "x": 115,
+            "y": 75
+          },
+          "grip": {
+            "x": 115,
+            "y": 75
+          },
+          "bag": {
+            "x": 107,
+            "y": 86
+          },
+          "propAngleDeg": 16,
+          "bagOccludesProp": true,
+          "sourceId": "s",
+          "sourceFrame": 2,
+          "frontSprite": "BuckSkills/RecorderRelay/Front/pet-s02"
+        },
+        {
+          "atMs": 570,
+          "durationMs": 60,
+          "sprite": "BuckSkills/RecorderRelay/Frames/pet-s01",
+          "primaryHand": {
+            "x": 90,
+            "y": 84
+          },
+          "supportHand": {
+            "x": 115,
+            "y": 74
+          },
+          "grip": {
+            "x": 115,
+            "y": 74
+          },
+          "bag": {
+            "x": 107,
+            "y": 86
+          },
+          "propAngleDeg": 15,
+          "bagOccludesProp": true,
+          "sourceId": "s",
+          "sourceFrame": 1,
+          "frontSprite": "BuckSkills/RecorderRelay/Front/pet-s01"
+        },
+        {
+          "atMs": 630,
+          "durationMs": 40,
+          "sprite": "BuckSkills/RecorderRelay/Frames/pet-s08",
+          "primaryHand": {
+            "x": 89,
+            "y": 84
+          },
+          "supportHand": {
+            "x": 116,
+            "y": 76
+          },
+          "grip": {
+            "x": 116,
+            "y": 76
+          },
+          "bag": {
+            "x": 107,
+            "y": 86
+          },
+          "propAngleDeg": 15,
+          "bagOccludesProp": true,
+          "sourceId": "s",
+          "sourceFrame": 8,
+          "frontSprite": "BuckSkills/RecorderRelay/Front/pet-s08"
+        }
+      ],
+      "events": [
+        {
+          "id": "roundAdded",
+          "atMs": 670
+        }
+      ],
+      "durationMs": 670,
+      "frameCount": 11
+    },
+    {
+      "id": "pet-offer",
+      "actor": "pet",
+      "ppu": 100,
+      "width": 160,
+      "height": 136,
+      "pivot": {
+        "x": 110,
+        "y": 130
+      },
+      "loop": false,
+      "handoffT0Ms": 100,
+      "frames": [
+        {
+          "atMs": 0,
+          "durationMs": 40,
+          "sprite": "BuckSkills/RecorderRelay/Frames/pet-o01",
+          "primaryHand": {
+            "x": 93,
+            "y": 87
+          },
+          "supportHand": {
+            "x": 118,
+            "y": 76
+          },
+          "grip": {
+            "x": 93,
+            "y": 87
+          },
+          "bag": {
+            "x": 107,
+            "y": 85
+          },
+          "propAngleDeg": 15,
+          "bagOccludesProp": false,
+          "sourceId": "o",
+          "sourceFrame": 1,
+          "frontSprite": "BuckSkills/RecorderRelay/Front/pet-o01"
+        },
+        {
+          "atMs": 40,
+          "durationMs": 40,
+          "sprite": "BuckSkills/RecorderRelay/Frames/pet-o02",
+          "primaryHand": {
+            "x": 68,
+            "y": 71
+          },
+          "supportHand": {
+            "x": 95,
+            "y": 70
+          },
+          "grip": {
+            "x": 68,
+            "y": 71
+          },
+          "bag": {
+            "x": 121,
+            "y": 88
+          },
+          "propAngleDeg": 7,
+          "bagOccludesProp": false,
+          "sourceId": "o",
+          "sourceFrame": 2,
+          "frontSprite": "BuckSkills/RecorderRelay/Front/pet-o02"
+        },
+        {
+          "atMs": 80,
+          "durationMs": 20,
+          "sprite": "BuckSkills/RecorderRelay/Frames/pet-c03",
+          "primaryHand": {
+            "x": 57,
+            "y": 65
+          },
+          "supportHand": {
+            "x": 119,
+            "y": 80
+          },
+          "grip": {
+            "x": 57,
+            "y": 65
+          },
+          "bag": {
+            "x": 139,
+            "y": 81
+          },
+          "propAngleDeg": 2,
+          "bagOccludesProp": false,
+          "sourceId": "c",
+          "sourceFrame": 3,
+          "frontSprite": "BuckSkills/RecorderRelay/Front/pet-c03"
+        },
+        {
+          "atMs": 100,
+          "durationMs": 50,
+          "sprite": "BuckSkills/RecorderRelay/Frames/pet-o05",
+          "primaryHand": {
+            "x": 32,
+            "y": 58
+          },
+          "supportHand": {
+            "x": 82,
+            "y": 76
+          },
+          "grip": {
+            "x": 32,
+            "y": 58
+          },
+          "bag": {
+            "x": 134,
+            "y": 83
+          },
+          "propAngleDeg": 0,
+          "bagOccludesProp": false,
+          "sourceId": "o",
+          "sourceFrame": 5,
+          "frontSprite": "BuckSkills/RecorderRelay/Front/pet-o05"
+        },
+        {
+          "atMs": 150,
+          "durationMs": 60,
+          "sprite": "BuckSkills/RecorderRelay/Frames/pet-o06",
+          "primaryHand": {
+            "x": 44,
+            "y": 56
+          },
+          "supportHand": {
+            "x": 86,
+            "y": 76
+          },
+          "grip": {
+            "x": 44,
+            "y": 56
+          },
+          "bag": {
+            "x": 135,
+            "y": 83
+          },
+          "propAngleDeg": 0,
+          "bagOccludesProp": false,
+          "sourceId": "o",
+          "sourceFrame": 6,
+          "frontSprite": "BuckSkills/RecorderRelay/Front/pet-o06"
+        },
+        {
+          "atMs": 210,
+          "durationMs": 50,
+          "sprite": "BuckSkills/RecorderRelay/Frames/pet-c02",
+          "primaryHand": {
+            "x": 40,
+            "y": 53
+          },
+          "supportHand": {
+            "x": 88,
+            "y": 66
+          },
+          "grip": {
+            "x": 40,
+            "y": 53
+          },
+          "bag": {
+            "x": 129,
+            "y": 76
+          },
+          "propAngleDeg": 3,
+          "bagOccludesProp": false,
+          "sourceId": "c",
+          "sourceFrame": 2,
+          "frontSprite": "BuckSkills/RecorderRelay/Front/pet-c02"
+        },
+        {
+          "atMs": 260,
+          "durationMs": 60,
+          "sprite": "BuckSkills/RecorderRelay/Frames/pet-o02",
+          "primaryHand": {
+            "x": 68,
+            "y": 71
+          },
+          "supportHand": {
+            "x": 95,
+            "y": 70
+          },
+          "grip": {
+            "x": 68,
+            "y": 71
+          },
+          "bag": {
+            "x": 121,
+            "y": 88
+          },
+          "propAngleDeg": 10,
+          "bagOccludesProp": false,
+          "sourceId": "o",
+          "sourceFrame": 2,
+          "frontSprite": "BuckSkills/RecorderRelay/Front/pet-o02"
+        },
+        {
+          "atMs": 320,
+          "durationMs": 60,
+          "sprite": "BuckSkills/RecorderRelay/Frames/pet-o01",
+          "primaryHand": {
+            "x": 93,
+            "y": 87
+          },
+          "supportHand": {
+            "x": 118,
+            "y": 76
+          },
+          "grip": {
+            "x": 93,
+            "y": 87
+          },
+          "bag": {
+            "x": 107,
+            "y": 85
+          },
+          "propAngleDeg": 15,
+          "bagOccludesProp": false,
+          "sourceId": "o",
+          "sourceFrame": 1,
+          "frontSprite": "BuckSkills/RecorderRelay/Front/pet-o01"
+        }
+      ],
+      "events": [
+        {
+          "id": "release",
+          "atMs": 100
+        }
+      ],
+      "durationMs": 380,
+      "frameCount": 8
+    }
+  ],
+  "layerOrder": [
+    "body",
+    "closed shotgun sprite",
+    "frontSprite"
+  ],
+  "frontSpriteUsage": "Place body and frontSprite at the same foot pivot. Keep both actors foreground mattes above the independent prop during flight and attachment.",
+  "propMirrorRule": "When attached, mirror the closed prop around its native grip with the holder, using flipX and sign*propAngleDeg. All angles are positive counterclockwise in Unity world space.",
+  "flightTurnRule": "Evaluate both actor roots every tick. If a receiver turns mid-flight, start the remaining curve at the current prop world grip and resolve its end at the newly mirrored catch hand. Retain the original arrival time.",
+  "clipClockRule": "For throw or offer set clip time to 1000*RelayHandoffAge + handoffT0Ms. Negative handoff age may play preparation when available. Catch clips use HandoffAge directly in milliseconds. Use pet-shell at RelayShellProgress*shellLoopMs, with the last pose held at progress=1.",
+  "visualStage": "assets available for review; runtime program belongs to the main project team"
+}

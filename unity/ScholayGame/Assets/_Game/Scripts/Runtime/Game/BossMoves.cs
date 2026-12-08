@@ -38,8 +38,9 @@ namespace ScholayGame
     public class BossDef
     {
         public string prefix;
-        public string enrageLine;           // banner when it drops below half health
         public BossMove[] moves;            // in priority order: the first one that is ready and in range is used
+        public bool yields;                 // beaten, it gives up and stays on the floor (its "-yield" clip) instead of dying
+        public bool stationary;             // never walks: it only turns to face the target (no charges or leaps in its list)
     }
 
     public static class BossCatalog
@@ -83,52 +84,58 @@ namespace ScholayGame
         static readonly BossDef[] All =
         {
             // ---- 第 1 章 斯科拉（物理）
-            new BossDef { prefix = "prince", enrageLine = "王子不再讲规矩了",
+            new BossDef { prefix = "prince",
                 moves = new[] { Shockwave("咆哮", "attack-roar", cd: 9f, first: 5f), Summon("点名", cd: 16f, first: 10f),
                                 Charge("扑冲", cd: 5f, enragedRepeat: 1), Bite("爪击") } },
-            new BossDef { prefix = "cursepupa", enrageLine = "咒之蛹的咒文缠满了操场",
+            new BossDef { prefix = "cursepupa",
                 moves = new[] { Spin("旋咒", "attack-spin"), Barrage("咒印", null, 3, 5), Bite("撞击") } },
-            new BossDef { prefix = "bugpupa", enrageLine = "虫之蛹裂开了一道缝",
+            new BossDef { prefix = "bugpupa",
                 moves = new[] { Barrage("酸液", "attack-spit", 3, 5, cd: 6f), Summon("孵化", cd: 13f, first: 7f),
                                 new BossMove { kind = BossMoveKind.Lanes, name = "酸雨", clip = "attack-spit", windup = 1.0f, cooldown = 9f, first = 2f, bonus = 6, count = 2, enragedOnly = true },
                                 Slam("翻滚"), Bite("撞击") } },
             // ---- 第 2 章 卢德萨（化学）
-            new BossDef { prefix = "difa", enrageLine = "狄罚押上了全部筹码",
+            new BossDef { prefix = "difa",
                 moves = new[] { new BossMove { kind = BossMoveKind.Barrage, name = "掷骰", clip = "attack-dice", windup = 0.85f, cooldown = 6f, first = 2f, minDx = 1.2f,
                                                bonus = 4, radius = 1.25f, depthHalf = 0.5f, count = 0, enragedCount = 0 },   // 0 = roll a die for the count
                                 Charge("追债", cd: 6f), Slam("拍桌", first: 5f), Bite("耳光") } },
-            new BossDef { prefix = "baizhou", enrageLine = "白昼掀翻了酒桌",
+            new BossDef { prefix = "baizhou",
                 moves = new[] { Charge("牦牛冲撞", "attack-charge", cd: 4.5f, first: 1.2f, repeat: 0, enragedRepeat: 2),
                                 Shockwave("踏地", cd: 10f, enragedOnly: true), Slam("甩头", first: 3f), Bite("顶角") } },
             // ---- 第 3 章 拉科拉（生物）
-            new BossDef { prefix = "eelbattery", enrageLine = "电鳗电池过载",
+            new BossDef { prefix = "eelbattery",
                 moves = new[] { Lanes("放电", null, cd: 7f, first: 2f), Slam("电极砸地", "attack-slam", first: 4f, radius: 2.6f),
-                                Summon("唤醒鱼群", cd: 15f, first: 9f), Barrage("漏电", null, 4, 6, cd: 9f, first: 6f), Bite("甩尾") } },
+                                Summon("唤醒鱼群", cd: 15f, first: 9f), Barrage("漏电", null, 4, 6, cd: 9f, first: 6f),
+                                Shockwave("过载", cd: 11f, first: 3f, enragedOnly: true), Bite("甩尾") } },
             // ---- 第 4 章 卡尔肯（认知）
-            new BossDef { prefix = "concierge", enrageLine = "讲解员机甲切换到清场模式",
+            new BossDef { prefix = "concierge",
                 moves = new[] { Beam("讲解光束", "attack-beam"), Barrage("标记投影", null, 3, 5, cd: 8f, first: 5f),
-                                Charge("导览冲刺", cd: 7f, first: 4f), Bite("机械臂") } },
+                                Charge("导览冲刺", cd: 7f, first: 4f),
+                                new BossMove { kind = BossMoveKind.Summon, name = "请看这边", windup = 0.7f, cooldown = 14f, first = 2f, enragedOnly = true },
+                                Bite("机械臂") } },
             // ---- 第 5 章 库里恩（政治）
-            new BossDef { prefix = "speaker", enrageLine = "议长宣布休会无效",
+            new BossDef { prefix = "speaker", yields = true,
                 moves = new[] { Slam("甩尾", "attack-tail", cd: 5f, first: 2f, radius: 3.0f), Summon("传唤", cd: 13f, first: 6f),
                                 Barrage("议事槌", null, 3, 5, cd: 8f, first: 4f), Charge("死亡翻滚", cd: 7f, first: 5f, enragedRepeat: 1), Bite("咬合") } },
             // ---- 第 6 章 特莫拉（神学）
-            new BossDef { prefix = "archbishop", enrageLine = "大主教的布道变成了审判",
-                moves = new[] { Barrage("布道", "attack-sermon", 4, 7, cd: 6.5f, first: 2f), Lanes("圣光", "attack-sermon", cd: 9f, first: 5f),
-                                Leap("俯冲", cd: 8f, first: 4f), Summon("召集信众", cd: 16f, first: 10f), Bite("喙击") } },
+            // 誓约圣像：大主教隔空驱动的石像，不走动，手臂够得远（石掌、石臂横扫的范围按体型放大）
+            new BossDef { prefix = "oathidol", stationary = true,
+                moves = new[] { Lanes("圣光", "attack-sermon", cd: 8f, first: 2f), Barrage("布道", "attack-sermon", 4, 7, cd: 6.5f, first: 4f),
+                                Slam("石掌", "attack-palm", cd: 5.5f, first: 3f, radius: 3.2f), Summon("召集信众", cd: 16f, first: 10f),
+                                Shockwave("崩塌", cd: 11f, first: 2f, enragedOnly: true),
+                                new BossMove { kind = BossMoveKind.Bite, name = "石臂横扫", windup = 0.55f, cooldown = 0f, first = 0f, maxDx = 2.8f, maxDd = 0.6f, heavy = false } } },
             // ---- 周目终战
-            new BossDef { prefix = "liger", enrageLine = "巨型狮虎兽挣断了缆线",
+            new BossDef { prefix = "liger",
                 moves = new[] { Leap("扑杀", "attack-pounce", cd: 5.5f, first: 1.5f, enragedRepeat: 2), Shockwave("咆哮", cd: 11f, first: 7f),
                                 Charge("冲撞", cd: 6f, first: 4f), Bite("撕咬") } },
-            new BossDef { prefix = "apeknight", enrageLine = "猿骑士放下了面甲",
+            new BossDef { prefix = "apeknight",
                 moves = new[] { Charge("骑枪突刺", "attack-lunge", cd: 4f, first: 1.2f, repeat: 1, enragedRepeat: 2), Leap("跃斩", cd: 8f, first: 4f),
                                 new BossMove { kind = BossMoveKind.Spin, name = "回旋斩", windup = 0.7f, cooldown = 10f, first = 3f, maxDx = 7f,
                                                radius = 1.9f, depthHalf = 0.65f, count = 24, heavy = false, enragedOnly = true },
                                 Slam("盾击", first: 3f), Bite("劈砍") } },
-            new BossDef { prefix = "mandrill", enrageLine = "巨型山魈的面纹亮了起来",
+            new BossDef { prefix = "mandrill",
                 moves = new[] { Leap("腾跃", "attack-leap", cd: 5f, first: 1.5f, repeat: 1, enragedRepeat: 3), Barrage("落石", null, 4, 6, cd: 8f, first: 5f),
                                 Shockwave("捶胸", cd: 11f, first: 8f), Summon("呼群", cd: 15f, first: 10f), Bite("重拳") } },
-            new BossDef { prefix = "tapirmech", enrageLine = "食梦貘：“你们该睡了。”",
+            new BossDef { prefix = "tapirmech",
                 moves = new[] { Barrage("梦魇", "attack-dream", 5, 8, cd: 6f, first: 2f), Lanes("催眠波", "attack-dream", cd: 8f, first: 4f),
                                 Beam("定义光束", null, cd: 9f, first: 6f), Leap("机甲跃击", cd: 9f, first: 5f, enragedRepeat: 1),
                                 Summon("梦中人", cd: 14f, first: 9f), Shockwave("改写", cd: 12f, enragedOnly: true), Bite("机械爪") } },
@@ -140,7 +147,7 @@ namespace ScholayGame
             "cursepupa" or "speaker" or "tapirmech" => "dark",
             "bugpupa" => "poison",
             "difa" or "mandrill" => "fire",
-            "baizhou" or "archbishop" => "light",
+            "baizhou" or "oathidol" => "light",
             "eelbattery" => "thunder",
             "concierge" => "wind",
             _ => "rock"   // the prince, the liger, the ape knight and the legacy boss: plain force
@@ -168,9 +175,8 @@ namespace ScholayGame
         public static IEnumerable<BossDef> Defs => All;
     }
 
-    /// A warned area on the floor: it pulses for `delay` seconds, then hits every player and summon standing in it
-    /// (jumping clears it), optionally keeps burning for `linger` seconds. It dies with the boss that made it.
-    /// Only the host runs it; its sprite is replicated to LAN guests through LanVisual.
+    /// A floor warning and its damage share a footprint and clock. Each target can be struck once per wave.
+    [DefaultExecutionOrder(30)]
     public class Hazard : MonoBehaviour
     {
         public static readonly List<Hazard> All = new List<Hazard>();
@@ -178,97 +184,99 @@ namespace ScholayGame
 
         Enemy owner;
         SpriteRenderer sr;
-        float x, depth, halfW, halfD, delay, total, linger, tickClock;
-        int damage;
-        bool heavy, line, fired;
-        Color color;
-        Transform follow;
+        AttackFootprint area;
+        float elapsed, windup, linger, direction;
+        int damage, createdFrame;
+        bool heavy, fired, followOwner;
+        Color tint;
+        readonly HashSet<PlayerController> heroes = new();
+        readonly HashSet<Summon> summons = new();
 
-        public bool Pending => !fired;
+        public bool Pending => !fired && sr && sr.enabled;
         public Enemy Owner => owner;
-        public float X => x;
-        public float Depth => depth;
+        /// Let go of by its owner (a 显色巡检球's glob in the air, Enemy.Spit.cs): it goes off whatever happens to the owner
+        /// from now on (hit, frozen or killed; CancelAttack leaves it). Only the owner's leaving the room takes it away.
+        internal bool Launched;
+        /// The clip a circle goes off in (null: its owner's theme's blast), how far above the floor it is centred (in
+        /// circle radii; 0 for a clip standing on the floor) and the sound it makes.
+        internal string Blast;
+        internal float BlastLift = .35f;
+        internal GameAudio.Cue LandCue = GameAudio.Cue.BossLand;
+        public float X => area.X;
+        public float Depth => area.Depth;
+        /// The area it warns of, how long until it goes off (0 once it has and still burns: a beam's or lane's linger) and
+        /// how long its warning has shown. False before the warning shows and after it is spent. The campaign statistics
+        /// bot (CampaignBot) steps out of it.
+        internal bool Warns(out AttackFootprint warned, out float inSeconds, out float shownFor)
+        {
+            warned = area;
+            inSeconds = Mathf.Max(0f, windup - elapsed);
+            shownFor = Mathf.Max(0f, elapsed);
+            return sr && sr.enabled && enabled && (!fired || elapsed < windup + linger);
+        }
 
-        void OnEnable() { All.Add(this); }
-        void OnDisable() { All.Remove(this); }
+        void OnEnable() => All.Add(this);
+        void OnDisable() => All.Remove(this);
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ResetOnPlay() { All.Clear(); Fired = 0; }
 
-        public static Hazard Circle(Enemy owner, float x, float depth, float radius, float depthHalf, float delay, int damage, bool heavy, Color color, bool followOwner = false)
-            => Spawn(owner, false, x, depth, radius, depthHalf, delay, damage, heavy, color, 0f, followOwner);
+        public static Hazard Circle(Enemy owner, float x, float depth, float radius, float depthHalf, float delay, int damage, bool heavy, Color color,
+                                    bool followOwner = false, float startAfter = 0f)
+            => Spawn(owner, new AttackFootprint(x, depth, radius, depthHalf, SpriteFactory.Kind.ThreatEllipse), delay, damage, heavy, color, 0f, startAfter, followOwner);
 
-        public static Hazard Line(Enemy owner, float x, float depth, float halfW, float depthHalf, float delay, int damage, bool heavy, Color color, float linger = 0f)
-            => Spawn(owner, true, x, depth, halfW, depthHalf, delay, damage, heavy, color, linger, false);
+        public static Hazard Line(Enemy owner, float x, float depth, float halfW, float depthHalf, float delay, int damage, bool heavy, Color color,
+                                  float linger = 0f, float startAfter = 0f, float direction = 0f)
+            => Spawn(owner, new AttackFootprint(x, depth, halfW, depthHalf,
+                direction != 0f ? SpriteFactory.Kind.ThreatArrow : owner.clipPrefix == "eelbattery" ? SpriteFactory.Kind.ThreatCurrent : SpriteFactory.Kind.ThreatBox,
+                direction != 0f ? direction : 1f), delay, damage, heavy, color, linger, startAfter, false);
 
-        static Hazard Spawn(Enemy owner, bool line, float x, float depth, float halfW, float halfD, float delay, int damage, bool heavy, Color color, float linger, bool followOwner)
+        static Hazard Spawn(Enemy owner, AttackFootprint area, float delay, int damage, bool heavy, Color color, float linger, float startAfter, bool follow)
         {
-            var sr = WorldUtil.Rect(owner.transform.parent, "Hazard", Vector3.zero, Vector2.one, color, 0, line ? SpriteFactory.Kind.Square : SpriteFactory.Kind.Circle);
-            var art = GameSprites.Get(line ? "tele-line" : "tele-circle");
-            if (art) sr.sprite = art;
-            LanVisual.Track(sr);
+            var sr = WorldUtil.Rect(owner.transform.parent, "Hazard", Vector3.zero, Vector2.one, color, 0);
             var h = sr.gameObject.AddComponent<Hazard>();
-            h.owner = owner; h.sr = sr; h.line = line; h.x = x; h.halfW = halfW; h.halfD = halfD;
-            h.depth = Mathf.Clamp(depth, DepthBody.MinDepth, DepthBody.MaxDepth);
-            h.delay = h.total = Mathf.Max(0.05f, delay); h.damage = damage; h.heavy = heavy; h.color = color; h.linger = linger;
-            if (followOwner) h.follow = owner.transform;
-            h.Place();
+            h.owner = owner; h.sr = sr; h.area = area; h.damage = damage; h.heavy = heavy; h.tint = color;
+            h.direction = area.Elliptical ? 0f : owner.Facing;
+            h.elapsed = -startAfter; h.windup = Mathf.Max(.05f, delay); h.linger = linger; h.followOwner = follow;
+            h.createdFrame = Time.frameCount;
+            if (startAfter > 0f) sr.enabled = false;
+            else area.Draw(sr, color, 0f);
+            LanVisual.Track(sr);
             return h;
         }
 
-        void Place()
+        internal void Cancel()
         {
-            var b = sr.sprite.bounds.size;
-            transform.position = new Vector3(x, DepthBody.FloorY + depth * DepthBody.DepthToScreen, 0);
-            transform.localScale = new Vector3(halfW * 2f / b.x, halfD * 2f * DepthBody.DepthToScreen / b.y, 1f);
-            sr.sortingOrder = 1000 - Mathf.RoundToInt((depth + halfD) * 100f) - 8;
+            if (!enabled) return;
+            if (sr) { LanWorld.EndAttackWarning(sr); sr.enabled = false; }
+            enabled = false;
+            Destroy(gameObject);
         }
 
         void Update()
         {
-            if (!owner || !owner.Alive) { Destroy(gameObject); return; }
-            float dt = Time.deltaTime;
-            if (dt <= 0) return;
-            if (follow && !fired) { x = owner.X; depth = owner.Depth; Place(); }
+            if (!owner || (!Launched && (!owner.Alive || owner.Held))) { Cancel(); return; }
+            if ((owner.Frozen && !Launched) || Time.deltaTime <= 0f || Time.frameCount == createdFrame) return;
+            elapsed += Time.deltaTime;
+            if (elapsed < 0f) return;
+            if (!fired && followOwner) area = new AttackFootprint(owner.X, owner.Depth, area.HalfWidth, area.HalfDepth, SpriteFactory.Kind.ThreatEllipse);
+            if (elapsed < windup) { area.Draw(sr, tint, elapsed / windup); return; }
+            if (fired && elapsed >= windup + linger) { Cancel(); return; }
             if (!fired)
             {
-                delay -= dt;
-                float k = 1f - Mathf.Clamp01(delay / total);   // pulses faster as it gets close
-                var c = color; c.a = color.a * (0.45f + 0.55f * Mathf.Abs(Mathf.Sin((total - delay) * (6f + 10f * k)))); sr.color = c;
-                if (delay <= 0) Fire();
-                return;
+                fired = true; Fired++;
+                area.Draw(sr, tint, 1f, true);
+                if (area.Elliptical)
+                {
+                    var ground = sr.transform.position;
+                    int order = 1000 - Mathf.RoundToInt(area.Depth * 100f) + 6;
+                    FxClip.Play(Blast ?? BossCatalog.Blast(BossCatalog.Theme(owner.clipPrefix)), ground + Vector3.up * (area.HalfWidth * BlastLift), order,
+                        width: area.HalfWidth * 2f, seconds: .8f, fade: .15f, share: true);
+                    GameAudio.Action(LandCue, area.X);
+                }
+                GameFeel.Shake(heavy ? .16f : .08f, .12f);
             }
-            linger -= dt;
-            if ((tickClock -= dt) <= 0) { tickClock = 0.25f; Hit(); }
-            if (linger <= 0) Destroy(gameObject);
+            owner.StrikeArea(area, damage, heavy, direction, heroes, summons);
         }
-
-        void Fire()
-        {
-            fired = true; Fired++;
-            var ground = new Vector3(x, DepthBody.FloorY + depth * DepthBody.DepthToScreen, 0);
-            int order = 1000 - Mathf.RoundToInt(depth * 100f) + 6;
-            if (line)
-            {
-                var flash = Fx.Spawn(SpriteFactory.Kind.Square, ground, new Color(1f, 1f, 1f, 0.85f), Mathf.Max(0.18f, linger), 0.32f, order: order);
-                flash.transform.localScale = new Vector3(halfW * 2f / 0.32f, halfD * 2f * DepthBody.DepthToScreen / 0.32f, 1f);
-                var flashSr = flash.GetComponent<SpriteRenderer>();
-                flash.FadeInPlace(flashSr, 0f, Mathf.Max(0.18f, linger));
-                LanVisual.Track(flashSr);
-            }
-            else
-            {
-                FxClip.Play(BossCatalog.Blast(BossCatalog.Theme(owner ? owner.clipPrefix : null)), ground + Vector3.up * (halfW * .35f), order,
-                    width: halfW * 2.4f, seconds: .8f, fade: .15f, share: true);
-                GameAudio.Action(GameAudio.Cue.BossLand, x);
-                LanVisual.Track(Fx.Spawn(SpriteFactory.Kind.Circle, ground + Vector3.up * 0.3f, Color.white, 0.4f, halfW * 0.6f, growTo: halfW * 1.1f, order: order - 1, art: "fx-dust"));
-            }
-            GameFeel.Shake(heavy ? 0.16f : 0.08f, 0.12f);
-            Hit();
-            if (linger <= 0) Destroy(gameObject);
-            else { var c = color; c.a = Mathf.Min(1f, color.a + 0.3f); sr.color = c; tickClock = 0.25f; }
-        }
-
-        void Hit() => owner.HazardHit(x, depth, halfW, halfD, damage, heavy, line ? owner.Facing : 0f);
     }
 }

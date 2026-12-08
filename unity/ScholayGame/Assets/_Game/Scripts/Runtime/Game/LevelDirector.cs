@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -16,11 +17,31 @@ namespace ScholayGame
         // spawn spots (x, depth) laid out on the old 3-deep floor and spread over the deeper one (DepthBody.Stretch)
         static readonly Vector2[] Wave1 = Stretched(new Vector2(4f, 1.0f), new Vector2(7.5f, 2.2f), new Vector2(10f, 0.5f));
         static readonly Vector2[] Wave2 = Stretched(new Vector2(22f, 0.4f), new Vector2(25f, 1.6f), new Vector2(27.5f, 2.6f), new Vector2(30f, 1.0f));
-        // campaign rooms field bigger crowds: five in the first wave, six in the second, spread over the floor's depth
+        // Campaign rooms field crowds spread over the floor's depth. The one-player numbers (主创 2026-12-08, the heavy
+        // row of the difficulty plan; 5, 6 and 4 before): seven mobs in the first wave of a normal or elite room, eight in
+        // a normal room's second, six beside the elite(s) in an elite room's second. Tuning keys waves.first,
+        // waves.second, waves.eliteMobs (Tuning.cs); a co-op party adds mobs to each (CoopScaling).
+        public static int SoloWave1 = 7, SoloWave2 = 8, EliteWaveMobs = 6;
+        // What those mobs pay between them, counted in mobs: the extra mobs add fighting, not loot (主创 2026-12-08:
+        // 「物品掉落的有点多」, drops are to be held at the source). Seven mobs pay the 经费 and drops five paid before,
+        // eight what six did, the six beside an elite room's elites what four did; a co-op party's bigger wave shares the
+        // same (CoopScaling.Share).
+        public static int PaidWave1 = 5, PaidWave2 = 6, PaidEliteMobs = 4;
+        // Each wave has CoopScaling.MaxWaveCap spots: the one-player wave's first, then the ones a co-op party's extra mobs
+        // take, in order. The first wave stands well ahead of the entrance, the second deeper in the room, as before.
         static readonly Vector2[] CampaignWave1 = Stretched(
-            new Vector2(4f, 1.0f), new Vector2(6f, 2.6f), new Vector2(7.5f, 0.3f), new Vector2(9f, 1.8f), new Vector2(11f, 0.8f));
+            new Vector2(4f, 1.0f), new Vector2(6f, 2.6f), new Vector2(7.5f, 0.3f), new Vector2(9f, 1.8f), new Vector2(11f, 0.8f),
+            new Vector2(12.5f, 2.3f), new Vector2(5.5f, 0.2f), new Vector2(8f, 2.8f), new Vector2(13.5f, 1.2f), new Vector2(10.5f, 2.7f),
+            new Vector2(14.5f, 0.4f), new Vector2(6.8f, 1.5f));
         static readonly Vector2[] CampaignWave2 = Stretched(
-            new Vector2(21f, 0.4f), new Vector2(23f, 2.2f), new Vector2(25f, 1.2f), new Vector2(27f, 2.7f), new Vector2(28.5f, 0.5f), new Vector2(30f, 1.7f));
+            new Vector2(21f, 0.4f), new Vector2(23f, 2.2f), new Vector2(25f, 1.2f), new Vector2(27f, 2.7f), new Vector2(28.5f, 0.5f), new Vector2(30f, 1.7f),
+            new Vector2(31.5f, 0.3f), new Vector2(19.5f, 1.6f), new Vector2(25f, 2.8f), new Vector2(26.5f, 0.2f),
+            new Vector2(33f, 1.4f), new Vector2(24f, 0.2f));
+        // where an elite room's second wave puts its elites, first to last (indexes into CampaignWave2)
+        static readonly int[] EliteSpots = { 2, 5, 0, 4, 1, 3 };
+        // and its mobs, first to last: the four around the elite in the middle, the rest of the wave's spots, and last the
+        // two only an elite stands on. A spot an elite took is skipped.
+        static readonly int[] EliteRoomMobSpots = { 0, 1, 3, 4, 6, 7, 8, 9, 10, 11, 5, 2 };
         static Vector2[] Stretched(params Vector2[] spots)
         {
             for (int i = 0; i < spots.Length; i++) spots[i].y = DepthBody.Stretch(spots[i].y);
@@ -50,6 +71,8 @@ namespace ScholayGame
         public bool Completed { get; private set; }    // player walked through the exit
         public bool AutoWaves = true;                  // the playtest turns this off to stage its own checks
         public readonly List<Enemy> Spawned = new List<Enemy>();
+        int approachOrder;
+        internal int NextApproachOrder() => approachOrder++;
 
         Transform world, actors, rig, parallax;
         SpriteRenderer door, doorGlow;
@@ -59,7 +82,7 @@ namespace ScholayGame
 
         public int EnemiesAlive
         {
-            get { if (lan && !LanSession.IsHost) return lan.ReplicaEnemyCount; int n = 0; foreach (var e in Enemy.All) if (e.Alive) n++; return n; }
+            get { if (lan && !LanSession.IsHost) return lan.ReplicaEnemyCount; int n = 0; foreach (var e in Enemy.All) if (e.Living) n++; return n; }
         }
 
         LanWorld lan;
@@ -83,11 +106,13 @@ namespace ScholayGame
                 {
                     NodeKind.Hub => $"{PlaythroughName(s.playthrough)} · 无主之地 · ",
                     NodeKind.Final => $"{PlaythroughName(s.playthrough)} · 终战 · ",
+                    NodeKind.Normal when s.FirstChapterPracticeRoom => $"{PlaythroughName(s.playthrough)} · 第 1 章 斯科拉 · 操场试招 · ",
                     _ => $"{PlaythroughName(s.playthrough)} · 第 {Node.chapter.number} 章 {Node.chapter.name} · {KindName(Node.kind)} · ",
                 };
             }
             world = new GameObject("World").transform;
             actors = new GameObject("Actors").transform;
+            dropView = ResourceDropView.Attach(world);
             gameObject.AddComponent<NpcConversation>();
             BuildCamera();
             if (lan && !LanSession.IsHost) return; // Wait for the host to identify the room.
@@ -106,7 +131,6 @@ namespace ScholayGame
                 if (CampaignMode && !practice) LanProgress.BindSoloSkills(Player);
             }
             BuildHud();
-            if (!lan) SpawnDroppedCurrency();
         }
 
         /// Room id used for the soulslike currency drop (one room for now).
@@ -121,17 +145,6 @@ namespace ScholayGame
             return prefix;
         }
 
-        /// If the player died here earlier and has not picked the currency back up, put it where they fell.
-        public CurrencyCache SpawnDroppedCurrency()
-        {
-            if (lan) return null;
-            var drop = RunState.Current?.Dropped;
-            if (drop == null || drop.room != CurrentRoom) return null;
-            var c = CurrencyCache.Spawn(drop, Player, hud, world);
-            hud.Banner($"遗落的 {drop.amount} 经费还在倒下的地方", 2.5f);
-            return c;
-        }
-
         void Start()
         {
             if (lan) { lan.BeginLoading(); return; }
@@ -140,24 +153,18 @@ namespace ScholayGame
 
         internal void BeginRoom()
         {
+            BeginRoomGrowth();
             GameAudio.Room(CampaignMode ? Node.kind : NodeKind.Normal);
             if (!CampaignMode) { if (AutoWaves) SpawnWave(1); return; }
+            StoryCollection.RestoreSoloFinaleReward();
             Story = hud.gameObject.AddComponent<StoryCard>();
             Story.Init(assets, Player);
             if (Node.kind == NodeKind.Hub)
             {
-                bool practice = LanMenu.CampPractice != null;
                 BeginCampStory();
                 if (!lan) CampTrainingRange.Attach(this);
                 OpenExit();
-                var next = Campaign.Chapter(CampaignState.Current.nextChapter);
-                var saved = CampaignState.Current;
-                string departure = saved.restingAtCamp
-                    ? (saved.chapter <= Campaign.Chapters.Length ? $"向右出发：继续第 {saved.chapter} 章" : "向右出发：继续终战")
-                    : next != null ? $"向右出发：第 {next.number} 章 {next.place}" : "向右出发：周目终战";
-                if (lan) departure += "（队友到齐后一起出发）";
-                hud.Banner(practice ? "营地试炼 · J 攻击木人" :
-                    departure, practice ? 2f : 3f);
+                StartCoroutine(ShowCampHint());
             }
             else if (Node.kind == NodeKind.Interlude) BeginInterlude();
             else
@@ -167,10 +174,28 @@ namespace ScholayGame
             }
         }
 
+        IEnumerator ShowCampHint()
+        {
+            // Start the banner timer when the opening has released the controls.
+            while (Story.Showing) yield return null;
+            if (LanMenu.CampPractice != null)
+            {
+                hud.Banner("营地试炼 · J 攻击木人", 2f);
+                yield break;
+            }
+            var saved = CampaignState.Current;
+            var next = Campaign.Chapter(saved.nextChapter);
+            string departure = saved.restingAtCamp
+                ? (saved.chapter <= Campaign.Chapters.Length ? $"向右出发：继续第 {saved.chapter} 章" : "向右出发：继续终战")
+                : next != null ? $"向右出发：第 {next.number} 章 {next.place}" : "向右出发：周目终战";
+            if (lan) departure += "\n（队友到齐后一起出发）";
+            hud.Banner(departure, 3f);
+        }
+
         static string PlaythroughName(int p) => p <= Campaign.Playthroughs ? $"{"一二三"[p - 1]}周目" : "循环";
         static string KindName(NodeKind k) => k switch
         {
-            NodeKind.Normal => "普通房", NodeKind.Elite => "精英房", NodeKind.Fun => "趣味关", NodeKind.Boss => "关底",
+            NodeKind.Normal => "普通房", NodeKind.Elite => "精英房", NodeKind.Fun => "物理实验室", NodeKind.Boss => "关底",
             NodeKind.Interlude => "过渡", _ => "",
         };
 
@@ -207,14 +232,19 @@ namespace ScholayGame
             if (!cam.GetComponent<CameraFit>()) cam.gameObject.AddComponent<CameraFit>();
         }
 
+        internal const float SchoolExitMinDepth = DepthBody.MaxDepth - .75f;
+
         void BuildRoom()
         {
-            float front = DepthBody.FloorY, back = DepthBody.FloorY + DepthBody.MaxDepth * DepthBody.DepthToScreen + 0.3f;
+            float front = DepthBody.FloorY, back = DepthBody.ScreenY(DepthBody.MaxDepth) + 0.3f;
             float w = RoomMaxX - RoomMinX, cx = (RoomMinX + RoomMaxX) / 2f;
+            bool schoolExit = CampaignMode && CampaignState.Current.FirstChapterPracticeRoom;
+            float matFront = schoolExit ? Floor.Point(ExitX, SchoolExitMinDepth).y : front;
+            float matBack = schoolExit ? Floor.Point(ExitX, DepthBody.MaxDepth).y : back;
             var art = assets ? (CampaignMode ? assets.Room(CurrentRoom) : null) ?? assets.room : null;
             if (art && art.HasArt)
             {   // painted room (game-assets/scenes/<room>); the blocks below are the placeholder fallback
-                var painted = PaintedRoom.Build(art, world, ExitX, front, back);
+                var painted = PaintedRoom.Build(art, world, ExitX, matFront, matBack);
                 parallax = painted.parallax; door = painted.doorLamp; doorGlow = painted.doorGlow;
                 return;
             }
@@ -261,14 +291,14 @@ namespace ScholayGame
             int row = 0;
             for (float d = 0; d < DepthBody.MaxDepth; d += 0.75f, row++)
             {
-                float y0 = front + d * DepthBody.DepthToScreen, hgt = 0.75f * DepthBody.DepthToScreen;
+                float y0 = DepthBody.ScreenY(d), hgt = DepthBody.ScreenY(d + 0.75f) - y0;
                 int col = 0;
                 for (float x = RoomMinX; x < RoomMaxX; x += 2.4f, col++)
                     if ((row + col) % 2 == 0)
                         WorldUtil.Rect(world, "Tile", new Vector3(x + 1.2f, y0 + hgt / 2f, 0), new Vector2(2.4f, hgt), new Color32(0x76, 0x98, 0x88, 0xFF), -21);
             }
             for (float d = 0; d <= DepthBody.MaxDepth + 0.01f; d += 0.75f)
-                WorldUtil.Rect(world, "DepthLine", new Vector3(cx, front + d * DepthBody.DepthToScreen, 0), new Vector2(w, 0.025f), new Color32(0x5E, 0x7E, 0x70, 0xFF), -20);
+                WorldUtil.Rect(world, "DepthLine", new Vector3(cx, DepthBody.ScreenY(d), 0), new Vector2(w, 0.025f), new Color32(0x5E, 0x7E, 0x70, 0xFF), -20);
             WorldUtil.Rect(world, "FrontEdge", new Vector3(cx, front - 0.85f, 0), new Vector2(w, 0.7f), new Color32(0x37, 0x59, 0x53, 0xFF), -18);
             // side walls and the exit door on the right
             float wallMid = (PaintedRoom.RoomTop + PaintedRoom.RoomBottom) / 2f;
@@ -276,7 +306,19 @@ namespace ScholayGame
             WorldUtil.Rect(world, "RightWall", new Vector3(RoomMaxX + 2f, wallMid, 0), new Vector2(4f, 16f), new Color32(0x37, 0x59, 0x53, 0xFF), 2000);
             WorldUtil.Rect(world, "DoorFrame", new Vector3(ExitX, back + 1.25f, 0), new Vector2(2.2f, 2.5f), new Color32(0x3A, 0x4E, 0x48, 0xFF), -24);
             door = WorldUtil.Rect(world, "Door", new Vector3(ExitX, back + 1.15f, 0), new Vector2(1.8f, 2.3f), new Color32(0xB8, 0x5C, 0x4A, 0xFF), -23);
-            doorGlow = WorldUtil.Rect(world, "DoorMat", new Vector3(ExitX, (front + back) / 2f, 0), new Vector2(2.2f, back - front), new Color(1f, 0.95f, 0.6f, 0f), -19);
+            doorGlow = WorldUtil.Rect(world, "DoorMat", new Vector3(ExitX, (matFront + matBack) / 2f, 0), new Vector2(2.2f, matBack - matFront), new Color(1f, 0.95f, 0.6f, 0f), -19);
+        }
+
+        /// Dev / art checks: rebuild only the painted room around the actors with another room's art (DevApi "roomart").
+        internal bool DevShowRoomArt(string room)
+        {
+            var art = assets ? assets.Room(room) : null;
+            if (!art || !art.HasArt) return false;
+            for (int i = world.childCount - 1; i >= 0; i--) Destroy(world.GetChild(i).gameObject);
+            foreach (var c in world.GetComponents<RuntimeSprites>()) Destroy(c);
+            var painted = PaintedRoom.Build(art, world, ExitX, DepthBody.FloorY, DepthBody.ScreenY(DepthBody.MaxDepth));
+            parallax = painted.parallax; door = painted.doorLamp; doorGlow = painted.doorGlow;
+            return true;
         }
 
         internal void LoadRemoteRoom(string room, string label)
@@ -303,6 +345,7 @@ namespace ScholayGame
             var actor = go.AddComponent<PlayerController>();
             actor.minX = PlayerMinX; actor.maxX = PlayerMaxX;
             actor.Level = this;
+            if (lan) actor.LanSeat = seat;
             Heroes.Add(actor);
             if (seat == 0) Player = actor;
             else if (!lan)
@@ -412,7 +455,7 @@ namespace ScholayGame
 
         void BuildHud()
         {
-            // World-space canvas glued to the camera rig: exactly the 1920x1080 reference frame, independent of the window size.
+            // World-space canvas glued to the camera rig: the 1920x1080 reference frame, fitted into the view by HudFit.
             var go = new GameObject("HUD", typeof(RectTransform));
             go.transform.SetParent(rig, false);
             var canvas = go.AddComponent<Canvas>();
@@ -423,6 +466,7 @@ namespace ScholayGame
             rt.sizeDelta = new Vector2(1920, 1080);
             rt.localScale = Vector3.one / GameConst.PPU;
             rt.localPosition = Vector3.zero;
+            go.AddComponent<HudFit>();   // windows that are not 16:9: keep the panels inside the cropped view
             go.AddComponent<UnityEngine.UI.GraphicRaycaster>();   // clickable HUD (workshop buttons)
             if (!FindFirstObjectByType<UnityEngine.EventSystems.EventSystem>())
                 new GameObject("EventSystem", typeof(UnityEngine.EventSystems.EventSystem), typeof(UnityEngine.InputSystem.UI.InputSystemUIInputModule));
@@ -462,7 +506,7 @@ namespace ScholayGame
         {
             if (!Dev.Endless || !Player || !Player.IsAlive) return;
             if ((endlessClock -= Time.deltaTime) > 0) return;
-            int grunts = 0; foreach (var e in Enemy.All) if (e.Alive && !e.isBoss) grunts++;
+            int grunts = 0; foreach (var e in Enemy.All) if (e.Living && !e.isBoss) grunts++;
             if (grunts >= EndlessCount) return;
             endlessClock = EndlessInterval;
             float side = Random.value < 0.5f ? -1f : 1f;
@@ -496,10 +540,9 @@ namespace ScholayGame
             FxClip.Play("aura-" + BossCatalog.Theme(e.clipPrefix), e.Body.GroundPoint, e.Body.SortingOrder + 5, width: 3.6f, seconds: 1.3f, fade: .3f, share: true);
             GameAudio.Action(GameAudio.Cue.BossArrive, e.X);
             GameFeel.Shake(0.4f, 0.4f);
-            hud.Banner(e.displayName, 1.6f);
             return e;
         }
-        public static int BossHp = 2400;
+        public static int BossHp = 3600;   // 2400 before 主创 2026-12-08 (the heavy row of the difficulty plan)
 
         public Enemy SpawnEnemy(float x, float depth, int hp = 0, string kind = GruntKind)
         {
@@ -525,12 +568,18 @@ namespace ScholayGame
             return e;
         }
 
-        /// Spawn a campaign enemy.
-        public Enemy SpawnCampaignEnemy(EnemyDef def, float x, float depth)
+        /// Every campaign kill's 经费 is the bounty below times this, rounded (tuning key bounty.scale). 经费 only buys study
+        /// resources from the merchant, so this sets how much a player can buy.
+        public static float BountyScale = .08f;   // 1 before 主创 2026-12-08 (中档 of the loot plan)
+
+        /// Spawn a campaign enemy. moves: the playthrough whose moves it has (0: this one's; the developer panel asks
+        /// for the second playthrough's extra moves of the first chapters' grunts, Enemy.ExtraMovesFrom).
+        public Enemy SpawnCampaignEnemy(EnemyDef def, float x, float depth, int moves = 0)
         {
             var s = CampaignState.Current;
             int ch = Node.chapter != null ? Node.chapter.number : 6;
-            float scale = (1f + 0.18f * (ch - 1)) * (1f + 0.6f * (s.playthrough - 1));   // later chapters and playthroughs hit harder
+            // later chapters and playthroughs hit harder (the playthrough's share is CycleBalance.Strength)
+            float scale = (1f + 0.18f * (ch - 1)) * CycleBalance.StrengthOf(s.playthrough);
             var go = new GameObject(def.prefix);
             go.transform.SetParent(actors);
             go.AddComponent<DepthBody>();
@@ -540,6 +589,8 @@ namespace ScholayGame
             e.displayName = def.name;
             e.CombatLevel = 1 + ((Mathf.Max(1,s.playthrough)-1)*Campaign.Chapters.Length + ch-1)*3 + (int)def.tier;
             e.clipPrefix = def.prefix;
+            e.playthrough = moves > 0 ? moves : Mathf.Max(1, s.playthrough);
+            e.studyWorth = StudyDrops.WorthOf(def.tier);
             e.moveSpeed = Enemy.TunedMoveSpeed * def.speedMult;
             switch (def.tier)
             {
@@ -553,9 +604,11 @@ namespace ScholayGame
                     e.attackDamage = Mathf.RoundToInt((Enemy.TunedAttack + 6) * Mathf.Sqrt(scale)) + def.damageBonus;
                     e.bounty = Enemy.TunedBounty * 4 + 5 * ch;
                     e.moveSpeed *= 0.9f; e.halfWidth = 0.7f; e.bodyHeight = 1.2f;
+                    e.isElite = true;   // a poise meter instead of flinching (Enemy.ElitePoise)
                     break;
                 default:
                     e.isBoss = true;
+                    e.enrageAt = CycleBalance.EnrageOf(s.playthrough);
                     e.maxHp = Mathf.RoundToInt(BossHp * scale * def.hpMult * (Node.kind == NodeKind.Final ? 1.5f : 1f));
                     e.poiseMax = 160; e.moveSpeed = 1.5f * def.speedMult; e.depthSpeed = 1.0f;
                     e.attackDamage = Mathf.RoundToInt(16 * Mathf.Sqrt(scale)) + def.damageBonus;
@@ -563,7 +616,12 @@ namespace ScholayGame
                     e.halfWidth = 1.0f; e.bodyHeight = 1.9f;
                     break;
             }
-            if (lan) e.maxHp = Mathf.CeilToInt(e.maxHp * lan.EnemyHealthScale);
+            if (BountyScale != 1f) e.bounty = Mathf.Max(0, Mathf.FloorToInt(e.bounty * BountyScale + .5f));
+            if (Party > 1)
+            {   // a co-op party meets tougher enemies (CoopScaling); their attack is the one-player game's
+                e.maxHp = Mathf.RoundToInt(e.maxHp * CoopScaling.Health(def.tier, Party));
+                if (e.isBoss) e.poiseMax = Mathf.RoundToInt(e.poiseMax * CoopScaling.BossPoise(Party));
+            }
             // bigger than the heroes for weight; a boss sizes itself from its art in Init
             if (def.tier == EnemyTier.Mob) e.visualScale = Enemy.MobScale;
             else if (def.tier == EnemyTier.Elite) e.visualScale = Enemy.EliteScale;
@@ -574,6 +632,8 @@ namespace ScholayGame
             if (def.tier == EnemyTier.Elite) e.ShowAura(EliteAura(def.prefix));
             FxClip.Play(big ? "aura-" + BossCatalog.Theme(e.clipPrefix) : "enemy-spawn", e.Body.GroundPoint, e.Body.SortingOrder + 5, width: big ? 3.6f : 1.9f,
                         seconds: big ? 1.3f : .9f, fade: big ? .3f : 0f, share: true);
+            if (e.clipPrefix == "prince")
+                SkillFx.Flash(e.Body.GroundPoint + Vector3.up * .28f, new Color(1f, .70f, .27f), 2.65f, 1.15f, 1.6f, share: true, peakAt: .43f);
             GameAudio.Action(big ? GameAudio.Cue.BossArrive : GameAudio.Cue.EnemySpawn, e.X);
             return e;
         }
@@ -593,47 +653,109 @@ namespace ScholayGame
             return SpawnCampaignEnemy(pool[Random.Range(0, pool.Length)], x, depth);
         }
 
+        // The first pair arrives in the entrance lane, within one dash of each other. In the
+        // next wave each lane has its own pair, so changing lanes or using an area skill matters.
+        void FirstChapterPracticeWave(int wave)
+        {
+            var mobs = Node.chapter.mobs;
+            var shield = System.Array.Find(mobs, m => m.prefix == GruntKind);
+            if (wave == 1)
+            {
+                float lane = DepthBody.Stretch(1.2f);
+                SpawnCampaignEnemy(shield, 1.4f, lane);
+                SpawnCampaignEnemy(shield, 3.1f, lane);
+                return;
+            }
+
+            var hopper = System.Array.Find(mobs, m => m.prefix == "hopper");
+            var tether = System.Array.Find(mobs, m => m.prefix == "tether");
+            float front = DepthBody.Stretch(.65f), back = DepthBody.Stretch(2.15f);
+            SpawnCampaignEnemy(hopper, 10f, front);
+            SpawnCampaignEnemy(tether, 11.5f, front);
+            SpawnCampaignEnemy(hopper, 10f, back);
+            SpawnCampaignEnemy(tether, 11.5f, back);
+        }
+
+        void SpawnLabCombat()
+        {
+            // A nearby pair engages first; the remaining three have farther to travel.
+            // Use the regular enemy and bounty pipelines, including the party and playthrough scaling.
+            var mobs = Node.chapter.mobs;
+            var hopper = System.Array.Find(mobs, m => m.prefix == "hopper");
+            var tether = System.Array.Find(mobs, m => m.prefix == "tether");
+            var shield = System.Array.Find(mobs, m => m.prefix == GruntKind);
+            void Spawn(EnemyDef enemy, float x, float lane)
+            {
+                var actor = SpawnCampaignEnemy(enemy, x, DepthBody.Stretch(lane));
+                actor.hp = actor.maxHp = Mathf.Max(1, Mathf.RoundToInt(actor.maxHp * .7f));
+                actor.attackDamage = Mathf.Max(1, Mathf.RoundToInt(actor.attackDamage * .7f));
+            }
+            Spawn(hopper, 1.4f, .95f);
+            Spawn(tether, 3.4f, 1.55f);
+            Spawn(shield, 12f, 1.25f);
+            Spawn(hopper, 14.5f, 2.2f);
+            Spawn(tether, 17f, .65f);
+        }
+
+        /// The players a room's enemies are counted and scaled for: 1 in the one-player game and in a co-op room with a
+        /// single seat online.
+        int Party => lan ? lan.PartySize : 1;
+
         void CampaignWave(int n)
         {
             var c = Node.chapter;
             EnemyDef RandomMob() => c.mobs[Random.Range(0, c.mobs.Length)];
+            // The chapter's mobs on `spots`, first to last: the one-player wave's `solo` of them, and more for a co-op
+            // party, next to `others` enemies that are not mobs. Together the mobs pay what `paid` mobs pay (PaidWave1).
+            void Mobs(IReadOnlyList<Vector2> spots, int solo, int paid, int others = 0)
+            {
+                int count = Mathf.Min(CoopScaling.WaveMobs(solo, Party, others), spots.Count);
+                paid = Mathf.Min(paid, solo);
+                for (int i = 0; i < count; i++) CoopScaling.Share(SpawnCampaignEnemy(RandomMob(), spots[i].x, spots[i].y), paid, count, i);
+            }
             switch (Node.kind)
             {
                 case NodeKind.Normal:
-                    foreach (var p in n == 1 ? CampaignWave1 : CampaignWave2) SpawnCampaignEnemy(RandomMob(), p.x, p.y);
-                    hud.Banner(n == 1 ? c.place : "第 2 波", 1.4f);
+                    if (CampaignState.Current.FirstChapterPracticeRoom)
+                    {   // a staged lesson: a co-op party meets the same few mobs, with co-op health
+                        FirstChapterPracticeWave(n);
+                        break;
+                    }
+                    if (n == 1) Mobs(CampaignWave1, SoloWave1, PaidWave1); else Mobs(CampaignWave2, SoloWave2, PaidWave2);
                     break;
                 case NodeKind.Elite:
-                    if (n == 1) { foreach (var p in CampaignWave1) SpawnCampaignEnemy(RandomMob(), p.x, p.y); hud.Banner("精英房", 1.4f); }
+                    if (n == 1) Mobs(CampaignWave1, SoloWave1, PaidWave1);
                     else
-                    {   // the elite in the middle, four of the chapter's mobs around it
-                        SpawnCampaignEnemy(c.elite, CampaignWave2[2].x, CampaignWave2[2].y);
-                        foreach (int i in new[] { 0, 1, 3, 4 }) SpawnCampaignEnemy(RandomMob(), CampaignWave2[i].x, CampaignWave2[i].y);
-                        hud.Banner("精英：" + c.elite.name, 1.6f);
+                    {   // the elite in the middle (more of them by playthrough, CycleBalance.Elites), EliteWaveMobs of the
+                        // chapter's mobs around it; a third elite or more takes a mob's place
+                        int elites = Mathf.Clamp(CycleBalance.ElitesOf(CampaignState.Current.playthrough), 0, EliteSpots.Length);
+                        for (int i = 0; i < elites; i++) SpawnCampaignEnemy(c.elite, CampaignWave2[EliteSpots[i]].x, CampaignWave2[EliteSpots[i]].y);
+                        var free = new List<Vector2>();
+                        foreach (int i in EliteRoomMobSpots)
+                        {   // free unless one of this room's elites stands on it (spots 6 and up never hold an elite)
+                            int elite = System.Array.IndexOf(EliteSpots, i);
+                            if (elite < 0 || elite >= elites) free.Add(CampaignWave2[i]);
+                        }
+                        Mobs(free, EliteRoomSoloMobs(elites), EliteRoomPaidMobs(elites), elites);
                     }
                     break;
                 case NodeKind.Fun:
-                {   // the physics experiment: knock down every measuring target (they stand still and never hit back)
-                    float[] xs = { 6f, 10f, 14f, 18f, 22f };
-                    for (int i = 0; i < xs.Length; i++)
-                    {
-                        var t = SpawnCampaignEnemy(c.mobs[i % c.mobs.Length], xs[i], DepthBody.Stretch(0.6f + (i % 3) * 0.9f));
-                        t.moveSpeed = 0f; t.depthSpeed = 0f; t.attackDamage = 0; t.maxHp = t.hp = Mathf.RoundToInt(Enemy.TunedHp * (lan ? lan.EnemyHealthScale : 1f));
-                        t.displayName = "测量靶";
-                    }
-                    hud.Banner("物理实验：击倒全部测量靶", 2.2f);
+                    SpawnLabCombat();
                     break;
-                }
                 default:   // Boss / Final
                 {
                     var b = SpawnCampaignEnemy(Node.boss, 4.5f, DepthBody.Stretch(1.4f));   // on screen at once: the camera starts around x 0
                     CampaignBoss = b;
                     GameFeel.Shake(0.4f, 0.4f);
-                    hud.Banner(Node.boss.name, 1.8f);
                     break;
                 }
             }
         }
+
+        /// Mobs one player meets beside `elites` elites in an elite room's second wave: a third elite or more takes a mob's place.
+        public static int EliteRoomSoloMobs(int elites) => Mathf.Max(0, EliteWaveMobs - Mathf.Max(0, elites - 2));
+        /// What they pay between them, counted in mobs (PaidEliteMobs, one fewer for each elite past the second).
+        public static int EliteRoomPaidMobs(int elites) => Mathf.Min(EliteRoomSoloMobs(elites), Mathf.Max(0, PaidEliteMobs - Mathf.Max(0, elites - 2)));
 
         bool registerWave;
         public void SpawnWave(int n)
@@ -641,7 +763,6 @@ namespace ScholayGame
             if (CampaignMode) { Wave = n; registerWave = true; try { CampaignWave(n); } finally { registerWave = false; } return; }
             Wave = n;
             foreach (var p in n == 1 ? Wave1 : Wave2) SpawnEnemy(p.x, p.y);
-            hud.Banner(n == 1 ? "第 1 波" : "第 2 波", 1.2f);
         }
 
         // ---------------------------------------------------------------- loop
@@ -662,17 +783,18 @@ namespace ScholayGame
                 else OpenExit();
             }
             if (lan) return;
-            if (Cleared && !Completed && Player.IsAlive && Player.Body.x >= ExitX - 0.9f && !(Story && Story.Showing))
+            TickSoloGrowth();
+            if (Cleared && !Completed && Player.IsAlive && !(Story && Story.Showing) && AtRoomExit(Player.Body.x, Player.Body.depth))
             {
-                Completed = true;
                 if (LanMenu.CampPractice != null) { LanMenu.LeaveCampPractice(); return; }
                 if (CampaignMode)
                 {   // on to the next room of the campaign: save, then rebuild the level for it
-                    CampaignState.Current.Advance();
+                    if (!CampaignState.Current.Advance()) return;
                     advanceIn = 0.75f;   // then a quarter second of fade into the loading screen
                     hud.Banner("前进…", 999f);
                 }
                 else hud.Banner("通关！", 999f);
+                Completed = true;
             }
             if (advanceIn > 0 && (advanceIn -= dt) <= 0) LoadingScreen.Load(ReloadScene);
             if (Cleared)
@@ -682,16 +804,14 @@ namespace ScholayGame
             if (!Player.IsAlive)
             {   // defeat: restart the room after a moment (Enter restarts at once)
                 if (!fallen)
-                {   // soulslike: the carried currency drops here; an older unrecovered drop is lost for good
+                {   // back to camp: the carried 经费 is gone; resources and skill levels stay
                     fallen = true;
                     restartIn = 3.5f;
-                    var run = RunState.Current;
-                    var drop = run?.OnDeath(CurrentRoom, Player.Body.x, Player.Body.depth);
-                    if (CurrencyCache.Active) Destroy(CurrencyCache.Active.gameObject);
                     string msg = "倒下了…";
-                    if (drop != null) msg += $" 遗落 {drop.amount} 经费";
                     if (CampaignMode && LanMenu.CampPractice == null)
                     {
+                        int lost = RunState.Current?.ReturnToCamp() ?? 0;
+                        if (lost > 0) msg += $" 经费 {lost} 清零";
                         CampaignState.Current.RestAtCamp();
                         CampaignState.Current.Save();
                         msg += " · 即将返回营地";
@@ -711,6 +831,7 @@ namespace ScholayGame
             if (announce && (!CampaignMode || !Peaceful)) GameAudio.Play(GameAudio.Cue.Clear);
             Cleared = true;
             if (door) door.color = new Color32(0x7F, 0xE0, 0xC8, 0xFF);
+            ShowMerchant();
         }
 
         public void OpenExit()
@@ -719,6 +840,8 @@ namespace ScholayGame
             if (!CampaignMode || !Peaceful) GameAudio.Play(GameAudio.Cue.Clear);
             Cleared = true;
             if (lan && LanSession.IsHost) lan.RoomCleared();
+            if (!lan) SoloRoomGrowth();
+            ShowMerchant();
             if (!lan && Player.IsAlive)
                 foreach (var hero in Heroes)
                     if (hero.Companion != null && !hero.IsAlive) hero.Revive();
@@ -731,9 +854,11 @@ namespace ScholayGame
             if (!(Story && Story.Showing))   // no banner across a scene already playing (the mandrill's end)
             {
                 if (Node.kind == NodeKind.Fun)
-                    hud.Banner("实验报告：观测值与标准答案不符，扣 2 分", 3.5f);
+                    hud.Banner("实战测验完成，向右挑战首领 →", 3.5f);
                 else if (Node.kind == NodeKind.Boss || Node.kind == NodeKind.Final)
                     hud.Banner($"击败 {Node.boss.name}！出口已打开 →", 3f);
+                else if (Node.kind == NodeKind.Normal && CampaignState.Current.FirstChapterPracticeRoom)
+                    hud.Banner("试招完成 · 从右上方的门进入下一间 ↗", 3.5f);
                 else if (!Peaceful)
                     hud.Banner("清场！出口已打开 →", 2.5f);
             }
@@ -770,7 +895,8 @@ namespace ScholayGame
         /// height that suits the depth the hero stands at.
         Vector2 CameraTarget()
         {
-            const float half = 9.6f;
+            var cam = Camera.main;   // half the view width: 9.6 at 16:9, less in narrower windows (CameraFit)
+            float half = cam ? Mathf.Min(9.6f, cam.orthographicSize * cam.aspect) : 9.6f;
             float focus = lan ? lan.ViewX + lan.ViewFacing * 1.2f : Player.Body.x + Player.Facing * 1.2f;
             float depth = lan ? lan.ViewDepth : Player.Body.depth;
             return new Vector2(Mathf.Clamp(focus, RoomMinX + half, RoomMaxX - half), CameraY(depth));
@@ -786,9 +912,12 @@ namespace ScholayGame
             float halfH = cam ? cam.orthographicSize : 5.4f;
             float low = PaintedRoom.RoomBottom + halfH, high = PaintedRoom.RoomTop - halfH;
             if (low >= high) return (low + high) / 2f;
-            float feet = DepthBody.FloorY + Mathf.Clamp(depth, DepthBody.MinDepth, DepthBody.MaxDepth) * DepthBody.DepthToScreen;
+            float feet = DepthBody.ScreenY(Mathf.Clamp(depth, DepthBody.MinDepth, DepthBody.MaxDepth));
             return Mathf.Clamp(feet + Chest, low, high);
         }
+
+        internal bool AtRoomExit(float x, float depth) =>
+            x >= ExitX - .9f && (!CampaignMode || !CampaignState.Current.FirstChapterPracticeRoom || depth >= SchoolExitMinDepth);
 
         /// Test helper: remove every enemy at once.
         public void ClearEnemies()

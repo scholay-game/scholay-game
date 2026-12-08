@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: giraffe-bow-leaf-armed-idle
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: giraffe-bow-leaf-armed-idle
+  body:
+  - {fileID: -7172613461134763810, guid: 682597ca52dce604d8ccdcb0ed7dfd9a, type: 3}
+  - {fileID: -7092380308997250436, guid: 682597ca52dce604d8ccdcb0ed7dfd9a, type: 3}
+  - {fileID: 7274866588129675835, guid: 682597ca52dce604d8ccdcb0ed7dfd9a, type: 3}
+  - {fileID: 266677302665714270, guid: 682597ca52dce604d8ccdcb0ed7dfd9a, type: 3}
+  - {fileID: -1767474213623747424, guid: 682597ca52dce604d8ccdcb0ed7dfd9a, type: 3}
+  over: []
+  frameSeconds:
+  - 0.14
+  - 0.14
+  - 0.14
+  - 0.14
+  - 0.14
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle:
+  - {x: 0.4, y: 0.36}
+  - {x: 0.52, y: 0.44}
+  - {x: 0.53, y: 0.47}
+  - {x: 0.54, y: 0.45}
+  - {x: 0.49, y: 0.43}
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  weaponVariant: []

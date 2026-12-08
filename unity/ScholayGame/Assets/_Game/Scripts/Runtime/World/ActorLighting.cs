@@ -34,6 +34,7 @@ namespace ScholayGame
 
         readonly List<Light2D> lamps = new();
         readonly Vector4[] pos = new Vector4[Max], col = new Vector4[Max];
+        readonly Vector4[] footprints = new Vector4[Max], occlusion = new Vector4[Max];
         Light2D global;
         float rescanAt;
 
@@ -84,18 +85,35 @@ namespace ScholayGame
             lamps.RemoveAll(l => !l);
             lamps.Sort((a, b) => ((Vector2)a.transform.position - c).sqrMagnitude.CompareTo(((Vector2)b.transform.position - c).sqrMagnitude));
             int n = 0;
+            // The visible key fixture must keep its place when several combat flashes appear.
             foreach (var l in lamps)
             {
                 if (n == Max) break;
-                if (!l.isActiveAndEnabled || l.intensity <= 0f) continue;
-                var p = l.transform.position;
-                pos[n] = new Vector4(p.x, p.y, l.pointLightOuterRadius, l.intensity);
-                col[n] = l.color;
+                if (!l.isActiveAndEnabled || l.intensity <= 0 || !RoomSpill.Find(l, out var field)) continue;
+                AddLamp(l, n);
+                footprints[n] = field.Footprint;
+                occlusion[n++] = field.Occlusion;
+            }
+            foreach (var l in lamps)
+            {
+                if (n == Max) break;
+                if (!l.isActiveAndEnabled || l.intensity <= 0f || RoomSpill.Find(l, out _)) continue;
+                AddLamp(l, n);
+                footprints[n] = occlusion[n] = Vector4.zero;
                 n++;
             }
             Shader.SetGlobalFloat(CountId, n);
             Shader.SetGlobalVectorArray(PosId, pos);
             Shader.SetGlobalVectorArray(ColId, col);
+            Shader.SetGlobalVectorArray("_ActorLightFootprint", footprints);
+            Shader.SetGlobalVectorArray("_ActorLightOcclusion", occlusion);
+        }
+
+        void AddLamp(Light2D lamp, int n)
+        {
+            var p = lamp.transform.position;
+            pos[n] = new Vector4(p.x, p.y, lamp.pointLightOuterRadius, lamp.intensity);
+            col[n] = lamp.color;
         }
     }
 }

@@ -12,8 +12,8 @@ namespace ScholayGame
         };
         SpriteRenderer bowReticle;
         Vector2 bowTarget;
-        bool LearnedCharge => KnowsGuide(ChargeId) || (GuideChoice < 0 && !LanSession.Active &&
-            P.Level && P.Level.Player == P && P.Level.CampaignMode && LanProgress.HasUnlockedSkill(ChargeId));
+        bool LearnedCharge => P.RunSkillLevel(ChargeId) > 0 && (KnowsGuide(ChargeId) || (GuideChoice < 0 && !LanSession.Active &&
+            P.Level && P.Level.Player == P && P.Level.CampaignMode && LanProgress.HasUnlockedSkill(ChargeId)));
 
         Vector2 DefaultBowTarget => new Vector2(Mathf.Clamp(P.X + P.Facing * 3.5f, P.minX, P.maxX), P.Depth);
 
@@ -25,15 +25,11 @@ namespace ScholayGame
                 bowTarget = DefaultBowTarget;
                 bowReticle = new GameObject("雅美 · 贯穿箭落点").AddComponent<SpriteRenderer>();
                 bowReticle.transform.SetParent(P.Level.transform, false);
-                bowReticle.sprite = SpriteFactory.Get(SpriteFactory.Kind.Ring);
-                FxClip.Loop(bowReticle, "reticle");   // the library target mark, turning; flattened onto the floor below
-                var size = bowReticle.sprite.bounds.size;
-                bowReticle.transform.localScale = new Vector3(.95f / size.x, .29f / size.y, 1f);
-                bowReticle.color = new Color32(113, 228, 235, 235);
+                LanVisual.Track(bowReticle);   // in co-op she aims on her own screen, and her team sees the mark
             }
             bowTarget.x = Mathf.Clamp(bowTarget.x + move.x * 6f * dt, P.minX, P.maxX);
             bowTarget.y = Mathf.Clamp(bowTarget.y + move.y * 3.4f * dt, DepthBody.MinDepth, DepthBody.MaxDepth);
-            bowReticle.transform.position = Floor.Point(bowTarget.x, bowTarget.y, .04f);
+            FloorDecal.Target(bowReticle, bowTarget.x, bowTarget.y, .475f, new Color32(113, 228, 235, 235));
             bowReticle.sortingOrder = Floor.Order(bowTarget.y) + 2;
             float dx = bowTarget.x - P.X;
             if (Mathf.Abs(dx) > .1f && Mathf.Sign(dx) != P.Facing) P.Face(dx);
@@ -49,7 +45,7 @@ namespace ScholayGame
 
         internal void ClearBowAim()
         {
-            if (bowReticle) Object.Destroy(bowReticle.gameObject);
+            if (bowReticle) { LanVisual.End(bowReticle); Object.Destroy(bowReticle.gameObject); }
             bowReticle = null;
         }
 

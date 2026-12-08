@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: zebra-melee-1
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: zebra-melee-1
+  body:
+  - {fileID: -8239271358353327376, guid: 5a03666093ebf4cce8089b2e2231a169, type: 3}
+  - {fileID: 4794597495884396221, guid: 5a03666093ebf4cce8089b2e2231a169, type: 3}
+  - {fileID: 7202848012371963093, guid: 5a03666093ebf4cce8089b2e2231a169, type: 3}
+  - {fileID: 8460147243054631439, guid: 5a03666093ebf4cce8089b2e2231a169, type: 3}
+  over:
+  - {fileID: 9132279307882288338, guid: cc883b0afef7543cab48f08224fec2fe, type: 3}
+  - {fileID: -8867077820286454087, guid: cc883b0afef7543cab48f08224fec2fe, type: 3}
+  - {fileID: 2470102050096289460, guid: cc883b0afef7543cab48f08224fec2fe, type: 3}
+  - {fileID: -6846418177687314848, guid: cc883b0afef7543cab48f08224fec2fe, type: 3}
+  frameSeconds:
+  - 0.1
+  - 0.1
+  - 0.1
+  - 0.1
+  near:
+    present: 1
+    grip:
+    - {x: 0.535, y: 0.557}
+    - {x: 0.535, y: 0.557}
+    - {x: 0.648, y: 0.5939999}
+    - {x: 0.535, y: 0.557}
+    frontGrip:
+    - {x: 0.535, y: 0.557}
+    - {x: 0.535, y: 0.557}
+    - {x: 0.648, y: 0.5939999}
+    - {x: 0.535, y: 0.557}
+    angle:
+    - -10.3
+    - -10.3
+    - 16.7
+    - -10.3
+    visible: 01010101
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  weaponVariant: []

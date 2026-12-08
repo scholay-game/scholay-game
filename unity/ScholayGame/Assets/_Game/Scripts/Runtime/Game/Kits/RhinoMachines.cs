@@ -1,8 +1,11 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace ScholayGame
 {
     // One driver, one active vehicle and one active mechanical companion per rhino.
+    // The 老爷车 (kind 0) is a 5-second platform: it creeps the way it was summoned, cannot be steered and carries one
+    // hero, the rhino or a teammate, standing in its cockpit (turn and J only). The rhino drives the other three seated.
     [DefaultExecutionOrder(80)]
     internal sealed partial class RhinoMachines : MonoBehaviour
     {
@@ -14,6 +17,10 @@ namespace ScholayGame
         PlayerController passenger;
         float driverHopAt = -10f, passengerSeatedAt;
         Vector3 driverHopFrom;
+        // 老爷车: the hop of the hero getting in (x, depth, lift) and when it started; getting out is a hop in hopsOff
+        Vector3 standFrom;
+        float standAt = -10f;
+        readonly List<Hop> hopsOff = new();
         StatMod[] driveSpeed;
         readonly System.Collections.Generic.List<RhinoMachineMissile> projectiles = new();
         internal string VehicleId => vehicle?.Id;
@@ -22,11 +29,21 @@ namespace ScholayGame
         internal bool MechanicalDriver => mechanicalDriver;
         internal bool BusSeeking => busSeeking;
         internal Vector2 VehiclePosition => vehicle != null ? vehicle.Position : Vector2.zero;
+        internal GameObject VehicleRoot => vehicle?.Root;
+        /// The current vehicle's whole life and what is left of it, for a HUD timer; 0 without a vehicle.
+        /// Host only: on a LAN guest the rhino has no kit.
+        internal float VehicleSeconds => vehicle?.Lifetime ?? 0f;
+        internal float VehicleSecondsLeft => vehicle == null ? 0f : Mathf.Max(0f, vehicle.expiresAt - Time.time);
         internal int MachineHits { get; private set; }
         internal int Explosions { get; private set; }
         internal int MissilesFired { get; private set; }
         internal static bool HidesActor(PlayerController actor) =>
             actor && actor.TryGetComponent<RhinoSeatRider>(out var rider) && rider.Hidden;
+        /// Standing in the 老爷车, or hopping in or out of it: the keys only turn the hero and shoot.
+        internal static bool StandsOnVehicle(PlayerController actor) =>
+            actor && actor.TryGetComponent<RhinoSeatRider>(out var rider) && rider.Standing;
+        /// In any of the rhino's cars: seated (hidden behind a head) or standing.
+        internal static bool OnVehicle(PlayerController actor) => HidesActor(actor) || StandsOnVehicle(actor);
 
         internal static bool Cast(PlayerController player, string id)
         {
@@ -43,12 +60,16 @@ namespace ScholayGame
         }
 
         static readonly string[] Slots = { "core", "a", "b", "ult" };
-        static readonly float[] RideWidths = { 2.80f, 3.60f, 5.50f, 7.00f };
         const float FireShow=9f/14f;
         static readonly float[] PetWidths = { 1.80f, 2.20f, 2.10f, 3.40f };
         static readonly float[] RiderHeight = { 1.40f,1.50f,1.50f,1.50f };
         // Where the hopping driver's feet land: just under the painted seat.
         static float HopSeat(int kind) => Mathf.Max(.1f,RhinoRideArt.SeatHeight(kind)-.55f);
+        /// The rider's offset from the car's centre (seat, or the 老爷车's standing spot) as drawn at this depth: the car
+        /// shrinks toward the back like the heroes (DepthBody.Scale), while positions stay in gameplay units.
+        static float SeatAt(int kind,float depth,bool passenger=false) => RhinoRideArt.RiderX(kind,passenger)*DepthBody.Scale(depth);
+        /// 老爷车: how fast it creeps (world units a second) and the hops in and out of its cockpit.
+        const float RoadsterSpeed = 1.2f, HopSeconds = .25f, HopArc = .5f;
         static readonly Color Liquid = new Color32(80,212,244,255), Chem = new Color32(139,239,77,255);
         static readonly Color Bus = new Color32(255,189,65,255);
 
@@ -70,8 +91,10 @@ namespace ScholayGame
                 if (!hero || !hero.TryGetComponent<RhinoMachines>(out var kit) || kit.vehicle == null) continue;
                 if (kit.Seats(actor)) return kit;
                 if (!hero.IsAlive || kit.busSeeking || kit.evacuating || kit.aimingDetonation || actor.State != PlayerState.Free || actor.Body.height > .15f ||
-                    actor.IsChargingRanged || RhinoStrikes.Busy(actor)) continue;
-                bool canBoard = hero == actor ? !kit.mechanicalDriver || kit.vehicle.Kind>=2 : kit.vehicle.Kind==3 && !kit.passenger;
+                    actor.IsChargingRanged || RhinoStrikes.Busy(actor) || StandsOnVehicle(actor)) continue;
+                // the 老爷车 takes one hero, anyone; the rhino drives the others, and the bus takes one more
+                bool canBoard = kit.vehicle.Kind==0 ? !kit.driving && !kit.passenger
+                    : hero == actor ? !kit.mechanicalDriver || kit.vehicle.Kind>=2 : kit.vehicle.Kind==3 && !kit.passenger;
                 float dx = Mathf.Abs(actor.X - kit.vehicle.Position.x), dy = Mathf.Abs(actor.Depth - kit.vehicle.Position.y);
                 if (!canBoard || dx > kit.vehicle.Width * .5f + .85f || dy > .70f) continue;
                 float distance = dx * dx + 3f * dy * dy;
@@ -83,7 +106,7 @@ namespace ScholayGame
         internal static string InteractionHint(PlayerController actor)
         {
             var kit = InteractionTarget(actor);
-            return kit ? (kit.Seats(actor) ? "E 下车" : "E 上车") : null;
+            return kit ? (kit.Seats(actor) ? "F 下车" : "F 上车") : null;
         }
 
         internal static void LeaveSeat(PlayerController actor)
@@ -98,9 +121,10 @@ namespace ScholayGame
         {
             var kit = InteractionTarget(actor);
             if (!kit) return false;
-            if (kit.passenger == actor) kit.EjectPassenger();
+            if (kit.passenger == actor) kit.EjectPassenger(true);
             else if (kit.driving && actor == kit.owner) kit.Dismount(true);
             else if (actor == kit.owner) kit.Mount();
+            else if (kit.vehicle.Kind == 0) { kit.passenger = actor; kit.StandUp(actor); }
             else
             {
                 kit.passenger = actor;
@@ -111,35 +135,68 @@ namespace ScholayGame
             return true;
         }
 
+        /// 空格+L cannot bring the car down now: he drives it already, or it is in use (a mechanical driver, a passenger,
+        /// on its way to blow up, being aimed, or being left before it blows).
+        internal static bool RideBusy(PlayerController player) =>
+            player && player.TryGetComponent<RhinoMachines>(out var kit) && kit.vehicle != null &&
+            (kit.driving || kit.mechanicalDriver || kit.passenger || kit.busSeeking || kit.evacuating || kit.aimingDetonation);
+
+        // 空格+L (owner.ApexTrigger, also after the wind-up): the car comes down under him and he drops into the seat.
+        // A parked car of the same kind is brought over, its time still running (30 s, the 老爷车 5 s); another kind is replaced. Any other
+        // cast parks the car beside him as before.
         bool UseRide(string id,int kind)
         {
+            bool landing = owner.ApexTrigger;
             if (vehicle != null)
             {
-                if (driving) { owner.Say("按 E 下车"); return false; }
+                if (driving) { owner.Say("按 F 下车"); return false; }
                 if (mechanicalDriver || passenger || busSeeking || evacuating || aimingDetonation)
                 {
                     owner.Say("载具正在使用中");
                     return false;
                 }
-                if (vehicle.Id == id) { owner.Say("载具已停放，靠近按 E 上车"); return false; }
+                if (vehicle.Id == id)
+                {
+                    if (!landing) { owner.Say(Parked(kind)); return false; }
+                    vehicle.Place(LandingSpot(kind),owner.Facing,false);
+                    LandIn();
+                    return true;
+                }
                 ClearVehicle();
             }
-            float width = RideWidths[kind];
-            Vector2 parking = Beside(OwnerPosition, owner.Facing * (width * .5f + .50f));
+            float width = RhinoRideArt.Width(kind);
+            Vector2 parking = landing ? LandingSpot(kind) : Beside(OwnerPosition, owner.Facing * (width * .5f + .50f));
             vehicle = new Machine(id,"ride",kind,width,parking,owner.Facing);
-            driver = RhinoSeatArt.AddHead(vehicle.Root.transform,"Seated driver");
+            if (!RhinoRideArt.Stands(kind)) driver = RhinoSeatArt.AddHead(vehicle.Root.transform,"Seated driver");
             if(kind==3) passengerHead=RhinoSeatArt.AddHead(vehicle.Root.transform,"Seated passenger");
             LanVisual.Track(vehicle.Root.transform);
             ownerExited=false; cooldown=.36f; shotAt=.35f;
-            owner.Say("载具已停放，靠近按 E 上车");
+            if (landing) LandIn();
+            else owner.Say(Parked(kind));
             return true;
+        }
+
+        static string Parked(int kind) => kind == 0 ? "靠近老爷车按 F 上车" : "载具已停放，靠近按 F 上车";
+
+        /// Where the car stands so its seat is right under the hero.
+        Vector2 LandingSpot(int kind) => Offset(OwnerPosition,-SeatAt(kind,owner.Depth)*owner.Facing,0f);
+
+        /// From the jump straight into the seat: the hop into the car starts at his feet in the air.
+        void LandIn()
+        {
+            var from = Floor.Point(owner.X,owner.Depth,owner.Body.height);
+            var feet = new Vector3(owner.X,owner.Depth,owner.Body.height);
+            owner.EndJumpForSeat();
+            Mount(feet);
+            driverHopFrom = from;
+            Pulse(vehicle.Position,Bus,1.4f);
         }
 
         bool UsePartner(string id,int kind)
         {
             if (partner != null && partner.Id==id)
             {
-                if (vehicle==null || driving || mechanicalDriver || busSeeking || evacuating || aimingDetonation ||
+                if (vehicle==null || vehicle.Kind==0 || driving || mechanicalDriver || busSeeking || evacuating || aimingDetonation ||
                     Mathf.Abs(owner.X-vehicle.Position.x)>vehicle.Width*.5f+.85f ||
                     Mathf.Abs(owner.Depth-vehicle.Position.y)>.70f) return false;
                 mechanicalDriver=true;
@@ -165,16 +222,17 @@ namespace ScholayGame
             return Offset(point, dx, 0f);
         }
 
-        void Mount()
+        void Mount(Vector3? from = null)
         {
             driving=true;
             mechanicalDriver=false;
             ownerExited=false;
             driverHopFrom=owner.Body.GroundPoint; driverHopAt=Time.time;
             owner.Stats.RemoveSource(this);
+            if (vehicle.Kind==0) { StandUp(owner,from); return; }
             owner.Stats.Add(driveSpeed,this);
             owner.Face(vehicle.Face);
-            owner.Body.x=Offset(vehicle.Position,RhinoRideArt.SeatX(vehicle.Kind)*vehicle.Face,0f).x;
+            owner.Body.x=Offset(vehicle.Position,SeatAt(vehicle.Kind,vehicle.Position.y)*vehicle.Face,0f).x;
             owner.Body.depth=vehicle.Position.y;
             owner.Body.Sync();
         }
@@ -184,6 +242,7 @@ namespace ScholayGame
             driving=false;
             ownerExited=hop;
             if (owner) owner.Stats.RemoveSource(this);
+            if (vehicle!=null && vehicle.Kind==0) { StepOff(owner,Behind(.38f),hop); return; }
             driverHopAt = hop && driver && driver.enabled ? Time.time : -10f;
             if (vehicle!=null) driverHopFrom=Floor.Point(vehicle.Position.x+vehicle.Face*RhinoRideArt.SeatX(vehicle.Kind),
                 vehicle.Position.y,HopSeat(vehicle.Kind));
@@ -199,8 +258,14 @@ namespace ScholayGame
                 owner.Body.Sync();
             }
         }
-        void EjectPassenger()
+        void EjectPassenger(bool hop = false)
         {
+            if (vehicle!=null && vehicle.Kind==0)
+            {
+                var rider=passenger; passenger=null;
+                StepOff(rider,Behind(.4f),hop);
+                return;
+            }
             if (passengerHead) passengerHead.enabled=false;
             RhinoSeatRider.Set(passenger,this,false);
             if (passenger)
@@ -219,6 +284,8 @@ namespace ScholayGame
         {
             CancelDetonationAim();
             Dismount(); EjectPassenger();
+            foreach (var hop in hopsOff) if (hop.actor) Land(hop.actor,hop.to);
+            hopsOff.Clear();
             RhinoSeatRider.Set(owner,this,false); driverHopAt=-10f;
             if(vehicle!=null) vehicle.Dispose();
             vehicle=null; driver=null; passengerHead=null; mechanicalDriver=false; ownerExited=false; busSeeking=false;evacuating=false;
@@ -244,18 +311,21 @@ namespace ScholayGame
             float dt=Time.deltaTime;
             if(dt<=0f || LanMenu.SoloPaused)return;
             TickLifetimes();
+            if(hopsOff.Count>0) TickHops();
             if(vehicle!=null) TickRide(dt);
             if(partner!=null) TickPartner(dt);
+            if(followers.Count>0) TickFollowers(dt);
         }
 
         void TickRide(float dt)
         {
             var v=vehicle;
+            if(v.Kind==0){ TickRoadster(v,dt); return; }
             Enemy target=Closest(v.Position,16f);
             Vector2 previous=v.Position;
             if(driving)
             {
-                v.Position=Offset(OwnerPosition,-RhinoRideArt.SeatX(v.Kind)*owner.Facing,0f);
+                v.Position=Offset(OwnerPosition,-SeatAt(v.Kind,owner.Depth)*owner.Facing,0f);
                 v.Face=owner.Facing;
             }
             else if(busSeeking)
@@ -271,7 +341,7 @@ namespace ScholayGame
             else if(mechanicalDriver && !aimingDetonation && target)
             {
                 v.MoveTo(At(target),5.2f,dt,owner);
-                if(v.Kind<2 && Time.time>=partnerContactAt && Vector2.Distance(v.Position,At(target))<.72f)
+                if(v.Kind<2 && Time.time>=partnerContactAt && Vector2.Distance(v.Position,At(target))<.72f*RhinoRideArt.Grow(v.Kind))
                 {
                     Explode(v,2.2f,42,Chem);
                     ClearVehicle();return;
@@ -285,9 +355,10 @@ namespace ScholayGame
             if(driving || mechanicalDriver)
             {
                 Vector2 nose=Offset(v.Position,v.Width*.34f*v.Face,0f);
-                if(target && moving && (cooldown-=dt)<=0f && Mathf.Abs(target.X-nose.x)<.90f && Mathf.Abs(target.Depth-nose.y)<.55f)
+                float reach=RhinoRideArt.Grow(v.Kind);   // a grown car rams with its longer front
+                if(target && moving && (cooldown-=dt)<=0f && Mathf.Abs(target.X-nose.x)<.90f*reach && Mathf.Abs(target.Depth-nose.y)<.55f)
                 {
-                    Strike(nose,.95f,.55f,v.Kind==0?13:20,HitType.Heavy,Element.None);
+                    Strike(nose,.95f*reach,.55f,v.Kind==0?13:20,HitType.Heavy,Element.None);
                     cooldown=.62f;
                 }
                 if((v.Kind==1 || v.Kind==3) && !busSeeking && target && (shotAt-=dt)<=0f)
@@ -339,6 +410,101 @@ namespace ScholayGame
             if(seated) passengerHead.transform.position=RhinoRideArt.PlaceHead(passengerHead,v.Body,v.Kind,v.Face,true);
         }
 
+        /// 老爷车: it creeps the way it was summoned whether anyone stands in it or not and bumps whatever is in its way;
+        /// it stops once it falls apart (RhinoMachines.Lifetime). Its one rider rides along standing in the cockpit.
+        void TickRoadster(Machine v,float dt)
+        {
+            Vector2 previous=v.Position;
+            if(!v.Breaking) v.Position=Offset(v.Position,v.Face*RoadsterSpeed*dt,0f);
+            // judged by speed, not by the step: a frame's step is tiny at a high frame rate
+            bool moving=dt>0f && (previous-v.Position).magnitude>RoadsterSpeed*dt*.5f;
+            v.Motion=v.Breaking ? RhinoRideArt.Break : moving ? RhinoRideArt.Drive : RhinoRideArt.Idle;
+            v.Place(v.Position,v.Face,moving);
+            Enemy target=moving ? Closest(v.Position,16f) : null;
+            if(target)
+            {
+                Vector2 nose=Offset(v.Position,v.Width*.34f*v.Face,0f);
+                float reach=RhinoRideArt.Grow(v.Kind);   // a grown car rams with its longer front
+                if((cooldown-=dt)<=0f && Mathf.Abs(target.X-nose.x)<.90f*reach && Mathf.Abs(target.Depth-nose.y)<.55f)
+                {
+                    Strike(nose,.95f*reach,.55f,13,HitType.Heavy,Element.None);
+                    cooldown=.62f;
+                }
+            }
+            var rider=driving ? owner : passenger;
+            if(rider && (!rider.IsAlive || !rider.gameObject.activeInHierarchy || rider.State==PlayerState.Down))
+            {   // knocked out of the car
+                if(driving) Dismount(); else EjectPassenger();
+                rider=null;
+            }
+            if(rider) Carry(rider,v);
+        }
+
+        /// Into the 老爷车's cockpit: a short hop from `from` (x, depth, lift), by default where the hero stands.
+        void StandUp(PlayerController actor,Vector3? from = null)
+        {
+            standFrom=from ?? new Vector3(actor.X,actor.Depth,actor.Body.height+actor.Body.seatLift);
+            standAt=Time.time;
+            RhinoSeatRider.Stand(actor,this,true);
+            Carry(actor,vehicle);
+        }
+
+        /// The standing rider rides along with its feet on the cockpit floor (RhinoRideArt.Stand), at the car's depth and
+        /// drawn size. The car is drawn over a hero at its own depth, so the door hides the legs.
+        void Carry(PlayerController actor,Machine v)
+        {
+            float scale=DepthBody.Scale(v.Position.y);
+            var spot=new Vector3(Offset(v.Position,RhinoRideArt.StandX(v.Kind)*scale*v.Face,0f).x,v.Position.y,
+                                 RhinoRideArt.StandHeight(v.Kind)*scale);
+            float t=Mathf.Clamp01((Time.time-standAt)/HopSeconds);
+            var at=Vector3.Lerp(standFrom,spot,t);
+            actor.Body.x=at.x; actor.Body.depth=at.y; actor.Body.height=0f;
+            actor.Body.seatLift=at.z+4f*t*(1f-t)*HopArc;
+            actor.Body.Sync();
+        }
+
+        /// Just behind the car, where its riders get out; falling apart, past where its parts come down.
+        Vector2 Behind(float gap) => Beside(vehicle.Position,
+            -vehicle.Face*(vehicle.Width*.50f+gap+(vehicle.Breaking ? RhinoRideArt.BreakReach(vehicle.Kind) : 0f)));
+
+        /// Out of the 老爷车: a hop down to `to`, or straight there (the car going away, the hero switched out). The keys
+        /// stay with the car until the feet are down.
+        void StepOff(PlayerController actor,Vector2 to,bool hop)
+        {
+            if(!actor)return;
+            if(hop && actor.IsAlive && actor.gameObject.activeInHierarchy)
+                hopsOff.Add(new Hop{actor=actor,from=new Vector3(actor.X,actor.Depth,actor.Body.seatLift),to=to,at=Time.time});
+            else Land(actor,to);
+        }
+
+        void Land(PlayerController actor,Vector2 to)
+        {
+            actor.Body.x=to.x; actor.Body.depth=to.y; actor.Body.seatLift=0f; actor.Body.Sync();
+            RhinoSeatRider.Stand(actor,this,false);
+        }
+
+        void TickHops()
+        {
+            for(int i=hopsOff.Count-1;i>=0;i--)
+            {
+                var hop=hopsOff[i];
+                float t=Mathf.Clamp01((Time.time-hop.at)/HopSeconds);
+                if(!hop.actor || !hop.actor.IsAlive || t>=1f)
+                {
+                    hopsOff.RemoveAt(i);
+                    if(hop.actor) Land(hop.actor,hop.to);
+                    continue;
+                }
+                var body=hop.actor.Body;
+                body.x=Mathf.Lerp(hop.from.x,hop.to.x,t);
+                body.depth=Mathf.Lerp(hop.from.y,hop.to.y,t);
+                body.seatLift=Mathf.Lerp(hop.from.z,0f,t)+4f*t*(1f-t)*HopArc;
+                body.Sync();
+            }
+        }
+
+        sealed class Hop { internal PlayerController actor; internal Vector3 from; internal Vector2 to; internal float at; }
+
         void TickPartner(float dt)
         {
             var m=partner;
@@ -375,6 +541,7 @@ namespace ScholayGame
             }
             else if(m.Kind!=2 && Vector2.Distance(m.Position,OwnerPosition)>1.65f)
                 m.MoveTo(Offset(OwnerPosition,-owner.Facing*1.05f,0f),3.8f,dt,owner);
+            m.StrikeIn=target && m.Kind!=2 && Vector2.Distance(m.Position,At(target))<m.Width*.5f+.62f ? Mathf.Max(0f,partnerCooldown) : -1f;
             m.Place(m.Position,m.Face,(m.Position-previous).sqrMagnitude>.00001f);
         }
 
@@ -409,11 +576,12 @@ namespace ScholayGame
         void Explode(Machine v,float radius,int damage,Color color)
         {
             Explosions++;
-            DrawExplosion(v.Position,radius,color,v.Kind);
-            LanWorld.VehicleBlast(v.Position,radius,color,v.Kind);
+            DrawExplosion(v.Position,radius,color,v.Kind,v.Face);
+            LanWorld.VehicleBlast(v.Position,radius,color,v.Kind,v.Face);
             Strike(v.Position,radius,BlastRadii(v.Kind).y,damage,HitType.Down,v.Kind==2?Element.Life:Element.Fire,ellipse:v.Kind>=2);
         }
-        internal static void DrawExplosion(Vector2 point,float radius,Color color,int rideKind=-1)
+        /// face: the way the car faced (the 老爷车's blast starts from its own heap of parts).
+        internal static void DrawExplosion(Vector2 point,float radius,Color color,int rideKind=-1,float face=1f)
         {
             if (rideKind == 2 || rideKind == 3)
             {
@@ -423,7 +591,7 @@ namespace ScholayGame
                 // The blast event plays this once on each peer, including its sound and shake.
                 RhinoFieldFx.Play(blast, Floor.Point(point.x,point.y,.68f), width, height, Floor.Order(point.y)+13, replicate:false);
             }
-            else
+            else if (rideKind != 0 || !RoadsterBlast.Play(point,face))
             {
                 Pulse(point,color,radius*1.15f);
                 FxClip.Play("bomb-blast",Floor.Point(point.x,point.y,.3f),Floor.Order(point.y)+13,width:radius*1.3f,share:true);
@@ -434,6 +602,7 @@ namespace ScholayGame
         internal void Withdraw()
         {
             ClearVehicle(); if(partner!=null)partner.Dispose();partner=null;
+            ClearFollowers();
             foreach(var rocket in projectiles.ToArray()) if(rocket) Destroy(rocket.gameObject);
             projectiles.Clear();
         }
@@ -449,33 +618,52 @@ namespace ScholayGame
             internal readonly Sprite SeatHead;
             internal Vector2 Position;
             internal float Face;
-            internal readonly float expiresAt=Time.time+MachineLifetime;
-            const float FireFps=14f;
+            internal readonly float expiresAt, Lifetime;
+            internal readonly bool Ride;
+            /// The 老爷车 falling apart before it blows up (RhinoMachines.Lifetime).
+            internal bool Breaking;
+            const float FireFps=14f, BreakFps=12f;
+            /// How long the break-apart plays: its frames once through, or nothing without the art.
+            internal float BreakSeconds => RhinoRideArt.Has(Kind,RhinoRideArt.Break) ? RhinoRideArt.Frames(Kind,RhinoRideArt.Break).Length/BreakFps : 0f;
             internal int lastWarning=WarningSeconds+1;
             readonly Sprite rest;
             readonly Sprite[] walk;
             // PixelLab rides: frames with a ground pivot at their own pixel scale, plus the bus window foreground.
             readonly bool pixel;
+            // The summon core's PixelLab 电子牛 (RhinoRideArt.Cow): idle and walk loops, and its butt played around each strike.
+            readonly bool cow;
+            readonly float cowPhase;
+            /// Seconds to this summon's next strike while its target is in reach (its tick sets it every frame), else -1:
+            /// the 电子牛 lowers its head over the last of it, and the butt itself plays from the strike on.
+            internal float StrikeIn=-1f;
+            const float CowFps=12f, CowIdleFps=8f, CowButtFps=14f;
+            const int CowButtImpact=5;
             readonly SpriteRenderer front;
             readonly RoadsterGroundEels groundEels;
             internal string Motion=RhinoRideArt.Idle;
             internal float FiredAt=-10f;
+            internal float Cooldown;   // a passive follower's own strike timer (RhinoMachines.Followers)
             string shown;
             float motionTime;
             float walkTime,kickedAt=-10f;
             internal Machine(string id,string type,int kind,float width,Vector2 position,float facing)
             {
                 Id=id;Kind=kind;Width=width;Position=position;Face=facing;
+                Ride=type=="ride";
+                Lifetime=Ride && kind==0 ? RoadsterLifetime : MachineLifetime;
+                expiresAt=Time.time+Lifetime;
                 string key="rhino-machine-"+type+"-"+Slots[kind];
                 Root=new GameObject(key);
                 pixel=type=="ride" && RhinoRideArt.Frames(kind,RhinoRideArt.Idle)!=null;
-                if(pixel)
+                cow=type=="summon" && kind==0 && RhinoRideArt.Frames(RhinoRideArt.Cow,RhinoRideArt.Idle)!=null;
+                if(cow) cowPhase=Random.value;   // the followers do not all breathe at once
+                if(pixel || cow)
                 {
                     Body=new GameObject("Body").AddComponent<SpriteRenderer>();
                     Body.transform.SetParent(Root.transform,false);
-                    Body.sprite=RhinoRideArt.Frames(kind,RhinoRideArt.Idle)[0];
-                    if(kind==0) groundEels=new RoadsterGroundEels(Root.transform,position,facing);
-                    if(RhinoRideArt.HasFront(kind))
+                    Body.sprite=RhinoRideArt.Frames(cow ? RhinoRideArt.Cow : kind,RhinoRideArt.Idle)[0];
+                    if(pixel && kind==0) groundEels=new RoadsterGroundEels(Root.transform,position,facing);
+                    if(pixel && RhinoRideArt.HasFront(kind))
                     {
                         front=new GameObject("Window front").AddComponent<SpriteRenderer>();
                         front.transform.SetParent(Body.transform,false);
@@ -485,7 +673,7 @@ namespace ScholayGame
                     SpriteFactory.Kind.Square,new Vector2(width,width*.6f));
                 rest=Body.sprite;
                 if(type=="summon") SeatHead=GameSprites.Get("rhino-seat-head-"+Slots[kind]);
-                if(type=="summon" && kind!=2)
+                if(type=="summon" && kind!=2 && !cow)
                 {
                     walk=new Sprite[8];
                     for(int i=0;i<walk.Length;i++)walk[i]=GameSprites.Get(key+"-walk-"+i);
@@ -503,18 +691,22 @@ namespace ScholayGame
             {
                 Position=position;Face=facing;
                 if(moving)walkTime+=Time.deltaTime;
-                groundEels?.Place(position,facing,Floor.Order(position.y)+6);
+                // PixelLab rides are sized by their art (RhinoRideArt) and drawn at the depth scale like the heroes.
+                float depthScale=DepthBody.Scale(position.y);
+                groundEels?.Place(position,facing,depthScale,Floor.Order(position.y)+6);
                 if(pixel)PlayMotion();
+                else if(cow)PlayCow(moving);
                 else
                 {
                     var pose=walk!=null && moving?walk[(int)(walkTime*12f)%walk.Length]:rest;
                     Body.sprite=pose?pose:rest;
                 }
-                float size=pixel?1f:Width/rest.bounds.size.x;
+                float size=pixel||cow?depthScale:Width/rest.bounds.size.x;
                 Body.transform.localScale=new Vector3(size*facing,size,1f);
-                float bob=moving&&walk==null&&!pixel?.018f*Mathf.Abs(Mathf.Sin(walkTime*22f)):0f;
-                float lift=pixel?0f:-Body.sprite.bounds.min.y*size;
-                float shove=Mathf.Clamp01(1f-(Time.time-kickedAt)*5f);
+                float bob=moving&&walk==null&&!pixel&&!cow?.018f*Mathf.Abs(Mathf.Sin(walkTime*22f)):0f;
+                float lift=pixel||cow?0f:-Body.sprite.bounds.min.y*size;
+                // the 电子牛's butt is in its frames; the hand-drawn machines are shoved forward and tipped instead
+                float shove=cow?0f:Mathf.Clamp01(1f-(Time.time-kickedAt)*5f);
                 Body.transform.position=Floor.Point(position.x+facing*shove*.12f,position.y,lift+bob);
                 Body.transform.rotation=Quaternion.Euler(0,0,facing*shove*-6f);
                 Body.sortingOrder=Floor.Order(position.y)+6;
@@ -525,12 +717,27 @@ namespace ScholayGame
                 if(Motion!=shown){shown=Motion;motionTime=0f;}
                 motionTime+=Time.deltaTime;
                 var frames=RhinoRideArt.Frames(Kind,Motion);
-                // Fire plays once per shot; the others loop.
+                // Fire plays once per shot and the break once to its last frame; the others loop.
                 int index=Motion==RhinoRideArt.Fire ? Mathf.Min(frames.Length-1,(int)(motionTime*FireFps))
-                                                    : (int)(motionTime*(Motion==RhinoRideArt.Idle?8f:12f))%frames.Length;
+                        : Motion==RhinoRideArt.Break ? Mathf.Min(frames.Length-1,(int)(motionTime*BreakFps))
+                        : (int)(motionTime*(Motion==RhinoRideArt.Idle?8f:12f))%frames.Length;
                 if(groundEels!=null && Motion==RhinoRideArt.Drive) index=groundEels.WheelFrame(frames.Length);
+                if(groundEels!=null && Motion==RhinoRideArt.Break) groundEels.GoUnder(motionTime*BreakFps/frames.Length);   // its eels go under as it falls apart
                 Body.sprite=frames[index];
                 if(front)front.sprite=RhinoRideArt.Frames(Kind,Motion,true)[index];
+            }
+            void PlayCow(bool moving)
+            {
+                var butt=RhinoRideArt.Frames(RhinoRideArt.Cow,RhinoRideArt.Attack);
+                int after=(int)((Time.time-kickedAt)*CowButtFps);
+                int before=StrikeIn>=0f ? (int)(StrikeIn*CowButtFps) : int.MaxValue;
+                if(butt!=null && CowButtImpact+after<butt.Length) Body.sprite=butt[CowButtImpact+after];   // the butt, from the strike on
+                else if(butt!=null && before<CowButtImpact-1) Body.sprite=butt[CowButtImpact-1-before];       // the head going down before it
+                else
+                {
+                    var loop=RhinoRideArt.Frames(RhinoRideArt.Cow,moving ? RhinoRideArt.Move : RhinoRideArt.Idle);
+                    Body.sprite=moving ? loop[(int)(walkTime*CowFps)%loop.Length] : loop[(int)((Time.time+cowPhase)*CowIdleFps)%loop.Length];
+                }
             }
             internal void Kick()=>kickedAt=Time.time;
             internal void Dispose(){if(Root)Destroy(Root);}

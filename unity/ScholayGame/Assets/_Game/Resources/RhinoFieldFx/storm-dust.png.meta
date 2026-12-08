@@ -1,0 +1,377 @@
+fileFormatVersion: 2
+guid: 2d73179f58d55cb7a157d6e46491ee68
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5085843329021620401
+    second: rhino-field-storm-dust-00
+  - first:
+      213: 8450094274778084069
+    second: rhino-field-storm-dust-01
+  - first:
+      213: -3504732449273864022
+    second: rhino-field-storm-dust-02
+  - first:
+      213: -3734869294600848503
+    second: rhino-field-storm-dust-03
+  - first:
+      213: 5841844450388006727
+    second: rhino-field-storm-dust-04
+  - first:
+      213: -4122432653182992468
+    second: rhino-field-storm-dust-05
+  - first:
+      213: 235396733819286752
+    second: rhino-field-storm-dust-06
+  - first:
+      213: 7813886221625361246
+    second: rhino-field-storm-dust-07
+  - first:
+      213: 1741868488809648417
+    second: rhino-field-storm-dust-08
+  - first:
+      213: -6804602139296537424
+    second: rhino-field-storm-dust-09
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 4096
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: rhino-field-storm-dust-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 104
+        height: 52
+      alignment: 9
+      pivot: {x: 0.490384615, y: 0.288461538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8c1cedf9ead5a10bbf65abe791e1897
+      internalID: -5085843329021620401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rhino-field-storm-dust-01
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 0
+        width: 104
+        height: 52
+      alignment: 9
+      pivot: {x: 0.490384615, y: 0.288461538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52b8ad235d2356e39bb3b7bac8f97162
+      internalID: 8450094274778084069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rhino-field-storm-dust-02
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 0
+        width: 104
+        height: 52
+      alignment: 9
+      pivot: {x: 0.490384615, y: 0.288461538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3dd60b9c2ee9585595268b9fc19696fc
+      internalID: -3504732449273864022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rhino-field-storm-dust-03
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 0
+        width: 104
+        height: 52
+      alignment: 9
+      pivot: {x: 0.490384615, y: 0.288461538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89795382df4a57bd9a2f61f1752d34e6
+      internalID: -3734869294600848503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rhino-field-storm-dust-04
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 0
+        width: 104
+        height: 52
+      alignment: 9
+      pivot: {x: 0.490384615, y: 0.288461538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1ba640f890a5e049419d1862f03db29
+      internalID: 5841844450388006727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rhino-field-storm-dust-05
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 0
+        width: 104
+        height: 52
+      alignment: 9
+      pivot: {x: 0.490384615, y: 0.288461538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04839d3cefe851f4b224e05f0900dddb
+      internalID: -4122432653182992468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rhino-field-storm-dust-06
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 0
+        width: 104
+        height: 52
+      alignment: 9
+      pivot: {x: 0.490384615, y: 0.288461538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5001a2fd740a5a6eb7ce66f9d0109125
+      internalID: 235396733819286752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rhino-field-storm-dust-07
+      rect:
+        serializedVersion: 2
+        x: 728
+        y: 0
+        width: 104
+        height: 52
+      alignment: 9
+      pivot: {x: 0.490384615, y: 0.288461538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2dea495b968f558a9cc03074c250a1f8
+      internalID: 7813886221625361246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rhino-field-storm-dust-08
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 0
+        width: 104
+        height: 52
+      alignment: 9
+      pivot: {x: 0.490384615, y: 0.288461538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 514409911e56579f8746076ad46ab4d1
+      internalID: 1741868488809648417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rhino-field-storm-dust-09
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 0
+        width: 104
+        height: 52
+      alignment: 9
+      pivot: {x: 0.490384615, y: 0.288461538}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fba36a5e3d6a5bc8b6ce69f2e66dc828
+      internalID: -6804602139296537424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 31d42a965b3b51b6ae3813fb33325bc0
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      rhino-field-storm-dust-00: -5085843329021620401
+      rhino-field-storm-dust-01: 8450094274778084069
+      rhino-field-storm-dust-02: -3504732449273864022
+      rhino-field-storm-dust-03: -3734869294600848503
+      rhino-field-storm-dust-04: 5841844450388006727
+      rhino-field-storm-dust-05: -4122432653182992468
+      rhino-field-storm-dust-06: 235396733819286752
+      rhino-field-storm-dust-07: 7813886221625361246
+      rhino-field-storm-dust-08: 1741868488809648417
+      rhino-field-storm-dust-09: -6804602139296537424
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

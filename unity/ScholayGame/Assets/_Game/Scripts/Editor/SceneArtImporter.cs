@@ -42,11 +42,17 @@ namespace ScholayGame.EditorTools
             if (!art) { art = ScriptableObject.CreateInstance<SceneArt>(); AssetDatabase.CreateAsset(art, RoomAsset(room)); }
 
             art.backdrop = Pieces(meta["backdrop"], dir, artDir, new Vector2(0, 0));
+            const string floorFile = "perspective-floor.png";
+            art.perspectiveFloor = File.Exists(Path.Combine(dir, floorFile))
+                ? ImportSprite(dir, artDir, floorFile, Vector2.zero) : null;
+            const string tileFile = "floor-tile.png";
+            art.floorTile = File.Exists(Path.Combine(dir, tileFile)) ? ImportSprite(dir, artDir, tileFile, Vector2.zero) : null;
+            art.floorTilePhase = art.floorTile ? TilePhase(Path.Combine(dir, tileFile)) : 0f;
             art.overlays = Pieces(meta["overlays"], dir, artDir, new Vector2(0.5f, 0));
             art.props = Pieces(meta["props"], dir, artDir, new Vector2(0.5f, 0));
             art.foreground = Pieces(meta["foreground"], dir, artDir, new Vector2(0.5f, 0));
             art.doorLamp = meta["door_lamp"] is JArray l ? new Vector2((float)l[0], (float)l[1]) : Vector2.zero;
-            art.floorPeriod = FloorPeriod(dir, meta);
+            art.floorPeriod = art.perspectiveFloor || art.floorTile ? 0 : FloorPeriod(dir, meta);
             art.lights = (meta["lights"] as JArray ?? new JArray()).Select(t => new SceneArt.Glow
             {
                 pos = new Vector2((float)t["x"], (float)t["y"]),
@@ -54,6 +60,10 @@ namespace ScholayGame.EditorTools
                 intensity = (float)t["intensity"],
                 color = new Color((float)t["color"][0], (float)t["color"][1], (float)t["color"][2]),
                 mode = (string)t["mode"] ?? "steady",
+                spillEnd = t["spill_end"] is JArray end ? new Vector2((float)end[0], (float)end[1]) : Vector2.zero,
+                spillWidths = t["spill_widths"] is JArray widths ? new Vector2((float)widths[0], (float)widths[1]) : Vector2.zero,
+                spillGain = (float?)t["spill_gain"] ?? 0f,
+                blocker = t["blocker"] is JArray edge ? new Vector3((float)edge[0], (float)edge[1], (float)edge[2]) : Vector3.zero,
             }).ToArray();
             art.emitters = (meta["emitters"] as JArray ?? new JArray()).Select(t => new SceneArt.Emitter
             {
@@ -64,7 +74,8 @@ namespace ScholayGame.EditorTools
             }).ToArray();
             EditorUtility.SetDirty(art);
             Debug.Log($"[Import] scene {room}: {art.backdrop.Length} backdrop, {art.overlays.Length} overlays, {art.props.Length} props, " +
-                      $"{art.foreground.Length} foreground, {art.lights.Length} lights, {art.emitters.Length} emitters, floor rows repeat every {art.floorPeriod} px");
+                      $"{art.foreground.Length} foreground, {art.lights.Length} lights, {art.emitters.Length} emitters, " +
+                      (art.floorTile ? "tiled perspective floor" : art.perspectiveFloor ? "full-depth perspective floor" : $"floor rows repeat every {art.floorPeriod} px"));
         }
 
         /// Re-import only the painted rooms (Scholay > Import Scenes), e.g. after the floor measurement changed.
@@ -78,6 +89,36 @@ namespace ScholayGame.EditorTools
         /// The vertical period (px) of the floor pattern just behind the floor's front edge, so PaintedRoom can repeat the
         /// strip in front of it without a seam. Measured on the layer the player sees there: a full-width floor overlay
         /// standing on the screen bottom (the camp's ground) if the room has one, else the first backdrop half.
+        /// Offset for PerspectiveFloor's texture so the wall base lands on the tile's calmest row (least horizontal edge
+        /// nearby), away from grout joints and lane lines.
+        static float TilePhase(string png)
+        {
+            var tex = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+            try
+            {
+                if (!tex.LoadImage(File.ReadAllBytes(png))) return 0f;
+                int w = tex.width, h = tex.height;
+                var px = tex.GetPixels();   // row 0 = bottom = UV v 0
+                var edge = new float[h];
+                for (int y = 0; y < h; y++)
+                {
+                    int up = (y + 1) % h; float sum = 0f;
+                    for (int x = 0; x < w; x++) sum += Mathf.Abs(px[y * w + x].grayscale - px[up * w + x].grayscale);
+                    edge[y] = sum / w;
+                }
+                int reach = Mathf.Max(2, h / 24), best = 0; float bestScore = float.MaxValue;
+                for (int y = 0; y < h; y++)
+                {
+                    float score = 0f;
+                    for (int k = -reach; k <= reach; k++) score += edge[(y + k + h) % h];
+                    if (score < bestScore) { bestScore = score; best = y; }
+                }
+                float back = DepthBody.DepthAt(PaintedRoom.WallBaseY) / PerspectiveFloor.TileDepth;
+                return Mathf.Repeat((best + 0.5f) / h - back, 1f);
+            }
+            finally { Object.DestroyImmediate(tex); }
+        }
+
         static int FloorPeriod(string dir, JObject meta)
         {
             JObject floor = null;
@@ -144,13 +185,9 @@ namespace ScholayGame.EditorTools
                 var png = (string)e["png"];
                 var src = Path.Combine(srcDir, png);
                 if (!File.Exists(src)) { Debug.LogWarning("[Import] missing scene png " + src); continue; }
-                var dst = $"{artDir}/{png}";
-                bool changed = !File.Exists(dst) || !File.ReadAllBytes(src).SequenceEqual(File.ReadAllBytes(dst));
-                if (changed) { File.Copy(src, dst, true); AssetDatabase.ImportAsset(dst); }
-                ConfigureSprite(dst, pivot);
                 result.Add(new SceneArt.Piece
                 {
-                    sprite = AssetDatabase.LoadAssetAtPath<Sprite>(dst),
+                    sprite = ImportSprite(srcDir, artDir, png, pivot),
                     x = (float?)e["x"] ?? 0f,
                     y = (float?)e["y"] ?? -5.4f,
                     depth = (float?)e["depth"] ?? 0f,
@@ -158,6 +195,19 @@ namespace ScholayGame.EditorTools
                 });
             }
             return result.ToArray();
+        }
+
+        static Sprite ImportSprite(string srcDir, string artDir, string png, Vector2 pivot)
+        {
+            var src = Path.Combine(srcDir, png);
+            var dst = $"{artDir}/{png}";
+            if (!File.Exists(dst) || !File.ReadAllBytes(src).SequenceEqual(File.ReadAllBytes(dst)))
+            {
+                File.Copy(src, dst, true);
+                AssetDatabase.ImportAsset(dst);
+            }
+            ConfigureSprite(dst, pivot);
+            return AssetDatabase.LoadAssetAtPath<Sprite>(dst);
         }
 
         static void ConfigureSprite(string path, Vector2 pivot)

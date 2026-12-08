@@ -4,9 +4,7 @@ using UnityEngine.UI;
 
 namespace ScholayGame
 {
-    // The one-row HUD's people (solo campaign, camp trial, co-op): the local hero at the top left, under the skill row
-    // and its notice line (portrait, name, health), and in co-op a row for each teammate under it (portrait, seat and
-    // name, health, down / offline / loading, an arrow when they are off screen).
+    // The local hero, nine skills and up to three teammates share the upper HUD row.
     public partial class LevelHud
     {
         sealed class TeamRow
@@ -17,8 +15,9 @@ namespace ScholayGame
             public int character = -1;
         }
 
-        const float HeroPanelY = -186, TeamPanelY = -298, HeroHpW = 236, TeamHpW = 190, TeamRowH = 54;
-        RectTransform heroPanel, teamPanel;
+        const float RowLeft = 24, RowTop = 12, RowHeight = 82, PanelGap = 8;
+        const float HeroPanelWidth = 258, HeroHpW = 164, TeamHpW = 116, TeamWidth = 180;
+        RectTransform combatRow, teamPanel;
         Image heroPortrait;
         Text heroName, heroHp;
         CharacterDef heroShown;
@@ -26,34 +25,38 @@ namespace ScholayGame
 
         void BuildHeroPanel()
         {
-            var panel = UiSkin.Apply(Box("英雄", transform, new Vector2(25, HeroPanelY), new Vector2(380, 104), Panel), UiSkin.Look.Panel, .8f);
-            heroPanel = panel.rectTransform;
-            UiSkin.Apply(Box("头像底", panel.transform, new Vector2(10, -10), new Vector2(84, 84), new Color32(118, 150, 124, 255)), UiSkin.Look.Slot, .7f);
-            heroPortrait = Box("头像", panel.transform, new Vector2(12, -12), new Vector2(80, 80), Color.white);
+            combatRow = new GameObject("战斗状态栏", typeof(RectTransform)).GetComponent<RectTransform>();
+            combatRow.SetParent(transform, false);
+            Place(combatRow, new Vector2(RowLeft, -RowTop), new Vector2(1920 - 2 * RowLeft, RowHeight));
+            var panel = UiSkin.Apply(Box("英雄", combatRow, Vector2.zero, new Vector2(HeroPanelWidth, RowHeight), Panel), UiSkin.Look.Panel, .8f);
+            UiSkin.Apply(Box("头像底", panel.transform, new Vector2(8, -8), new Vector2(66, 66), new Color32(118, 150, 124, 255)), UiSkin.Look.Slot, .7f);
+            heroPortrait = Box("头像", panel.transform, new Vector2(10, -10), new Vector2(62, 62), Color.white);
             heroPortrait.preserveAspect = true;
             heroPortrait.enabled = false;
-            heroName = Label("名字", panel.transform, new Vector2(108, -8), new Vector2(262, 36), 26, TextAnchor.MiddleLeft);
+            heroName = Label("名字", panel.transform, new Vector2(82, -5), new Vector2(HeroHpW, 35), 25, TextAnchor.MiddleLeft);
             heroName.fontStyle = FontStyle.Bold;
-            UiSkin.Apply(Box("生命底", panel.transform, new Vector2(106, -54), new Vector2(HeroHpW + 4, 26), UiSkin.TrackFill), UiSkin.Look.Track);
-            hpFill = UiSkin.Apply(Box("生命", panel.transform, new Vector2(108, -56), new Vector2(HeroHpW, 22), Hp), UiSkin.Look.Meter);
-            heroHp = Label("生命值", panel.transform, new Vector2(108, -55), new Vector2(HeroHpW, 24), 18, TextAnchor.MiddleCenter);
+            UiSkin.Apply(Box("生命底", panel.transform, new Vector2(80, -45), new Vector2(HeroHpW + 4, 24), UiSkin.TrackFill), UiSkin.Look.Track);
+            hpFill = UiSkin.Apply(Box("生命", panel.transform, new Vector2(82, -47), new Vector2(HeroHpW, 20), Hp), UiSkin.Look.Meter);
+            heroHp = Label("生命值", panel.transform, new Vector2(82, -44), new Vector2(HeroHpW, 25), 19, TextAnchor.MiddleCenter);
         }
 
         void BuildTeamPanel()
         {
-            teamPanel = Box("队友", transform, new Vector2(25, TeamPanelY), new Vector2(330, 3 * TeamRowH), new Color(0, 0, 0, 0)).rectTransform;
+            float start = HeroPanelWidth + PanelGap + PracticeWidth + PanelGap;
+            teamPanel = Box("队友", combatRow, new Vector2(start, 0), new Vector2(3 * TeamWidth + 8, RowHeight), Color.clear).rectTransform;
+            teamPanel.GetComponent<Image>().raycastTarget = false;
             for (int i = 0; i < 3; i++)
             {
-                var row = UiSkin.Apply(Box("队友 " + (i + 1), teamPanel, new Vector2(0, -i * TeamRowH), new Vector2(330, 48), Panel), UiSkin.Look.Panel, .6f);
+                var row = UiSkin.Apply(Box("队友 " + (i + 1), teamPanel, new Vector2(i * (TeamWidth + 4), 0), new Vector2(TeamWidth, RowHeight), Panel), UiSkin.Look.Panel, .6f);
                 var r = new TeamRow { root = row.rectTransform };
-                UiSkin.Apply(Box("头像底", row.transform, new Vector2(6, -5), new Vector2(38, 38), new Color32(118, 150, 124, 255)), UiSkin.Look.Slot, .5f);
-                r.portrait = Box("头像", row.transform, new Vector2(7, -6), new Vector2(36, 36), Color.white);
+                UiSkin.Apply(Box("头像底", row.transform, new Vector2(6, -7), new Vector2(40, 40), new Color32(118, 150, 124, 255)), UiSkin.Look.Slot, .5f);
+                r.portrait = Box("头像", row.transform, new Vector2(8, -9), new Vector2(36, 36), Color.white);
                 r.portrait.preserveAspect = true;
                 r.portrait.enabled = false;
-                r.name = Label("名字", row.transform, new Vector2(52, -3), new Vector2(270, 22), 18, TextAnchor.MiddleLeft);
-                UiSkin.Apply(Box("生命底", row.transform, new Vector2(52, -27), new Vector2(TeamHpW + 4, 16), UiSkin.TrackFill), UiSkin.Look.Track, .5f);
-                r.fill = UiSkin.Apply(Box("生命", row.transform, new Vector2(54, -29), new Vector2(TeamHpW, 12), Hp), UiSkin.Look.Meter, .5f);
-                r.state = Label("状态", row.transform, new Vector2(TeamHpW + 60, -23), new Vector2(76, 22), 16, TextAnchor.MiddleLeft);
+                r.name = PracticeText("名字", row.transform, new Vector2(50, -5), new Vector2(TeamWidth - 56, 36), 20, TextAnchor.MiddleLeft);
+                UiSkin.Apply(Box("生命底", row.transform, new Vector2(50, -48), new Vector2(TeamHpW + 4, 22), UiSkin.TrackFill), UiSkin.Look.Track, .5f);
+                r.fill = UiSkin.Apply(Box("生命", row.transform, new Vector2(52, -50), new Vector2(TeamHpW, 18), Hp), UiSkin.Look.Meter, .5f);
+                r.state = Label("状态", row.transform, new Vector2(52, -43), new Vector2(TeamHpW, 30), 17, TextAnchor.MiddleCenter);
                 row.gameObject.SetActive(false);
                 teamRows.Add(r);
             }
@@ -70,7 +73,7 @@ namespace ScholayGame
                 heroName.text = def.displayName;
             }
             float health = Mathf.Clamp01(hp / (float)Mathf.Max(1, maxHp));
-            hpFill.rectTransform.sizeDelta = new Vector2(HeroHpW * health, 22);
+            hpFill.rectTransform.sizeDelta = new Vector2(HeroHpW * health, 20);
             heroHp.text = maxHp > 0 ? $"{Mathf.Max(0, hp)} / {maxHp}" : "";
         }
 
@@ -99,7 +102,7 @@ namespace ScholayGame
                     r.portrait.enabled = r.portrait.sprite;
                 }
                 float health = seen ? Mathf.Clamp01(hp / (float)Mathf.Max(1, maxHp)) : 0f;
-                r.fill.rectTransform.sizeDelta = new Vector2(TeamHpW * health, 12);
+                r.fill.rectTransform.sizeDelta = new Vector2(TeamHpW * health, 18);
                 r.fill.color = health < .3f ? HpLow : Hp;
                 string arrow = "";
                 if (seen && Camera.main)

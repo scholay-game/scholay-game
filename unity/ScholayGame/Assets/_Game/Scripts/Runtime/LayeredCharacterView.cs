@@ -35,10 +35,10 @@ namespace ScholayGame
         Transform nearPivot, farPivot;
         ChargeFeedback charge;
 
-        internal void SetCharge(float progress)
+        internal void SetCharge(float progress, string hero = null)
         {
             if (!charge && progress >= 0f) charge = gameObject.AddComponent<ChargeFeedback>();
-            if (charge) charge.SetProgress(this, progress);
+            if (charge) charge.SetProgress(this, progress, hero);
         }
 
         void OnEnable() { Build(); Apply(); }

@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: rhino-bomber
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: rhino-bomber
+  body:
+  - {fileID: 5906693431234717735, guid: 1af43e90b4ba19848a70257b20b1be4d, type: 3}
+  - {fileID: -2884986509528043527, guid: 1af43e90b4ba19848a70257b20b1be4d, type: 3}
+  - {fileID: -8108019370580743277, guid: 1af43e90b4ba19848a70257b20b1be4d, type: 3}
+  - {fileID: -5340514649320158560, guid: 1af43e90b4ba19848a70257b20b1be4d, type: 3}
+  - {fileID: -8180646936931906808, guid: 1af43e90b4ba19848a70257b20b1be4d, type: 3}
+  - {fileID: 3224407505758606810, guid: 1af43e90b4ba19848a70257b20b1be4d, type: 3}
+  - {fileID: 3539338844565898662, guid: 1af43e90b4ba19848a70257b20b1be4d, type: 3}
+  - {fileID: -2939984926286263048, guid: 1af43e90b4ba19848a70257b20b1be4d, type: 3}
+  - {fileID: -8983741133429021081, guid: 1af43e90b4ba19848a70257b20b1be4d, type: 3}
+  over: []
+  frameSeconds:
+  - 0.08
+  - 0.08
+  - 0.08
+  - 0.08
+  - 0.08
+  - 0.08
+  - 0.08
+  - 0.08
+  - 0.08
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle:
+  - {x: 0.46, y: 0.57}
+  - {x: 0.52, y: 0.47}
+  - {x: 0.6, y: 0.37}
+  - {x: 0.66, y: 0.29}
+  - {x: 0.69, y: 0.22}
+  - {x: 0.66, y: 0.29}
+  - {x: 0.6, y: 0.37}
+  - {x: 0.52, y: 0.47}
+  - {x: 0.46, y: 0.57}
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 4
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  weaponVariant: []

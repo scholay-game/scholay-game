@@ -1,0 +1,21 @@
+{
+ "id": "magma-scorch",
+ "kind": "strip",
+ "frames": 1,
+ "cell": [
+  714,
+  54
+ ],
+ "anchor_px": [
+  357.0,
+  27.0
+ ],
+ "anchor_mode": "center",
+ "frame_ms": 100,
+ "scale": 0.3279,
+ "source": "outputs/codex-gen/vfx-magma-v2/magma-scorch.png",
+ "pivot": [
+  0.5,
+  0.5
+ ]
+}

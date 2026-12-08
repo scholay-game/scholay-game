@@ -1,0 +1,1096 @@
+fileFormatVersion: 2
+guid: 441f4dfe995345789e13dbc7091576c8
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: deer-hd_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1240
+        width: 254
+        height: 248
+      alignment: 9
+      pivot: {x: 0.50393701, y: 0.00806452}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4845ae5329994576a442f169993d1c0a
+      internalID: -7846502221277417095
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: deer-hd_01
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 1240
+        width: 254
+        height: 248
+      alignment: 9
+      pivot: {x: 0.50393701, y: 0.00806452}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd1ba2c06542495b99167961b4c365ae
+      internalID: 4363517794260380155
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: deer-hd_02
+      rect:
+        serializedVersion: 2
+        x: 508
+        y: 1240
+        width: 254
+        height: 248
+      alignment: 9
+      pivot: {x: 0.50393701, y: 0.00806452}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 523eea33c0a749b9a79396916140f569
+      internalID: 415192282151349580
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: deer-hd_03
+      rect:
+        serializedVersion: 2
+        x: 762
+        y: 1240
+        width: 254
+        height: 248
+      alignment: 9
+      pivot: {x: 0.50393701, y: 0.00806452}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 464c1f0881e948feaae60e2442068202
+      internalID: -346796889055868103
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: deer-hd_04
+      rect:
+        serializedVersion: 2
+        x: 1016
+        y: 1240
+        width: 254
+        height: 248
+      alignment: 9
+      pivot: {x: 0.50393701, y: 0.00806452}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e6028029e17a46cb8cc179bf3aa4e850
+      internalID: -6262866429253523753
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: deer-hd_05
+      rect:
+        serializedVersion: 2
+        x: 1270
+        y: 1240
+        width: 254
+        height: 248
+      alignment: 9
+      pivot: {x: 0.50393701, y: 0.00806452}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6f1433d907c24d6ea69f37a3aea176cf
+      internalID: -5726643314187562260
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: deer-hd_06
+      rect:
+        serializedVersion: 2
+        x: 1524
+        y: 1240
+        width: 254
+        height: 248
+      alignment: 9
+      pivot: {x: 0.50393701, y: 0.00806452}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb8f9d2c62014787bb8749838f8724c3
+      internalID: 8625970136401139513
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: deer-hd_07
+      rect:
+        serializedVersion: 2
+        x: 1778
+        y: 1240
+        width: 254
+        height: 248
+      alignment: 9
+      pivot: {x: 0.50393701, y: 0.00806452}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9c4977ed5cc8401e80400f97049a3e7a
+      internalID: -5908690625145413045
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: deer-hd_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 992
+        width: 254
+        height: 248
+      alignment: 9
+      pivot: {x: 0.50393701, y: 0.00806452}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 06a30f1f52724bda96c8c665649dd523
+      internalID: -302643940012063573
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: deer-hd_09
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 992
+        width: 254
+        height: 248
+      alignment: 9
+      pivot: {x: 0.50393701, y: 0.00806452}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 58d4c268bac24b53843b1437d7dfeb6b
+      internalID: -7850388073686736996
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: deer-hd_10
+      rect:
+        serializedVersion: 2
+        x: 508
+        y: 992
+        width: 254
+        height: 248
+      alignment: 9
+      pivot: {x: 0.50393701, y: 0.00806452}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 88b8f4d9053343edaf55c2cf70d1ce4b
+      internalID: 1610773667261894904
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: deer-hd_11
+      rect:
+        serializedVersion: 2
+        x: 762
+        y: 992
+        width: 254
+        height: 248
+      alignment: 9
+      pivot: {x: 0.50393701, y: 0.00806452}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 702a819ef60e45adbc0c2216e97495fc
+      internalID: 5094079625834624084
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: deer-hd_12
+      rect:
+        serializedVersion: 2
+        x: 1016
+        y: 992
+        width: 254
+        height: 248
+      alignment: 9
+      pivot: {x: 0.50393701, y: 0.00806452}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9d1ae65273a7401dafb974cf7e14b0fd
+      internalID: 6278727483411682972
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: deer-hd_13
+      rect:
+        serializedVersion: 2
+        x: 1270
+        y: 992
+        width: 254
+        height: 248
+      alignment: 9
+      pivot: {x: 0.50393701, y: 0.00806452}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 14c4dc315e3e4efc89feae010d274144
+      internalID: -3337066633110134945
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: deer-hd_14
+      rect:
+        serializedVersion: 2
+        x: 1524
+        y: 992
+        width: 254
+        height: 248
+      alignment: 9
+      pivot: {x: 0.50393701, y: 0.00806452}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd044cbe7bab4f0aa9de3bf6f3c1e850
+      internalID: -7121144943890160781
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: deer-hd_15
+      rect:
+        serializedVersion: 2
+        x: 1778
+        y: 992
+        width: 254
+        height: 248
+      alignment: 9
+      pivot: {x: 0.50393701, y: 0.00806452}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a7b8912f25ec4f94a6360f7496096342
+      internalID: 7745573276517093103
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: deer-hd_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 744
+        width: 254
+        height: 248
+      alignment: 9
+      pivot: {x: 0.50393701, y: 0.00806452}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad337b928cbd4adf852268656e3d5412
+      internalID: -4770761957402700966
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: deer-hd_17
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 744
+        width: 254
+        height: 248
+      alignment: 9
+      pivot: {x: 0.50393701, y: 0.00806452}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b7496a814d874147b83bf58bbb0f4d43
+      internalID: -992991281775372464
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: deer-hd_18
+      rect:
+        serializedVersion: 2
+        x: 508
+        y: 744
+        width: 254
+        height: 248
+      alignment: 9
+      pivot: {x: 0.50393701, y: 0.00806452}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff4c8425495f48ab903029d43d11e086
+      internalID: -6771086136195733298
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: deer-hd_19
+      rect:
+        serializedVersion: 2
+        x: 762
+        y: 744
+        width: 254
+        height: 248
+      alignment: 9
+      pivot: {x: 0.50393701, y: 0.00806452}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4b6092a1593245bba4c7914997d5d905
+      internalID: 8243716869543988156
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: deer-hd_20
+      rect:
+        serializedVersion: 2
+        x: 1016
+        y: 744
+        width: 254
+        height: 248
+      alignment: 9
+      pivot: {x: 0.50393701, y: 0.00806452}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a2ef077d52534b22a9741558177f43d3
+      internalID: -6543228672570141951
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: deer-hd_21
+      rect:
+        serializedVersion: 2
+        x: 1270
+        y: 744
+        width: 254
+        height: 248
+      alignment: 9
+      pivot: {x: 0.50393701, y: 0.00806452}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e1a4ece7e76540faaa553c11c7dac49e
+      internalID: -6328614332911285881
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: deer-hd_22
+      rect:
+        serializedVersion: 2
+        x: 1524
+        y: 744
+        width: 254
+        height: 248
+      alignment: 9
+      pivot: {x: 0.50393701, y: 0.00806452}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 20bc2f7db6084496b6cdfe85cd91d2f1
+      internalID: 2185527686570708517
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: deer-hd_23
+      rect:
+        serializedVersion: 2
+        x: 1778
+        y: 744
+        width: 254
+        height: 248
+      alignment: 9
+      pivot: {x: 0.50393701, y: 0.00806452}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 02437a83fedf4b4a918a7baa0801a10f
+      internalID: 116542034407740727
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: deer-hd_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 496
+        width: 254
+        height: 248
+      alignment: 9
+      pivot: {x: 0.50393701, y: 0.00806452}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8269b4f8194d4adab46cd91a7aa845c9
+      internalID: 7705253493002695769
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: deer-hd_25
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 496
+        width: 254
+        height: 248
+      alignment: 9
+      pivot: {x: 0.50393701, y: 0.00806452}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 77b07147ffb14119bda551fe3c676294
+      internalID: 8163171288908851930
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: deer-hd_26
+      rect:
+        serializedVersion: 2
+        x: 508
+        y: 496
+        width: 254
+        height: 248
+      alignment: 9
+      pivot: {x: 0.50393701, y: 0.00806452}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5bb89f573f594c5ba65d9a0dfab32a22
+      internalID: 749314017169867815
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: deer-hd_27
+      rect:
+        serializedVersion: 2
+        x: 762
+        y: 496
+        width: 254
+        height: 248
+      alignment: 9
+      pivot: {x: 0.50393701, y: 0.00806452}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 683f2a1cff8a4bd58d1787d6a431332b
+      internalID: 1470094421219328698
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: deer-hd_28
+      rect:
+        serializedVersion: 2
+        x: 1016
+        y: 496
+        width: 254
+        height: 248
+      alignment: 9
+      pivot: {x: 0.50393701, y: 0.00806452}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b29280664c734c51a1d790bbf9d28c1e
+      internalID: 5094428391544527651
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: deer-hd_29
+      rect:
+        serializedVersion: 2
+        x: 1270
+        y: 496
+        width: 254
+        height: 248
+      alignment: 9
+      pivot: {x: 0.50393701, y: 0.00806452}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cadb217571934ecda3c05e9d2b2cd4cd
+      internalID: -1382968999229558008
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: deer-hd_30
+      rect:
+        serializedVersion: 2
+        x: 1524
+        y: 496
+        width: 254
+        height: 248
+      alignment: 9
+      pivot: {x: 0.50393701, y: 0.00806452}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a76e28ed2b514c30a537f6cde1b6e80f
+      internalID: -2297662472815390123
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: deer-hd_31
+      rect:
+        serializedVersion: 2
+        x: 1778
+        y: 496
+        width: 254
+        height: 248
+      alignment: 9
+      pivot: {x: 0.50393701, y: 0.00806452}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 14a2465bfa204e72a89323a8e0de1139
+      internalID: -6869803531176085247
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: deer-hd_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 248
+        width: 254
+        height: 248
+      alignment: 9
+      pivot: {x: 0.50393701, y: 0.00806452}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8493332646794f0d8047d06670a69765
+      internalID: -4781742003118788077
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: deer-hd_33
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 248
+        width: 254
+        height: 248
+      alignment: 9
+      pivot: {x: 0.50393701, y: 0.00806452}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 89900c1baf304888a1b9060c613bff14
+      internalID: -3070082848535056997
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: deer-hd_34
+      rect:
+        serializedVersion: 2
+        x: 508
+        y: 248
+        width: 254
+        height: 248
+      alignment: 9
+      pivot: {x: 0.50393701, y: 0.00806452}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 08942991c17043818abc6b8a37506486
+      internalID: -6081019814108382820
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: deer-hd_35
+      rect:
+        serializedVersion: 2
+        x: 762
+        y: 248
+        width: 254
+        height: 248
+      alignment: 9
+      pivot: {x: 0.50393701, y: 0.00806452}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 16b0159a4ae443478c56e71df13be532
+      internalID: -2863797445551757859
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: deer-hd_36
+      rect:
+        serializedVersion: 2
+        x: 1016
+        y: 248
+        width: 254
+        height: 248
+      alignment: 9
+      pivot: {x: 0.50393701, y: 0.00806452}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fc108c127e9549c2b73c7208f73fbe42
+      internalID: -8331534615565365918
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: deer-hd_37
+      rect:
+        serializedVersion: 2
+        x: 1270
+        y: 248
+        width: 254
+        height: 248
+      alignment: 9
+      pivot: {x: 0.50393701, y: 0.00806452}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb10ae427bb04982b7dabc1e19be40b8
+      internalID: -7659690883038481061
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: deer-hd_38
+      rect:
+        serializedVersion: 2
+        x: 1524
+        y: 248
+        width: 254
+        height: 248
+      alignment: 9
+      pivot: {x: 0.50393701, y: 0.00806452}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 048bd00533834d1c8ff624ee17f2b6b7
+      internalID: 8471656054664161808
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: deer-hd_39
+      rect:
+        serializedVersion: 2
+        x: 1778
+        y: 248
+        width: 254
+        height: 248
+      alignment: 9
+      pivot: {x: 0.50393701, y: 0.00806452}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73abfb32ed1b40ff87368e202047da2c
+      internalID: -8941113713123072395
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: deer-hd_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 254
+        height: 248
+      alignment: 9
+      pivot: {x: 0.50393701, y: 0.00806452}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: af4ca8f48456431ab1cdf5f80a4553e4
+      internalID: -1228035680803994192
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: deer-hd_41
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 0
+        width: 254
+        height: 248
+      alignment: 9
+      pivot: {x: 0.50393701, y: 0.00806452}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 71df664c4a224edcb98a01c2ebe1ada8
+      internalID: -3371672637800245709
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 19ec18e8ff694abc95063ec52c10bbbc
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      deer-hd_00: -7846502221277417095
+      deer-hd_01: 4363517794260380155
+      deer-hd_02: 415192282151349580
+      deer-hd_03: -346796889055868103
+      deer-hd_04: -6262866429253523753
+      deer-hd_05: -5726643314187562260
+      deer-hd_06: 8625970136401139513
+      deer-hd_07: -5908690625145413045
+      deer-hd_08: -302643940012063573
+      deer-hd_09: -7850388073686736996
+      deer-hd_10: 1610773667261894904
+      deer-hd_11: 5094079625834624084
+      deer-hd_12: 6278727483411682972
+      deer-hd_13: -3337066633110134945
+      deer-hd_14: -7121144943890160781
+      deer-hd_15: 7745573276517093103
+      deer-hd_16: -4770761957402700966
+      deer-hd_17: -992991281775372464
+      deer-hd_18: -6771086136195733298
+      deer-hd_19: 8243716869543988156
+      deer-hd_20: -6543228672570141951
+      deer-hd_21: -6328614332911285881
+      deer-hd_22: 2185527686570708517
+      deer-hd_23: 116542034407740727
+      deer-hd_24: 7705253493002695769
+      deer-hd_25: 8163171288908851930
+      deer-hd_26: 749314017169867815
+      deer-hd_27: 1470094421219328698
+      deer-hd_28: 5094428391544527651
+      deer-hd_29: -1382968999229558008
+      deer-hd_30: -2297662472815390123
+      deer-hd_31: -6869803531176085247
+      deer-hd_32: -4781742003118788077
+      deer-hd_33: -3070082848535056997
+      deer-hd_34: -6081019814108382820
+      deer-hd_35: -2863797445551757859
+      deer-hd_36: -8331534615565365918
+      deer-hd_37: -7659690883038481061
+      deer-hd_38: 8471656054664161808
+      deer-hd_39: -8941113713123072395
+      deer-hd_40: -1228035680803994192
+      deer-hd_41: -3371672637800245709
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

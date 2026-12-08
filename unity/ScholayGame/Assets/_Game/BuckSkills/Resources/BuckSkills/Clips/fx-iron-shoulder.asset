@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: fx-iron-shoulder
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: fx-iron-shoulder
+  body:
+  - {fileID: 1918542975, guid: da97f12118459a3488c383b2cf56e35a, type: 3}
+  - {fileID: -1118012080, guid: da97f12118459a3488c383b2cf56e35a, type: 3}
+  - {fileID: -374369611, guid: da97f12118459a3488c383b2cf56e35a, type: 3}
+  - {fileID: -2046767997, guid: da97f12118459a3488c383b2cf56e35a, type: 3}
+  over: []
+  frameSeconds:
+  - 0.115
+  - 0.115
+  - 0.115
+  - 0.115
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  weaponVariant: []

@@ -23,7 +23,12 @@ namespace ScholayGame
     {
         const string Channel = "scholay.coop";
         // Update this identifier on any incompatible change to the message or simulation contract.
-        const string Rules = "community-coop1";   // coop10: one nine-slot skill row for host and guests, no item pages or drops
+        // coop14: 打铁花's sparks are replayed from world.ironfan / world.ironspark instead of sent sprite by sprite, so an
+        // older guest would see none of them.
+        // coop15: the 拔高 round's redrawn art (#63, #64, #65) goes to guests by new names (deer-hd_NN, relie-*-hd_NN,
+        // relie-water-spirit_NN, relie-capture-spirit_NN, …). An older machine finds none of them and draws a white dot
+        // instead (and the old names are gone from the new one), so mixed versions are told 「游戏版本不一致」.
+        const string Rules = "school-exit-coop15";   // Host-authoritative chapter routes, room keys and wave order.
         const int MaxPacket = 512 * 1024;
         static string Compatibility => Rules + "/" + Application.version;
         static string OfferedVersion
@@ -71,9 +76,18 @@ namespace ScholayGame
         public static string LocalAddress => localAddress ??= LanDiscovery.LocalAddress();
         public static bool CanReconnect => self && self.lastIp != null && !Active && !Connecting && (!self.net || (!self.net.IsListening && !self.net.ShutdownInProgress));
         public static bool RosterLocked => Active && self && self.reserved;
-        public static bool CanStart => IsHost && Active && !InGame && roster.Count(s => s.online) >= (self.reserved ? 1 : 2)
-            && roster.All(s => !s.online || (s.ready && ValidCharacter(s.character)))
+        static bool EnoughPlayers => roster.Count(s => s.online) >= (RosterLocked ? 1 : 2);
+        static bool RosterReady => EnoughPlayers && roster.All(s => !s.online || (s.ready && ValidCharacter(s.character)))
             && UniqueCharacters(roster);
+        public static bool CanStart => IsHost && Active && !InGame && RosterReady;
+
+        static string RoomStatus() => !EnoughPlayers ? "等待队友加入" : !RosterReady ? "等待队员选角并准备"
+            : IsHost ? "全员已准备，可以出发" : "全员已准备，等待房主出发";
+
+        internal static void ClearLobbyStatus()
+        {
+            if (!Active && !Connecting) Status = "";
+        }
         public static event Action<int,string,string> Message;
         public static event Action Started, Changed;
 
@@ -136,6 +150,7 @@ namespace ScholayGame
         }
 
         public static void Discover() => Get().discovery.Browse();
+        internal static void StopDiscovery() { if (self) self.discovery.StopBrowsing(); }
 
         public static bool Host(string name, LanSlot[] savedSlots = null, ushort port = 7777)
         {
@@ -168,7 +183,7 @@ namespace ScholayGame
                 s.Register();
             }
             catch (Exception ex) { return s.End("开房失败：" + ex.Message); }
-            Status = "等待队友加入"; Changed?.Invoke(); return true;
+            Status = RoomStatus(); Changed?.Invoke(); return true;
         }
 
         public static bool Join(string ipv4, string name, ushort port = 7777)
@@ -298,10 +313,7 @@ namespace ScholayGame
             {
                 string detail=net.DisconnectReason;
                 if (!string.IsNullOrEmpty(detail)) Debug.Log("[LAN] disconnect: " + detail);
-                string reason=string.IsNullOrEmpty(detail) || detail.StartsWith("[",StringComparison.Ordinal)
-                    ? (detail != null && (detail.IndexOf("timeout",StringComparison.OrdinalIgnoreCase)>=0 || detail.IndexOf("timed out",StringComparison.OrdinalIgnoreCase)>=0)
-                        ? "与房主的连接超时，可重连或返回菜单。" : "房主离开或连接已中断，可重连或返回菜单。")
-                    : detail;
+                string reason = DisconnectMessage(detail);
                 if (Connecting) RetryOrFail(reason); else End(reason);
                 return;
             }
@@ -311,6 +323,17 @@ namespace ScholayGame
             slot.online = slot.ready = false;
             if (!InGame && !reserved) roster.Remove(slot);
             Publish();
+        }
+
+        static string DisconnectMessage(string detail)
+        {
+            if (string.Equals(detail, "Disconnected due to host shutting down.", StringComparison.OrdinalIgnoreCase))
+                return "房主已关闭房间。";
+            if (detail != null && (detail.IndexOf("timeout", StringComparison.OrdinalIgnoreCase) >= 0
+                || detail.IndexOf("timed out", StringComparison.OrdinalIgnoreCase) >= 0))
+                return "与房主的连接超时，可重连或返回菜单。";
+            return string.IsNullOrEmpty(detail) || detail.StartsWith("[", StringComparison.Ordinal)
+                ? "房主离开或连接已中断，可重连或返回菜单。" : detail;
         }
 
         void FailedTransport() { if (Active || Connecting) End("网络传输中断，请检查网络后重连。"); }
@@ -381,6 +404,7 @@ namespace ScholayGame
             developerStudy=DeveloperSkillAccess.Enabled };
         void Publish()
         {
+            if (!InGame) Status = RoomStatus();
             var payload = JsonUtility.ToJson(Snapshot());
             foreach (var peer in peers.Keys.ToArray())
                 if (peer != NetworkManager.ServerClientId && net.ConnectedClients.ContainsKey(peer)) Wire(peer,"!roster",payload,true);
@@ -451,14 +475,23 @@ namespace ScholayGame
                 }
                 if (kind == "!char" && int.TryParse(payload,out int ch))
                 {
-                    if (!SetCharacter(sender,ch)) { Wire(peer,"!info","角色已锁定或已被选择。",true); Publish(); }
+                    if (!SetCharacter(sender,ch))
+                    {
+                        // Both messages use the ordered reliable channel. Refresh the roster before
+                        // the rejection so its generic status cannot erase the reason in the same frame.
+                        Publish();
+                        Wire(peer,"!info","角色已锁定或已被选择。",true);
+                    }
                 }
                 else if (kind == "!ready") { sender.ready = payload == "1" && ValidCharacter(sender.character); Publish(); }
             }
             else if (kind == "!roster")
             {
-                bool joining = Connecting;
-                if (AcceptLobby(JsonUtility.FromJson<Lobby>(payload))) { if (joining) Status = "已加入房间"; Changed?.Invoke(); }
+                if (AcceptLobby(JsonUtility.FromJson<Lobby>(payload)))
+                {
+                    if (!InGame) Status = RoomStatus();
+                    Changed?.Invoke();
+                }
             }
             else if (kind == "!start" && !InGame)
             {

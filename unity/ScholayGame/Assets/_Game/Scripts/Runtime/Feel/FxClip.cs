@@ -144,7 +144,7 @@ namespace ScholayGame
             p.Animate(clip.frames, a, b, frameSeconds, loop, loop ? Mathf.Max(0f, life - fade) : run + hold);
             if (!Mathf.Approximately(squash, 1f)) p.Squash(squash);
             if (follow) p.Follow(follow);
-            if (light > 0f) SkillFx.Flash(pos, clip.light, Mathf.Max(1.2f, w * 1.4f), light, Mathf.Clamp(run * .6f, .15f, .8f));
+            if (light > 0f) SkillFx.Flash(pos, clip.light, Mathf.Max(1.2f, w * 1.4f), light, Mathf.Clamp(run * .6f, .15f, .8f), share: share);
             if (share) LanVisual.Track(p);
             return p;
         }

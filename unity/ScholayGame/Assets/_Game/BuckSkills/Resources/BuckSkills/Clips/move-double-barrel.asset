@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: move-double-barrel
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: move-double-barrel
+  body:
+  - {fileID: 405397758, guid: 6db235c85ace13c4293585fe2c679295, type: 3}
+  - {fileID: 1781912920, guid: 6db235c85ace13c4293585fe2c679295, type: 3}
+  - {fileID: 1244758834, guid: 6db235c85ace13c4293585fe2c679295, type: 3}
+  - {fileID: 1518682968, guid: 6db235c85ace13c4293585fe2c679295, type: 3}
+  - {fileID: 1197434319, guid: 6db235c85ace13c4293585fe2c679295, type: 3}
+  - {fileID: 458970319, guid: 6db235c85ace13c4293585fe2c679295, type: 3}
+  - {fileID: 1545467300, guid: 6db235c85ace13c4293585fe2c679295, type: 3}
+  - {fileID: 167616513, guid: 6db235c85ace13c4293585fe2c679295, type: 3}
+  - {fileID: 1250408300, guid: 6db235c85ace13c4293585fe2c679295, type: 3}
+  over: []
+  frameSeconds:
+  - 0.08
+  - 0.08
+  - 0.1
+  - 0.05
+  - 0.06
+  - 0.07
+  - 0.07
+  - 0.07
+  - 0.08
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle:
+  - {x: 0.95, y: 1.19}
+  - {x: 0.98, y: 1.13}
+  - {x: 0.98, y: 1.11}
+  - {x: 0.91, y: 1.29}
+  - {x: 0.02, y: 2.04}
+  - {x: 0.1, y: 2.01}
+  - {x: 0.31, y: 1.88}
+  - {x: 0.94, y: 1.24}
+  - {x: 0.95, y: 1.19}
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 3
+  projectileReleaseFrame: 3
+  chargeHoldFrame: 2
+  impactFrame: -1
+  weaponVariant: []

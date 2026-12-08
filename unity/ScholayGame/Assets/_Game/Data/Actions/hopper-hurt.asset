@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: hopper-hurt
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: hopper-hurt
+  body:
+  - {fileID: -8186501102443454611, guid: 44deae76af5154ec98d8cf9c329cba43, type: 3}
+  - {fileID: 801634659, guid: 44deae76af5154ec98d8cf9c329cba43, type: 3}
+  - {fileID: -824465123, guid: 44deae76af5154ec98d8cf9c329cba43, type: 3}
+  - {fileID: -1059663699, guid: 44deae76af5154ec98d8cf9c329cba43, type: 3}
+  - {fileID: -197285474, guid: 44deae76af5154ec98d8cf9c329cba43, type: 3}
+  over:
+  - {fileID: 4169806832832780958, guid: 14b2e9f3bf3284963a56b8aa36d613e0, type: 3}
+  - {fileID: 1639185098, guid: 14b2e9f3bf3284963a56b8aa36d613e0, type: 3}
+  - {fileID: -213673272, guid: 14b2e9f3bf3284963a56b8aa36d613e0, type: 3}
+  - {fileID: -1139079279, guid: 14b2e9f3bf3284963a56b8aa36d613e0, type: 3}
+  - {fileID: -1443610803, guid: 14b2e9f3bf3284963a56b8aa36d613e0, type: 3}
+  frameSeconds:
+  - 0.04
+  - 0.04
+  - 0.04
+  - 0.04
+  - 0.04
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  weaponVariant: []

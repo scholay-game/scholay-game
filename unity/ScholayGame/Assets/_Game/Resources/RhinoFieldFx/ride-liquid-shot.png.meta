@@ -1,0 +1,351 @@
+fileFormatVersion: 2
+guid: 8f9450e60fa65a3c966adb93bd9f4a7e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 438263426741563365
+    second: rhino-field-ride-liquid-shot-00
+  - first:
+      213: 3927260494478984635
+    second: rhino-field-ride-liquid-shot-01
+  - first:
+      213: 1309846963909764650
+    second: rhino-field-ride-liquid-shot-02
+  - first:
+      213: -2556684205874915054
+    second: rhino-field-ride-liquid-shot-03
+  - first:
+      213: -6454187086024122243
+    second: rhino-field-ride-liquid-shot-04
+  - first:
+      213: 3341014218923183196
+    second: rhino-field-ride-liquid-shot-05
+  - first:
+      213: 4738012057147109112
+    second: rhino-field-ride-liquid-shot-06
+  - first:
+      213: 3523305684550395406
+    second: rhino-field-ride-liquid-shot-07
+  - first:
+      213: 5315983769906934952
+    second: rhino-field-ride-liquid-shot-08
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 4096
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: rhino-field-ride-liquid-shot-00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 76
+        height: 56
+      alignment: 9
+      pivot: {x: 0.611842105, y: 0.589285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56da93a0c246598f8862fcefda200f57
+      internalID: 438263426741563365
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rhino-field-ride-liquid-shot-01
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 0
+        width: 76
+        height: 56
+      alignment: 9
+      pivot: {x: 0.611842105, y: 0.589285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5fb70a3104859c59f1ab36b6c8783b7
+      internalID: 3927260494478984635
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rhino-field-ride-liquid-shot-02
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 0
+        width: 76
+        height: 56
+      alignment: 9
+      pivot: {x: 0.611842105, y: 0.589285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f9515127d6c506f8cc8c1a0837f3a52
+      internalID: 1309846963909764650
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rhino-field-ride-liquid-shot-03
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 0
+        width: 76
+        height: 56
+      alignment: 9
+      pivot: {x: 0.611842105, y: 0.589285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cbcafea92fa5a77a517850105d03038
+      internalID: -2556684205874915054
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rhino-field-ride-liquid-shot-04
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 0
+        width: 76
+        height: 56
+      alignment: 9
+      pivot: {x: 0.611842105, y: 0.589285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26f2eb77b3ab5a44b79d9951f0199e60
+      internalID: -6454187086024122243
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rhino-field-ride-liquid-shot-05
+      rect:
+        serializedVersion: 2
+        x: 380
+        y: 0
+        width: 76
+        height: 56
+      alignment: 9
+      pivot: {x: 0.611842105, y: 0.589285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 958680e4b1e75483bea956a3d7f7d790
+      internalID: 3341014218923183196
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rhino-field-ride-liquid-shot-06
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 0
+        width: 76
+        height: 56
+      alignment: 9
+      pivot: {x: 0.611842105, y: 0.589285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e45f0ee59995511bbbfbcb971faf030
+      internalID: 4738012057147109112
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rhino-field-ride-liquid-shot-07
+      rect:
+        serializedVersion: 2
+        x: 532
+        y: 0
+        width: 76
+        height: 56
+      alignment: 9
+      pivot: {x: 0.611842105, y: 0.589285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9eb8883be99c58d9b7069dc20d64f7ab
+      internalID: 3523305684550395406
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rhino-field-ride-liquid-shot-08
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 0
+        width: 76
+        height: 56
+      alignment: 9
+      pivot: {x: 0.611842105, y: 0.589285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19891c624957554eb8f5607181c842f0
+      internalID: 5315983769906934952
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: c49e5e6fb1d7534684eeef5a2a79f497
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      rhino-field-ride-liquid-shot-00: 438263426741563365
+      rhino-field-ride-liquid-shot-01: 3927260494478984635
+      rhino-field-ride-liquid-shot-02: 1309846963909764650
+      rhino-field-ride-liquid-shot-03: -2556684205874915054
+      rhino-field-ride-liquid-shot-04: -6454187086024122243
+      rhino-field-ride-liquid-shot-05: 3341014218923183196
+      rhino-field-ride-liquid-shot-06: 4738012057147109112
+      rhino-field-ride-liquid-shot-07: 3523305684550395406
+      rhino-field-ride-liquid-shot-08: 5315983769906934952
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

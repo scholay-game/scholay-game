@@ -23,6 +23,7 @@ namespace ScholayGame
             public List<CharacterReceipts> previousCharacters = new List<CharacterReceipts>();
             public List<int> paidEnemies = new List<int>();
             public bool roomPrize;
+            public RunSkillGrowth growth;
             [NonSerialized] public RunState run;
 
             public void Capture()
@@ -63,6 +64,7 @@ namespace ScholayGame
         {
             public int character;
             public List<string> receipts;
+            public RunSkillGrowth growth;
             public StudyProof studyCredit, chainRoll;
         }
         [Serializable] public sealed class StudyProof { public string reward, issuer, signature, ownerKey, endorsement; }
@@ -73,6 +75,8 @@ namespace ScholayGame
             public CampaignState campaign = new CampaignState();
             public Member[] members = Array.Empty<Member>();
             public bool rewardFinalized;
+            public List<ResourceDrop> drops = new List<ResourceDrop>();
+            public int nextDrop = 1;
         }
 
         [Serializable] sealed class PersonalSkills
@@ -142,7 +146,7 @@ namespace ScholayGame
         }
 
         // Replace in the same directory so a killed process leaves an entire old or new checkpoint.
-        static void SaveAtomic(string path, object value)
+        internal static void SaveAtomic(string path, object value)
         {
             Directory.CreateDirectory(Path.GetDirectoryName(path));
             string temporary = path + ".tmp";

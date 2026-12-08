@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: giraffe-cast
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: giraffe-cast
+  body:
+  - {fileID: 6364866359707087864, guid: c0d38ef9f5e6c453f8aa74ce4421dc28, type: 3}
+  - {fileID: 8627946403985909464, guid: c0d38ef9f5e6c453f8aa74ce4421dc28, type: 3}
+  - {fileID: -908851734563899580, guid: c0d38ef9f5e6c453f8aa74ce4421dc28, type: 3}
+  over:
+  - {fileID: -4343166379785939334, guid: 1cf925bd5ecd740ce90c6a9e5e660c50, type: 3}
+  - {fileID: -5322551028255003640, guid: 1cf925bd5ecd740ce90c6a9e5e660c50, type: 3}
+  - {fileID: -3670565549029818801, guid: 1cf925bd5ecd740ce90c6a9e5e660c50, type: 3}
+  frameSeconds:
+  - 0.11
+  - 0.11
+  - 0.11
+  near:
+    present: 1
+    grip:
+    - {x: 0.66300005, y: 0.80899996}
+    - {x: 0.628, y: 1.13}
+    - {x: 0.6539999, y: 0.994}
+    frontGrip:
+    - {x: 0.66300005, y: 0.80899996}
+    - {x: 0.628, y: 1.13}
+    - {x: 0.6539999, y: 0.994}
+    angle:
+    - -60
+    - -20
+    - -28
+    visible: 010101
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  weaponVariant:
+  - club
+  - club
+  - club

@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: mandrill-hurt
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: mandrill-hurt
+  body:
+  - {fileID: 8188648836272514495, guid: acc2962860cfc49b2be07fd46cb3dc29, type: 3}
+  - {fileID: 149290198, guid: acc2962860cfc49b2be07fd46cb3dc29, type: 3}
+  - {fileID: 199772330, guid: acc2962860cfc49b2be07fd46cb3dc29, type: 3}
+  - {fileID: 1567999586, guid: acc2962860cfc49b2be07fd46cb3dc29, type: 3}
+  - {fileID: 1339578369, guid: acc2962860cfc49b2be07fd46cb3dc29, type: 3}
+  over:
+  - {fileID: 7660512128685832856, guid: e529963f396db4788962d9b6a91685ad, type: 3}
+  - {fileID: 1449582894, guid: e529963f396db4788962d9b6a91685ad, type: 3}
+  - {fileID: 1763795441, guid: e529963f396db4788962d9b6a91685ad, type: 3}
+  - {fileID: 1331354771, guid: e529963f396db4788962d9b6a91685ad, type: 3}
+  - {fileID: 348528500, guid: e529963f396db4788962d9b6a91685ad, type: 3}
+  frameSeconds:
+  - 0.04
+  - 0.04
+  - 0.04
+  - 0.04
+  - 0.04
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  weaponVariant: []

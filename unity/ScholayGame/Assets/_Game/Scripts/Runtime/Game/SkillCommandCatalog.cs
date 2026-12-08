@@ -31,7 +31,7 @@ namespace ScholayGame
                     for (int stage = 0; stage < Stages.Length; stage++)
                     {
                         string motion = Motions[branch, stage];
-                        if (motion.Length == 0 || (hero == "gorilla" && branch == 4 && stage == 1)) continue;
+                        if (motion.Length == 0) continue;
                         string id = hero + "." + route + "." + Stages[stage];
                         string directions = motion.Substring(0, motion.Length - 1);
                         char button = motion[motion.Length - 1];

@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: gorilla-vajra-punch-1
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: gorilla-vajra-punch-1
+  body:
+  - {fileID: 1717468592579693442, guid: 0156f6e8b799cf1418284f753f6b190b, type: 3}
+  - {fileID: 4482996275370553510, guid: 0156f6e8b799cf1418284f753f6b190b, type: 3}
+  - {fileID: 2728534899623345479, guid: 0156f6e8b799cf1418284f753f6b190b, type: 3}
+  - {fileID: -1435337053654656446, guid: 0156f6e8b799cf1418284f753f6b190b, type: 3}
+  - {fileID: -2152283294107240631, guid: 0156f6e8b799cf1418284f753f6b190b, type: 3}
+  - {fileID: 6495532875024533997, guid: 0156f6e8b799cf1418284f753f6b190b, type: 3}
+  - {fileID: 4311001803750758859, guid: 0156f6e8b799cf1418284f753f6b190b, type: 3}
+  over: []
+  frameSeconds:
+  - 0.045
+  - 0.045
+  - 0.045
+  - 0.045
+  - 0.045
+  - 0.045
+  - 0.045
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: 3
+  weaponVariant: []

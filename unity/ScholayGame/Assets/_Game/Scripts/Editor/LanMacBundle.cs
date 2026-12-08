@@ -1,4 +1,3 @@
-#if UNITY_STANDALONE_OSX
 using System;
 using System.IO;
 using System.Linq;
@@ -8,7 +7,6 @@ using System.Xml.Linq;
 using UnityEditor;
 using UnityEditor.Build;
 using UnityEditor.Build.Reporting;
-using UnityEditor.OSXStandalone;
 
 namespace ScholayGame.EditorTools
 {
@@ -50,9 +48,15 @@ namespace ScholayGame.EditorTools
             // the UTF-8 preamble, so a BOM adds an invalid character in front of the declaration.
             using (var writer = XmlWriter.Create(plist,new XmlWriterSettings { Encoding=new UTF8Encoding(false), Indent=true }))
                 document.Save(writer);
-            try { MacOSCodeSigning.CodeSignAppBundle(bundle); }
-            catch (Exception e) { throw new BuildFailedException("Unable to finalize macOS bundle signature: " + e.Message); }
+            try
+            {
+                // Windows-only and base Linux editors do not install this optional Unity assembly.
+                var signer = Type.GetType("UnityEditor.OSXStandalone.MacOSCodeSigning, UnityEditor.OSXStandalone.Extensions", true);
+                var sign = signer.GetMethod("CodeSignAppBundle", new[] { typeof(string) });
+                if (sign == null) throw new MissingMethodException(signer.FullName, "CodeSignAppBundle");
+                sign.Invoke(null, new object[] { bundle });
+            }
+            catch (Exception e) { throw new BuildFailedException("Unable to finalize macOS bundle signature: " + e.GetBaseException().Message); }
         }
     }
 }
-#endif

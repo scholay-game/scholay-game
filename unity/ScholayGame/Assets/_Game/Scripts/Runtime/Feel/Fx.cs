@@ -33,18 +33,21 @@ namespace ScholayGame
             return p;
         }
 
-        public static void MuzzleFlash(Vector3 pos, float angleDeg, int order = 1100, float scale = 1f)
+        /// share replicates the flash to co-op guests (LanVisual.Track). Leave it off for a hero's own shots, which
+        /// guests draw themselves when the shot count goes up; a pet's shot has no such message.
+        public static void MuzzleFlash(Vector3 pos, float angleDeg, int order = 1100, float scale = 1f, bool share = false)
         {
+            void Shared(FxParticle particle) { if (share) LanVisual.Track(particle); }
             if (GameSprites.Get("fx-muzzle"))   // drawn flash: one sprite pointing along the shot
-                Spawn(SpriteFactory.Kind.Star, pos, Color.white, 0.07f, 0.6f * scale, growTo: 0.75f * scale, angle: angleDeg, order: order + 1, art: "fx-muzzle");
+                Shared(Spawn(SpriteFactory.Kind.Star, pos, Color.white, 0.07f, 0.6f * scale, growTo: 0.75f * scale, angle: angleDeg, order: order + 1, art: "fx-muzzle"));
             else
             {
-                Spawn(SpriteFactory.Kind.Star, pos, Cream, 0.06f, 0.55f * scale, angle: angleDeg, order: order);
-                Spawn(SpriteFactory.Kind.Circle, pos, Color.white, 0.05f, 0.2f * scale, order: order + 1);
+                Shared(Spawn(SpriteFactory.Kind.Star, pos, Cream, 0.06f, 0.55f * scale, angle: angleDeg, order: order));
+                Shared(Spawn(SpriteFactory.Kind.Circle, pos, Color.white, 0.05f, 0.2f * scale, order: order + 1));
             }
             var dir = new Vector2(Mathf.Cos(angleDeg * Mathf.Deg2Rad), Mathf.Sin(angleDeg * Mathf.Deg2Rad));
             for (int i = 0; i < 4; i++)
-                Spawn(SpriteFactory.Kind.Square, pos, Cream, 0.18f, 0.05f, dir * Random.Range(0.8f, 2f) + Random.insideUnitCircle * 0.6f, 3f, order: order);
+                Shared(Spawn(SpriteFactory.Kind.Square, pos, Cream, 0.18f, 0.05f, dir * Random.Range(0.8f, 2f) + Random.insideUnitCircle * 0.6f, 3f, order: order));
         }
 
         /// Blunderbuss smoke: a fat grey cloud that rolls forward and up from the muzzle and thins out.

@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: tether-hurt
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: tether-hurt
+  body:
+  - {fileID: -7489720483086110625, guid: 887c20350804d4274bd5e438dc584561, type: 3}
+  - {fileID: 1253935084, guid: 887c20350804d4274bd5e438dc584561, type: 3}
+  - {fileID: 2074800599, guid: 887c20350804d4274bd5e438dc584561, type: 3}
+  - {fileID: -1257386048, guid: 887c20350804d4274bd5e438dc584561, type: 3}
+  - {fileID: 39813399, guid: 887c20350804d4274bd5e438dc584561, type: 3}
+  over:
+  - {fileID: -4613894888423520243, guid: 6f60a07b88b8a41318b2247c75b718f1, type: 3}
+  - {fileID: -361739432, guid: 6f60a07b88b8a41318b2247c75b718f1, type: 3}
+  - {fileID: -2058107477, guid: 6f60a07b88b8a41318b2247c75b718f1, type: 3}
+  - {fileID: -86723174, guid: 6f60a07b88b8a41318b2247c75b718f1, type: 3}
+  - {fileID: 1011444898, guid: 6f60a07b88b8a41318b2247c75b718f1, type: 3}
+  frameSeconds:
+  - 0.04
+  - 0.04
+  - 0.04
+  - 0.04
+  - 0.04
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  weaponVariant: []

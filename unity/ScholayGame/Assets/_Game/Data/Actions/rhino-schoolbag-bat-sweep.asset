@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: rhino-schoolbag-bat-sweep
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: rhino-schoolbag-bat-sweep
+  body:
+  - {fileID: 6289452109244704426, guid: 18acefcf14f8f4ad8a49cc2b50b54b1b, type: 3}
+  - {fileID: 799272229755049457, guid: 18acefcf14f8f4ad8a49cc2b50b54b1b, type: 3}
+  - {fileID: -2280277852813258379, guid: 18acefcf14f8f4ad8a49cc2b50b54b1b, type: 3}
+  - {fileID: 2231349792895003812, guid: 18acefcf14f8f4ad8a49cc2b50b54b1b, type: 3}
+  - {fileID: 5445476482513003644, guid: 18acefcf14f8f4ad8a49cc2b50b54b1b, type: 3}
+  - {fileID: 1506517763746484570, guid: 18acefcf14f8f4ad8a49cc2b50b54b1b, type: 3}
+  - {fileID: -65608485781820222, guid: 18acefcf14f8f4ad8a49cc2b50b54b1b, type: 3}
+  - {fileID: -2986633327104647804, guid: 18acefcf14f8f4ad8a49cc2b50b54b1b, type: 3}
+  over: []
+  frameSeconds:
+  - 0.055
+  - 0.055
+  - 0.055
+  - 0.055
+  - 0.055
+  - 0.055
+  - 0.055
+  - 0.055
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: 5
+  chargeHoldFrame: -1
+  impactFrame: -1
+  weaponVariant: []

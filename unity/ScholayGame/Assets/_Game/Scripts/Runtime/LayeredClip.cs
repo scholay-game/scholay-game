@@ -23,6 +23,9 @@ namespace ScholayGame
         public int projectileReleaseFrame = -1;
         public int chargeHoldFrame = -1;
         public int impactFrame = -1;
+        /// Knock-down clips: the frame held while flying, the one lying on the floor, and the first of the getting up
+        /// (-1 = not marked; the enemy then keeps the old picks 0 / 1 / 2-3).
+        public int airFrame = -1, downFrame = -1, riseFrame = -1;
         /// Per-frame weapon variant name ("" = base weapon), from the action JSON's "weapon_variant".
         public string[] weaponVariant = Array.Empty<string>();
 
@@ -31,5 +34,23 @@ namespace ScholayGame
         public bool HasShellPoses => firstShellPoses?.Length > 0 && nextShellPoses?.Length > 0 && settleShellPoses?.Length > 0;
         public static int PoseAt(int[] poses, float progress) => poses[Mathf.Clamp((int)(progress * poses.Length), 0, poses.Length - 1)];
         public bool HasWeapon => near.present || far.present || HasBakedWeapon;
+
+        float Seconds(int frame) => frame < frameSeconds.Length && frameSeconds[frame] > 0f ? frameSeconds[frame] : .1f;
+
+        /// Seconds from the clip's start to the start of `frame` (FrameStart(FrameCount) is the clip's length).
+        public float FrameStart(int frame)
+        {
+            float t = 0f;
+            for (int i = 0; i < Mathf.Min(frame, FrameCount); i++) t += Seconds(i);
+            return t;
+        }
+
+        /// The frame showing `seconds` into the clip, held on the last frame after the end.
+        public int FrameAt(float seconds)
+        {
+            for (int i = 0; i < FrameCount; i++)
+                if ((seconds -= Seconds(i)) < 0f) return i;
+            return Mathf.Max(0, FrameCount - 1);
+        }
     }
 }

@@ -29,8 +29,6 @@ namespace ScholayGame.EditorTools
                 ("rhino-launcher-shoot", "launcher-tube", 0),
                 ("rhino-launcher-shoot", "launcher-tube", 1),
                 ("rhino-launcher-shoot", "launcher-tube", 2),
-                ("rhino-dual-shoot", "cannon-classic", 1),
-                ("pistol-shoot", null, 1),
             };
             float x = -8f;
             foreach (var (clipId, weaponId, frame) in items)
@@ -86,7 +84,7 @@ namespace ScholayGame.EditorTools
             var outPath = Path.GetFullPath(Path.Combine(Application.dataPath, "../../../outputs/unity-import-check.png"));
             File.WriteAllBytes(outPath, tex.EncodeToPNG());
             Debug.Log("[Verify] wrote " + outPath);
-            EditorSceneManager.OpenScene(ProjectBootstrap.LabScene);
+            EditorSceneManager.OpenScene(LevelBuilder.LevelScene);
         }
     }
 }

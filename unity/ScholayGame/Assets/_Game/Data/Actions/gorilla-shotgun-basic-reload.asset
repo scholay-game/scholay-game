@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: gorilla-shotgun-basic-reload
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: gorilla-shotgun-basic-reload
+  body:
+  - {fileID: 379894392451036867, guid: 10eeaf7daf1f4c34db3968b416f88bef, type: 3}
+  - {fileID: 8432192994509748045, guid: 10eeaf7daf1f4c34db3968b416f88bef, type: 3}
+  - {fileID: 455566594793846961, guid: 10eeaf7daf1f4c34db3968b416f88bef, type: 3}
+  - {fileID: -5700165924052082744, guid: 10eeaf7daf1f4c34db3968b416f88bef, type: 3}
+  - {fileID: -3375012517587430322, guid: 10eeaf7daf1f4c34db3968b416f88bef, type: 3}
+  - {fileID: -6999526263389167513, guid: 10eeaf7daf1f4c34db3968b416f88bef, type: 3}
+  - {fileID: 3196297283899480631, guid: 10eeaf7daf1f4c34db3968b416f88bef, type: 3}
+  - {fileID: -1930400047288979154, guid: 10eeaf7daf1f4c34db3968b416f88bef, type: 3}
+  - {fileID: 3803197830666459063, guid: 10eeaf7daf1f4c34db3968b416f88bef, type: 3}
+  over:
+  - {fileID: -4482374521683634619, guid: 2cb4afb3d3f027b40805ca16847a7419, type: 3}
+  - {fileID: -1501772470, guid: 2cb4afb3d3f027b40805ca16847a7419, type: 3}
+  - {fileID: 490367973, guid: 2cb4afb3d3f027b40805ca16847a7419, type: 3}
+  - {fileID: 1455704521, guid: 2cb4afb3d3f027b40805ca16847a7419, type: 3}
+  - {fileID: 1686361878, guid: 2cb4afb3d3f027b40805ca16847a7419, type: 3}
+  - {fileID: 1710569104, guid: 2cb4afb3d3f027b40805ca16847a7419, type: 3}
+  - {fileID: -1296853957, guid: 2cb4afb3d3f027b40805ca16847a7419, type: 3}
+  - {fileID: -276515253, guid: 2cb4afb3d3f027b40805ca16847a7419, type: 3}
+  - {fileID: -255937803, guid: 2cb4afb3d3f027b40805ca16847a7419, type: 3}
+  frameSeconds:
+  - 0.09
+  - 0.09
+  - 0.09
+  - 0.09
+  - 0.09
+  - 0.09
+  - 0.09
+  - 0.09
+  - 0.09
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle:
+  - {x: 0.78, y: 0.26}
+  - {x: 0.8, y: 0.27}
+  - {x: 0.76, y: 0.23}
+  - {x: 0.75, y: 0.23}
+  - {x: 0.69, y: 0.22}
+  - {x: 0.84, y: 0.52}
+  - {x: 0.91, y: 1.11}
+  - {x: 0.88, y: 1.3}
+  - {x: 0.95, y: 1.19}
+  firstShellPoses: 08000000060000000500000004000000000000000000000001000000
+  nextShellPoses: 020000000300000004000000000000000000000001000000
+  settleShellPoses: 020000000400000005000000060000000700000008000000
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  weaponVariant: []

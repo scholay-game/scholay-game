@@ -14,7 +14,7 @@ namespace ScholayGame
         /// does not exist, or this is the camp trial. `include` decides the conditional lines (the door joiners);
         /// `beforeShot(segment, shot)` may queue actions ahead of a shot's first page (a boss getting up, darts).
         internal bool PlayScene(string sceneId, string key = "", Func<StoryLine, bool> include = null,
-                                Action<int, int> beforeShot = null)
+                                Action<int, int> beforeShot = null, bool markAfterPlayback = false)
         {
             if (!Story || LanMenu.CampPractice != null) return false;
             var campaign = CampaignState.Current;
@@ -22,7 +22,7 @@ namespace ScholayGame
             if (campaign.Seen(seen)) return false;
             var pages = StoryPage.Build(sceneId, key, include);
             if (pages.Count == 0) return false;
-            campaign.MarkSeen(seen);
+            if (!markAfterPlayback) campaign.MarkSeen(seen);
             int segment = -1, shot = -1;
             foreach (var page in pages)
             {
@@ -33,6 +33,7 @@ namespace ScholayGame
                 }
                 Story.Play(new[] { page });
             }
+            if (markAfterPlayback) Story.Then(() => campaign.MarkSeen(seen));
             return true;
         }
 
@@ -43,7 +44,7 @@ namespace ScholayGame
         {
             var s = CampaignState.Current;
             bool departing = s.chapter == 0 && s.nextChapter == 1 && !s.restingAtCamp;
-            if (StoryRun(s) && departing) PlayScene($"{s.playthrough}-0");
+            if (StoryRun(s) && departing) PlayScene($"{s.playthrough}-0", markAfterPlayback: true);
 
             var lookout = SpawnNpc("meerkat", 3.5f, DepthBody.Stretch(2.6f));
             var scout = SpawnNpc("meerkat", 5.2f, DepthBody.Stretch(2.0f), Resident.Scout);
@@ -107,7 +108,7 @@ namespace ScholayGame
         void ClearedStory()
         {
             var s = CampaignState.Current;
-            if (!StoryRun(s)) return;
+            if (Completed || !StoryRun(s)) return;
             if (Node.kind == NodeKind.Boss && Node.chapter != null) PlayScene($"{s.playthrough}-C{Node.chapter.number}");
             if (Node.kind != NodeKind.Final) return;
             string id = FinalScene();
@@ -134,7 +135,7 @@ namespace ScholayGame
             string id = FinalScene();
             if (id == null || !CampaignBoss) return;
             // the liger and the mandrill do not simply die: their fights end in a scene (BossHeld)
-            if ((id == "1-F" && !CampaignState.Current.Seen("1-F/phase")) || (id == "3-F" && !CampaignState.Current.Seen("3-F/finish")))
+            if ((id == "1-F" && !CampaignState.Current.Seen("1-F/phase")) || id == "3-F")
                 CampaignBoss.OnHeld = BossHeld;
             if (id == "3-F")
             {
@@ -189,16 +190,23 @@ namespace ScholayGame
         /// follows and the party goes on to the hidden lab behind the main switch.
         void MandrillFalls(Enemy boss)
         {
-            PlayScene("3-F", "finish", null, (segment, shot) =>
+            bool played = PlayScene("3-F", "finish", null, (segment, shot) =>
             {
                 if (shot != 2) return;
                 Story.Then(() => Story.FadeTo(1f, .6f), .7f, "lights out");
                 Story.Then(() => { boss.Release(); GameAudio.At(GameAudio.Cue.BossLand, boss.X, .7f); }, 1f, "thud");
                 Story.Then(() => Story.FadeTo(0f, .8f), .8f);
-            });
+            }, markAfterPlayback: true);
+            if (!played)
+            {
+                // A rematch after reading the ending (including old saves that marked it on the first line).
+                boss.Release();
+                OpenExit();
+            }
             if (StoryScript.Main)
                 foreach (var a in StoryScript.Main.achievements)
-                    if (a.scene == "3-F") Story.Play(new[] { new StoryPage { achievement = a.id } });
+                    if (a.scene == "3-F" && (played || lan || !StoryCollection.Has(a.id)))
+                        Story.Play(new[] { new StoryPage { achievement = a.id } });
             Story.Then(FinishRoomNow, 2f, "to the hidden lab");
         }
 
@@ -226,8 +234,6 @@ namespace ScholayGame
             var s = CampaignState.Current;
             int number = Node.chapter.number;
             OpenExit();
-            var scene = StoryScript.Main ? StoryScript.Main.Scene($"1-T{number}") : null;
-            hud.Banner(scene != null ? scene.ShortTitle : Node.chapter.place, 2f);
             if (s.playthrough != 1) return;
 
             SpawnNpc("tapir", 2.4f, DepthBody.Stretch(1.9f), Resident.None);

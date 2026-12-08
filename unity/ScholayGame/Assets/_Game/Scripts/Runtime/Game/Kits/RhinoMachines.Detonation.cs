@@ -27,7 +27,7 @@ namespace ScholayGame
             if (kit.aimingDetonation || kit.busSeeking || kit.evacuating) return true;
             if (!CanAimDetonation(player,id))
             {
-                player.Say(kit.driving ? "按 E 下车后可选落点" : "先按 E 上车，再下车选择落点");
+                player.Say(kit.driving ? "按 F 下车后可选落点" : "先按 F 上车，再下车选择落点");
                 return true;
             }
             if (player.CastingSkill!=null || player.State!=PlayerState.Free || !player.HoldsVehicleControl(control)) return true;
@@ -98,7 +98,7 @@ namespace ScholayGame
             var screen=mouse.position.ReadValue();
             if (!camera.pixelRect.Contains(screen)) return false;
             var world=camera.ScreenToWorldPoint(new Vector3(screen.x,screen.y,-camera.transform.position.z));
-            target=new Vector2(world.x,(world.y-DepthBody.FloorY)/DepthBody.DepthToScreen);
+            target=new Vector2(world.x,DepthBody.DepthAt(world.y));
             return target.y>=DepthBody.MinDepth-1f && target.y<=DepthBody.MaxDepth+1f;
         }
         internal bool VehiclePointer(out Vector2 target)

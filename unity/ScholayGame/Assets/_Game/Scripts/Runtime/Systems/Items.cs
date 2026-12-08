@@ -65,7 +65,7 @@ namespace ScholayGame
         public static ItemDef Find(string id) { foreach (var d in All) if (d.id == id) return d; return null; }
     }
 
-    /// Currency left where the player fell (soulslike): walk over it to get it back; die again first and it is gone.
+    /// Retired: currency used to stay where the player fell. Old saves still carry the field; it is cleared on load.
     [Serializable]
     public class DroppedCurrency
     {
@@ -75,7 +75,7 @@ namespace ScholayGame
     }
 
     /// The run's data. It survives a death (the room reloads) and is only reset by a new run.
-    /// Soulslike rule (SYSTEMS.md 四): on death the carried currency drops where you fell; treasures and reagents stay.
+    /// Returning to camp (solo defeat, co-op wipe) clears the carried currency; treasures and reagents stay.
     public class RunData
     {
         public static RunData Current { get; private set; }
@@ -168,31 +168,20 @@ namespace ScholayGame
             return true;
         }
 
-        // ---------------------------------------------------------------- death drop (soulslike)
+        // ---------------------------------------------------------------- returning to camp
         public int LastLost => Data.LastLost;
 
-        /// Call once when the player dies: an unrecovered earlier drop is lost for good, the carried currency drops here.
-        public DroppedCurrency OnDeath(string room, float x, float depth)
+        /// Solo defeat or a whole-party wipe: the carried 经费 is gone. Treasures, reagents, resources and levels stay.
+        public int ReturnToCamp()
         {
             Data.Deaths++;
-            Data.LastLost = Data.Dropped != null ? Data.Dropped.amount : 0;
-            Data.LostTotal += Data.LastLost;
-            Data.Dropped = Data.Currency > 0 ? new DroppedCurrency { amount = Data.Currency, room = room, x = x, depth = depth } : null;
+            int lost = Data.Currency;
+            Data.LastLost = lost;
+            Data.LostTotal += lost;
             Data.Currency = 0;
-            Changed?.Invoke();
-            return Data.Dropped;
-        }
-
-        /// Pick the dropped currency back up. Returns the amount recovered.
-        public int Recover()
-        {
-            if (Data.Dropped == null) return 0;
-            int n = Data.Dropped.amount;
             Data.Dropped = null;
-            Data.LastLost = 0;
-            AddCurrency(n);
-            if (n > 0) GameAudio.Pickup(player);
-            return n;
+            Changed?.Invoke();
+            return lost;
         }
 
         // ---------------------------------------------------------------- treasures

@@ -24,13 +24,12 @@ namespace ScholayGame
     /// Authoritative Rhino skill simulation. Runs inside the player's existing input and hit-stop clock.
     public sealed partial class RhinoStrikes : MonoBehaviour
     {
-        enum Move { None, Trap, Magma, Roll, Dizzy, Rush, Shock, Flame, Fury,
-            VaultKick, DemonHeadbutt, Lotus }
-        static readonly Color Spark = new Color32(126, 231, 255, 255);
-        static readonly Color Ember = new Color32(255, 132, 61, 255);
+        enum Move { None, Trap, Magma, Roll, Dizzy, Rush, PushMountain, LiftSky, TenThousand,
+            HornThrust, DemonHeadbutt, Lotus, SparkIai }
         const float ReleasePose = 5f / 9f;
         PlayerController player;
         Move move;
+        float strikePower = 1f;
         LayeredClip clip;
         float elapsed, duration, nextBeat, throwPower;
         int beats;
@@ -48,42 +47,45 @@ namespace ScholayGame
             {
                 "rhino.ustadi.charge.a" => Move.Trap,
                 "rhino.ustadi.charge.b" => Move.Magma, "rhino.tajriba.technique.a" => Move.Roll,
-                "rhino.tajriba.technique.b" => Move.Rush, "rhino.tajriba.combo.a" => Move.Shock,
-                "rhino.tajriba.combo.b" => Move.Flame, "rhino.tajriba.combo.ult" => Move.Fury,
-                "rhino.tajriba.technique.core" => Move.VaultKick, "rhino.tajriba.technique.ult" => Move.DemonHeadbutt,
-                "rhino.tajriba.combo.core" => Move.Lotus,
+                "rhino.tajriba.technique.b" => Move.Rush, "rhino.tajriba.combo.a" => Move.PushMountain,
+                "rhino.tajriba.combo.b" => Move.LiftSky, "rhino.tajriba.combo.ult" => Move.TenThousand,
+                "rhino.tajriba.technique.core" => Move.HornThrust, "rhino.tajriba.technique.ult" => Move.DemonHeadbutt,
+                "rhino.tajriba.combo.core" => Move.Lotus, "rhino.ustadi.rapid.core" => Move.SparkIai,
                 _ => Move.None
             };
             if (next == Move.None || p.Body.height > .05f) return false;
             if (!p.rhinoStrikes) p.rhinoStrikes = p.gameObject.AddComponent<RhinoStrikes>();
-            return p.rhinoStrikes.StartMove(p, next);
+            p.rhinoStrikes.segment = next == Move.TenThousand ? TenThousandSegment(p) : 0;
+            var caught = p.TakeCatch(id, out float catchPower);
+            return p.rhinoStrikes.StartMove(p, next, RunSkillTuning.Power(p.RunSkillLevel(id)) * catchPower, caught);
         }
 
-        bool StartMove(PlayerController owner, Move next)
+        bool StartMove(PlayerController owner, Move next, float power, CatchResult catchResult = CatchResult.Plain)
         {
             var (art, seconds, onset) = next switch
             {
                 Move.Trap => ("trap", .48f, .48f*ReleasePose),
                 Move.Magma => ("magma", .59f, .59f*ReleasePose), Move.Roll => ("roll", 6f, .06f),
-                Move.Rush => ("rush", 1.30f, .09f), Move.Shock => ("shock", 0f, 0f),
-                Move.Flame => ("flame", 0f, 0f), Move.Fury => ("fury", 0f, 0f),
-                Move.VaultKick => ("vault-kick", .72f, .245f),
+                Move.Rush => ("rush", 1.30f, .09f),
+                Move.HornThrust or Move.SparkIai => ("", 0f, 0f),   // their own clips and clock (RhinoStrikes.M3.cs)
+                Move.PushMountain or Move.LiftSky or Move.TenThousand => ("", 0f, 0f),   // 犀流 (RhinoStrikes.Xiliu.cs)
                 Move.DemonHeadbutt => ("demon-headbutt", 1.03f, .25f),
                 Move.Lotus => ("lotus", 1.22f, LotusContacts[0]),
                 _ => ("", 0f, 0f)
             };
-            var drawing = owner.assets.Clip("rhino-strike-" + art);
-            if (next is Move.Shock or Move.Flame or Move.Fury)
-            {
-                if (drawing is not RhinoPunchClip) return false;
-                StartPunchClock();
-            }
+            bool xiliu = next is Move.PushMountain or Move.LiftSky or Move.TenThousand;
+            var drawing = next == Move.HornThrust ? owner.assets.Clip(HornClip) : next == Move.SparkIai ? owner.assets.Clip(SparkIaiClip) :
+                xiliu ? owner.assets.Clip(XiliuClip(next, segment)) : owner.assets.Clip("rhino-strike-" + art);
+            if ((xiliu || next is Move.HornThrust or Move.SparkIai) && !drawing) return false;
+            strikePower = power;
             player = owner;
             player.BeginRhinoAction();
             move = next;
             elapsed = 0f; beats = 0; confirmed = false;
             duration = seconds; nextBeat = onset;
             clip = drawing;
+            if (next is Move.HornThrust or Move.SparkIai) StartM3(catchResult);
+            if (xiliu) StartXiliu();
             if (next == Move.DemonHeadbutt) GameAudio.Action(GameAudio.Cue.Magic, player.X, .70f);
             aiming = next is Move.Trap or Move.Magma;
             if (next == Move.Roll)
@@ -123,7 +125,7 @@ namespace ScholayGame
                 Finish(false);
                 return false;
             }
-            if (clip is RhinoPunchClip punches) { TickPunch(punches, dt); return true; }
+            if (move is Move.PushMountain or Move.LiftSky or Move.TenThousand) { TickXiliu(); return true; }
             if (aiming) { Aim(dt, direction, meleePressed); return true; }
             if (move == Move.Dizzy)
             {
@@ -140,6 +142,7 @@ namespace ScholayGame
                 if (rollWake) rollWake.FollowRoll(player, heading, elapsed);
             }
             if (move == Move.Lotus) AdvanceLotus();
+            if (move is Move.HornThrust or Move.SparkIai) { TickM3(); return true; }
 
             while (nextBeat <= Mathf.Min(elapsed, duration)) Beat();
             ShowMotion();
@@ -229,8 +232,6 @@ namespace ScholayGame
                 case Move.Rush:
                     Impact(.65f,1.05f,.54f,21,n==4 ? HitType.Launch : HitType.Light,1.8f,Element.None);
                     nextBeat += .245f; break;
-                case Move.VaultKick:
-                    VaultKick(); nextBeat = float.PositiveInfinity; break;
                 case Move.DemonHeadbutt:
                     RhinoHeadbuttPhantom.Release(player); nextBeat = float.PositiveInfinity; break;
                 case Move.Lotus:
@@ -262,10 +263,11 @@ namespace ScholayGame
         void Finish(bool restoreFloor)
         {
             StopRollWake();
+            EndM3(restoreFloor);
             if (player)
             {
                 player.Stats.RemoveSource(this);
-                if (restoreFloor && move==Move.Lotus) player.Body.height=0f;
+                if (restoreFloor && move is Move.Lotus or Move.LiftSky) player.Body.height=0f;
             }
             RemoveReticle();
             move=Move.None; aiming=confirmed=false; clip=null;

@@ -13,13 +13,12 @@ namespace ScholayGame
         internal Enemy Engaged;   // the enemy this brawler is closing on, read by SlotOf to fan the troop out
         internal bool Follows => role != "pet-recorder";
         internal bool Brawler => Follows && role != "pet-harmonica";
-        // PixelLab bodies (summons-v1) for the harmonica monkey, the orangutan and the zombie monkey; null keeps the
+        // PixelLab bodies (summons-v1) for the harmonica monkey (勃朗宁小猴) and the orangutan; null keeps the
         // Codex sheet. Picked by what the pet is doing: a strike plays attack, walking plays move, else idle.
         LayeredClip drawnIdle, drawnMove, drawnAttack;
         float drawnLastX = float.NaN, drawnMovingUntil;
         static string DrawnName(string role) => role switch {
-            "pet-harmonica" => "buck-harmonica-monkey", "pet-orangutan" => "buck-orangutan",
-            "pet-zombie" => "buck-zombie-monkey", _ => null };
+            "pet-harmonica" => "buck-harmonica-monkey", "pet-orangutan" => "buck-orangutan", _ => null };
         LayeredClip enterPose, idlePose, runPose, strikePose, formationPose;
         Enemy strikeTarget;
         float appearedAt, gaitStarted;
@@ -231,7 +230,7 @@ namespace ScholayGame
             Shot.Spawn(browning, muzzleX, depth, height, facing, 0f, false, PlayerController.DepthTolerance,
                 owner: owner, source: DamageSource.Summon, procCoef: CombatEvents.SummonProcCoef, attacker: this);
             CombatEvents.Attack(this, owner, DamageSource.Summon, CombatEvents.SummonProcCoef);
-            Fx.MuzzleFlash(muzzle, facing > 0 ? 0 : 180, art.sortingOrder + 2, .6f);
+            Fx.MuzzleFlash(muzzle, facing > 0 ? 0 : 180, art.sortingOrder + 2, .6f, share: true);
             GameAudio.Action(GameAudio.Cue.Shot, x, 1.25f);
             combat.RecordPetAttack(true);
         }

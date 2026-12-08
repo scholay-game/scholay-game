@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: gorilla-vajra-dodge
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: gorilla-vajra-dodge
+  body:
+  - {fileID: 1897012839779440728, guid: 924e6d65ade80824eb913e0edc3fceb3, type: 3}
+  - {fileID: 6562591883427377472, guid: 924e6d65ade80824eb913e0edc3fceb3, type: 3}
+  - {fileID: 1197494332055105472, guid: 924e6d65ade80824eb913e0edc3fceb3, type: 3}
+  - {fileID: 675935184952342569, guid: 924e6d65ade80824eb913e0edc3fceb3, type: 3}
+  - {fileID: -3206652883651687149, guid: 924e6d65ade80824eb913e0edc3fceb3, type: 3}
+  - {fileID: 3144323412320909727, guid: 924e6d65ade80824eb913e0edc3fceb3, type: 3}
+  - {fileID: 8557456630449396408, guid: 924e6d65ade80824eb913e0edc3fceb3, type: 3}
+  over: []
+  frameSeconds:
+  - 0.085
+  - 0.085
+  - 0.085
+  - 0.085
+  - 0.085
+  - 0.085
+  - 0.085
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  weaponVariant: []

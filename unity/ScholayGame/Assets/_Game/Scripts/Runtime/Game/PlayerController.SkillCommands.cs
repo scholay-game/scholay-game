@@ -130,10 +130,13 @@ namespace ScholayGame
         {
             if (CastingSkill != null || TryGetComponent<RhinoMachines>(out var machine) && machine.AimingDetonation) return true;
             Skill chosen=FindCombatCommand(button,out bool chosenSprint,out string directions);
+            // 前 and 后 were read against the way he faced at the first press (MatchesCombatDirections); the arrows over
+            // his head show them that way round on screen
+            float origin=!chosenSprint && directions!=null && directions.Length<=commandCount ? commandHistory[commandCount-directions.Length].facing : Facing;
             commandCount=0;
             if (chosen == null) return false;
             string label=chosenSprint ? "冲刺 + " + button : SkillCommandCatalog.Format(directions,button," ");
-            if (!UseResolvedSkill(chosen,-1,label))
+            if (!UseResolvedSkill(chosen,-1,label,CommandMotion(label,origin)))
                 return RhinoRapidBuff.Active(this) && (rhinoRapid.IsUsing(chosen) || rhinoRapid.CanReplaceWith(chosen));
             commandButton=button;
             if (chosenSprint) sprintCommandUsed=true;

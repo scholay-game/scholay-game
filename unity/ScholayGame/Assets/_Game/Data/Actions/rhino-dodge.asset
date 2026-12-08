@@ -1,0 +1,87 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: rhino-dodge
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: rhino-dodge
+  body:
+  - {fileID: -7017523439092482227, guid: 23be6b58b604d40db81fa1d9921e8c3b, type: 3}
+  - {fileID: 2595891537017196285, guid: 23be6b58b604d40db81fa1d9921e8c3b, type: 3}
+  - {fileID: 192676456, guid: 23be6b58b604d40db81fa1d9921e8c3b, type: 3}
+  - {fileID: 747094047, guid: 23be6b58b604d40db81fa1d9921e8c3b, type: 3}
+  - {fileID: -1403410925, guid: 23be6b58b604d40db81fa1d9921e8c3b, type: 3}
+  - {fileID: -1573949802, guid: 23be6b58b604d40db81fa1d9921e8c3b, type: 3}
+  - {fileID: -488413106, guid: 23be6b58b604d40db81fa1d9921e8c3b, type: 3}
+  - {fileID: -1577105954, guid: 23be6b58b604d40db81fa1d9921e8c3b, type: 3}
+  over:
+  - {fileID: 7153284603721659320, guid: eca6c4d99b814444ab1e6414068d4a14, type: 3}
+  - {fileID: 4645352305091493261, guid: eca6c4d99b814444ab1e6414068d4a14, type: 3}
+  - {fileID: -598669687, guid: eca6c4d99b814444ab1e6414068d4a14, type: 3}
+  - {fileID: -562827251, guid: eca6c4d99b814444ab1e6414068d4a14, type: 3}
+  - {fileID: -1015180878, guid: eca6c4d99b814444ab1e6414068d4a14, type: 3}
+  - {fileID: 188434505, guid: eca6c4d99b814444ab1e6414068d4a14, type: 3}
+  - {fileID: -818030386, guid: eca6c4d99b814444ab1e6414068d4a14, type: 3}
+  - {fileID: 500590780, guid: eca6c4d99b814444ab1e6414068d4a14, type: 3}
+  frameSeconds:
+  - 0.07
+  - 0.07
+  - 0.07
+  - 0.07
+  - 0.07
+  - 0.07
+  - 0.07
+  - 0.07
+  near:
+    present: 1
+    grip:
+    - {x: 0.12, y: 0.42899993}
+    - {x: 0.006000061, y: 0.42699996}
+    - {x: 0.10399994, y: 0.605}
+    - {x: 0.12800004, y: 0.633}
+    - {x: 0.09199997, y: 0.61100006}
+    - {x: 0.003999939, y: 0.425}
+    - {x: 0.11399994, y: 0.46899995}
+    - {x: 0.18399994, y: 0.42199996}
+    frontGrip:
+    - {x: 0.43, y: 0.49}
+    - {x: 0.41, y: 0.48}
+    - {x: 0.43800002, y: 0.6539999}
+    - {x: 0.46600005, y: 0.69399995}
+    - {x: 0.44, y: 0.65}
+    - {x: 0.38100007, y: 0.44699997}
+    - {x: 0.43, y: 0.55}
+    - {x: 0.46, y: 0.54}
+    angle:
+    - 11.1
+    - 7.5
+    - 8.4
+    - 10.2
+    - 6.5
+    - 3.4
+    - 14.4
+    - 20
+    visible: 0101010101010101
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  weaponVariant: []

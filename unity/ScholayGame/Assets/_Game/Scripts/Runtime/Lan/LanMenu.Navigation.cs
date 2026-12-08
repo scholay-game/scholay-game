@@ -14,7 +14,7 @@ namespace ScholayGame
         Selectable[] controls = System.Array.Empty<Selectable>();
         RectTransform focusFrame;
 
-        bool IsPausePage(Page value) => value == Page.Pause || value == Page.RouteMap || value == Page.PracticeHeroes || (value == Page.Settings && settingsOrigin == Page.Pause)
+        bool IsPausePage(Page value) => value == Page.Pause || value == Page.RouteMap || value == Page.PracticeHeroes || value == Page.Study || value == Page.Merchant || (value == Page.Settings && settingsOrigin == Page.Pause)
             || (value == Page.FieldGuide && guideOrigin == Page.Pause)
             || (value == Page.RhinoSkills && skillsOrigin == Page.Pause);
         void OpenSettings() { settingsOrigin = page; Show(Page.Settings); }
@@ -23,6 +23,19 @@ namespace ScholayGame
         {
             var selected = EventSystem.current ? EventSystem.current.currentSelectedGameObject : null;
             return selected && panel && selected.transform.IsChildOf(panel) ? selected.GetComponent<Selectable>() : null;
+        }
+
+        /// For the checks: the control the keyboard focus is on, null unless the yellow frame is really drawn round it
+        /// (on that control, shown, its four strips switched on).
+        internal string FramedControl
+        {
+            get
+            {
+                var control = CurrentControl();
+                if (!control || !focusFrame || focusFrame.parent != control.transform || !focusFrame.gameObject.activeInHierarchy) return null;
+                var strips = focusFrame.GetComponentsInChildren<UnityEngine.UI.Image>(true);
+                return strips.Length == 4 && strips.All(strip => strip.isActiveAndEnabled) ? control.name : null;
+            }
         }
 
         void RememberFocus()
@@ -37,6 +50,11 @@ namespace ScholayGame
             if (controls.Length == 0 || !EventSystem.current) return;
             focused.TryGetValue(page, out var name);
             var target = controls.FirstOrDefault(c => c.name == name);
+            // A trade or a study that greys out its own slot keeps the focus there (confirm does nothing on it), so
+            // mashing the key cannot spill over onto the next slot and spend on something else. The same for 更新内容's
+            // page buttons at either end: one press too many must not land on 返回 and leave the page.
+            if (!target && name != null && (page == Page.Merchant || page == Page.Study || page == Page.Updates))
+                target = panel.GetComponentsInChildren<Selectable>().FirstOrDefault(c => c.name == name);
             // Selecting an editable field immediately opens its editor. Start discovery on a button.
             if (!target) target = controls.FirstOrDefault(c => c is Button) ?? controls[0];
             if (page == Page.Settings && name == null) target = controls[0];

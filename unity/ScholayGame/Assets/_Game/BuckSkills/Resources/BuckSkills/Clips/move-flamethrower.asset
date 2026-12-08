@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: move-flamethrower
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: move-flamethrower
+  body:
+  - {fileID: -2074483302, guid: 447952e48b633314fb4483abbe5289cc, type: 3}
+  - {fileID: 358727405, guid: 447952e48b633314fb4483abbe5289cc, type: 3}
+  - {fileID: -812197606, guid: 447952e48b633314fb4483abbe5289cc, type: 3}
+  - {fileID: 2036783668, guid: 447952e48b633314fb4483abbe5289cc, type: 3}
+  - {fileID: -1154614795, guid: 447952e48b633314fb4483abbe5289cc, type: 3}
+  - {fileID: -1852274255, guid: 447952e48b633314fb4483abbe5289cc, type: 3}
+  over: []
+  frameSeconds:
+  - 0.115
+  - 0.115
+  - 0.115
+  - 0.115
+  - 0.115
+  - 0.115
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle:
+  - {x: 0.908, y: 0.458}
+  - {x: 1.016, y: 0.566}
+  - {x: 0.741, y: 0.547}
+  - {x: 0.839, y: 0.498}
+  - {x: 0.898, y: 0.458}
+  - {x: 0.908, y: 0.458}
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 1
+  projectileReleaseFrame: 1
+  chargeHoldFrame: 2
+  impactFrame: -1
+  weaponVariant: []

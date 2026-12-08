@@ -67,11 +67,13 @@ namespace ScholayGame
                     string.IsNullOrEmpty(m.playerId) || !ids.Add(m.playerId) || !LanSession.ValidCharacter(m.character) || !characters.Add(m.character) ||
                     m.reagents?.Length != RunState.ReagentSlots || m.counts?.Length != RunState.ReagentSlots ||
                     m.treasures == null || m.receipts == null || m.paidEnemies == null) return false;
+                m.soul = null;   // retired: 经费 no longer waits where its owner fell
                 m.previousCharacters ??= new List<CharacterReceipts>();
                 var previous = new HashSet<int> { m.character };
                 if (m.previousCharacters.Exists(h => h == null || !LanSession.ValidCharacter(h.character) ||
                     !previous.Add(h.character) || h.receipts == null)) return false;
             }
+            v.drops ??= new List<ResourceDrop>();
             return true;
         }
 
@@ -117,7 +119,10 @@ namespace ScholayGame
                 var member = MemberAt(slot.seat);
                 if (member == null || member.character != slot.character || member.playerId != slot.playerId) return false;
             }
-            return Valid(active) && Commit();
+            if (!Valid(active)) return false;
+            if (!DeveloperSkillAccess.LocalStudy)
+                foreach (var member in Roster) PrepareGrowth(member);
+            return Commit();
         }
 
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
@@ -133,12 +138,16 @@ namespace ScholayGame
             member.previousCharacters = previous.FindAll(h => h != requested);
             var oldCredit = member.studyCredit;
             var oldRoll = member.chainRoll;
-            member.previousCharacters.Add(new CharacterReceipts { character = oldCharacter, receipts = oldReceipts, studyCredit = oldCredit, chainRoll = oldRoll });
+            var oldGrowth = member.growth;
+            member.previousCharacters.Add(new CharacterReceipts { character = oldCharacter, receipts = oldReceipts, studyCredit = oldCredit, chainRoll = oldRoll, growth = oldGrowth });
             member.character = character;
             member.receipts = requested?.receipts ?? new List<string>();
             member.studyCredit = requested?.studyCredit;
             member.chainRoll = requested?.chainRoll;
+            member.growth = requested?.growth;
+            if (!DeveloperSkillAccess.LocalStudy) PrepareGrowth(member);
             if (Commit()) return true;
+            member.growth = oldGrowth;
             member.character = oldCharacter;
             member.receipts = oldReceipts;
             member.studyCredit = oldCredit;
@@ -185,7 +194,7 @@ namespace ScholayGame
             nextProofOffer = 0;
         }
 
-        static string NodeKey => Campaign.playthrough + "/" + Campaign.chapter + "/" + Campaign.step +
+        static string NodeKey => Campaign.playthrough + "/" + Campaign.chapter + "/" + Campaign.RewardStep +
             (Campaign.restingAtCamp ? "/camp" : "");
 
         static bool Commit()
@@ -263,6 +272,7 @@ namespace ScholayGame
         {
             if (!LanSession.IsHost || !(hit.target is Enemy enemy) || !enemies.TryGetValue(enemy,out int id)) return;
             enemies.Remove(enemy);
+            DropForKill(enemy);
             foreach (var m in Roster)
             {
                 if (!Online(m) || m.run == null || m.paidEnemies.Contains(id)) continue;
@@ -277,6 +287,7 @@ namespace ScholayGame
             var kind = Campaign.CurrentNode().kind;
             if (kind == NodeKind.Hub || kind == NodeKind.Interlude) return;   // nothing to win in camp or a story room
             active.rewardFinalized = true;
+            DropForClear(kind);
             if (kind != NodeKind.Elite && kind != NodeKind.Boss && kind != NodeKind.Final) { Commit(); return; }
             string receipt = NodeKey + (kind == NodeKind.Elite ? "/elite" : "/boss");
             foreach (var m in Roster)
@@ -293,7 +304,10 @@ namespace ScholayGame
             if (!LanSession.IsHost || !CanAdvance) return false;
             string before = MakeSnapshot();
             bool resuming = active.campaign.restingAtCamp;
-            active.campaign.Advance();
+            int previousCycle = active.campaign.playthrough;
+            if (!active.campaign.Advance()) { Rollback(before); return false; }
+            if (previousCycle != active.campaign.playthrough && !DeveloperSkillAccess.LocalStudy)
+                foreach (var member in Roster) PrepareGrowth(member);
             // Resolve and store the boss draw before publishing the new room.
             active.campaign.CurrentNode();
             if (!resuming)
@@ -303,6 +317,7 @@ namespace ScholayGame
                     m.roomPrize = false; m.paidEnemies.Clear();
                 }
                 active.rewardFinalized = false;
+                active.drops.Clear();
             }
             if (!Commit()) { Rollback(before); return false; }
             ResetRoom(); return true;
@@ -312,10 +327,13 @@ namespace ScholayGame
         {
             var saved = JsonUtility.FromJson<Voyage>(prior);
             active.campaign = saved.campaign; active.rewardFinalized = saved.rewardFinalized;
+            active.drops = saved.drops ?? new List<ResourceDrop>(); active.nextDrop = saved.nextDrop;
             foreach (var m in saved.members)
             {
                 var current = MemberAt(m.seat);
                 current.roomPrize = m.roomPrize; current.paidEnemies = m.paidEnemies;
+                current.growth = m.growth;
+                if (!DeveloperSkillAccess.LocalStudy && current.run?.Player) current.run.Player.BindRunSkills(current.growth);
             }
             blocked = false; // the next attempt can retry the atomic write
         }
@@ -325,12 +343,13 @@ namespace ScholayGame
             if (!LanSession.IsHost || active == null) return false;
             if (!wipePrepared)
             {
+                // The whole party is down: everyone's 经费 is gone. Resources and skill levels stay.
                 foreach (var m in Roster)
                 {
-                    if (m.run == null || !m.run.Player || !Online(m)) continue;
-                    var body = m.run.Player.Body;
-                    m.run.OnDeath(NodeKey, body.x, body.depth);
+                    if (m.run != null) m.run.ReturnToCamp();
+                    else { m.currency = 0; m.deaths++; }
                 }
+                active.drops.Clear();
                 active.campaign.RestAtCamp();
                 wipePrepared = true;
             }

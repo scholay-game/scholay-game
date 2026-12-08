@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: gorilla-melee
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: gorilla-melee
+  body:
+  - {fileID: -8869338414847042003, guid: 7e092397c846175409286228b021c4f6, type: 3}
+  - {fileID: -1332647966921053447, guid: 7e092397c846175409286228b021c4f6, type: 3}
+  - {fileID: -2937688310130217446, guid: 7e092397c846175409286228b021c4f6, type: 3}
+  - {fileID: -1840315345254215973, guid: 7e092397c846175409286228b021c4f6, type: 3}
+  - {fileID: -4930491884349990458, guid: 7e092397c846175409286228b021c4f6, type: 3}
+  - {fileID: -2098540792657008963, guid: 7e092397c846175409286228b021c4f6, type: 3}
+  - {fileID: -1535067342062429246, guid: 7e092397c846175409286228b021c4f6, type: 3}
+  - {fileID: 1492455783, guid: 7e092397c846175409286228b021c4f6, type: 3}
+  - {fileID: 1573778370, guid: 7e092397c846175409286228b021c4f6, type: 3}
+  - {fileID: -1122319087, guid: 7e092397c846175409286228b021c4f6, type: 3}
+  over: []
+  frameSeconds:
+  - 0.045
+  - 0.045
+  - 0.045
+  - 0.045
+  - 0.045
+  - 0.045
+  - 0.045
+  - 0.045
+  - 0.045
+  - 0.045
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: 4
+  weaponVariant: []

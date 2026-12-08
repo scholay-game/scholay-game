@@ -28,6 +28,16 @@ namespace ScholayGame
 
         public static bool Has(string achievement) => Current.achievements.Contains(achievement);
 
+        // Old saves could advance to the hidden fight without ever displaying the mandrill's card.
+        // This collection belongs to one player. A host's campaign is not proof that a guest earned it.
+        internal static void RestoreSoloFinaleReward()
+        {
+            if (LanSession.Active || LanMenu.CampPractice != null) return;
+            var s = CampaignState.Current;
+            bool pastMandrill = s.playthrough > Campaign.Playthroughs || (s.playthrough == 3 && s.chapter == 8);
+            if (pastMandrill && (s.Seen("3-F/finish") || s.hiddenCleared)) Unlock("axiao");
+        }
+
         /// Playtests: start from an empty collection (the caller keeps and restores the player's file).
         internal static void Clear()
         {
@@ -41,8 +51,8 @@ namespace ScholayGame
         public static void Unlock(string achievement)
         {
             if (string.IsNullOrEmpty(achievement) || Has(achievement)) return;
-            Current.achievements.Add(achievement);
-            try { Directory.CreateDirectory(LanProgress.DataPath); File.WriteAllText(SavePath, JsonUtility.ToJson(Current, true)); }
+            var updated = new Data { achievements = new List<string>(Current.achievements) { achievement } };
+            try { LanProgress.SaveAtomic(SavePath, updated); data = updated; }
             catch (Exception e) { Debug.LogWarning($"[Collection] save failed: {e.Message}"); }
         }
     }

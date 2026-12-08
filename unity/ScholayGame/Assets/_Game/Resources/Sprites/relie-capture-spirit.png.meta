@@ -1,0 +1,889 @@
+fileFormatVersion: 2
+guid: 3b4e4b1c657a4d47ae224482e22110cc
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: relie-capture-spirit_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 274
+        width: 146
+        height: 137
+      alignment: 9
+      pivot: {x: 0.50684932, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ebb10fbd6b740f2a5a657d3de7c7c42
+      internalID: 7398977908536576574
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: relie-capture-spirit_01
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 274
+        width: 146
+        height: 137
+      alignment: 9
+      pivot: {x: 0.50684932, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a52cd45d356748089f7f895c7e849cc3
+      internalID: -6907409148340580632
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: relie-capture-spirit_02
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 274
+        width: 146
+        height: 137
+      alignment: 9
+      pivot: {x: 0.50684932, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 261a9b64f06f46d1a5df3785ff360e60
+      internalID: 5691310630287115145
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: relie-capture-spirit_03
+      rect:
+        serializedVersion: 2
+        x: 438
+        y: 274
+        width: 146
+        height: 137
+      alignment: 9
+      pivot: {x: 0.50684932, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b5b3dfb6838d4c3281efbbb3a8607fcb
+      internalID: -2301903964649514513
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: relie-capture-spirit_04
+      rect:
+        serializedVersion: 2
+        x: 584
+        y: 274
+        width: 146
+        height: 137
+      alignment: 9
+      pivot: {x: 0.50684932, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb2e2b0afe1b4405bde187f072ed1e13
+      internalID: -7346506323831346282
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: relie-capture-spirit_05
+      rect:
+        serializedVersion: 2
+        x: 730
+        y: 274
+        width: 146
+        height: 137
+      alignment: 9
+      pivot: {x: 0.50684932, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eea368d8bc794b38b7831ec45af16edd
+      internalID: -5171570403200275460
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: relie-capture-spirit_06
+      rect:
+        serializedVersion: 2
+        x: 876
+        y: 274
+        width: 146
+        height: 137
+      alignment: 9
+      pivot: {x: 0.50684932, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 158c64c9d30a4b09907bd02b6311ce28
+      internalID: 342003805514909370
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: relie-capture-spirit_07
+      rect:
+        serializedVersion: 2
+        x: 1022
+        y: 274
+        width: 146
+        height: 137
+      alignment: 9
+      pivot: {x: 0.50684932, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fc714104a4664cb9a84b62e5507181fd
+      internalID: -1598342485240072173
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: relie-capture-spirit_08
+      rect:
+        serializedVersion: 2
+        x: 1168
+        y: 274
+        width: 146
+        height: 137
+      alignment: 9
+      pivot: {x: 0.50684932, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 484681dace724cd4bf4af0769bda0e6f
+      internalID: -279540243385243836
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: relie-capture-spirit_09
+      rect:
+        serializedVersion: 2
+        x: 1314
+        y: 274
+        width: 146
+        height: 137
+      alignment: 9
+      pivot: {x: 0.50684932, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5e6438869c284a28971bd7a22bc73778
+      internalID: -2177233656768518821
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: relie-capture-spirit_10
+      rect:
+        serializedVersion: 2
+        x: 1460
+        y: 274
+        width: 146
+        height: 137
+      alignment: 9
+      pivot: {x: 0.50684932, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b2a3f78334554b91ae2077fba2a57485
+      internalID: 4143314449899271436
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: relie-capture-spirit_11
+      rect:
+        serializedVersion: 2
+        x: 1606
+        y: 274
+        width: 146
+        height: 137
+      alignment: 9
+      pivot: {x: 0.50684932, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c61575a01ea422f8e8983a9819c2aeb
+      internalID: 2114678641866579750
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: relie-capture-spirit_12
+      rect:
+        serializedVersion: 2
+        x: 1752
+        y: 274
+        width: 146
+        height: 137
+      alignment: 9
+      pivot: {x: 0.50684932, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fc70bff639c74fffa7d7a7d50c3fe536
+      internalID: -4719939932528094812
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: relie-capture-spirit_13
+      rect:
+        serializedVersion: 2
+        x: 1898
+        y: 274
+        width: 146
+        height: 137
+      alignment: 9
+      pivot: {x: 0.50684932, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e3dbee524ba444a69aa2e01234d155d3
+      internalID: 6411759885750726127
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: relie-capture-spirit_14
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 137
+        width: 146
+        height: 137
+      alignment: 9
+      pivot: {x: 0.50684932, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c818f2c82d149d79e7aef8b966f6b16
+      internalID: 6760139304026722941
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: relie-capture-spirit_15
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 137
+        width: 146
+        height: 137
+      alignment: 9
+      pivot: {x: 0.50684932, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 80c20272bb0148a2805a1483bfa0cbd9
+      internalID: 6749987765067437772
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: relie-capture-spirit_16
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 137
+        width: 146
+        height: 137
+      alignment: 9
+      pivot: {x: 0.50684932, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 101d6127ae6d4521bd4a008a4eafc913
+      internalID: -5265844997138826085
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: relie-capture-spirit_17
+      rect:
+        serializedVersion: 2
+        x: 438
+        y: 137
+        width: 146
+        height: 137
+      alignment: 9
+      pivot: {x: 0.50684932, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a126fe240f724b869ff6688a58750f55
+      internalID: 5481142355633934329
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: relie-capture-spirit_18
+      rect:
+        serializedVersion: 2
+        x: 584
+        y: 137
+        width: 146
+        height: 137
+      alignment: 9
+      pivot: {x: 0.50684932, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b520415396c645b59223c8dc4e0fe66d
+      internalID: 3884712770938933074
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: relie-capture-spirit_19
+      rect:
+        serializedVersion: 2
+        x: 730
+        y: 137
+        width: 146
+        height: 137
+      alignment: 9
+      pivot: {x: 0.50684932, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9386ccd89d05469f874121836b91b686
+      internalID: -6551091565872657144
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: relie-capture-spirit_20
+      rect:
+        serializedVersion: 2
+        x: 876
+        y: 137
+        width: 146
+        height: 137
+      alignment: 9
+      pivot: {x: 0.50684932, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d47b677bb0304c5587d9f9f8e9bef85e
+      internalID: -2245856198662849962
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: relie-capture-spirit_21
+      rect:
+        serializedVersion: 2
+        x: 1022
+        y: 137
+        width: 146
+        height: 137
+      alignment: 9
+      pivot: {x: 0.50684932, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 918cf6b2907546fcb2ed842854f4ec18
+      internalID: -6431500629235689452
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: relie-capture-spirit_22
+      rect:
+        serializedVersion: 2
+        x: 1168
+        y: 137
+        width: 146
+        height: 137
+      alignment: 9
+      pivot: {x: 0.50684932, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb367d43c7964de4baac9ddba77112dd
+      internalID: 2894268591164641320
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: relie-capture-spirit_23
+      rect:
+        serializedVersion: 2
+        x: 1314
+        y: 137
+        width: 146
+        height: 137
+      alignment: 9
+      pivot: {x: 0.50684932, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 72b3098338e441d98ed1250dcafefe60
+      internalID: 7079460276074958367
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: relie-capture-spirit_24
+      rect:
+        serializedVersion: 2
+        x: 1460
+        y: 137
+        width: 146
+        height: 137
+      alignment: 9
+      pivot: {x: 0.50684932, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c30faec520c4808a25642ebeda06bdf
+      internalID: 3310957756442848991
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: relie-capture-spirit_25
+      rect:
+        serializedVersion: 2
+        x: 1606
+        y: 137
+        width: 146
+        height: 137
+      alignment: 9
+      pivot: {x: 0.50684932, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 028dc2e0024e4720b727877cdf8f9781
+      internalID: -5815485484289981335
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: relie-capture-spirit_26
+      rect:
+        serializedVersion: 2
+        x: 1752
+        y: 137
+        width: 146
+        height: 137
+      alignment: 9
+      pivot: {x: 0.50684932, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b048f3dc8932467787764b1a86f2884f
+      internalID: -3508500775919333398
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: relie-capture-spirit_27
+      rect:
+        serializedVersion: 2
+        x: 1898
+        y: 137
+        width: 146
+        height: 137
+      alignment: 9
+      pivot: {x: 0.50684932, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6122935e4307495fac276d80b462ca3d
+      internalID: 4197663297377056023
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: relie-capture-spirit_28
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 146
+        height: 137
+      alignment: 9
+      pivot: {x: 0.50684932, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8998c4997af84378a2f468898206bb48
+      internalID: -1855318408877001205
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: relie-capture-spirit_29
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 0
+        width: 146
+        height: 137
+      alignment: 9
+      pivot: {x: 0.50684932, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0342db791da54fac9a493b00bc4aae65
+      internalID: -8727278657399266909
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: relie-capture-spirit_30
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 0
+        width: 146
+        height: 137
+      alignment: 9
+      pivot: {x: 0.50684932, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5e3274ab7ead4fc3a8eb7ac53263b940
+      internalID: -888419803872436344
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: relie-capture-spirit_31
+      rect:
+        serializedVersion: 2
+        x: 438
+        y: 0
+        width: 146
+        height: 137
+      alignment: 9
+      pivot: {x: 0.50684932, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0c8540a9180246978593067a1795c36e
+      internalID: -971771555063488006
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: relie-capture-spirit_32
+      rect:
+        serializedVersion: 2
+        x: 584
+        y: 0
+        width: 146
+        height: 137
+      alignment: 9
+      pivot: {x: 0.50684932, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d0f5384cbb945bf93cb032342bd38f1
+      internalID: -1962571870997990138
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 2bd80a5753bf44afafa6b8ea26605f62
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      relie-capture-spirit_00: 7398977908536576574
+      relie-capture-spirit_01: -6907409148340580632
+      relie-capture-spirit_02: 5691310630287115145
+      relie-capture-spirit_03: -2301903964649514513
+      relie-capture-spirit_04: -7346506323831346282
+      relie-capture-spirit_05: -5171570403200275460
+      relie-capture-spirit_06: 342003805514909370
+      relie-capture-spirit_07: -1598342485240072173
+      relie-capture-spirit_08: -279540243385243836
+      relie-capture-spirit_09: -2177233656768518821
+      relie-capture-spirit_10: 4143314449899271436
+      relie-capture-spirit_11: 2114678641866579750
+      relie-capture-spirit_12: -4719939932528094812
+      relie-capture-spirit_13: 6411759885750726127
+      relie-capture-spirit_14: 6760139304026722941
+      relie-capture-spirit_15: 6749987765067437772
+      relie-capture-spirit_16: -5265844997138826085
+      relie-capture-spirit_17: 5481142355633934329
+      relie-capture-spirit_18: 3884712770938933074
+      relie-capture-spirit_19: -6551091565872657144
+      relie-capture-spirit_20: -2245856198662849962
+      relie-capture-spirit_21: -6431500629235689452
+      relie-capture-spirit_22: 2894268591164641320
+      relie-capture-spirit_23: 7079460276074958367
+      relie-capture-spirit_24: 3310957756442848991
+      relie-capture-spirit_25: -5815485484289981335
+      relie-capture-spirit_26: -3508500775919333398
+      relie-capture-spirit_27: 4197663297377056023
+      relie-capture-spirit_28: -1855318408877001205
+      relie-capture-spirit_29: -8727278657399266909
+      relie-capture-spirit_30: -888419803872436344
+      relie-capture-spirit_31: -971771555063488006
+      relie-capture-spirit_32: -1962571870997990138
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

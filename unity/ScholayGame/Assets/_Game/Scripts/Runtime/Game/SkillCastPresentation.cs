@@ -17,8 +17,8 @@ namespace ScholayGame
     {
         enum Style { Magic, Ranged, Martial }
         static readonly Dictionary<string,AudioClip> Sounds=new();
-        static readonly LayeredClip[] RhinoWindups = new LayeredClip[4];
-        static readonly string[] RhinoRoutes = { "fumbo", "ustadi", "tajriba", "dizzy" };
+        static readonly Dictionary<string,LayeredClip> Windups = new();
+        static readonly string[] Branches = { "fumbo", "ustadi", "tajriba", "dizzy" };
         internal const string RhinoDizzyId = "rhino-cast-dizzy";
         LayeredCharacterView actor;
         LayeredClip pose;
@@ -27,7 +27,7 @@ namespace ScholayGame
         Style style;
         float started, length, startPitch, instantEnds;
         int holdFrame;
-        bool channel, paused, rhinoSequence;
+        bool channel, paused, bodySequence;
 
         internal static void Begin(LayeredCharacterView view,GameAssets assets,string hero,string guideId,float total,float elapsed=0f)
         {
@@ -77,28 +77,38 @@ namespace ScholayGame
             return assets.Clip(id,hero+"-cast") ?? current;
         }
 
-        internal static LayeredClip RhinoDizzyClip() => RhinoBodySequence(3);
+        internal static LayeredClip RhinoDizzyClip() => BodySequence("rhino",3);
 
-        static LayeredClip RhinoBodySequence(int branch)
+        /// Eight drawn wind-up frames for this hero and cast style, Resources/<Hero>Cast/<branch>_0..7 (牛犀犀 per route pair,
+        /// 雅美 ranged, 热烈 magic and ranged), or null where none are drawn: the hero then holds a frame of the attack clip
+        /// SelectPose picks. Each folder's sprites share the pivot of that hero's armed idle, so the body does not jump.
+        static LayeredClip BodySequence(string hero,int branch)
         {
-            if (RhinoWindups[branch]) return RhinoWindups[branch];
+            // each folder written whole and glued to the branch: the design desk's usage scan reads "RhinoCast/"+… as a load
+            string key=hero switch {
+                "rhino"=>"RhinoCast/"+Branches[branch],
+                "giraffe"=>"GiraffeCast/"+Branches[branch],
+                "zebra"=>"ZebraCast/"+Branches[branch],
+                _=>null };
+            if (key==null) return null;
+            // a remembered miss stays a miss; a clip destroyed under the cache (leaving play mode) is built again
+            if (Windups.TryGetValue(key,out var cached) && (cached || ReferenceEquals(cached,null))) return cached;
             var frames=new Sprite[8];
-            string prefix="RhinoCast/"+RhinoRoutes[branch]+"_";
             for (int i=0;i<frames.Length;i++)
             {
-                frames[i]=Resources.Load<Sprite>(prefix+i);
-                if (!frames[i]) return null;
+                frames[i]=Resources.Load<Sprite>(key+"_"+i);
+                if (!frames[i]) { Windups[key]=null; return null; }
             }
             var result=ScriptableObject.CreateInstance<LayeredClip>();
             result.hideFlags=HideFlags.HideAndDontSave;
-            result.id="rhino-cast-"+RhinoRoutes[branch];
+            result.id=hero+"-cast-"+Branches[branch];
             result.body=frames;
-            RhinoWindups[branch]=result;
+            Windups[key]=result;
             return result;
         }
 
         // Feet and mirrored facing follow the existing body renderer and the imported common sprite pivot.
-        static int RhinoFrame(float progress)
+        static int SequenceFrame(float progress)
         {
             if (progress < .35f) return Mathf.Min(2, (int)(progress*3f/.35f));
             if (progress < .80f)
@@ -147,10 +157,10 @@ namespace ScholayGame
                 glow=FxClip.Play(swirl,view.transform.position+Vector3.up*.9f,view.sortingOrder+3,width:1.8f,
                     seconds:Mathf.Clamp(total,.35f,1.2f),fade:.15f,follow:view.transform);
             }
-            pose=hero=="rhino" ? RhinoBodySequence((int)style) : null;
-            rhinoSequence=pose;
+            pose=BodySequence(hero,(int)style);
+            bodySequence=pose;
             if (!pose) pose=SelectPose(assets,view,hero,style);
-            if (!rhinoSequence && pose && pose.FrameCount>0)
+            if (!bodySequence && pose && pose.FrameCount>0)
             {
                 int impact=pose.projectileReleaseFrame>=0 ? pose.projectileReleaseFrame : pose.impactFrame>=0 ? pose.impactFrame : pose.castReleaseFrame;
                 holdFrame=Mathf.Clamp(pose.chargeHoldFrame>=0 ? pose.chargeHoldFrame : impact>0 ? impact-1 : pose.FrameCount/2,0,pose.FrameCount-1);
@@ -172,7 +182,7 @@ namespace ScholayGame
         {
             if (!actor || !pose || pose.FrameCount==0) return;
             var clip=actor.clip;int originalFrame=actor.frame;bool armed=actor.showWeapon;
-            int frame=rhinoSequence ? RhinoFrame(progress) : Mathf.FloorToInt(Mathf.Lerp(0,holdFrame,Mathf.Clamp01(progress/.46f)));
+            int frame=bodySequence ? SequenceFrame(progress) : Mathf.FloorToInt(Mathf.Lerp(0,holdFrame,Mathf.Clamp01(progress/.46f)));
             actor.clip=pose;actor.frame=frame;actor.showWeapon=pose.HasWeapon;
             actor.Apply();
             // Keep gameplay muzzle positions, network snapshots and the underlying release animation intact.
@@ -210,7 +220,7 @@ namespace ScholayGame
             if(glow){Destroy(glow.gameObject);glow=null;}
             if(sustain){sustain.Stop();sustain.clip=null;}
             bool restore=channel;
-            channel=false;rhinoSequence=false;pose=null;instantEnds=0f;
+            channel=false;bodySequence=false;pose=null;instantEnds=0f;
             if(restore && actor && actor.isActiveAndEnabled) actor.Apply();
             enabled=false;
         }

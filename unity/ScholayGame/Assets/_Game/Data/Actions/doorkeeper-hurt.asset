@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: doorkeeper-hurt
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: doorkeeper-hurt
+  body:
+  - {fileID: -4170189111735952288, guid: 40361b6be43754fdfa9f92c0842c9a97, type: 3}
+  - {fileID: -336477332, guid: 40361b6be43754fdfa9f92c0842c9a97, type: 3}
+  - {fileID: 1702718055, guid: 40361b6be43754fdfa9f92c0842c9a97, type: 3}
+  - {fileID: -1506437196, guid: 40361b6be43754fdfa9f92c0842c9a97, type: 3}
+  - {fileID: 1109860020, guid: 40361b6be43754fdfa9f92c0842c9a97, type: 3}
+  over:
+  - {fileID: -5718305222260079348, guid: e5cf4553ba3e342d78c5ffa0099fd77f, type: 3}
+  - {fileID: 1894213429, guid: e5cf4553ba3e342d78c5ffa0099fd77f, type: 3}
+  - {fileID: -713279055, guid: e5cf4553ba3e342d78c5ffa0099fd77f, type: 3}
+  - {fileID: 242083907, guid: e5cf4553ba3e342d78c5ffa0099fd77f, type: 3}
+  - {fileID: -1377743055, guid: e5cf4553ba3e342d78c5ffa0099fd77f, type: 3}
+  frameSeconds:
+  - 0.04
+  - 0.04
+  - 0.04
+  - 0.04
+  - 0.04
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  weaponVariant: []

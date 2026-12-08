@@ -24,7 +24,6 @@ namespace ScholayGame
         {
             "flamethrower" => " 选用后按住 J 喷火，松开停火。",
             "ts-12" => " 选用后按住或轻点 J 射击。",
-            "arm-counter" => " 按住技能键或 J 格挡，精准格挡后按 K 反击。",
             _ => ""
         });
     }

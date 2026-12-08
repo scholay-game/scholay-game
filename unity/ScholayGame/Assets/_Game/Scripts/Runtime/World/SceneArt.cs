@@ -24,6 +24,11 @@ namespace ScholayGame
             public Vector2 pos;
             public float radius = 1f, intensity = 0.6f;
             public Color color = Color.cyan;
+            // A surface projection is optional; older rooms retain their round point lights.
+            public Vector2 spillEnd;                 // world position where the projected light fades to zero
+            public Vector2 spillWidths;              // half-width at the fixture and at the far end
+            public float spillGain;
+            public Vector3 blocker;                  // left x, right x and y of a horizontal opaque edge
             public string mode = "steady";   // steady | pulse | flicker
         }
 
@@ -36,6 +41,11 @@ namespace ScholayGame
         }
 
         public Piece[] backdrop = new Piece[0];     // opaque wall + floor, behind everything
+        public Sprite perspectiveFloor;             // optional floor painting covering the whole walkable area
+        public Sprite floorTile;                    // optional tileable top-down floor texture: PerspectiveFloor draws it in perspective
+        /// Texture offset (in repeats) that puts the tile's calmest row at the wall base, so no joint or lane line runs
+        /// right along the seam. SceneArtImporter measures it.
+        public float floorTilePhase;
         public Piece[] overlays = new Piece[0];     // flat decals on the backdrop (seam pillar ...)
         public Piece[] props = new Piece[0];        // stand on the floor, depth-sorted with the actors
         public Piece[] foreground = new Piece[0];   // in front of the actors, scroll faster than the camera

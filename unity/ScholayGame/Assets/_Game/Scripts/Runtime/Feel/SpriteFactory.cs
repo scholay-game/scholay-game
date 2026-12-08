@@ -6,7 +6,7 @@ namespace ScholayGame
     /// Small procedural sprites for placeholders and effects (no art needed yet).
     public static class SpriteFactory
     {
-        public enum Kind { Square, Circle, Ring, Star, Bullet, Blob, ShotTracer, FistWave }
+        public enum Kind { Square, Circle, Ring, Star, Bullet, Blob, ShotTracer, FistWave, ThreatEllipse, ThreatBox, ThreatArrow, ThreatCurrent, FloorTarget, ThreatAim, ThreatCrescent }
         static readonly Dictionary<Kind, Sprite> cache = new Dictionary<Kind, Sprite>();
 
         public static Sprite Get(Kind k)
@@ -25,6 +25,7 @@ namespace ScholayGame
             if (k == Kind.Blob) { w = 64; h = 56; }
             if (k == Kind.ShotTracer) { w = (int)GameConst.PPU; h = 4; }
             if (k == Kind.FistWave) { w = 64; h = 48; }
+            if (k >= Kind.ThreatEllipse) { w = 256; h = 128; }
             var tex = new Texture2D(w, h, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
             var px = new Color32[w * h];
             for (int y = 0; y < h; y++)
@@ -34,7 +35,8 @@ namespace ScholayGame
             tex.Apply();
             var pivot = k == Kind.Blob ? new Vector2(0.5f, 0.02f) : new Vector2(0.5f, 0.5f);
             if (k == Kind.ShotTracer) pivot = new Vector2(1f, 0.5f); // the tip follows the actual pellet
-            return Sprite.Create(tex, new Rect(0, 0, w, h), pivot, GameConst.PPU);
+            return Sprite.Create(tex, new Rect(0, 0, w, h), pivot, GameConst.PPU, 0,
+                k >= Kind.ThreatEllipse ? SpriteMeshType.FullRect : SpriteMeshType.Tight);
         }
 
         static Color32 Pixel(Kind k, float x, float y, int w, int h)
@@ -45,6 +47,19 @@ namespace ScholayGame
             switch (k)
             {
                 case Kind.Square: return white;
+                case Kind.ThreatBox:
+                case Kind.ThreatArrow:
+                case Kind.ThreatCurrent:
+                case Kind.ThreatEllipse:
+                case Kind.FloorTarget:
+                case Kind.ThreatAim:
+                case Kind.ThreatCrescent:
+                {
+                    float u = Mathf.Abs(dx / cx), v = Mathf.Abs(dy / cy);
+                    float edge = k == Kind.ThreatEllipse ? u * u + v * v : Mathf.Max(u, v);
+                    if (edge > 1f) return clear;
+                    return edge >= .93f ? white : new Color32(255, 255, 255, 125);
+                }
                 case Kind.FistWave:
                 {
                     float bend = dy / cy;

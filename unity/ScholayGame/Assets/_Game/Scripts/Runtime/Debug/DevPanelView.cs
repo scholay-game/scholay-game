@@ -11,6 +11,17 @@ namespace ScholayGame
     public sealed class DevPanelView
     {
         static readonly string[] Tabs = { "实时", "战斗", "战役", "道具与状态", "调参" };
+        // enemies with a move of their own, to try it out (Enemy.Dash.cs, Enemy.Ranged.cs, Enemy.Blink.cs, Enemy.Ambush.cs);
+        // the first chapters' grunts have theirs from the second playthrough on, and come with it here in any playthrough
+        // (Enemy.Pounce.cs, Enemy.Hook.cs, Enemy.Spit.cs; DevApi "foe" v=2)
+        static readonly (string id, string label)[][] Movers =
+        {
+            new[] { ("finpack", "合群鳍阵 · 突进"), ("rusher", "奔袭机甲 · 突进"), ("lockdown", "封控机甲 · 突进") },
+            new[] { ("twintank", "双罐喷射手 · 远程"), ("armturret", "固定机械臂 · 远程"), ("courier", "传讯机甲 · 远程"), ("twinseal", "双印守卫 · 盖印") },
+            new[] { ("predictor", "预判机甲 · 闪现"), ("doorkeeper", "自主守门者 · 闪现"), ("camomech", "拟色伏击机甲 · 绕后") },
+            new[] { ("hopper", "外骨骼跳跃者 · 扑击"), ("tether", "拖索机 · 钩人"), ("indicator", "显色巡检球 · 吐酸") },
+        };
+        static readonly string[] SecondPlaythrough = { "hopper", "tether", "indicator" };
         readonly Action<string, string, string> command;
         readonly Vector2[] scroll = new Vector2[Tabs.Length];
         JObject state, tuning;
@@ -143,6 +154,12 @@ namespace ScholayGame
             GUILayout.BeginHorizontal(); Button("回满生命", "heal"); Button("装满弹药", "refill"); Button("填满怒气", "rage"); Flag("锁定怒气", "ragelock"); Button("进入金刚", "vajra"); GUILayout.EndHorizontal();
             Title("场上敌人");
             GUILayout.BeginHorizontal(); Button("刷一只", "spawn1"); Button("刷三只", "spawn3"); Button("刷精英", "tough"); Button("刷 Boss", "boss"); Flag("无尽刷怪", "endless"); Button("清场", "killall"); GUILayout.EndHorizontal();
+            foreach (var row in Movers)
+            {   // one of each enemy with a move of its own (DevApi "foe"), in front of the hero
+                GUILayout.BeginHorizontal();
+                foreach (var (id, label) in row) Button(label, "foe", Array.IndexOf(SecondPlaythrough, id) >= 0 ? "2" : null, id);
+                GUILayout.EndHorizontal();
+            }
             Title("技能");
             var skills = Items(state["player"], "skills");
             for (int i = 0; i < skills.Count; i++)
@@ -157,13 +174,22 @@ namespace ScholayGame
             }
         }
 
+        // the playthrough the camp and chapter buttons jump into (0 = the save's own)
+        static readonly string[] Cycles = { "沿用当前周目", "一周目", "二周目", "三周目" };
+        int cycle;
+
         void Campaign()
         {
+            Title("周目");
+            cycle = GUILayout.Toolbar(cycle, Cycles, GUILayout.Height(28));
+            string k = cycle > 0 ? cycle.ToString() : null;
             Title("章节");
             GUILayout.BeginHorizontal();
-            Button("基地", "campaign", "0");
-            for (int i = 1; i <= 6; i++) Button("第 " + i + " 章", "campaign", i.ToString());
+            Button("基地", "campaign", "0", k);
+            for (int i = 1; i <= 6; i++) Button("第 " + i + " 章", "campaign", i.ToString(), k);
             GUILayout.EndHorizontal();
+            GUILayout.Label(cycle > 0 ? $"跳进{Cycles[cycle]}：敌人按{Cycles[cycle]}的系数刷；换了周目，局内技能和资源从头算，和正常进入新周目一样。" :
+                "沿用存档当前的周目；要进二周目先在上面选。", note);
             Title("周目与结局");
             GUILayout.BeginHorizontal();
             for (int i = 1; i <= 3; i++) Button(i + " 周目最终战", "campaign", "7", i.ToString());

@@ -18,9 +18,9 @@ namespace ScholayGame
         LayeredClip pose, spin, hoverClip;
         internal int Remaining => remaining;
         internal bool IsUsing(Skill action) => action!=null && skill!=null && skill.id==action.id && !withdrawn;
-        internal RhinoEelFx.Clip FlightArt => stage == 1 ? RhinoEelFx.Spin : stage == 2 ? RhinoEelFx.Dive : RhinoEelFx.Hand;
+        internal RhinoEelFx.Clip FlightArt => stage == 1 ? RhinoEelFx.Spin : RhinoEelFx.Dive;
         internal int AirUsed => airUsed;
-        internal int Capacity => stage==0 ? 30 : 20;
+        internal int Capacity => 20;
         internal float AmmoFraction => (float)remaining/Capacity;
         internal string CountLabel => $"剩 {remaining} 发";
         internal bool Expiring => expires-Time.time<=3f;
@@ -30,7 +30,7 @@ namespace ScholayGame
         public bool SupplyExpiring => Expiring;
         public string SupplyLabel => CountLabel;
         internal bool CanReplaceWith(Skill action) => action!=null && skill?.id!=action.id &&
-            action.id is "rhino.ustadi.rapid.core" or "rhino.ustadi.rapid.a" or "rhino.ustadi.rapid.b";
+            action.id is "rhino.ustadi.rapid.a" or "rhino.ustadi.rapid.b";
         internal bool HoldAltitude => skill != null && !withdrawn && held && stage == 2 && airUsed < 10
             && owner.State == PlayerState.Air && owner.Body.height >= .82f;
 
@@ -40,7 +40,7 @@ namespace ScholayGame
         internal static bool Cast(PlayerController player, int stage, Skill skill)
         {
             if (!player || !player.IsAlive || player.Kit is not RhinoKit kit || !player.gameObject.activeInHierarchy ||
-                skill == null || stage < 0 || stage > 2 || kit.Storm || RhinoStrikes.Busy(player)) return false;
+                skill == null || stage < 1 || stage > 2 || kit.Storm || RhinoStrikes.Busy(player)) return false;
             if (skill.CooldownLeft > 0f) return false;
             RhinoGatling.Withdraw(player);   // the rotary gun is the same route's supply: a new throw replaces it
             if (!player.rhinoRapid) player.rhinoRapid = player.gameObject.AddComponent<RhinoRapidBuff>();
@@ -52,7 +52,7 @@ namespace ScholayGame
             buff.owner = player;
             buff.skill = skill;
             buff.stage = stage;
-            buff.remaining = stage == 0 ? 30 : 20;
+            buff.remaining = 20;
             buff.airUsed = 0;
             buff.initialFacing = player.Facing < 0f ? -1 : 1;
             buff.held = player.RapidFireHeld;
@@ -109,16 +109,16 @@ namespace ScholayGame
             }
             if (owner.State != PlayerState.Free && !airborne) return;
             if (stage == 2 && held && !airborne && Time.time >= nextLift && owner.Jump()) return;
-            float cadence = stage == 0 ? .13f : stage == 1 ? .16f : .145f;
+            float cadence = stage == 1 ? .16f : .145f;
             if (stage == 1 && held)
                 spinTurns = Mathf.Repeat(spinTurns + Time.deltaTime / SpinTurnSeconds, 1f);
             if (held && (stage != 2 || (HoldAltitude && !owner.RapidBackHopping)) && Time.time >= nextThrow)
             {
-                int n=(stage == 0 ? 30 : 20) - remaining;
+                int n=20 - remaining;
                 float angle=stage == 1 ? (spinTurns - 1f / SpinPoses.Length) * (2f * Mathf.PI) : 0f;
                 float horizontal=stage == 1 ? Mathf.Cos(angle) * initialFacing : owner.Facing;
                 float lane=stage == 1 ? Mathf.Sin(angle) * .75f : 0f;
-                pose=stage == 1 ? spin : stage == 2 ? hoverClip : owner.RapidHandClip(airborne,(n & 1) != 0);
+                pose=stage == 1 ? spin : hoverClip;
                 int release=ReleaseFrame(pose,n);
                 owner.RapidThrow(pose,release,horizontal,lane,stage == 2,(n & 1) != 0);
                 remaining--;
@@ -130,7 +130,7 @@ namespace ScholayGame
             float since=Time.time-lastThrow;
             if (pose && since < cadence)
             {
-                int n=(stage == 0 ? 30 : 20)-remaining-1;
+                int n=20-remaining-1;
                 int release=ReleaseFrame(pose,n);
                 int frame=stage == 1 ? release :
                     Mathf.Min(pose.FrameCount-1,release + Mathf.FloorToInt(since / cadence * 2f));
@@ -159,8 +159,6 @@ namespace ScholayGame
         internal RhinoRapidBuff rhinoRapid;
         internal bool RapidFireHeld => FireButtonHeld;
         internal bool RapidBackHopping => backHopping;
-        internal LayeredClip RapidHandClip(bool airborne,bool far) =>
-            airborne ? (far && farJumpThrow ? farJumpThrow : c.airShot) : (far && farStandThrow ? farStandThrow : c.shoot);
 
         internal void PrepareRapid()
         {

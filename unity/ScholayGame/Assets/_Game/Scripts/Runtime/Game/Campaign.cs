@@ -5,7 +5,7 @@ namespace ScholayGame
     /// The six-chapter, three-playthrough campaign (CAMPAIGN.md). Rooms, enemies and bosses live here; the story is
     /// StoryScript (planning/剧情脚本.md). Each chapter is a short linear run of rooms; its boss room draws one boss at
     /// random from the chapter's pool, and chapters 1-5 end in a story room (the interlude) instead of the camp.
-    public enum NodeKind { Hub, Normal, Elite, Fun, Boss, Final, Interlude }
+    public enum NodeKind { Hub, Normal, Elite, Fun, Boss, Final, Interlude, RandomRoom } // RandomRoom is only shown on the route map.
     public enum EnemyTier { Mob, Elite, Boss }
 
     public class EnemyDef
@@ -23,7 +23,7 @@ namespace ScholayGame
     {
         public int number;
         public string name, place, subject;
-        public string roomNormal, roomElite, roomFun;   // roomFun: optional fun level before the boss
+        public string roomNormal, roomPractice, roomElite, roomFun;   // roomFun: optional fun level before the boss
         public EnemyDef[] mobs;
         public EnemyDef elite;
         public EnemyDef[] bosses;                         // one is drawn at random
@@ -46,7 +46,7 @@ namespace ScholayGame
         {
             new ChapterDef {
                 number = 1, name = "斯科拉", place = "斯科拉学校", subject = "物理",
-                roomNormal = "c1a", roomElite = "c1b", roomFun = "c1lab",
+                roomNormal = "c1a", roomPractice = "c1field", roomElite = "c1b", roomFun = "c1lab",
                 mobs = new[] { Mob("shieldmech", "持盾机甲"), Mob("hopper", "外骨骼跳跃者"), Mob("tether", "拖索机") },
                 elite = Elite("twintether", "双索牵引机甲"),
                 bosses = new[] { Boss("prince", "王子", "c1classroom"), Boss("cursepupa", "咒之蛹", "c1field"), Boss("bugpupa", "虫之蛹", "c1lab") },
@@ -90,7 +90,7 @@ namespace ScholayGame
                 roomNormal = "c6a", roomElite = "c6b",
                 mobs = new[] { Mob("doorkeeper", "自主守门者"), Mob("shepherd", "护群者") },
                 elite = Elite("twinseal", "双印守卫"),
-                bosses = new[] { Boss("archbishop", "大主教", "c6boss") },
+                bosses = new[] { Boss("oathidol", "誓约圣像", "c6boss") },
             },
         };
 

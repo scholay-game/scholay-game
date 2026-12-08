@@ -4,14 +4,11 @@ namespace ScholayGame
 {
     internal sealed class VehicleDetonationPreview : MonoBehaviour
     {
-        const int Samples = 80;
         static readonly VehicleDetonationPreview[] Views = new VehicleDetonationPreview[5];
-        static readonly Color Ink = new Color32(49, 25, 45, 234);
         static readonly Color Gold = new Color32(255, 192, 80, 250);
         static readonly Color Acid = new Color32(193, 229, 103, 250);
-        readonly Vector3[] perimeter = new Vector3[Samples];
-        LineRenderer outline, edge, path, arrow;
-        SpriteRenderer cursor;
+        LineRenderer path, arrow;
+        SpriteRenderer cursor, blast;
 
         internal static void Show(int seat, Vector2 vehicleXZ, Vector2 targetXZ, Vector2 blastRadii, bool bus)
         {
@@ -38,8 +35,9 @@ namespace ScholayGame
             cursor.sprite = SkillIconArt.Get("rhino-detonation-cursor");
             if (cursor.sprite)
                 mark.transform.localScale = Vector3.one * (.43f / Mathf.Max(.001f, cursor.sprite.bounds.size.x));
-            outline = Line("范围墨边", Samples, .065f, true);
-            edge = Line("爆炸边线", Samples, .028f, true);
+            var area = new GameObject("爆炸范围");
+            area.transform.SetParent(transform, false);
+            blast = area.AddComponent<SpriteRenderer>();
             path = Line("行驶方向", 2, .025f, false);
             arrow = Line("前进箭头", 3, .045f, false);
         }
@@ -61,20 +59,10 @@ namespace ScholayGame
         void Draw(Vector2 start, Vector2 target, Vector2 radii, bool bus)
         {
             Color color = bus ? Gold : Acid;
-            for (int i = 0; i < Samples; i++)
-            {
-                float angle = i * (Mathf.PI * 2f / Samples);
-                perimeter[i] = Floor.Point(target.x + radii.x * Mathf.Cos(angle),
-                                           target.y + radii.y * Mathf.Sin(angle));
-            }
             // Render below actors throughout the blast footprint, above the floor artwork.
             int order = Floor.Order(target.y + radii.y) - 2;
-            outline.sortingOrder = order;
-            edge.sortingOrder = order + 1;
-            outline.startColor = outline.endColor = Ink;
-            edge.startColor = edge.endColor = color;
-            outline.SetPositions(perimeter);
-            edge.SetPositions(perimeter);
+            FloorDecal.Target(blast, target.x, target.y, radii.x, color, radii.y);
+            blast.sortingOrder = order;
 
             Vector3 from = Floor.Point(start.x, start.y), to = Floor.Point(target.x, target.y);
             cursor.transform.position = to;

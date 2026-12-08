@@ -64,6 +64,13 @@ namespace ScholayGame
             waveText = Label("Wave", wavePanel.transform, Vector2.zero, new Vector2(waveW, 56), 26, TextAnchor.MiddleCenter);
             if (campBar)
             {
+                // Keep the longer co-op and fork exit prompts inside the right-hand status frame.
+                Place(waveText.rectTransform, new Vector2(14, -6), new Vector2(waveW - 28, 44));
+                waveText.horizontalOverflow = HorizontalWrapMode.Wrap;
+                waveText.verticalOverflow = VerticalWrapMode.Truncate;
+                waveText.resizeTextForBestFit = true;
+                waveText.resizeTextMinSize = 17;
+                waveText.resizeTextMaxSize = 26;
                 practiceExitTip = wavePanel.gameObject.AddComponent<CanvasGroup>();
                 practiceExitTip.blocksRaycasts = false;
                 practiceExitTip.interactable = false;
@@ -71,7 +78,13 @@ namespace ScholayGame
                 exitTipUntil = Time.unscaledTime + 3f;
             }
 
-            banner = Label("Banner", transform, new Vector2(0, -250), new Vector2(1920, 130), 92, TextAnchor.MiddleCenter);
+            // Keep the announcement between the side panels, even for a long two-line instruction.
+            banner = Label("Banner", transform, new Vector2(425, -235), new Vector2(1070, 190), 92, TextAnchor.MiddleCenter);
+            banner.horizontalOverflow = HorizontalWrapMode.Wrap;
+            banner.verticalOverflow = VerticalWrapMode.Truncate;
+            banner.resizeTextForBestFit = true;
+            banner.resizeTextMinSize = 28;
+            banner.resizeTextMaxSize = 92;
             banner.fontStyle = FontStyle.Bold; banner.color = new Color32(255, 236, 184, 255);
             var o = banner.gameObject.AddComponent<Outline>();
             o.effectColor = new Color32(58, 30, 12, 255); o.effectDistance = new Vector2(3, -3);
@@ -80,10 +93,10 @@ namespace ScholayGame
 
             Box("HintBg", transform, new Vector2(0, -1080 + 52), new Vector2(1920, 52), new Color32(9, 22, 19, 185));
             Box("HintRule", transform, new Vector2(0, -1080 + 52), new Vector2(1920, 2), new Color32(222, 186, 112, 120));
-            var hint = Label("Hint", transform, new Vector2(32, -1080 + 50), new Vector2(1860, 48), 21, TextAnchor.MiddleLeft);
+            var hint = controlHint = Label("Hint", transform, new Vector2(32, -1080 + 50), new Vector2(1860, 48), 21, TextAnchor.MiddleLeft);
             hint.color = UiSkin.InkDim;
             hint.text = "WASD 移动   点 J 普攻 / 按住 J 蓄力增程，松开发射   K 近战   L 后跳，可接一次攻击   方向+L 闪避   空格 跳   U 技能 I 消耗品 O 装备   1-0 选择";
-            if (practiceBar) hint.text = "WASD 移动    J 远攻／蓄力    K 近战    L 后跳    空格 跳跃    1–9 放技能    P 技能配置    悬停查看";
+            if (practiceBar) hint.text = "WASD 移动    J 远攻／长按蓄力    K 近战／长按接招    L 后跳／方向＋L 翻滚    空格 跳跃    J+L、K+L、跳起最高点按 L 放技能    1–3 放技能    P 技能配置";
             level.PracticeHeroChanged += SetPlayer;
             SetPlayer(level.Player);
             if (LanWorld.PendingBanner(out string pending, out float left)) Banner(pending, left);
@@ -131,6 +144,7 @@ namespace ScholayGame
         }
 
         void OnNotice(string msg) { notice = msg; noticeLeft = 1.6f; }
+        internal void LocalNotice(string msg) => OnNotice(msg);
 
         static readonly string[] PageNames = { "U\n技能", "I\n消耗品", "O\n装备" };
 
@@ -365,18 +379,18 @@ namespace ScholayGame
         {
             var group = new GameObject("被动标记", typeof(RectTransform));
             group.transform.SetParent(parent, false);
-            Place((RectTransform)group.transform, Vector2.zero, new Vector2(width, small ? SlotH : 106f));
-            float edge = small ? 29f : 48f;
+            Place((RectTransform)group.transform, Vector2.zero, new Vector2(width, small ? SlotH : PracticeSlotH));
+            float edge = small ? 29f : 35f;
             var diamond = Box("菱形底框", group.transform, Vector2.zero, new Vector2(edge, edge), new Color32(179, 161, 100, 255));
             var frame = diamond.rectTransform;
             frame.pivot = new Vector2(.5f, .5f);
-            frame.anchoredPosition = new Vector2(width * .5f, small ? -23f : -35f);
+            frame.anchoredPosition = new Vector2(width * .5f, small ? -23f : -34f);
             frame.localEulerAngles = new Vector3(0f, 0f, 45f);
             var inset = Box("底色", frame, new Vector2(2f,-2f), new Vector2(edge-4f,edge-4f), new Color32(67, 67, 55, 255));
             diamond.raycastTarget = inset.raycastTarget = false;
-            float tagWidth = small ? 26f : 49f;
+            float tagWidth = small ? 26f : 35f;
             var tag = PracticeText("被动", group.transform, new Vector2(width-tagWidth-3f, -1f),
-                new Vector2(tagWidth, small ? 17f : 27f), small ? 11 : 18, TextAnchor.MiddleRight);
+                new Vector2(tagWidth, small ? 17f : 27f), small ? 11 : 15, TextAnchor.MiddleRight);
             tag.text = "被动";
             tag.color = new Color32(242, 220, 153, 255);
             group.SetActive(false);
@@ -425,8 +439,7 @@ namespace ScholayGame
             if (!runDirty || run == null) return;
             runDirty = false;
             var parts = new List<string> { $"经费 {run.Currency}" };
-            if (run.Dropped != null) parts.Add($"遗落 {run.Dropped.amount}（回倒下处捡回）");
-            if (run.LastLost > 0) parts.Add($"上次遗落的 {run.LastLost} 已消失");
+            if (run.LastLost > 0) parts.Add($"上次回营清零 {run.LastLost}");
             if (run.Treasures.Count > 0)
             {
                 var names = new List<string>();
@@ -451,6 +464,9 @@ namespace ScholayGame
         }
 
 
+        string ClearedExitHint => level.CampaignMode && CampaignState.Current.FirstChapterPracticeRoom
+            ? "已清场 · 从右上方出口前进" : "已清场 · 去右侧出口";
+
         void UpdateCharacterPanel(float health)
         {
             if (shownChar != player.CharIndex)
@@ -469,17 +485,18 @@ namespace ScholayGame
             if (humanHp > 0)
                 humanHpFill.rectTransform.sizeDelta = new Vector2(350f * humanHp / player.maxHp, 4);
             hpText.text = PlayerController.HealthText(player.Hp, player.maxHp, humanHp);
-            waveText.text = level.RoomLabel + (level.Completed ? "关卡完成" : level.Cleared ? "已清场 · 去右侧出口"
+            waveText.text = level.RoomLabel + (level.Completed ? "关卡完成" : level.Cleared ? ClearedExitHint
                 : $"第 {Mathf.Max(1, level.Wave)}/{level.TotalWaves} 波 · 剩余 {level.EnemiesAlive}");
         }
 
         void Update()
         {
+            banner.enabled = !LanMenu.BlocksInput;
+            if (!LanMenu.SoloPaused && bannerLeft > 0 && (bannerLeft -= Time.unscaledDeltaTime) <= 0) banner.text = "";
             if (LanSession.Active)
             {
                 UpdateLan();
                 UpdateBossBar();
-                if (bannerLeft > 0 && (bannerLeft -= Time.unscaledDeltaTime) <= 0) banner.text = "";
                 return;
             }
             if (!player) return;
@@ -493,12 +510,13 @@ namespace ScholayGame
                 nearPracticeExit = nearExit;
                 if (!level.SoloCampaignCamp && LanMenu.CampPractice == null)
                 {
-                    waveText.text = level.RoomLabel + (level.Completed ? "关卡完成" : level.Cleared ? "已清场 · 去右侧出口" :
+                    waveText.text = level.RoomLabel + (level.Completed ? "关卡完成" : level.Cleared ? ClearedExitHint :
                         $"第 {Mathf.Max(1, level.Wave)}/{level.TotalWaves} 波 · 剩余 {level.EnemiesAlive}");
                     practiceExitTip.alpha=1f;
                 }
                 else practiceExitTip.alpha = Mathf.Clamp01((exitTipUntil - Time.unscaledTime) / .45f);
                 UpdatePracticeBar();
+                UpdateStudyWidget();
             }
             else
             {
@@ -506,7 +524,6 @@ namespace ScholayGame
                 UpdateActionBar();
             }
             UpdateBossBar();
-            if (bannerLeft > 0 && (bannerLeft -= Time.unscaledDeltaTime) <= 0) banner.text = "";
         }
     }
 }

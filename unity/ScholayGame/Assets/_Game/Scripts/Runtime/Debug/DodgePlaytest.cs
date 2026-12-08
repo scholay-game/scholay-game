@@ -44,12 +44,13 @@ namespace ScholayGame
             keyboard.MakeCurrent();
             yield return null;
             LanMenu.StartSolo(0);
-            yield return null;
+            yield return PlaytestReadiness.Room("campa");
             var level = FindFirstObjectByType<LevelDirector>();
             player = level.Player;
-            while (level.Story && level.Story.Showing) level.Story.Advance();
+            File.WriteAllText(Path.Combine(folder, "result.txt"), "");
             for (int character = 0; character < CharacterDef.Roster.Count; character++)
             {
+                for (int i = 0; i < 180 && (player.Moving || player.State != PlayerState.Free); i++) yield return rendered;
                 if (player.CharIndex != character && !CharacterSelection.TryDeveloperSwitch(character, out var reason))
                 { Record(false, "Cannot select " + character + ": " + reason); continue; }
                 foreach (int facing in new[] { -1, 1 })
@@ -69,12 +70,13 @@ namespace ScholayGame
         IEnumerator Exercise(int facing, bool roll)
         {
             for (int i = 0; i < 90; i++) yield return rendered;
-            if (roll)
+            if (roll && !player.Def.ThrowsBall)
             {
                 player.SetAmmo(player.Def.ammo);
                 InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.J));
                 yield return rendered;
                 InputSystem.QueueStateEvent(keyboard, new KeyboardState());
+                yield return rendered;   // process the key release before checking the end of the shot
                 for (int i = 0; i < 180 && player.State != PlayerState.Free; i++) yield return rendered;
                 if (!player.Armed) Record(false, player.Def.id + " roll fixture did not draw a weapon first");
             }
@@ -95,7 +97,7 @@ namespace ScholayGame
             var body = view.transform.Find("Body").GetComponent<SpriteRenderer>();
             var near = view.transform.Find("NearWeapon/Sprite").GetComponent<SpriteRenderer>();
             var far = view.transform.Find("FarWeapon/Sprite").GetComponent<SpriteRenderer>();
-            int frames = roll ? 10 : 8;
+            int frames = roll ? RollFrames : 8;
             int expectedFacing = roll ? direction : facing;
             var seen = new List<int>();
             var clips = new HashSet<string>();
@@ -103,7 +105,7 @@ namespace ScholayGame
             int tile = Mathf.Clamp(Screen.height / 4, 80, 256);
             var strip = new Texture2D(tile * frames, tile, TextureFormat.RGB24, false);
             bool entered = false, matching = true;
-            string clipId = player.Def.id + (roll ? "-roll" : "-dodge");
+            string clipId = EvasionClip(roll);
             for (int tick = 0; tick < 240; tick++)
             {
                 if (player.State == expectedState)
@@ -150,6 +152,11 @@ namespace ScholayGame
                 $"displacement {distance:0.00}, facing {endFacing:0}, back-hops {player.BackHops - hops}, immediate walk {canMove}");
         }
 
+        int RollFrames => player.Def.ThrowsBall ? 9 : 10;
+
+        string EvasionClip(bool roll) =>
+            (player.Def.ThrowsBall ? "rhino-schoolbag" : player.Def.id) + (roll ? "-roll" : "-dodge");
+
         IEnumerator VerticalRoll(Key key, int direction)
         {
             // Let a previous roll's recovery end before beginning a new independent roll.
@@ -167,6 +174,7 @@ namespace ScholayGame
             InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.J));
             yield return rendered;
             InputSystem.QueueStateEvent(keyboard, new KeyboardState());
+            yield return rendered;   // ranged attacks begin on release
             Record(rolled && moved && keptFacing && player.State == PlayerState.Attack,
                 key + "+L moves in depth, keeps horizontal facing and accepts fire immediately on landing");
         }
@@ -182,15 +190,7 @@ namespace ScholayGame
         {
             for (int i = 0; i < 180 && player.State != PlayerState.Free; i++) yield return rendered;
             CombatEvents.Acted += OnAction;
-            if (LanProgress.CanChainRoll(player)) Record(false, "Fresh character already has the chain unlock");
-            yield return ChainCase("locked re-press", false, 1);
-            var elite = new CampaignState { playthrough = 1, chapter = 1, step = 1 };
-            int before = LanProgress.SkillPoints;
-            LanProgress.AwardSoloRoom(player, elite);
-            int earned = LanProgress.SkillPoints;
-            bool bought = LanProgress.TryUnlockSkill("chain-roll", 1);
-            Record(earned == before + 1 && bought && LanProgress.SkillPoints == before && LanProgress.CanChainRoll(player),
-                "Spent one earned elite-room skill point on chain-roll");
+            Record(LanProgress.CanChainRoll(player), "A fresh character has 二段翻滚 from the start");
             yield return ChainCase("unlocked held key", true, 1);
             yield return ChainCase("unlocked re-press and attempted third roll", false, 2);
             CombatEvents.Acted -= OnAction;
@@ -228,7 +228,7 @@ namespace ScholayGame
                 if (player.State == PlayerState.Dodge && rollStarts.Count > 0 && rollStarts.Count <= 2)
                 {
                     var sample = frames[rollStarts.Count - 1];
-                    if (player.View.clip && player.View.clip.id == player.Def.id + "-roll" &&
+                    if (player.View.clip && player.View.clip.id == EvasionClip(true) &&
                         (sample.Count == 0 || sample[sample.Count - 1] != player.View.frame))
                         sample.Add(player.View.frame);
                     hidden &= !player.View.showWeapon;
@@ -241,7 +241,7 @@ namespace ScholayGame
             yield return rendered;
             bool ordered = expected == 1 || (rollStarts.Count >= 2 && third && reversed &&
                 rollPositions[1] > .5f && rollStarts[1] - rollStarts[0] >= duration - .017f);
-            bool complete = frames.Take(expected).All(segment => segment.SequenceEqual(Enumerable.Range(0, 10)));
+            bool complete = frames.Take(expected).All(segment => segment.SequenceEqual(Enumerable.Range(0, RollFrames)));
             Record(rollStarts.Count == expected && (hold || repeated) && ordered && hidden && complete && player.State == PlayerState.Free,
                 $"{label}: {rollStarts.Count} roll starts, full sequences {complete}, reversed {reversed}, third press {third}");
         }

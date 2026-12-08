@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: gorilla-vajra-charge-walk
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: gorilla-vajra-charge-walk
+  body:
+  - {fileID: -7997502249475320749, guid: 4773558f1451f9a459daa31aff1ad8bd, type: 3}
+  - {fileID: 4866380849694204365, guid: 4773558f1451f9a459daa31aff1ad8bd, type: 3}
+  - {fileID: 2499891575687189096, guid: 4773558f1451f9a459daa31aff1ad8bd, type: 3}
+  - {fileID: -5040677952666920579, guid: 4773558f1451f9a459daa31aff1ad8bd, type: 3}
+  - {fileID: 4699550334125704437, guid: 4773558f1451f9a459daa31aff1ad8bd, type: 3}
+  - {fileID: 7610701158957079674, guid: 4773558f1451f9a459daa31aff1ad8bd, type: 3}
+  - {fileID: 2747482821414356656, guid: 4773558f1451f9a459daa31aff1ad8bd, type: 3}
+  - {fileID: 4672631359062128860, guid: 4773558f1451f9a459daa31aff1ad8bd, type: 3}
+  over: []
+  frameSeconds:
+  - 0.09
+  - 0.09
+  - 0.09
+  - 0.09
+  - 0.09
+  - 0.09
+  - 0.09
+  - 0.09
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle:
+  - {x: -0.45, y: 1.18}
+  - {x: -0.45, y: 1.18}
+  - {x: -0.45, y: 1.18}
+  - {x: -0.45, y: 1.18}
+  - {x: -0.45, y: 1.18}
+  - {x: -0.45, y: 1.18}
+  - {x: -0.45, y: 1.18}
+  - {x: -0.45, y: 1.18}
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  weaponVariant: []

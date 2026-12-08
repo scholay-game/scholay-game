@@ -27,7 +27,7 @@ namespace ScholayGame
         IEnumerator Start()
         {
             Directory.CreateDirectory(output);
-            // 竖笛 is the 符巫姆 II core, so it sits on key 2 whatever the main route is
+            // 竖笛 is 符巫姆 II's middle A since 0.2.0 M3 (勃朗宁小猴 took the core) and off the row: cast it straight
             LanMenu.StartCampTrial(CharacterDef.Roster.FindIndex(d => d.id == "gorilla"));
             yield return new WaitForSecondsRealtime(3f);
             var level = FindFirstObjectByType<LevelDirector>();
@@ -36,7 +36,7 @@ namespace ScholayGame
             var log = new System.Text.StringBuilder();
             if (!p || !combat) { File.WriteAllText(Path.Combine(output, "report.txt"), "FAIL: no Buck"); Application.Quit(1); yield break; }
             p.keyboardEnabled = false;
-            p.PressSlot(1);      // 竖笛 (row slot of route 1's core)
+            combat.Cast(1, "recorder");   // 竖笛
             yield return new WaitForSeconds(1.5f);
             yield return Shot("0-summoned");
             for (int dir = 0; dir < 2; dir++)

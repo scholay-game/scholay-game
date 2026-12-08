@@ -4,7 +4,8 @@ using UnityEngine.InputSystem;
 namespace ScholayGame
 {
     // Co-op: host and guests draw the same skill row and health bar from the local seat's HUD row
-    // (LanWorld.LocalSeatHud), which the host builds for every seat. A click is sent like a number key.
+    // (LanWorld.LocalSeatHud), which the host builds for every seat. A click is sent like a number key; a drag from one
+    // number key to another asks the host to trade their moves (LanProgress.GrowthAction.Arrange).
     public partial class LevelHud
     {
         int lanNoticeSeq;
@@ -17,10 +18,12 @@ namespace ScholayGame
             hpFill.color = health < .3f ? HpLow : Hp;
             ShowHero(LocalHero(), h?.hp ?? 1, h?.maxHp ?? 1);
             UpdateTeam();
-            waveText.text = level.RoomLabel + (level.Cleared ? "已清场 · 全队到右侧出口" :
+            string exit = LanProgress.Campaign.FirstChapterPracticeRoom ? "已清场 · 全队集合，进入右上方出口" : "已清场 · 全队到右侧出口";
+            waveText.text = level.RoomLabel + (level.Cleared ? exit :
                 level.TotalWaves > 0 ? $"第 {Mathf.Max(1, level.Wave)}/{level.TotalWaves} 波 · 剩余 {level.EnemiesAlive}" : "右侧出口出发");
             practiceExitTip.alpha = 1f;
             UpdateLanPracticeBar(h);
+            UpdateStudyWidget();
         }
 
         void UpdateLanPracticeBar(LanWorld.SeatHud h)
@@ -38,7 +41,9 @@ namespace ScholayGame
                 if (!string.IsNullOrEmpty(guide)) PracticeSkillBook.TryFind(guide.Split('.')[0], guide, out route, out _);
                 practiceStripe[i].enabled = route >= 0;
                 if (route >= 0) practiceStripe[i].color = SkillIconArt.Colors[route / 2];
-                practicePassive[i].SetActive(learned && h.passive != null && i < h.passive.Length && h.passive[i]);
+                bool passiveSlot = learned && h.passive != null && i < h.passive.Length && h.passive[i];
+                practicePassive[i].SetActive(passiveSlot);
+                SetTapBadge(i, passiveSlot ? null : TapBadge.Of(guide));
                 var icon = SkillIconArt.Get(guide) ?? (learned ? GameSprites.Get("skill-" + native.Replace('.', '-')) : null);
                 practiceIcon[i].sprite = icon;
                 practiceIcon[i].enabled = icon;
@@ -49,9 +54,10 @@ namespace ScholayGame
                     recast ? "再按瞄准" : cd > 0 ? Skill.CooldownText(cd) : "";
                 practiceTime[i].color = recast ? new Color32(255, 222, 150, 255) : learned ? Color.white : new Color32(205, 212, 200, 255);
                 practiceIcon[i].color = !learned ? new Color(1f, 1f, 1f, .45f) : cd > 0 && !recast ? new Color(.60f, .60f, .64f, 1f) : Color.white;
-                practiceCd[i].rectTransform.sizeDelta = new Vector2(PracticeSlotW, recast || total <= 0f ? 0f : 106f * Mathf.Clamp01(cd / total));
+                practiceCd[i].rectTransform.sizeDelta = new Vector2(PracticeSlotW, recast || total <= 0f ? 0f : PracticeSlotH * Mathf.Clamp01(cd / total));
                 bool pad = Gamepad.current != null && h != null && h.slot == i;
-                practiceSlot[i].color = i == hover || pad || (learned && h.lastSlot == i) ? new Color32(24, 92, 46, 255) : UiSkin.SlotFill;
+                bool held = i == pressedSlot && Dragging(pressedSlot, hover);
+                practiceSlot[i].color = i == hover || pad || held || (learned && h.lastSlot == i) ? new Color32(24, 92, 46, 255) : UiSkin.SlotFill;
             }
             if (h != null && h.noticeSeq != lanNoticeSeq)
             {
@@ -59,7 +65,7 @@ namespace ScholayGame
                 notice = h.notice; noticeLeft = 1.6f;
             }
             if (noticeLeft > 0) noticeLeft -= Time.unscaledDeltaTime;
-            practiceMessage.text = noticeLeft > 0 ? notice : "";
+            practiceMessage.text = Dragging(pressedSlot, hover) && LanCanArrange(h) ? DragHint : noticeLeft > 0 ? notice : studyCue;
             string hovered = hover >= 0 && hover < count ? h.guideIds[hover] : null;
             string hoveredNative = hover >= 0 && hover < count ? h.skillIds[hover] : null;
             bool show = !string.IsNullOrEmpty(hovered) || !string.IsNullOrEmpty(hoveredNative);
@@ -71,12 +77,21 @@ namespace ScholayGame
             if (!string.IsNullOrEmpty(hovered) && PracticeSkillBook.TryFind(hovered.Split('.')[0], hovered, out int r, out int stage))
                 origin = PracticeSkillBook.BranchName(hovered.Split('.')[0], r) + " · " + RhinoSpecialization.Stages[stage];
             bool passive = h.passive != null && hover < h.passive.Length && h.passive[hover];
-            tipRoute.text = passive ? origin + " · 被动" : origin;
+            tipRoute.text = (passive ? origin + " · 被动" : origin) + "　" + PlayerController.TriggerHint(hover);
             string description = string.IsNullOrEmpty(hovered) ? "" : PracticeSkillBook.Detail(hovered);
             string command = GameSettings.ComboCommands && !string.IsNullOrEmpty(hovered) ? SkillCommandCatalog.Label(hovered) : "";
             string detail = string.IsNullOrEmpty(command) ? description : "搓招：" + command + "　" + description;
-            if (string.IsNullOrEmpty(hoveredNative))
-                detail = h.fullBook ? "此槽位尚未开放。" : "尚未习得，按 P 打开「技能配置」用技能点学习。 " + detail;
+            var growth = h.fullBook ? null : LanProgress.LocalMember?.growth;
+            string hoveredHero = string.IsNullOrEmpty(hovered) ? null : hovered.Split('.')[0];
+            if (growth != null && hoveredHero != null &&
+                PracticeSkillBook.TryFind(hoveredHero, hovered, out int hoverRoute, out int stageIndex) &&
+                SkillLoadout.Playable(hoveredHero, hoverRoute, stageIndex))
+            {
+                int rank = growth.Level(hoverRoute, stageIndex);
+                tipName.text += rank > 0 ? $"  Lv.{rank}" : "";
+                detail = rank > 0 ? RunSkillTuning.Describe(hovered, rank) + "　" + detail : "清场后研习可学。 " + detail;
+            }
+            else if (string.IsNullOrEmpty(hoveredNative)) detail = "此槽位尚未开放。 " + detail;
             tipBody.text = detail;
         }
 
@@ -103,9 +118,15 @@ namespace ScholayGame
             if (mouse.leftButton.wasReleasedThisFrame)
             {
                 if (slot >= 0 && pressedSlot == slot) LanWorld.PressHudSlot(slot);
+                else if (Dragging(pressedSlot, slot) && LanCanArrange(LanWorld.LocalSeatHud) &&
+                    LanProgress.TryLocalGrowth(LanProgress.GrowthAction.Arrange, pressedSlot - SkillLoadout.Cores, other: slot - SkillLoadout.Cores))
+                    GameAudio.Play(GameAudio.Cue.Click);
                 pressedSlot = -1;
             }
             return slot;
         }
+
+        // The number keys follow this seat's run (the host keeps the order); a developer room shows the full book instead.
+        static bool LanCanArrange(LanWorld.SeatHud h) => h != null && !h.fullBook && LanProgress.LocalMember?.growth != null;
     }
 }

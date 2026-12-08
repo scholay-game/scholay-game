@@ -192,6 +192,25 @@ namespace ScholayGame
             p.autoFire = true; yield return null; yield return null; p.autoFire = false;
         }
 
+        static System.Collections.IEnumerator HoldJ(PlayerController p, float seconds)
+        {
+            p.autoFire = true; yield return new WaitForSeconds(seconds); p.autoFire = false;
+        }
+
+        static System.Collections.IEnumerator PressKey(UnityEngine.InputSystem.Keyboard kb, UnityEngine.InputSystem.Key key)
+        {
+            UnityEngine.InputSystem.InputSystem.QueueStateEvent(kb, new UnityEngine.InputSystem.LowLevel.KeyboardState(key));
+            yield return null; yield return null;
+            UnityEngine.InputSystem.InputSystem.QueueStateEvent(kb, new UnityEngine.InputSystem.LowLevel.KeyboardState());
+        }
+
+        static System.Collections.IEnumerator PressPad(UnityEngine.InputSystem.Gamepad pad, UnityEngine.InputSystem.LowLevel.GamepadButton button)
+        {
+            UnityEngine.InputSystem.InputSystem.QueueStateEvent(pad, new UnityEngine.InputSystem.LowLevel.GamepadState().WithButton(button));
+            yield return null; yield return null;
+            UnityEngine.InputSystem.InputSystem.QueueStateEvent(pad, new UnityEngine.InputSystem.LowLevel.GamepadState());
+        }
+
         static string Ok(bool ok, string msg = null) => "{\"ok\":" + B(ok) + (msg != null ? ",\"msg\":" + Str(msg) : "") + "}";
 
         static string Do(Dictionary<string, string> q)
@@ -235,13 +254,16 @@ namespace ScholayGame
                     int pt = 0; if (key != null) int.TryParse(key, out pt);
                     CampaignState.JumpTo(Mathf.RoundToInt(fv), pt);
                     if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == LanMenu.LobbyScene)
-                    {   // from the title menu: start a solo run as 牛犀犀 the way the menu does
-                        LanMenu.StartSolo(0);
+                    {   // from the title menu: start a solo run the way the menu does (hero=<roster index>, default 牛犀犀)
+                        int hero = q.TryGetValue("hero", out var h) && int.TryParse(h, out var hi) ? hi : 0;
+                        LanMenu.StartSolo(hero);
                         return Ok(true, "从菜单出发");
                     }
                     UnityEngine.SceneManagement.SceneManager.LoadScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex);
                     return Ok(true, "跳转中");
                 }
+                case "roomart":   // ?a=roomart&k=c1b: show another painted room around the current fight (art checks)
+                    return Ok(lvl && lvl.DevShowRoomArt(key), key);
                 case "campaignreset":
                     CampaignState.Reset();
                     UnityEngine.SceneManagement.SceneManager.LoadScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex);
@@ -249,7 +271,7 @@ namespace ScholayGame
                 case "campaignskip":
                     if (!lvl || !lvl.CampaignMode) return Ok(false, "不在战役模式");
                     lvl.ClearEnemies(); lvl.OpenExit();
-                    p?.Teleport(LevelDirector.ExitX, 1.2f, 1f);
+                    p?.Teleport(LevelDirector.ExitX, CampaignState.Current.FirstChapterPracticeRoom ? DepthBody.MaxDepth : 1.2f, 1f);
                     return Ok(true, "跳过这个房间");
                 case "boss":
                     if (!lvl || !p) return Ok(false);
@@ -261,6 +283,18 @@ namespace ScholayGame
                     lvl.SpawnEnemy(Mathf.Clamp(p.Body.x + p.Facing * 3f, LevelDirector.PlayerMinX, LevelDirector.PlayerMaxX), p.Body.depth, 0, LevelDirector.ToughKind);
                     return Ok(true);
                 case "spawn3": if (dm) dm.SpawnGroup(); return Ok(dm);
+                case "foe":   // k = a campaign enemy id (rusher, finpack, ...): one of it 5 ahead of the hero, as strong as in chapter 6;
+                {             // v = the playthrough whose moves it has (2: the first chapters' grunts' extra moves, Enemy.ExtraMovesFrom)
+                    if (!lvl || !p) return Ok(false);
+                    EnemyDef def = null;
+                    foreach (var d in Campaign.AllEnemies()) if (d.prefix == key) { def = d; break; }
+                    if (def == null) return Ok(false, "没有这种敌人：" + key);
+                    if (def.tier == EnemyTier.Boss && Enemy.Boss) return Ok(false, "场上已经有一只 Boss 了");
+                    int.TryParse(v, out int moves);
+                    var foe = lvl.SpawnCampaignEnemy(def, Mathf.Clamp(p.Body.x + p.Facing * 5f, LevelDirector.PlayerMinX + 1f, LevelDirector.PlayerMaxX - 1f), p.Body.depth,
+                        Mathf.Max(0, moves));
+                    return Ok(foe, def.name);
+                }
                 case "killall": DevMode.KillAll(); return Ok(true);
                 case "heal": if (p) p.Heal(); return Ok(p);
                 case "refill": if (p) p.SetAmmo(p.Def.ammo); return Ok(p);
@@ -343,6 +377,65 @@ namespace ScholayGame
                 {
                     if (!p) return Ok(false);
                     p.StartCoroutine(TapJ(p));
+                    return Ok(true);
+                }
+                case "holdj":   // ?a=holdj&v=1.2: hold J that many seconds of game time, then let go (a charged shot)
+                {
+                    if (!p) return Ok(false);
+                    p.StartCoroutine(HoldJ(p, fv > 0f ? fv : 1.2f));
+                    return Ok(true);
+                }
+                case "click":   // ?a=click&k=更新内容: click the UI button of that name on screen (lobby pages too, where there is no hero)
+                {
+                    if (key == null) return Ok(false, "k missing");
+                    var button = System.Array.Find(Object.FindObjectsByType<UnityEngine.UI.Button>(),
+                        b => b.isActiveAndEnabled && b.gameObject.name == key);
+                    if (!button || !button.interactable) return Ok(false, "no such button on screen: " + key);
+                    button.onClick.Invoke();
+                    return Ok(true, key);
+                }
+                case "press":   // ?a=press&k=b (a keyboard Key name) or k=dpadup / padsouth / padeast: press and release over two frames
+                {
+                    if (!p || key == null) return Ok(false, "hero or k missing");
+                    // the editor drops queued input while another app has focus (the terminal driving it)
+                    UnityEngine.InputSystem.InputSystem.settings.backgroundBehavior = UnityEngine.InputSystem.InputSettings.BackgroundBehavior.IgnoreFocus;
+                    UnityEngine.InputSystem.InputSystem.settings.editorInputBehaviorInPlayMode = UnityEngine.InputSystem.InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
+                    if (key.StartsWith("pad") || key.StartsWith("dpad"))
+                    {
+                        var pad = UnityEngine.InputSystem.Gamepad.current ?? UnityEngine.InputSystem.InputSystem.AddDevice<UnityEngine.InputSystem.Gamepad>();
+                        var button = key switch
+                        {
+                            "dpadup" => UnityEngine.InputSystem.LowLevel.GamepadButton.DpadUp,
+                            "padsouth" => UnityEngine.InputSystem.LowLevel.GamepadButton.South,
+                            "padeast" => UnityEngine.InputSystem.LowLevel.GamepadButton.East,
+                            _ => (UnityEngine.InputSystem.LowLevel.GamepadButton)(-1)
+                        };
+                        if ((int)button < 0) return Ok(false, "unknown pad button " + key);
+                        p.StartCoroutine(PressPad(pad, button));
+                        return Ok(true, key);
+                    }
+                    if (!System.Enum.TryParse<UnityEngine.InputSystem.Key>(key, true, out var k)) return Ok(false, "unknown key " + key);
+                    var kb = UnityEngine.InputSystem.Keyboard.current ?? UnityEngine.InputSystem.InputSystem.AddDevice<UnityEngine.InputSystem.Keyboard>();
+                    p.StartCoroutine(PressKey(kb, k));
+                    return Ok(true, k.ToString());
+                }
+                case "study":   // ?a=study&v=3: give the local hero v of each study resource (study checks without farming)
+                {
+                    var growth = LevelHud.LocalGrowth(lvl);
+                    if (growth == null) return Ok(false, "no run growth here (camp trial, developer skills or LAN guest)");
+                    for (int r = 0; r < StudyResource.Count; r++) growth.Add(r, Mathf.RoundToInt(fv));
+                    return Ok(true);
+                }
+                case "merchant":   // ?a=merchant: the trader beside the solo hero in any room, his panel open (panel checks)
+                    if (!lvl || !lvl.DevSummonMerchant()) return Ok(false, "solo campaign only");
+                    LanMenu.OpenMerchant(lvl);
+                    return Ok(true);
+                case "drop":    // ?a=drop&v=<resource 0-2>&k=<amount>: a solo pile at the hero's feet, not from the backpack (floor checks)
+                {
+                    int resource = Mathf.RoundToInt(fv), amount = 1;
+                    if (key != null) int.TryParse(key, out amount);
+                    if (!p || !StudyResource.Valid(resource) || amount < 1) return Ok(false, "hero, v=0-2 or k>=1 missing");
+                    ResourceField.DropSolo(resource, amount, p.Body.x, p.Body.depth, lockSeat: 0);
                     return Ok(true);
                 }
                 case "tp":      // ?a=tp&v=<x>&k=<depth>: put the hero there and snap the camera (framing checks)

@@ -18,6 +18,7 @@ namespace ScholayGame
             public float radius;
             public Color32 color;
             public int warning,ride;
+            public float face;   // the way the car faced; 0 from an older host means right
         }
         readonly bool[] hadVehicleAim=new bool[4];
         readonly int[] vehicleAimTicks=new int[4];
@@ -32,10 +33,10 @@ namespace ScholayGame
             LanSession.Broadcast("world.vehicletarget",JsonUtility.ToJson(f),active!=hadVehicleAim[seat]);
             hadVehicleAim[seat]=active;
         }
-        internal static void VehicleBlast(Vector2 point,float radius,Color color,int rideKind=-1)
+        internal static void VehicleBlast(Vector2 point,float radius,Color color,int rideKind=-1,float face=1f)
         {
             if (HostWorld) LanSession.Broadcast("world.vehicleblast",JsonUtility.ToJson(new VehicleBlastFrame {
-                epoch=LanSession.RoomEpoch,point=point,radius=radius,color=color,ride=rideKind+1 }));
+                epoch=LanSession.RoomEpoch,point=point,radius=radius,color=color,ride=rideKind+1,face=face }));
         }
         internal static void MachineWarning(Vector2 point,int seconds)
         {
@@ -50,7 +51,7 @@ namespace ScholayGame
                 if (f.epoch==LanSession.RoomEpoch)
                 {
                     if (f.warning>0) RhinoMachines.DrawExpiryWarning(f.point,f.warning);
-                    else RhinoMachines.DrawExplosion(f.point,f.radius,f.color,f.ride-1);
+                    else RhinoMachines.DrawExplosion(f.point,f.radius,f.color,f.ride-1,f.face<0f ? -1f : 1f);
                 }
                 return true;
             }

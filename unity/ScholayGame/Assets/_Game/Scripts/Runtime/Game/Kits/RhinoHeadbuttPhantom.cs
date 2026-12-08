@@ -31,11 +31,7 @@ namespace ScholayGame
             landing = WorldUtil.Rect(transform,"落地范围",destination,
                 new Vector2(2f * ImpactRadius,2f * ImpactDepth * DepthBody.DepthToScreen),
                 new Color32(255,177,113,165),order + 1,SpriteFactory.Kind.Ring);
-            if (FxClip.Loop(landing,"reticle"))
-            {
-                var mark = FxClip.Size("reticle");
-                landing.transform.localScale = new Vector3(2f * ImpactRadius / mark.x,2f * ImpactDepth * DepthBody.DepthToScreen / mark.y,1f);
-            }
+            FloorDecal.Target(landing,endX,lane,ImpactRadius,landing.color,ImpactDepth);
             shadow = WorldUtil.Rect(transform,"空中投影",Vector3.zero,Vector2.one,
                 new Color32(48,33,56,132),order + 2,SpriteFactory.Kind.Blob);
             ghost = GameSprites.World(transform,"犀牛幻影","fx-rhino-headbutt-phantom",Vector3.zero,Width,

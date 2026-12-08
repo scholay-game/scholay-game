@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: camomech-hurt
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: camomech-hurt
+  body:
+  - {fileID: 981021868931825760, guid: f36a9890332e947d986e194114228a23, type: 3}
+  - {fileID: 1973385004, guid: f36a9890332e947d986e194114228a23, type: 3}
+  - {fileID: -491579641, guid: f36a9890332e947d986e194114228a23, type: 3}
+  - {fileID: 629854303, guid: f36a9890332e947d986e194114228a23, type: 3}
+  - {fileID: -1745218101, guid: f36a9890332e947d986e194114228a23, type: 3}
+  over:
+  - {fileID: 6494745540325924181, guid: a1b8aed8c7f4d4450b611162e0d56901, type: 3}
+  - {fileID: 2078657616, guid: a1b8aed8c7f4d4450b611162e0d56901, type: 3}
+  - {fileID: 242819118, guid: a1b8aed8c7f4d4450b611162e0d56901, type: 3}
+  - {fileID: -23272122, guid: a1b8aed8c7f4d4450b611162e0d56901, type: 3}
+  - {fileID: 361899039, guid: a1b8aed8c7f4d4450b611162e0d56901, type: 3}
+  frameSeconds:
+  - 0.04
+  - 0.04
+  - 0.04
+  - 0.04
+  - 0.04
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  weaponVariant: []

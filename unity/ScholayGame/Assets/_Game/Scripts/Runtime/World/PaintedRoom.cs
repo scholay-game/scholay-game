@@ -6,13 +6,13 @@ namespace ScholayGame
     /// Builds a room from painted SceneArt (replaces LevelDirector's procedural placeholder room).
     /// Layer order: backdrop (-40) < overlays (-30) < door mat (-19) < shadows (-10) < props/actors (depth sorted ~400..1000)
     /// < foreground (2500) < HUD canvas (5000).
-    /// The art paints a floor 3 depth units deep; the game's floor is deeper (DepthBody.MaxDepth). Every backdrop and overlay
-    /// that reaches the painted floor's front edge is cut there: the part above stays put, the floor's last tile rows are
-    /// repeated in front of the edge for the extra depth, and the dark lip below the edge moves down to the new front.
+    /// A perspective floor fills the space between the wall and the front lip. Rooms with the original shallow floor
+    /// extend its last tile rows to cover the same playable depth.
     public static class PaintedRoom
     {
         /// World y of the bottom and top of a deepened room: the camera never looks past them (LevelDirector.CameraY).
         public const float RoomTop = 5.4f, RoomBottom = -5.4f - DepthBody.ExtraFloor;
+        public const float WallBaseY = -1.6f;    // row 700 in the 1080 px painted backdrops
         const int FallbackPeriod = 125;   // two 60/65 px tile rows: the most common repeat in the painted floors
         public struct Result
         {
@@ -21,7 +21,7 @@ namespace ScholayGame
             public SpriteRenderer doorGlow; // floor mat in front of the exit
         }
 
-        public static Result Build(SceneArt art, Transform world, float exitX, float floorFront, float floorBack)
+        public static Result Build(SceneArt art, Transform world, float exitX, float matFront, float matBack)
         {
             var r = new Result();
             ParallaxPiece.Scenery.Clear();   // the playtest re-enters play mode without a domain reload
@@ -30,10 +30,26 @@ namespace ScholayGame
 
             var cuts = world.gameObject.AddComponent<RuntimeSprites>();
             int period = art.floorPeriod > 0 ? art.floorPeriod : FallbackPeriod;
+            bool hasFloor = art.perspectiveFloor != null || art.floorTile != null;
             foreach (var p in art.backdrop)
-                PlaceDeepened(world, "Backdrop", p.sprite, p.x, p.y, 0f, -40, period, cuts);
+                PlaceDeepened(world, "Backdrop", p.sprite, p.x, p.y, 0f, -40, period, cuts, hasFloor);
             foreach (var p in art.overlays)
-                PlaceDeepened(world, "Overlay", p.sprite, p.x, p.y, 0.5f, -30, period, cuts);
+                PlaceDeepened(world, "Overlay", p.sprite, p.x, p.y, 0.5f, -30, period, cuts, hasFloor);
+
+            if (art.floorTile)
+            {   // tiled floor drawn with the actors' depth rule (DepthBody.ScreenY / Scale), so sizes always agree
+                var probe = world.GetComponentInChildren<SpriteRenderer>();
+                PerspectiveFloor.Build(world, art.floorTile, probe ? probe.sharedMaterial : null, LevelDirector.RoomMinX,
+                                       LevelDirector.RoomMaxX, WallBaseY, -35, art.floorTilePhase);
+            }
+            else if (hasFloor)
+            {
+                var floor = Place(world, "Perspective Floor", art.perspectiveFloor,
+                    new Vector3(LevelDirector.RoomMinX, DepthBody.FloorY, 0), -35);
+                var size = art.perspectiveFloor.bounds.size;
+                floor.transform.localScale = new Vector3((LevelDirector.RoomMaxX - LevelDirector.RoomMinX) / size.x,
+                    (WallBaseY - DepthBody.FloorY) / size.y, 1f);
+            }
 
             var props = new GameObject("Props").transform;
             props.SetParent(world);
@@ -65,8 +81,8 @@ namespace ScholayGame
             // exit: the door itself is painted; the lamp above it and the floor mat are live
             r.doorLamp = WorldUtil.Rect(world, "DoorLamp", new Vector3(art.doorLamp.x, art.doorLamp.y, 0), new Vector2(0.3f, 0.3f),
                                         new Color32(0xF0, 0x4A, 0x3C, 0xFF), -29, SpriteFactory.Kind.Circle);
-            r.doorGlow = WorldUtil.Rect(world, "DoorMat", new Vector3(exitX, (floorFront + floorBack) / 2f, 0),
-                                        new Vector2(2.2f, floorBack - floorFront), new Color(1f, 0.95f, 0.6f, 0f), -19);
+            r.doorGlow = WorldUtil.Rect(world, "DoorMat", new Vector3(exitX, (matFront + matBack) / 2f, 0),
+                                        new Vector2(2.2f, matBack - matFront), new Color(1f, 0.95f, 0.6f, 0f), -19);
             SceneAmbience.Build(art, world, r.doorLamp);
             return r;
         }
@@ -98,26 +114,28 @@ namespace ScholayGame
 
         /// Places one backdrop / overlay, deepening the painted floor where the piece reaches its front edge (see the class).
         static void PlaceDeepened(Transform parent, string name, Sprite sprite, float x, float y, float pivotX, int order, int period,
-                                  RuntimeSprites cuts)
+                                  RuntimeSprites cuts, bool hasFloor)
         {
             int extra = Mathf.RoundToInt(DepthBody.ExtraFloor * GameConst.PPU);
             if (!sprite || extra <= 0) { Place(parent, name, sprite, new Vector3(x, y, 0), order); return; }
             var rect = sprite.rect;
             int w = Mathf.RoundToInt(rect.width), h = Mathf.RoundToInt(rect.height);
             int front = Mathf.RoundToInt((DepthBody.ArtFloorY - y) * GameConst.PPU);   // the piece's rows below the floor's front edge
-            if (front < 0) { Place(parent, name, sprite, new Vector3(x, y, 0), order); return; }               // all above the floor
+            float edge = hasFloor ? WallBaseY : DepthBody.ArtFloorY;
+            int upperCut = hasFloor ? Mathf.RoundToInt((edge - y) * GameConst.PPU) : front;
+            if (upperCut < 0) { Place(parent, name, sprite, new Vector3(x, y, 0), order); return; }           // all above the floor
             if (front >= h) { Place(parent, name, sprite, new Vector3(x, y - DepthBody.ExtraFloor, 0), order); return; }   // all in the lip
             float left = x - pivotX * w / GameConst.PPU;
-            float edge = DepthBody.ArtFloorY;
-            // above the edge: unchanged
-            PlaceCut(parent, name, cuts.Cut(sprite, front, h - front), left, edge, order);
-            // the floor's last `strip` rows, repeated downwards; the last copy shows only the top of the strip
-            int strip = Mathf.Min(period, h - front);
-            for (int done = 0, n = 0; done < extra; n++)
+            if (upperCut < h) PlaceCut(parent, name, cuts.Cut(sprite, upperCut, h - upperCut), left, edge, order);
+            if (!hasFloor)
             {
-                int take = Mathf.Min(strip, extra - done);
-                PlaceCut(parent, name + " floor " + n, cuts.Cut(sprite, front + strip - take, take), left, edge - (done + take) / GameConst.PPU, order);
-                done += take;
+                int strip = Mathf.Min(period, h - front);
+                for (int done = 0, n = 0; done < extra; n++)
+                {
+                    int take = Mathf.Min(strip, extra - done);
+                    PlaceCut(parent, name + " floor " + n, cuts.Cut(sprite, front + strip - take, take), left, edge - (done + take) / GameConst.PPU, order);
+                    done += take;
+                }
             }
             // below the edge (the dark lip, the camp's near ground): moved down to the new front
             if (front > 0) PlaceCut(parent, name + " lip", cuts.Cut(sprite, 0, front), left, y - DepthBody.ExtraFloor, order);

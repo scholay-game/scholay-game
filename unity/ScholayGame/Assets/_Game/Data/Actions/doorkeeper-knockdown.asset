@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: doorkeeper-knockdown
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: doorkeeper-knockdown
+  body:
+  - {fileID: 8645897681908308632, guid: 01b6b01cfd68c4545b8ebfff365e7a73, type: 3}
+  - {fileID: -5964049663808126416, guid: 01b6b01cfd68c4545b8ebfff365e7a73, type: 3}
+  - {fileID: -7166428355131666355, guid: 01b6b01cfd68c4545b8ebfff365e7a73, type: 3}
+  - {fileID: 3906037757911526803, guid: 01b6b01cfd68c4545b8ebfff365e7a73, type: 3}
+  - {fileID: 1523272331, guid: 01b6b01cfd68c4545b8ebfff365e7a73, type: 3}
+  - {fileID: 1264316154, guid: 01b6b01cfd68c4545b8ebfff365e7a73, type: 3}
+  - {fileID: 109955014, guid: 01b6b01cfd68c4545b8ebfff365e7a73, type: 3}
+  - {fileID: 925810745, guid: 01b6b01cfd68c4545b8ebfff365e7a73, type: 3}
+  - {fileID: -1383590086, guid: 01b6b01cfd68c4545b8ebfff365e7a73, type: 3}
+  over:
+  - {fileID: 5755463386940478039, guid: f82a7c5f6eaa74eedb08e7a305c62218, type: 3}
+  - {fileID: -470072925, guid: f82a7c5f6eaa74eedb08e7a305c62218, type: 3}
+  - {fileID: 1704537539, guid: f82a7c5f6eaa74eedb08e7a305c62218, type: 3}
+  - {fileID: -356962520, guid: f82a7c5f6eaa74eedb08e7a305c62218, type: 3}
+  - {fileID: -1842434069, guid: f82a7c5f6eaa74eedb08e7a305c62218, type: 3}
+  - {fileID: -1939279464, guid: f82a7c5f6eaa74eedb08e7a305c62218, type: 3}
+  - {fileID: 1711065306, guid: f82a7c5f6eaa74eedb08e7a305c62218, type: 3}
+  - {fileID: -1575020850, guid: f82a7c5f6eaa74eedb08e7a305c62218, type: 3}
+  - {fileID: -1491840255, guid: f82a7c5f6eaa74eedb08e7a305c62218, type: 3}
+  frameSeconds:
+  - 0.0711
+  - 0.0711
+  - 0.0711
+  - 0.0711
+  - 0.0711
+  - 0.0711
+  - 0.0711
+  - 0.0711
+  - 0.0711
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  airFrame: 2
+  downFrame: 6
+  riseFrame: 7
+  weaponVariant: []

@@ -36,17 +36,17 @@ namespace ScholayGame
         readonly Dictionary<string, Skill> catalog = new();
         internal BuckSkillCombat Combat { get; private set; }
         internal int Specialization { get; private set; } = -1;
-        public override IReadOnlyList<Skill> Skills => Specialization >= 0 ? equipped : skills;
+        public override IReadOnlyList<Skill> Skills => RunSkills ?? (Specialization >= 0 ? equipped : skills);
         internal override Skill PracticeSkill(string id) =>
             PracticeSkillBook.TryFind("gorilla", id, out int route, out int stage) ? Resolve(route, stage) : null;
-
-        internal bool SteelBackPassive => P.PracticeBook != null ||
-            KnowsGuide("gorilla.tajriba.technique.a");
+        internal override bool AddFollower(Enemy victim) => Combat && Combat.AddFollower(victim);
+        internal override int Followers => Combat ? Combat.Followers : 0;
+        internal override void ClearFollowers() { if (Combat) Combat.ClearFollowers(); }
 
         internal float DoubleBarrelCritMultiplier(float power)
         {
             if (power <= 1f || State != Phase.Normal || !Combat) return 1f;
-            // 双管齐下 is a core, and every core is in the row once the kit is equipped.
+            // 双管齐下 modifies a charged shot only when its route core is available.
             if (!KnowsGuide("gorilla.ustadi.charge.core")) return 1f;
             return Mathf.Lerp(1.5f, 2f, Mathf.InverseLerp(1.35f, 2f, power));
         }
@@ -59,11 +59,14 @@ namespace ScholayGame
             Specialization = choice;
         }
 
-        // Core, middle A, middle B, ultimate. Passive slots have no cooldown.
+        internal static float BaseCooldown(int route, int stage) => SkillCooldowns[route, stage];
+
+        // Core, middle A, middle B, ultimate. Passive slots have no cooldown. 0.2.0 M3: 机械翅膀 about 8 s
+        // (planning/0.2.0版本计划.md), 勃朗宁小猴 passive with 竖笛 under it keeping its 5 s, 撼地锤 6 s, 破城拳 5 s.
         static readonly float[,] SkillCooldowns = {
-            { 5f, 9f, 10f, 18f }, { 5f, 8f, 9f, 20f },
+            { 8f, 9f, 10f, 18f }, { 0f, 5f, 9f, 20f },
             { 3f, 8f, 12f, 14f }, { 0f, 7f, 9f, 18f },
-            { 2f, 0f, 4f, 16f }, { 2f, 5f, 6f, 11f }
+            { 2f, 6f, 5f, 16f }, { 2f, 5f, 6f, 11f }
         };
 
         Skill Resolve(int route, int stage)
@@ -74,7 +77,7 @@ namespace ScholayGame
                 cooldown = SkillCooldowns[route, stage], castAnim = false,
                 allowAir = entry.id is "ts-12" or "origin-12" or "twin-uzi" or "flamethrower",
                 cooldownOnEnd = entry.id is "ts-12" or "origin-12" or "twin-uzi",   // supplies: the cooldown starts when they run out
-                passive = entry.id is "double-barrel" or "steel-back" };
+                passive = entry.id is "double-barrel" or "browning" };
             if (!skill.passive) skill.activate = () => Combat && Combat.Cast(route, entry.id);
             if (entry.id is "thomas-flare" or "giant-circle")
             {   // spin stances: the skill enters the stance, K held or mashed keeps the spin going round after round
@@ -246,6 +249,7 @@ namespace ScholayGame
         public override string Title => State switch
         {
             Phase.Vajra => $"金刚 {VajraSeconds - PhaseTime:0.0} 秒 · K 三连，空中 K 横拳 · 空中 J 砸地",
+            _ when P.UsesRunSkills => "近战技",
             _ when Specialization >= 0 => $"巴克 · 六线专精    怒气 {Rage.Value:0}/{Rage.max:0}",
             _ => Rage.Value >= Rage.max ? "怒气满了！技能 1「变身」金刚" : $"怒气 {Rage.Value:0}/{Rage.max:0}（满了用技能 1 变身金刚）",
         };

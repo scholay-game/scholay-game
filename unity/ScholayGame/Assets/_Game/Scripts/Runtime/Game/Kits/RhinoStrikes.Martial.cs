@@ -12,11 +12,6 @@ namespace ScholayGame
             int frame;
             switch (move)
             {
-                case Move.VaultKick:
-                    // The hands reach the floor before the two extended hooves make contact.
-                    frame = elapsed < .245f ? Mathf.FloorToInt(4f * elapsed / .245f)
-                        : elapsed < .34f ? 4 : Mathf.Min(8, 5 + Mathf.FloorToInt((elapsed - .34f) / .095f));
-                    break;
                 case Move.DemonHeadbutt:
                     frame = elapsed < .25f ? Mathf.FloorToInt(4f * elapsed / .25f)
                         : elapsed < .65f ? 4 : Mathf.Min(8, 5 + Mathf.FloorToInt((elapsed - .65f) / .093f));
@@ -29,17 +24,6 @@ namespace ScholayGame
             }
             player.ShowRhinoPose(clip, Mathf.Min(frame, clip.FrameCount - 1));
             return true;
-        }
-
-        void VaultKick()
-        {
-            float facing = player.Facing;
-            // Every target in front is pushed away from the planted hands, including near-side targets.
-            MartialHit(player, player.X + facing * 1.43f, player.Depth, 1.66f, .96f, 0f, 1.78f,
-                43, HitType.Heavy, 23f, facing, true);
-            HoofTrail(.87f, .74f, 1.58f, 5f);
-            HoofTrail(.96f, .98f, 1.36f, 9f);
-            GameAudio.Action(GameAudio.Cue.SwingHeavy, player.X, .88f);
         }
 
         void AdvanceLotus()
@@ -65,24 +49,24 @@ namespace ScholayGame
             switch (beat)
             {
                 case 0:
-                    MartialHit(player, x + facing * .82f, lane, 1.02f, .60f, 0f, .75f, 12, HitType.Light, .30f, facing, false);
+                    MartialHit(player, x + facing * .82f, lane, 1.02f, .60f, 0f, .75f, 12, HitType.Light, .30f, facing, false, strikePower);
                     HoofTrail(.77f, .27f, 1.43f, -8f);
                     GameAudio.Action(GameAudio.Cue.SwingHoof,x,1.17f);
                     break;
                 case 1:
                     Shift(Vector2.right * facing,.22f);
-                    MartialHit(player, x + facing * .79f, lane, .86f, .65f, 0f, 1.9f, 16, HitType.Launch, .68f, facing, true);
+                    MartialHit(player, x + facing * .79f, lane, .86f, .65f, 0f, 1.9f, 16, HitType.Launch, .68f, facing, true, strikePower);
                     HoofTrail(.62f, .79f, 1.23f, 66f);
                     GameAudio.Action(GameAudio.Cue.SwingHeavy,x,1.13f);
                     break;
                 case 2:
                     Shift(Vector2.right * facing,.32f);
-                    MartialHit(player, x + facing * .32f, lane, 1.48f, .87f, .28f, 2.95f, 19, HitType.Heavy, .7f, facing, false);
+                    MartialHit(player, x + facing * .32f, lane, 1.48f, .87f, .28f, 2.95f, 19, HitType.Heavy, .7f, facing, false, strikePower);
                     HoofTrail(.55f, .28f, 2.05f, -12f);
                     GameAudio.Action(GameAudio.Cue.SwingHoof,x,.94f);
                     break;
                 case 3:
-                    MartialHit(player, x + facing * .49f, lane, 1.72f, 1.05f, 0f, 3.0f, 38, HitType.Down, 7.5f, facing, true);
+                    MartialHit(player, x + facing * .49f, lane, 1.72f, 1.05f, 0f, 3.0f, 38, HitType.Down, 7.5f, facing, true, strikePower);
                     Stamp(x + facing * .55f, lane, 1.75f);
                     GameAudio.Action(GameAudio.Cue.GroundSlam,x,.89f);
                     break;
@@ -113,7 +97,7 @@ namespace ScholayGame
 
         // Horizontal overlap includes the target's body. Vertical limits differ for sweep, knee, spin and stomp.
         internal static void MartialHit(PlayerController owner, float x, float lane, float xRadius, float laneRadius,
-            float bottom, float top, int damage, HitType reaction, float knock, float facing, bool accent)
+            float bottom, float top, int damage, HitType reaction, float knock, float facing, bool accent, float power = 1f)
         {
             foreach (var enemy in Enemy.AttackTargets.ToArray())
             {
@@ -123,7 +107,7 @@ namespace ScholayGame
                 if (dx * dx + dy * dy > 1f) continue;
                 float dir = facing != 0f ? facing : enemy.X < x ? -1f : 1f;
                 var packet = new DamagePacket {
-                    attacker=owner, owner=owner, source=DamageSource.Skill, min=damage, max=damage + 3, procCoef=.48f,
+                    attacker=owner, owner=owner, source=DamageSource.Skill, min=Mathf.RoundToInt(damage * power), max=Mathf.RoundToInt((damage + 3) * power), procCoef=.48f,
                     reaction=new HitInfo { type=reaction, dirX=dir, knock=knock, point=enemy.Center,
                         meleeStyle=MeleeStyle.Horn, meleeFinisher=accent, shake=accent ? .13f : .045f }
                 };

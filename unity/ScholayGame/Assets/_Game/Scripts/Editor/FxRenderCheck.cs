@@ -51,7 +51,7 @@ namespace ScholayGame.EditorTools
             string outName = Arg("out", "fxlib");
             EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             // Load after NewScene: opening a scene unloads assets nothing references yet.
-            var rhino = AssetDatabase.LoadAssetAtPath<LayeredClip>(ProjectBootstrap.Root + "/Data/Actions/rhino-idle.asset");
+            var rhino = AssetDatabase.LoadAssetAtPath<LayeredClip>(ProjectBootstrap.Root + "/Data/Actions/rhino-schoolbag-idle.asset");
             var holds = AssetDatabase.LoadAssetAtPath<HoldTable>(ProjectBootstrap.Root + "/Data/HoldTable.asset");
             float ppu = ProjectBootstrap.PixelsPerUnit;
             float rw = rhino ? rhino.body[0].rect.width / ppu : 0f, rh = rhino ? rhino.body[0].rect.height / ppu : 0f;

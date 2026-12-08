@@ -8,8 +8,7 @@ namespace ScholayGame
         static readonly Dictionary<string, LayeredClip> fumboClips = new();
         readonly List<BuckFumboCompanion> troop = new();
         readonly object armorStats = new();
-        GameObject orbit;
-        float orbitUntil, armorUntil, actionStarted, impactAt, nextRigShot, rigBufferedUntil;
+        float armorUntil, actionStarted, impactAt, nextRigShot, rigBufferedUntil;
         bool rigTriggerHeld;
         string armor, actionClip, pendingSummon;
         bool swinging, ownsVajra;
@@ -22,7 +21,6 @@ namespace ScholayGame
         bool relayIssued;
         const float CatchSeconds = .19f, SecondsPerShell = .67f;
 
-        internal bool HasOrbitShield => orbit && ReferenceEquals(p.ShieldSource, this) && p.ShieldHp > 0f && Time.time < orbitUntil;
         internal int ActiveRelaySlot { get; private set; }
         internal int RelaySwaps { get; private set; }
         internal int RelayLoads { get; private set; }
@@ -45,7 +43,6 @@ namespace ScholayGame
         internal int FamiliarStrikes { get; private set; }
         internal int RigShots { get; private set; }
         internal string FumboArmor => armor;
-        internal Transform OrbitAttachment => orbit ? orbit.transform : null;
 
         internal static LayeredClip FumboClip(string id)
         {
@@ -81,6 +78,7 @@ namespace ScholayGame
         internal static Sprite ResolveSkillSprite(string name)
         {
             if (string.IsNullOrEmpty(name)) return null;
+            if (WingSprite(name) is Sprite wing) return wing;
             if (BuckFumboMotion.ResolveSprite(name) is Sprite motion) return motion;
             if (BuckRecorderArt.ResolveSprite(name) is Sprite frameArt) return frameArt;
             if (name == "shotgun-basic" || name == "shotgun-basic_0")
@@ -112,17 +110,7 @@ namespace ScholayGame
         {
             switch (id)
             {
-                case "orbit-shield":
-                    if (!orbit)
-                    {
-                        orbit = Instantiate(Resources.Load<GameObject>("BuckSkills/Parts/shield-orbit-attachment"));
-                        var body = p.View.transform.Find("Body").GetComponent<SpriteRenderer>();
-                        orbit.GetComponent<BuckShieldOrbit>().Bind(p.View.transform, body);
-                        LanVisual.Track(orbit.transform);
-                    }
-                    orbitUntil = Time.time + BuckKit.ShieldSeconds;
-                    p.GiveShield(BuckKit.ShieldHp, BuckKit.ShieldSeconds, new Color32(161, 213, 231, 255), this);
-                    return true;
+                case "mech-wings": return CastWings();
                 case "ape-knight":
                 case "cudgel-king":
                 case "ape-rig":
@@ -144,7 +132,6 @@ namespace ScholayGame
                         StartSwing();
                     }
                     return true;
-                case "harmonica":
                 case "recorder":
                 case "leaf-flute":
                 case "golden-hair":
@@ -314,7 +301,7 @@ namespace ScholayGame
 
         internal void TickFumbo(float dt)
         {
-            if (orbit && !HasOrbitShield) { Destroy(orbit); orbit = null; }
+            TickWings();
             if (armor != null && (armor == "ape-rig" && p.Kit is BuckKit kit
                     ? kit.State != BuckKit.Phase.Vajra : Time.time >= armorUntil)) EndArmor();
             if ((p.State == PlayerState.Hurt || p.State == PlayerState.Down) &&
@@ -388,7 +375,6 @@ namespace ScholayGame
             }
             switch (id)
             {
-                case "harmonica": AddPet(id, "pet-harmonica", 0); break;
                 case "leaf-flute": AddPet(id, "pet-orangutan", 0); break;
                 case "golden-hair":
                     AddPet(id, "pet-sage", 0);
@@ -445,7 +431,39 @@ namespace ScholayGame
             return slot;
         }
 
-        internal void SpawnZombie(float x, float depth) => CreatePet("ape-roar", "pet-zombie", 0, x, depth);
+        // 勃朗宁小猴, the summon core since 0.2.0 M3 (被动「多一个随从」, PlayerController.AddFollower): a monkey with
+        // its own Browning where the enemy fell. 竖笛's loader (now 中级 A) passes the one spare magazine, so there is
+        // only ever one of those. Its own instrument keeps it out of the instruments' recalls (SummonTroop).
+        const string FollowerInstrument = "passive";
+
+        internal int Followers
+        {
+            get
+            {
+                int count = 0;
+                foreach (var pet in troop) if (pet && pet.Instrument == FollowerInstrument) count++;
+                return count;
+            }
+        }
+
+        internal bool AddFollower(Enemy victim)
+        {
+            if (!p || !p.IsAlive) return false;
+            float x = victim ? Mathf.Clamp(victim.X, p.minX, p.maxX) : Mathf.Clamp(p.X - p.Facing * 1.1f, p.minX, p.maxX);
+            CreatePet(FollowerInstrument, "pet-harmonica", Followers, x, victim ? victim.Depth : p.Depth);
+            return true;
+        }
+
+        internal void ClearFollowers()
+        {
+            for (int i = troop.Count - 1; i >= 0; i--)
+            {
+                if (troop[i] && troop[i].Instrument != FollowerInstrument) continue;
+                if (troop[i]) Destroy(troop[i].gameObject);
+                troop.RemoveAt(i);
+            }
+        }
+
         internal void RecordPetAttack(bool shot) { if (shot) FamiliarShots++; else FamiliarStrikes++; }
 
         internal void OnBasicShotgunFired()
@@ -509,9 +527,7 @@ namespace ScholayGame
             relayHandoffAt = float.NegativeInfinity;
             showRelayCatch = false;
             recorder = null;
-            if (p) p.RemoveShield(this);
-            if (orbit) Destroy(orbit);
-            orbit = null;
+            EndWings();
             foreach (var pet in troop) if (pet) Destroy(pet.gameObject);
             troop.Clear();
             pendingSummon = actionClip = null;

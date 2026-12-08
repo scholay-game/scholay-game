@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: gorilla-walk
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: gorilla-walk
+  body:
+  - {fileID: 8096036883538180695, guid: 48ee263399f9940a6a2d691985fa630d, type: 3}
+  - {fileID: -535347421300465722, guid: 48ee263399f9940a6a2d691985fa630d, type: 3}
+  - {fileID: 4870537733490202222, guid: 48ee263399f9940a6a2d691985fa630d, type: 3}
+  - {fileID: 1520653081497024854, guid: 48ee263399f9940a6a2d691985fa630d, type: 3}
+  - {fileID: 7350389710860806697, guid: 48ee263399f9940a6a2d691985fa630d, type: 3}
+  - {fileID: 8421913245864322701, guid: 48ee263399f9940a6a2d691985fa630d, type: 3}
+  - {fileID: -1831093733, guid: 48ee263399f9940a6a2d691985fa630d, type: 3}
+  - {fileID: 835921787, guid: 48ee263399f9940a6a2d691985fa630d, type: 3}
+  over:
+  - {fileID: -5248494916709064072, guid: 9b1cfdad619754007b0e73e72d41b8d3, type: 3}
+  - {fileID: 1969758849, guid: 9b1cfdad619754007b0e73e72d41b8d3, type: 3}
+  - {fileID: -542757919, guid: 9b1cfdad619754007b0e73e72d41b8d3, type: 3}
+  - {fileID: 244232507, guid: 9b1cfdad619754007b0e73e72d41b8d3, type: 3}
+  - {fileID: -298237723, guid: 9b1cfdad619754007b0e73e72d41b8d3, type: 3}
+  - {fileID: 586535995, guid: 9b1cfdad619754007b0e73e72d41b8d3, type: 3}
+  - {fileID: 1438510247, guid: 9b1cfdad619754007b0e73e72d41b8d3, type: 3}
+  - {fileID: -254506335, guid: 9b1cfdad619754007b0e73e72d41b8d3, type: 3}
+  frameSeconds:
+  - 0.12
+  - 0.12
+  - 0.12
+  - 0.12
+  - 0.12
+  - 0.12
+  - 0.12
+  - 0.12
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  weaponVariant: []

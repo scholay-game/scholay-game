@@ -26,7 +26,7 @@ namespace ScholayGame
         readonly Dictionary<string, (LanRoom room, float seen)> rooms = new();
         readonly List<IPAddress> destinations = new();
         UdpClient receiver, sender;
-        float browseUntil, nextBeacon;
+        float nextBeacon;
         public LanRoom[] Rooms => rooms.Values.Select(r => r.room).OrderBy(r => r.name).ToArray();
         public static string LocalAddress()
         {
@@ -45,8 +45,10 @@ namespace ScholayGame
 
         public void Browse()
         {
-            browseUntil = Time.realtimeSinceStartup + 12;
-            if (receiver != null) return;
+            // Opening the browser or pressing refresh binds the current network interface again.
+            // Keep known rooms visible while waiting for the next periodic beacon.
+            receiver?.Close();
+            receiver = null;
             try
             {
                 receiver = new UdpClient(AddressFamily.InterNetwork);
@@ -56,6 +58,13 @@ namespace ScholayGame
                 receiver.Client.Blocking = false;
             }
             catch (SocketException) { receiver?.Close(); receiver = null; }
+        }
+
+        public void StopBrowsing()
+        {
+            receiver?.Close();
+            receiver = null;
+            rooms.Clear();
         }
 
         public void Poll(LanRoom advertisement)
@@ -91,7 +100,6 @@ namespace ScholayGame
                 catch (SocketException) { }
                 catch (NetworkInformationException) { }
             }
-            if (receiver != null && now > browseUntil) { receiver.Close(); receiver = null; }
             if (receiver != null)
             {
                 try
@@ -117,6 +125,6 @@ namespace ScholayGame
                 foreach (var key in rooms.Where(r => now - r.Value.seen > 4).Select(r => r.Key).ToArray()) rooms.Remove(key);
         }
 
-        public void Dispose() { receiver?.Close(); sender?.Close(); receiver = sender = null; rooms.Clear(); }
+        public void Dispose() { StopBrowsing(); sender?.Close(); sender = null; }
     }
 }

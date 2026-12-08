@@ -58,15 +58,58 @@ namespace ScholayGame
             Add(G, "dodge.invuln", "闪避无敌（秒）", 0f, 0.6f, () => PlayerController.DodgeInvuln, v => PlayerController.DodgeInvuln = v);
             Add(G, "melee.windup", "近战起手（秒）", 0.05f, 0.3f, () => PlayerController.MeleeWindup, v => PlayerController.MeleeWindup = v);
             Add(G, "melee.hold", "近战命中定格（秒）", 0f, 0.35f, () => PlayerController.MeleeImpactHold, v => PlayerController.MeleeImpactHold = v);
+            Add(G, "input.chord", "组合键 J+L、K+L 窗口（秒）", 0.03f, 0.2f, () => PlayerController.ChordWindow, v => PlayerController.ChordWindow = v);
+            Add(G, "input.apex", "空格+L：最高点前后各（秒）", 0.03f, 0.3f, () => PlayerController.ApexWindow, v => PlayerController.ApexWindow = v);
+            Add(G, "input.holdK", "按住 K 多久算长按（秒）", 0.1f, 0.6f, () => PlayerController.HoldMeleeSeconds, v => PlayerController.HoldMeleeSeconds = v);
+            Add(G, "input.catch", "接招：摆好架势后精准窗口（秒）", 0.05f, 0.4f, () => PlayerController.CatchWindow, v => PlayerController.CatchWindow = v);
+            Add(G, "input.catchCut", "接招：硬扛减伤比例", 0f, 0.9f, () => PlayerController.CatchCut, v => PlayerController.CatchCut = v);
+            Add(G, "input.passive", "被动：击杀小怪多一个随从的概率", 0f, 1f, () => PlayerController.PassiveChance, v => PlayerController.PassiveChance = v);
 
             const string E = "enemy";
             Add(E, "enemy.hp", "小怪血量", 20f, 600f, () => Enemy.TunedHp, v => Enemy.TunedHp = Mathf.RoundToInt(v), true);
             Add(E, "enemy.speed", "小怪移速", 0.3f, 4f, () => Enemy.TunedMoveSpeed, v => Enemy.TunedMoveSpeed = v);
             Add(E, "enemy.attack", "小怪攻击力", 0f, 60f, () => Enemy.TunedAttack, v => Enemy.TunedAttack = Mathf.RoundToInt(v), true);
+            // what keeps a crowd dangerous (Enemy.WindupArmor, ElitePoise, AttackSlots); 0 turns each off
+            Add(E, "enemy.windupArmor", "小怪蓄力最后几秒轻击打不断（秒）", 0f, 0.42f, () => Enemy.WindupArmor, v => Enemy.WindupArmor = v);
+            Add(E, "elite.poise", "精英韧性占血量的比例（下次刷出生效）", 0f, 1f, () => Enemy.ElitePoise, v => Enemy.ElitePoise = v);
+            Add(E, "enemy.attackSlots", "同时朝一个英雄出手的小怪最多几只", 0f, 12f, () => Enemy.AttackSlots, v => Enemy.AttackSlots = Mathf.RoundToInt(v), true);
+            Add(E, "enemy.dashCooldown", "会突进的小怪和精英：两次突进大约隔几秒（上下浮动 25%，0 = 不突进）", 0f, 12f, () => Enemy.DashCooldown, v => Enemy.DashCooldown = v);
+            Add(E, "enemy.shotCooldown", "会远程的小怪和精英：两次射击（双印守卫：两次盖印）大约隔几秒（上下浮动 25%，0 = 不射）", 0f, 12f, () => Enemy.ShotCooldown, v => Enemy.ShotCooldown = v);
+            Add(E, "enemy.blinkCooldown", "会闪现的小怪和精英：两次闪现大约隔几秒（上下浮动 25%，0 = 不闪现）", 0f, 15f, () => Enemy.BlinkCooldown, v => Enemy.BlinkCooldown = v);
+            Add(E, "enemy.ambushCooldown", "会绕后偷袭的小怪：两次隐身绕后大约隔几秒（上下浮动 25%，0 = 不偷袭）", 0f, 20f, () => Enemy.AmbushCooldown, v => Enemy.AmbushCooldown = v);
+            Add(E, "enemy.extraMovesFrom", "前两章小怪从第几周目起加招（外骨骼跳跃者扑击、拖索机钩人、显色巡检球吐酸；0 = 不加）", 0f, 3f, () => Enemy.ExtraMovesFrom, v => Enemy.ExtraMovesFrom = Mathf.RoundToInt(v), true);
+            Add(E, "enemy.pounceCooldown", "外骨骼跳跃者：两次扑击大约隔几秒（上下浮动 25%，0 = 不扑）", 0f, 15f, () => Enemy.PounceCooldown, v => Enemy.PounceCooldown = v);
+            Add(E, "enemy.hookCooldown", "拖索机：两次钩人大约隔几秒（上下浮动 25%，0 = 不钩）", 0f, 15f, () => Enemy.HookCooldown, v => Enemy.HookCooldown = v);
+            Add(E, "enemy.spitCooldown", "显色巡检球：两次吐酸大约隔几秒（上下浮动 25%，0 = 不吐）", 0f, 15f, () => Enemy.SpitCooldown, v => Enemy.SpitCooldown = v);
             Add(E, "endless.count", "无尽刷怪：同屏数量", 1f, 20f, () => LevelDirector.EndlessCount, v => LevelDirector.EndlessCount = Mathf.RoundToInt(v), true);
             Add(E, "endless.interval", "无尽刷怪：间隔（秒）", 0.2f, 5f, () => LevelDirector.EndlessInterval, v => LevelDirector.EndlessInterval = v);
             Add(E, "boss.hp", "Boss 血量（下次召唤生效）", 300f, 10000f, () => LevelDirector.BossHp, v => LevelDirector.BossHp = Mathf.RoundToInt(v), true);
             Add(E, "enemy.bounty", "击杀经费", 0f, 100f, () => Enemy.TunedBounty, v => Enemy.TunedBounty = Mathf.RoundToInt(v), true);
+            // one player's waves in the campaign (LevelDirector.CampaignWave); a co-op party adds mobs to each
+            Add(E, "waves.first", "第 1 波小怪（普通房和精英房，单人）", 1f, 12f, () => LevelDirector.SoloWave1, v => LevelDirector.SoloWave1 = Mathf.RoundToInt(v), true);
+            Add(E, "waves.second", "普通房第 2 波小怪（单人）", 1f, 12f, () => LevelDirector.SoloWave2, v => LevelDirector.SoloWave2 = Mathf.RoundToInt(v), true);
+            Add(E, "waves.eliteMobs", "精英房第 2 波：精英旁边的小怪（单人）", 0f, 10f, () => LevelDirector.EliteWaveMobs, v => LevelDirector.EliteWaveMobs = Mathf.RoundToInt(v), true);
+            CycleBalance.Register(Add);   // per-playthrough strength, boss enrage line, elites per elite wave
+            // co-op by the players online when a room begins (CoopScaling). Health is never raised past the party's size.
+            Add(E, "coop.waveCap", "联机：每波最多几只（连精英）", 6f, 12f, () => CoopScaling.WaveCap, v => CoopScaling.WaveCap = Mathf.RoundToInt(v), true);
+            Add(E, "coop2.mobs", "联机 2 人：每波加几只小怪（不超过每波上限）", 0f, 5f, () => CoopScaling.Mobs2, v => CoopScaling.Mobs2 = Mathf.RoundToInt(v), true);
+            Add(E, "coop2.mobHp", "联机 2 人：小怪血量倍数", 1f, 2f, () => CoopScaling.MobHp2, v => CoopScaling.MobHp2 = v);
+            Add(E, "coop2.eliteBossHp", "联机 2 人：精英、Boss 血量倍数", 1f, 2f, () => CoopScaling.EliteBossHp2, v => CoopScaling.EliteBossHp2 = v);
+            Add(E, "coop2.bossPoise", "联机 2 人：Boss 韧性倍数（默认同 Boss 血量）", 1f, 2f, () => CoopScaling.BossPoise2, v => CoopScaling.BossPoise2 = v);
+            Add(E, "coop3.mobs", "联机 3 人：每波加几只小怪（不超过每波上限）", 0f, 5f, () => CoopScaling.Mobs3, v => CoopScaling.Mobs3 = Mathf.RoundToInt(v), true);
+            Add(E, "coop3.mobHp", "联机 3 人：小怪血量倍数", 1f, 3f, () => CoopScaling.MobHp3, v => CoopScaling.MobHp3 = v);
+            Add(E, "coop3.eliteBossHp", "联机 3 人：精英、Boss 血量倍数", 1f, 3f, () => CoopScaling.EliteBossHp3, v => CoopScaling.EliteBossHp3 = v);
+            Add(E, "coop3.bossPoise", "联机 3 人：Boss 韧性倍数（默认同 Boss 血量）", 1f, 3f, () => CoopScaling.BossPoise3, v => CoopScaling.BossPoise3 = v);
+            Add(E, "coop4.mobs", "联机 4 人：每波加几只小怪（不超过每波上限）", 0f, 5f, () => CoopScaling.Mobs4, v => CoopScaling.Mobs4 = Mathf.RoundToInt(v), true);
+            Add(E, "coop4.mobHp", "联机 4 人：小怪血量倍数", 1f, 4f, () => CoopScaling.MobHp4, v => CoopScaling.MobHp4 = v);
+            Add(E, "coop4.eliteBossHp", "联机 4 人：精英、Boss 血量倍数", 1f, 4f, () => CoopScaling.EliteBossHp4, v => CoopScaling.EliteBossHp4 = v);
+            Add(E, "coop4.bossPoise", "联机 4 人：Boss 韧性倍数（默认同 Boss 血量）", 1f, 4f, () => CoopScaling.BossPoise4, v => CoopScaling.BossPoise4 = v);
+            // study resources and 经费 per kill (StudyDrops, LevelDirector.SpawnCampaignEnemy)
+            Add(E, "bounty.scale", "经费倍数（战役每次击杀的经费乘它）", 0f, 2f, () => LevelDirector.BountyScale, v => LevelDirector.BountyScale = v);
+            Add(E, "drop.mob", "小怪掉落（攒够 1 掉一份研习资源）", 0f, 1f, () => StudyDrops.MobWorth, v => StudyDrops.MobWorth = v);
+            Add(E, "drop.elite", "精英掉落", 0f, 3f, () => StudyDrops.EliteWorth, v => StudyDrops.EliteWorth = v);
+            Add(E, "drop.boss", "首领掉落", 0f, 3f, () => StudyDrops.BossWorth, v => StudyDrops.BossWorth = v);
+            Add(E, "drop.clearTexts", "清房给文献（精英、实验室、首领房）", 0f, 3f, () => StudyDrops.ClearTexts, v => StudyDrops.ClearTexts = Mathf.RoundToInt(v), true);
             Add(G, "summon.procCoef", "随从触发系数", 0f, 1f, () => CombatEvents.SummonProcCoef, v => CombatEvents.SummonProcCoef = v);
             Add("gorilla", "buck.gainHit", "怒气：每次命中", 0f, 10f, () => BuckKit.GainPerHit, v => BuckKit.GainPerHit = v);
             Add("gorilla", "buck.gainDamage", "怒气：每点受伤", 0f, 5f, () => BuckKit.GainPerDamage, v => BuckKit.GainPerDamage = v);

@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: giraffe-bow-leaf-armed-hurt
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: giraffe-bow-leaf-armed-hurt
+  body:
+  - {fileID: 6134492936330694592, guid: 8fccde491f38f1447b149ef592fc25d6, type: 3}
+  - {fileID: -1189218850980659860, guid: 8fccde491f38f1447b149ef592fc25d6, type: 3}
+  - {fileID: 4930356609496151970, guid: 8fccde491f38f1447b149ef592fc25d6, type: 3}
+  - {fileID: -6903460369450086834, guid: 8fccde491f38f1447b149ef592fc25d6, type: 3}
+  - {fileID: -9077124556641272633, guid: 8fccde491f38f1447b149ef592fc25d6, type: 3}
+  over: []
+  frameSeconds:
+  - 0.058
+  - 0.058
+  - 0.058
+  - 0.058
+  - 0.058
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle:
+  - {x: 0.51, y: 0.45}
+  - {x: 0.51, y: 0.53}
+  - {x: 0.57, y: 0.59}
+  - {x: 0.54, y: 0.53}
+  - {x: 0.54, y: 0.5}
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  weaponVariant: []

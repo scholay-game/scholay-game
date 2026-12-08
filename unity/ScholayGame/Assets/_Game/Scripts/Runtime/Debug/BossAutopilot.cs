@@ -12,8 +12,12 @@ namespace ScholayGame
     /// between far / near / off-lane spots so each move gets its range, the boss is broken, enraged and killed.
     /// Per boss it checks: its art loads, every move of its list is used, warned areas go off, the poise break shows
     /// its "weak" clip, enraged-only moves appear below half health, and nothing is left on the floor after it dies.
-    /// Screenshots and report.txt go to <repo>/outputs/unity-boss/.
-    public class BossAutopilot : MonoBehaviour
+    /// Screenshots and report.txt go to <repo>/outputs/unity-boss/. Before the bosses, BossAutopilot.Crowd.cs checks how
+    /// grunts and elites fight (attack frames, wind-up armor, elite poise, attack slots), BossAutopilot.Dash.cs how the
+    /// chargers charge, BossAutopilot.Ranged.cs how the shooters shoot, BossAutopilot.Blink.cs how the blinkers blink,
+    /// BossAutopilot.Ambush.cs how the ambushers sneak round and BossAutopilot.ExtraMoves.cs the second-playthrough pounce,
+    /// hook and spit (on its own: -bosses crowd).
+    public partial class BossAutopilot : MonoBehaviour
     {
         public static bool Requested, Done;
         public static string Report = "";
@@ -59,7 +63,17 @@ namespace ScholayGame
             p.keyboardEnabled = false;
             p.maxHp = 1000000; p.Heal();
             float baseScale = Time.timeScale;
-
+#if UNITY_EDITOR
+            if (System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-attackIndicators") >= 0)
+            {
+                outDir = Path.GetFullPath(Path.Combine(Application.dataPath, "../../../outputs/attack-indicators"));
+                Directory.CreateDirectory(outDir);
+                yield return IndicatorChecks(d, p);
+                Finish();
+                yield break;
+            }
+            if (Only == "" || System.Array.IndexOf(Only.Split(','), "crowd") >= 0) yield return CrowdChecks(d, p);
+#endif
             foreach (var def in BossCatalog.Defs)
             {
                 if (Only != "" && System.Array.IndexOf(Only.Split(','), def.prefix) < 0) continue;
@@ -128,6 +142,15 @@ namespace ScholayGame
                 int left = 0; foreach (var h in Hazard.All) if (h) left++;
                 Check(!boss.Alive && left == 0, $"{def.prefix}: defeated, {left} warned areas left on the floor");
                 yield return new WaitForSecondsRealtime(3f);   // let the death effects go before the next one (see CampaignAutopilot)
+                if (def.yields)
+                {
+                    // a boss that gives up stays on the floor in its own yield pose instead of fading out
+                    Check(boss && view.clip && view.clip.id == def.prefix + "-yield",
+                          $"{def.prefix}: yields and stays on the floor ({(boss && view.clip ? view.clip.id : "gone")})");
+                    Capture(def.prefix + "-4-yield");
+                    d.ClearEnemies();
+                    yield return new WaitForSecondsRealtime(0.5f);
+                }
             }
             Finish();
         }

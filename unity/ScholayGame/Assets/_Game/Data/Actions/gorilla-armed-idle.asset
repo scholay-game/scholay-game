@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: gorilla-armed-idle
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: gorilla-armed-idle
+  body:
+  - {fileID: 2489757602041218071, guid: 08c34026fd4d4411eb4b25238383dad2, type: 3}
+  - {fileID: -3787183174822050873, guid: 08c34026fd4d4411eb4b25238383dad2, type: 3}
+  - {fileID: 6842108951057551133, guid: 08c34026fd4d4411eb4b25238383dad2, type: 3}
+  - {fileID: -1158558578, guid: 08c34026fd4d4411eb4b25238383dad2, type: 3}
+  over:
+  - {fileID: 6494154457604035582, guid: e408a7c7c52b74db7981b31a0403220b, type: 3}
+  - {fileID: 380742059803832401, guid: e408a7c7c52b74db7981b31a0403220b, type: 3}
+  - {fileID: -5806649493278704512, guid: e408a7c7c52b74db7981b31a0403220b, type: 3}
+  - {fileID: -735420542, guid: e408a7c7c52b74db7981b31a0403220b, type: 3}
+  frameSeconds:
+  - 0.22
+  - 0.22
+  - 0.22
+  - 0.22
+  near:
+    present: 1
+    grip:
+    - {x: 0.23600006, y: 0.72300005}
+    - {x: 0.24100006, y: 0.75399995}
+    - {x: 0.24899994, y: 0.747}
+    - {x: 0.24300003, y: 0.75}
+    frontGrip:
+    - {x: 0.38, y: 0.76}
+    - {x: 0.43100005, y: 0.7739999}
+    - {x: 0.44, y: 0.77699995}
+    - {x: 0.43100005, y: 0.7760001}
+    angle:
+    - 6
+    - 6
+    - 6
+    - 6
+    visible: 01010101
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  weaponVariant: []

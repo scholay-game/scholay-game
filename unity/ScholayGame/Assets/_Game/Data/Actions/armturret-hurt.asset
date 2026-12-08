@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: armturret-hurt
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: armturret-hurt
+  body:
+  - {fileID: -7447076219883611874, guid: c67deaa7e3729446e953bf436b630243, type: 3}
+  - {fileID: -1779699948, guid: c67deaa7e3729446e953bf436b630243, type: 3}
+  - {fileID: -1373081199, guid: c67deaa7e3729446e953bf436b630243, type: 3}
+  - {fileID: -1573871781, guid: c67deaa7e3729446e953bf436b630243, type: 3}
+  - {fileID: -1854983289, guid: c67deaa7e3729446e953bf436b630243, type: 3}
+  over:
+  - {fileID: -6923797896156539297, guid: 33149f3a7b15b4bdeb1ee2ef6fcc59db, type: 3}
+  - {fileID: 526696535, guid: 33149f3a7b15b4bdeb1ee2ef6fcc59db, type: 3}
+  - {fileID: -1787241803, guid: 33149f3a7b15b4bdeb1ee2ef6fcc59db, type: 3}
+  - {fileID: 514976514, guid: 33149f3a7b15b4bdeb1ee2ef6fcc59db, type: 3}
+  - {fileID: 563669988, guid: 33149f3a7b15b4bdeb1ee2ef6fcc59db, type: 3}
+  frameSeconds:
+  - 0.04
+  - 0.04
+  - 0.04
+  - 0.04
+  - 0.04
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  weaponVariant: []

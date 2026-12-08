@@ -1,0 +1,347 @@
+fileFormatVersion: 2
+guid: aba23ace027393a408e53035fb4be5c9
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -349487558388458201
+    second: gorilla-vajra-melee_0
+  - first:
+      213: 4322438717622169958
+    second: gorilla-vajra-melee_1
+  - first:
+      213: 2032811740942082311
+    second: gorilla-vajra-melee_2
+  - first:
+      213: -8446734620464755009
+    second: gorilla-vajra-melee_3
+  - first:
+      213: 196745617492523997
+    second: gorilla-vajra-melee_4
+  - first:
+      213: 7239230566764673824
+    second: gorilla-vajra-melee_5
+  - first:
+      213: 4393980008843112590
+    second: gorilla-vajra-melee_6
+  - first:
+      213: 5064026308269876861
+    second: gorilla-vajra-melee_7
+  - first:
+      213: 3551997792888116401
+    second: gorilla-vajra-melee_8
+  - first:
+      213: 8932106317918876670
+    second: gorilla-vajra-melee_9
+  - first:
+      213: -3469335385916943841
+    second: gorilla-vajra-melee_10
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: gorilla-vajra-melee_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 459
+        height: 490
+      alignment: 9
+      pivot: {x: 0.45315903, y: 0.1755102}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72d56d4daee562bf0800000000000000
+      internalID: -349487558388458201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gorilla-vajra-melee_1
+      rect:
+        serializedVersion: 2
+        x: 459
+        y: 0
+        width: 459
+        height: 490
+      alignment: 9
+      pivot: {x: 0.45315903, y: 0.1755102}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 661b347cc136cfb30800000000000000
+      internalID: 4322438717622169958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gorilla-vajra-melee_2
+      rect:
+        serializedVersion: 2
+        x: 918
+        y: 0
+        width: 459
+        height: 490
+      alignment: 9
+      pivot: {x: 0.45315903, y: 0.1755102}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 701a812128ff53c10800000000000000
+      internalID: 2032811740942082311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gorilla-vajra-melee_3
+      rect:
+        serializedVersion: 2
+        x: 1377
+        y: 0
+        width: 459
+        height: 490
+      alignment: 9
+      pivot: {x: 0.45315903, y: 0.1755102}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbe443b8d9b27ca80800000000000000
+      internalID: -8446734620464755009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gorilla-vajra-melee_4
+      rect:
+        serializedVersion: 2
+        x: 1836
+        y: 0
+        width: 459
+        height: 490
+      alignment: 9
+      pivot: {x: 0.45315903, y: 0.1755102}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddbb1c1c81bfab200800000000000000
+      internalID: 196745617492523997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gorilla-vajra-melee_5
+      rect:
+        serializedVersion: 2
+        x: 2295
+        y: 0
+        width: 459
+        height: 490
+      alignment: 9
+      pivot: {x: 0.45315903, y: 0.1755102}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02b782b68d9e67460800000000000000
+      internalID: 7239230566764673824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gorilla-vajra-melee_6
+      rect:
+        serializedVersion: 2
+        x: 2754
+        y: 0
+        width: 459
+        height: 490
+      alignment: 9
+      pivot: {x: 0.45315903, y: 0.1755102}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e80f249a98d8afc30800000000000000
+      internalID: 4393980008843112590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gorilla-vajra-melee_7
+      rect:
+        serializedVersion: 2
+        x: 3213
+        y: 0
+        width: 459
+        height: 490
+      alignment: 9
+      pivot: {x: 0.45315903, y: 0.1755102}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d76a8a5d819074640800000000000000
+      internalID: 5064026308269876861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 4208209be0aff56479a94039fcd6eeca
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      gorilla-vajra-melee_0: -349487558388458201
+      gorilla-vajra-melee_1: 4322438717622169958
+      gorilla-vajra-melee_2: 2032811740942082311
+      gorilla-vajra-melee_3: -8446734620464755009
+      gorilla-vajra-melee_4: 196745617492523997
+      gorilla-vajra-melee_5: 7239230566764673824
+      gorilla-vajra-melee_6: 4393980008843112590
+      gorilla-vajra-melee_7: 5064026308269876861
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

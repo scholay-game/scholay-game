@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: move-recorder
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: move-recorder
+  body:
+  - {fileID: -313712799, guid: 469ceaeb6e8261e41a9669fb7079fe9a, type: 3}
+  - {fileID: 1155165067, guid: 469ceaeb6e8261e41a9669fb7079fe9a, type: 3}
+  - {fileID: -1163631440, guid: 469ceaeb6e8261e41a9669fb7079fe9a, type: 3}
+  - {fileID: 1609427714, guid: 469ceaeb6e8261e41a9669fb7079fe9a, type: 3}
+  over: []
+  frameSeconds:
+  - 0.115
+  - 0.115
+  - 0.115
+  - 0.115
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 2
+  projectileReleaseFrame: 2
+  chargeHoldFrame: -1
+  impactFrame: -1
+  weaponVariant: []

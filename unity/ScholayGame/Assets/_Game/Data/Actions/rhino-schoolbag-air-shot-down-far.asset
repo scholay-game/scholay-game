@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: rhino-schoolbag-air-shot-down-far
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: rhino-schoolbag-air-shot-down-far
+  body:
+  - {fileID: -50854918643328816, guid: 64931ee657c0ec54797643be08bb5f8d, type: 3}
+  - {fileID: 1048458802829897303, guid: 64931ee657c0ec54797643be08bb5f8d, type: 3}
+  - {fileID: 5047510612617152733, guid: 64931ee657c0ec54797643be08bb5f8d, type: 3}
+  - {fileID: -5902465856124881655, guid: 64931ee657c0ec54797643be08bb5f8d, type: 3}
+  - {fileID: 3369872389523498272, guid: 64931ee657c0ec54797643be08bb5f8d, type: 3}
+  - {fileID: 4149989061343720194, guid: 64931ee657c0ec54797643be08bb5f8d, type: 3}
+  - {fileID: -7329547628589212400, guid: 64931ee657c0ec54797643be08bb5f8d, type: 3}
+  - {fileID: 3653302773226928439, guid: 64931ee657c0ec54797643be08bb5f8d, type: 3}
+  - {fileID: -5772389199718770655, guid: 64931ee657c0ec54797643be08bb5f8d, type: 3}
+  - {fileID: 7938283775913579093, guid: 64931ee657c0ec54797643be08bb5f8d, type: 3}
+  over: []
+  frameSeconds:
+  - 0.055
+  - 0.055
+  - 0.055
+  - 0.055
+  - 0.055
+  - 0.055
+  - 0.055
+  - 0.055
+  - 0.055
+  - 0.055
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle:
+  - {x: 0.85, y: 1.23}
+  - {x: 0.7, y: 1.07}
+  - {x: 0.78, y: 0.86}
+  - {x: 0.8, y: 0.49}
+  - {x: 0.82, y: 0.33}
+  - {x: 0.83, y: 0.14}
+  - {x: 0.68, y: 0.34}
+  - {x: 0.71, y: 0.54}
+  - {x: 0.66, y: 0.62}
+  - {x: 0.64, y: 0.51}
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: 5
+  chargeHoldFrame: -1
+  impactFrame: -1
+  weaponVariant: []
