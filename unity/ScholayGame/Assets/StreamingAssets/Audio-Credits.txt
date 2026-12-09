@@ -16,14 +16,44 @@ https://opengameart.org/content/jrpg-pack-5-action
 The three full-length loops use the original arrangements. This edition
 adjusts their playback levels and re-encodes them as Ogg Vorbis.
 
-Sound effects (public edition)
+Sound effects
 
-Sound effects are our own clips and sounds from two CC0 packs by Kenney, converted to mono
-44.1 kHz 16-bit PCM, trimmed and level-matched for game playback.
+Every sound effect is one library sound or one of our own, converted to mono
+44.1 kHz 16-bit PCM, trimmed, shortened with a fade where it ran long, and
+level-matched for game playback. charge-hum.wav is a crossfaded loop cut from the
+middle of its source. The library copies and licences are in asset-library/sfx; the
+mapping is in scripts/swap_library_sfx.py.
+
+Many cues have more than one take (name-b.wav, name-c.wav ...). The list here
+covers the original files; scripts/swap_library_sfx.py and asset-library/CATALOG.md
+list every file and its source.
 
 Impact Sounds 1.0 and RPG Audio 1.0 by Kenney (CC0 1.0)
 https://kenney.nl/assets/impact-sounds
 https://kenney.nl/assets/rpg-audio
+  hit.wav               impactPunch_medium_000.ogg
+  hurt.wav              impactPunch_heavy_000.ogg
+  charge-impact.wav     impactPunch_heavy_002.ogg
+  rhino-punch-jab.wav   impactPunch_medium_003.ogg
+  shot-heavy.wav        impactPlate_heavy_000.ogg
+  ground-slam.wav       impactSoft_heavy_001.ogg
+  eel-throw-a/b.wav     impactSoft_medium_000 / 002.ogg
+  eel-cannon-a/b.wav    impactPlate_light_000 / 002.ogg
+  eel-hit-a/b.wav       impactGeneric_light_000 / 002.ogg
+  run-light-l/r.wav     footstep_concrete_000 / 001.ogg
+  run-heavy-l/r.wav     footstep_wood_000 / 001.ogg
+  jump.wav              cloth1.ogg (RPG Audio)
+  back-hop.wav          cloth3.ogg (RPG Audio)
+  buck-shell-first.wav  metalClick.ogg (RPG Audio)
+  buck-shell-second.wav metalLatch.ogg (RPG Audio)
+  rhino-punch-rake.wav  knifeSlice.ogg (RPG Audio)
+  mech-wings.wav        drawKnife2.ogg (RPG Audio)
+  ambush-bell(-b).wav   impactBell_heavy_003 / 002.ogg
+  hook-bite(-b).wav     impactMetal_medium_000 / 003.ogg
 
-The desktop release built by the team uses further licensed sound packs that may not be
-redistributed as files; this edition replaces them, so some sounds are different.
+Our own sound effects (asset-library/sfx/scholay-pixellab, generated with PixelLab
+from our own prompts)
+  The menu clicks, focus, back and denied sounds, pickups, coins and potions, the
+  swings and shots, the charge ready, release and hum, the flame punch, shield and
+  block, the burn, shock and freeze statuses and their burst, enemy arrivals, the
+  boss summon, enrage, arrival and death, the room-clear stinger and the revive.

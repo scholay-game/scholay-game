@@ -1,8 +1,8 @@
 {
  "id": "buck-fx-one-hand-flip",
- "source": "pvfx:melee/sword-combo",
- "credit": "PVFX Foundry (CC0)",
- "frames": 10,
+ "source": "own:ice-slash-a",
+ "credit": "Scholay Game (own, made with PixelLab)",
+ "frames": 12,
  "rects": [
   4,
   356,
@@ -20,6 +20,10 @@
   356,
   128,
   172,
+  532,
+  356,
+  128,
+  172,
   4,
   180,
   128,
@@ -33,6 +37,10 @@
   128,
   172,
   400,
+  180,
+  128,
+  172,
+  532,
   180,
   128,
   172,
@@ -50,13 +58,17 @@
   0.5
  ],
  "ppu": 100.0,
- "fps": 14.286,
+ "fps": 22.22,
  "loop": false,
  "contact": 0,
  "blend": "alpha",
  "pixel": false,
- "light": [],
- "light_range": 0.0,
+ "light": [
+  0.5608,
+  0.8902,
+  1.0
+ ],
+ "light_range": 5.28,
  "spawn_from": 0,
  "spawn_life": 1.6
 }

@@ -20,7 +20,7 @@ release="$root/$id"
 windows_zip="ScholayGame-$version-windows-x64.zip"
 mac_zip="ScholayGame-$version-macos-universal.zip"
 
-dirty=$(git status --porcelain -- LICENSE LICENSE-IP.md unity/ScholayGame/{Assets,Packages,ProjectSettings} scripts/build-desktop-release.sh scripts/package-desktop-release.sh)
+dirty=$(git status --porcelain -- unity/ScholayGame scripts/build-desktop-release.sh scripts/package-desktop-release.sh)
 [[ -z $dirty ]] || die "Commit Unity project and build script changes before building $sha."
 if [[ -e $release ]]; then
     # A previous successful run may be reused only for this exact revision and both archives.
@@ -36,6 +36,9 @@ fi
 [[ -x $editor ]] || die "Unity $unity_version executable not found at $editor"
 installed_version=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$(dirname "$editor")/../Info.plist")
 [[ ${installed_version#Unity version } == "$unity_version" ]] || die "Expected Unity $unity_version, found $installed_version."
+unhydrated=$(git lfs ls-files --include='unity/ScholayGame/**' | awk '$2 == "-" {n++} END {print n+0}')
+[[ $unhydrated == 0 ]] || die "$unhydrated Unity project files are Git LFS pointers; hydrate with git lfs pull --include='unity/ScholayGame/**'."
+
 mkdir -p "$root/logs"
 logs=$(mktemp -d "$root/logs/$id.XXXXXX")
 stage=$(mktemp -d "$root/.build-$id.XXXXXX")
@@ -57,11 +60,7 @@ build_player() {
 
 build_player WindowsRelease Win64 "$stage/windows"
 build_player MacRelease OSXUniversal "$stage/mac"
-mkdir "$stage/packages"
-for platform in windows mac; do
-    bash scripts/package-desktop-release.sh "$version" "$platform" "$stage/$platform" "$stage/packages"
-done
-(cd "$stage/packages" && shasum -a 256 "$windows_zip" "$mac_zip" > SHA256SUMS)
+bash scripts/package-desktop-release.sh "$version" "$stage/windows" "$stage/mac" "$stage/packages"
 printf '%s\n' "version=$version" "commit=$sha" "unity=$unity_version" > "$stage/packages/build-info.txt"
 # The final path appears only after both archives pass. Avoid mv nesting into a racing destination.
 python3 - "$stage/packages" "$release" <<'PY'

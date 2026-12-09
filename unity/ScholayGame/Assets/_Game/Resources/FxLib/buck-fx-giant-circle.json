@@ -1,9 +1,21 @@
 {
  "id": "buck-fx-giant-circle",
- "source": "pvfx:melee/spin-slash",
- "credit": "PVFX Foundry (CC0)",
- "frames": 6,
+ "source": "own:water-slash-a",
+ "credit": "Scholay Game (own, made with PixelLab)",
+ "frames": 9,
  "rects": [
+  4,
+  428,
+  216,
+  208,
+  224,
+  428,
+  216,
+  208,
+  444,
+  428,
+  216,
+  208,
   4,
   216,
   216,
@@ -34,13 +46,17 @@
   0.5
  ],
  "ppu": 100.0,
- "fps": 16.667,
+ "fps": 20.0,
  "loop": false,
- "contact": 0,
+ "contact": 3,
  "blend": "alpha",
  "pixel": false,
- "light": [],
- "light_range": 0.0,
+ "light": [
+  0.3098,
+  0.7137,
+  1.0
+ ],
+ "light_range": 5.28,
  "spawn_from": 0,
  "spawn_life": 1.6
 }

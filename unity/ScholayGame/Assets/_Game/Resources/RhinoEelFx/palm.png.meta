@@ -46,7 +46,7 @@ TextureImporter:
   maxTextureSize: 4096
   textureSettings:
     serializedVersion: 2
-    filterMode: 0
+    filterMode: 1
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -60,7 +60,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 32
+  spritePixelsToUnits: 96
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -114,8 +114,8 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 28
-        height: 24
+        width: 84
+        height: 72
       alignment: 9
       pivot: {x: 0.392857143, y: 0.500000000}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -134,10 +134,10 @@ TextureImporter:
       name: rhino-eel-palm-01
       rect:
         serializedVersion: 2
-        x: 28
+        x: 84
         y: 0
-        width: 28
-        height: 24
+        width: 84
+        height: 72
       alignment: 9
       pivot: {x: 0.392857143, y: 0.500000000}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -156,10 +156,10 @@ TextureImporter:
       name: rhino-eel-palm-02
       rect:
         serializedVersion: 2
-        x: 56
+        x: 168
         y: 0
-        width: 28
-        height: 24
+        width: 84
+        height: 72
       alignment: 9
       pivot: {x: 0.392857143, y: 0.500000000}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -178,10 +178,10 @@ TextureImporter:
       name: rhino-eel-palm-03
       rect:
         serializedVersion: 2
-        x: 84
+        x: 252
         y: 0
-        width: 28
-        height: 24
+        width: 84
+        height: 72
       alignment: 9
       pivot: {x: 0.392857143, y: 0.500000000}
       border: {x: 0, y: 0, z: 0, w: 0}

@@ -1,7 +1,7 @@
 {
  "id": "fx-tajriba-cinder",
- "source": "pvfx:fire/fire-cast",
- "credit": "PVFX Foundry (CC0)",
+ "source": "own:fire-charge-a",
+ "credit": "Scholay Game (own, made with PixelLab)",
  "frames": 13,
  "rects": [
   4,
@@ -62,13 +62,17 @@
   0.5
  ],
  "ppu": 200.0,
- "fps": 16.667,
+ "fps": 20.0,
  "loop": false,
- "contact": 7,
+ "contact": 9,
  "blend": "alpha",
  "pixel": false,
- "light": [],
- "light_range": 0.0,
- "spawn_from": 0,
+ "light": [
+  1.0,
+  0.4902,
+  0.1804
+ ],
+ "light_range": 3.08,
+ "spawn_from": 9,
  "spawn_life": 1.5
 }

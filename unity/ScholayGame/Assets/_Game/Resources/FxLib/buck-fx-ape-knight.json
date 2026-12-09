@@ -1,7 +1,7 @@
 {
  "id": "buck-fx-ape-knight",
- "source": "pvfx:melee/greatsword-sweep",
- "credit": "PVFX Foundry (CC0)",
+ "source": "own:light-slash-a",
+ "credit": "Scholay Game (own, made with PixelLab)",
  "frames": 8,
  "rects": [
   4,
@@ -42,13 +42,17 @@
   0.4939
  ],
  "ppu": 100.0,
- "fps": 14.286,
+ "fps": 20.0,
  "loop": false,
- "contact": 1,
+ "contact": 3,
  "blend": "alpha",
  "pixel": false,
- "light": [],
- "light_range": 0.0,
+ "light": [
+  1.0,
+  0.8784,
+  0.5412
+ ],
+ "light_range": 5.28,
  "spawn_from": 0,
  "spawn_life": 1.5
 }

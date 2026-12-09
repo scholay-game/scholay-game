@@ -15,8 +15,10 @@
 | Kenney Particle Pack、Impact Sounds、RPG Audio | `FxLib` 和 `GameAudio` 的一部分 | CC0 1.0 |
 | 霞鹜文楷（LXGW WenKai） | `Assets/_Game/Resources/Fonts` | SIL Open Font License 1.1，全文在同目录的 `LXGWWenKai-OFL.txt` |
 
-## 和发行版不一样的地方
+## 和发行版一样
 
-制作团队发布的桌面版另外用了几套特效包和音效包。它们的条款允许随游戏发行，不允许把素材文件再分发，所以不在本仓库里。公开工程里对应的特效和音效换成了上表的 CC0 素材，或换回我们自己更早制作的版本。用公开工程构建出来的游戏，这部分特效和音效会和发行版不同，其余内容相同。
+公开工程里的特效和音效和制作团队发布的桌面版完全相同：都是我们自己制作的（像素特效、发光特效、音效），加上上表的 CC0 素材。早先的版本用过几套不允许再分发素材文件的包，现在游戏里已经不再使用它们。
+
+署名文件（`Assets/StreamingAssets/*-Credits.txt`）里提到的 `asset-library`、`scripts/build_fxlib.py` 等是制作团队开发仓库里的素材库和生成脚本，不在本仓库里；游戏用到的成品都在 `Assets` 里。
 
 `.github/readme` 里的图片只用于本仓库的说明页，其中的友链标识归各自的权利人所有，见 `.github/public-media.json`。

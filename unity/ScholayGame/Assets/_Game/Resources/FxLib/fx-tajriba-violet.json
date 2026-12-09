@@ -1,10 +1,22 @@
 {
  "id": "fx-tajriba-violet",
- "source": "pvfx:shadow/shadow-burst",
- "credit": "PVFX Foundry (CC0)",
- "frames": 9,
+ "source": "own:dark-impact-a",
+ "credit": "Scholay Game (own, made with PixelLab)",
+ "frames": 11,
  "rects": [
   4,
+  208,
+  96,
+  64,
+  104,
+  208,
+  96,
+  64,
+  204,
+  208,
+  96,
+  64,
+  4,
   140,
   96,
   64,
@@ -33,10 +45,6 @@
   96,
   64,
   104,
-  4,
-  96,
-  64,
-  204,
   4,
   96,
   64
@@ -46,13 +54,17 @@
   0.22
  ],
  "ppu": 100.0,
- "fps": 14.286,
+ "fps": 20.0,
  "loop": false,
- "contact": 0,
+ "contact": 1,
  "blend": "alpha",
  "pixel": false,
- "light": [],
- "light_range": 0.0,
+ "light": [
+  0.7647,
+  0.3529,
+  0.8471
+ ],
+ "light_range": 4.4,
  "spawn_from": 0,
  "spawn_life": 1.5
 }

@@ -1,13 +1,46 @@
-Scholay Game visual effect credits (public edition)
+Scholay Game visual effect credits
 
-The public edition's skill and combat effects are our own art and these CC0 packs.
-Whole animations play as library clips (Resources/FxLib).
+Skill and combat effects are our own work and two CC0 packs. Whole animations play
+as library clips (Resources/FxLib, built by scripts/build_fxlib.py); some older
+sprite sheets hold frames resampled into the game's own slots
+(scripts/swap_library_fx.py). The library copies and licences are in
+asset-library/vfx, and asset-library/CATALOG.md lists which game effect uses which
+library effect.
+
+Our own effects (asset-library/vfx/scholay-own, made in PixelLab's effects workbench)
+  The dark and rock auras, charges and blasts, the heavy wind and rock hits, boss
+  arrivals, enrage and slams, the form aura,
+  Rhino's magma, magnet, storm, ride, eel, punch and hoof effects, Buck's slashes,
+  rail cannon, sound rings and muzzle flashes, Yami's stone
+  pillars, Relie's meteor, geyser and orb, the hit spark, slash,
+  dust and crescent, the target ring and the smoke puff.
+
+Our own light (asset-library/vfx/video-glow, light-on-black clips we generated and cut)
+  Relie's rainbow charge and burst, the fire and lightning hits, the critical-hit
+  nova, the boss's death burst,
+  the power-up and golden-hair bursts, the buff and light-hazard bursts, the
+  charged-shot burst, the fire, lightning, light, water, wind and poison auras,
+  the fire, lightning, light, wind and poison charges, the skill-cast swirls, the ice and life hits, the freeze, burn and
+  shock status bursts, the poison and wind blasts, Yami's lightning strike and
+  pillars of light, the shield bubble and the boss's spin.
 
 PVFX Foundry (CC0 1.0)
 https://nerijs.itch.io/pvfx-foundry
+  Pixel-art effects: enemy arrivals and death puffs, stun stars, crit flashes,
+  shockwaves and ground slams, dust, the melee marks and fist-wind arcs, pickups,
+  heals, shields, explosions, reticles, summoning circles, Buck's muzzle flashes
+  and flamethrower, Yami's falling sword and portal, the wind around her heavy
+  arrow, the parry flash, Relie's spells, the sonic boom of Buck's siege punch,
+  the thrusters under his mech wings, the lava bursts and rising embers where
+  Rhino's charged iron sparks land, and the enemies' acid globs, plasma bolts and
+  gold lances with their bursts, the violet light the blinking enemies vanish
+  and come back in, the crackle of the ambushing mech's cloak and the pulse it
+  drops in, and the tow truck's whip-crack cable and metal clang and the acid
+  splash where the inspection ball's glob lands.
 
 Particle Pack by Kenney (CC0 1.0)
 https://kenney.nl/assets/particle-pack
-
-The desktop release built by the team uses further licensed effect packs that may not be
-redistributed as files; this edition replaces them, so some effects look different.
+  The scorch left by Rhino's magma fissure (scorch_02), the iron sparks of her
+  dash strike (spark_01 to spark_07), the glowing streaks of the iron sparks
+  her bat knocks off (trace_05), and the dark plate and coloured glow of the
+  lamps over the heroes' heads (circle_05).

@@ -488,7 +488,7 @@ namespace ScholayGame
                 Volume(true, 165); Volume(false, 225);
                 ComboToggle(285); TapAssistToggle(338);
                 Button("返回", 34, 408, 140, () => Show(settingsOrigin));
-                // asset credits
+                // asset credits: the CC0 packs (optional, kept as thanks); our own effects and sounds need none
                 Label(panel, "素材鸣谢　特效: PVFX Foundry · Kenney\n" +
                     "音效: Kenney　　音乐: Juhani Junkala", 13, Muted, 34, 466, 522, 58)
                     .alignment = TextAnchor.MiddleCenter;
