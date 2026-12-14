@@ -128,7 +128,7 @@ namespace ScholayGame
             }
             if (airborneCast)
             {
-                vz -= Gravity * dt;
+                vz -= JumpGravityAt(vz) * dt;
                 body.height = Mathf.Max(0f, body.height + vz * dt);
                 body.x = Mathf.Clamp(body.x + airVx * dt, minX, maxX);
                 if (body.height <= 0f && vz <= 0f)

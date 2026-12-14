@@ -79,7 +79,7 @@ namespace ScholayGame
             d.ClearEnemies();
 
             // ---- 长按 J: a charge is two lamps filling one after the other, orange while filling and gold once full;
-            // 打铁花's bat pulls out one ball per lamp, three. Buck's J belongs to his guns (the shells: LevelAutopilot.cs).
+            // 打铁花's is one tube. Buck's J belongs to his guns (the shells: LevelAutopilot.cs).
             if (hero == "gorilla") yield break;
             p.Teleport(0f, 1.2f, 1f);
             p.SetAmmo(p.Def.ammo);
@@ -94,8 +94,8 @@ namespace ScholayGame
             p.autoFire = false;
             yield return null;
             yield return Until(() => p.State == PlayerState.Free && !Busy(p), 2.5f);
-            string want = lamps == 3 ? LampRow((MeterLamp.Gold, 1), (MeterLamp.Orange, 1), (MeterLamp.Off, 1))
-                                     : LampRow((MeterLamp.Orange, 1), (MeterLamp.Off, 1));
+            // 打铁花 is one tube that fills with the hold (压炮, the lead 2026-12-11)
+            string want = lamps == 1 ? LampRow((MeterLamp.Orange, 1)) : LampRow((MeterLamp.Orange, 1), (MeterLamp.Off, 1));
             Check(filling == want && full == LampRow((MeterLamp.Gold, lamps)),
                 $"meter: {hero} holding J fills {lamps} lamps one after the other, orange then gold (just past the threshold {filling}, want {want}; full {full})");
             yield return Settle();

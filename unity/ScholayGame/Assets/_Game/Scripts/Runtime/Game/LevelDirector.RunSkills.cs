@@ -115,6 +115,9 @@ namespace ScholayGame
         /// Dragging on the skill row: two number keys trade their moves. Allowed mid-fight; saved like a study.
         internal bool ArrangeSoloKeys(int a, int b) => CommitSolo(growth => growth.SwapKeys(a, b));
 
+        /// The 技能板: the main branch's `stage` (1-3) answers to SkillCommandCatalog.Choices[choice] from now on.
+        internal bool SetSoloCommand(int stage, int choice) => CommitSolo(growth => growth.SetCommand(stage, choice), rebind: false);
+
         internal bool DropSoloResource(int resource)
         {
             var body = Player.Body;

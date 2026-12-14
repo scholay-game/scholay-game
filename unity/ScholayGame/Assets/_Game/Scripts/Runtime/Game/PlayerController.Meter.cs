@@ -13,6 +13,8 @@ namespace ScholayGame
             {
                 var m = new MeterReading { command = CastCommandMotion };
                 if (CastingSkill != null) return m.Bar(CastProgress, MeterLamp.Cyan);
+                // 压炮 (the lead, 2026-12-11): 打铁花's charge is one tube filling with the hold, as its reach grows with it
+                if (IsChargingRanged && BatCharging) { m = m.Bar(ChargeLit(RangedChargeProgress) / 3f, MeterLamp.Orange); m.readyGold = true; return m; }
                 if (IsChargingRanged) return m.Filling(ChargeLamps, ChargeLit(RangedChargeProgress));
                 if (HoldMeleeShown) return HoldMeter(m);
                 if (Supply is { } supply) return SupplyMeter(m, supply);
@@ -35,17 +37,14 @@ namespace ScholayGame
         // 打铁花 pulls a ball out of the schoolbag for each lamp (BatBalls); every other charge is two lamps (主创 12-06:
         // 蓄力先按两段), each half of the hold the bar shows (it appears at RangedHoldThreshold, full at RangedFullChargeTime).
         bool BatCharging => Def != null && Def.ThrowsBall && batFlurry;
-        internal int ChargeLamps => BatCharging ? 3 : 2;
+
+        internal int ChargeLamps => BatCharging ? 1 : 2;   // 打铁花: one tube (压炮)
 
         float ChargeLit(float progress)
         {
             float held = progress * RangedFullChargeTime;
             if (!BatCharging) return 2f * Mathf.InverseLerp(RangedHoldThreshold, RangedFullChargeTime, held);
-            float power = ChargedPower(held);
-            int balls = BatBalls(power);
-            if (balls >= 3) return 3f;
-            float from = balls == 1 ? ChargedPower(RangedHoldThreshold) : BatSecondBall, to = balls == 1 ? BatSecondBall : BatThirdBall;
-            return balls + Mathf.InverseLerp(from, to, power);
+            return 3f * Mathf.InverseLerp(RangedHoldThreshold, RangedFullChargeTime, held);   // linear, as the reach
         }
 
         // Holding K: [guard][攒劲]. The first lamp fills orange while K goes down and turns cyan once the catch stance

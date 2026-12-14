@@ -251,7 +251,6 @@ namespace ScholayGame
             return id;
         }
         internal float ViewX => Focus()?.x ?? -6;
-        internal float ViewFacing => Mathf.Sign(Focus()?.sx ?? 1f);
         internal float ViewDepth => Focus()?.d ?? DepthBody.Stretch(1.2f);   // the camera follows this machine's hero in depth too
         ActorFrame Focus()
         {

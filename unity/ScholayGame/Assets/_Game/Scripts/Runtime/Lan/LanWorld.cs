@@ -288,14 +288,10 @@ namespace ScholayGame
                     if(kb.dKey.isPressed || kb.rightArrowKey.isPressed) m.x++;
                     if(kb.wKey.isPressed || kb.upArrowKey.isPressed) m.y++;
                     if(kb.sKey.isPressed || kb.downArrowKey.isPressed) m.y--;
-                    // one skill row (SkillLoadout): keys 1-3 are slots 7-9, the six cores answer to universal inputs;
-                    // there are no item pages in co-op
-                    for(int i=0;i<PlayerController.NumberKeys;i++) if(kb[SlotKeys[i]].wasPressedThisFrame)d.slot=SkillLoadout.Cores+i;
+                    // one skill row (SkillLoadout): the six cores answer to universal inputs, the main branch's A, B and
+                    // ultimate to 搓招 the host reads from the directions sent (no number keys since 2026-12-11)
                 }
                 if(padSlot<SkillLoadout.Cores)padSlot=SkillLoadout.Cores;
-                if(gp?.dpad.left.wasPressedThisFrame==true)padSlot=PlayerController.StepPadSlot(padSlot,-1);
-                if(gp?.dpad.right.wasPressedThisFrame==true)padSlot=PlayerController.StepPadSlot(padSlot,1);
-                if(gp?.rightShoulder.wasPressedThisFrame==true)d.slot=padSlot;
                 d.pad=padSlot;
                 m=Vector2.ClampMagnitude(m,1); d.x=m.x; d.d=m.y;
                 d.fire=kb?.jKey.isPressed==true || gp?.buttonWest.isPressed==true || gp?.rightTrigger.isPressed==true;
@@ -349,7 +345,6 @@ namespace ScholayGame
                 if(LanSession.IsHost)Input(0,d,true); else LanSession.SendHost("world.edge",JsonUtility.ToJson(d));
             }
         }
-        static readonly Key[] SlotKeys={Key.Digit1,Key.Digit2,Key.Digit3,Key.Digit4,Key.Digit5,Key.Digit6,Key.Digit7,Key.Digit8,Key.Digit9,Key.Digit0};
         readonly ChordReader chords=new();
         Vector2 localMove, sentMove; bool sentFire,sentHelp,sentMeleeHeld;
         int sentDirectionAxes;

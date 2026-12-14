@@ -91,12 +91,18 @@ namespace ScholayGame
             UiSkin.Soft(banner, 7f, .45f);
             banner.text = "";
 
-            Box("HintBg", transform, new Vector2(0, -1080 + 52), new Vector2(1920, 52), new Color32(9, 22, 19, 185));
-            Box("HintRule", transform, new Vector2(0, -1080 + 52), new Vector2(1920, 2), new Color32(222, 186, 112, 120));
+            var hintBg = Box("HintBg", transform, new Vector2(0, -1080 + 52), new Vector2(1920, 52), new Color32(9, 22, 19, 185));
+            var hintRule = Box("HintRule", transform, new Vector2(0, -1080 + 52), new Vector2(1920, 2), new Color32(222, 186, 112, 120));
             var hint = controlHint = Label("Hint", transform, new Vector2(32, -1080 + 50), new Vector2(1860, 48), 21, TextAnchor.MiddleLeft);
             hint.color = UiSkin.InkDim;
             hint.text = "WASD 移动   点 J 普攻 / 按住 J 蓄力增程，松开发射   K 近战   L 后跳，可接一次攻击   方向+L 闪避   空格 跳   U 技能 I 消耗品 O 装备   1-0 选择";
-            if (practiceBar) hint.text = "WASD 移动    J 远攻／长按蓄力    K 近战／长按接招    L 后跳／方向＋L 翻滚    空格 跳跃    J+L、K+L、跳起最高点按 L 放技能    1–3 放技能    P 技能配置";
+            if (practiceBar) hint.text = "WASD 移动    J 远攻    K 近战    L 后跳／方向＋L 翻滚    空格 跳跃    学会的招式和按法看技能板    P 技能配置";
+            if (campBar)
+            {   // the lead, 2026-12-11: no controls row, no room / wave panel at the bottom right on the play HUD. Both are
+                // still built and kept up to date underneath (checks read them); only drawing stops.
+                hintBg.enabled = hintRule.enabled = hint.enabled = false;
+                foreach (var g in wavePanel.GetComponentsInChildren<Graphic>(true)) g.enabled = false;
+            }
             level.PracticeHeroChanged += SetPlayer;
             SetPlayer(level.Player);
             if (LanWorld.PendingBanner(out string pending, out float left)) Banner(pending, left);

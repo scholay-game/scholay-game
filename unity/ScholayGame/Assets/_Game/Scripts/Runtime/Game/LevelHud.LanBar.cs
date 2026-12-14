@@ -65,7 +65,9 @@ namespace ScholayGame
                 notice = h.notice; noticeLeft = 1.6f;
             }
             if (noticeLeft > 0) noticeLeft -= Time.unscaledDeltaTime;
-            practiceMessage.text = Dragging(pressedSlot, hover) && LanCanArrange(h) ? DragHint : noticeLeft > 0 ? notice : studyCue;
+            practiceMessage.text = Dragging(pressedSlot, hover) && LanCanArrange(h) ? DragHint : noticeLeft > 0 ? notice : ShowSkillRow ? studyCue : "";
+            var mine = LanSession.IsHost ? LanWorld.ForSeat(LanSession.LocalSeat) : null;
+            UpdateStatusStrip(mine ? mine.Status : null);
             string hovered = hover >= 0 && hover < count ? h.guideIds[hover] : null;
             string hoveredNative = hover >= 0 && hover < count ? h.skillIds[hover] : null;
             bool show = !string.IsNullOrEmpty(hovered) || !string.IsNullOrEmpty(hoveredNative);
@@ -98,7 +100,7 @@ namespace ScholayGame
         int ReadLanMouse()
         {
             var mouse = Mouse.current;
-            if (mouse == null || LanMenu.BlocksInput || LanWorld.StoryVisible)
+            if (!LevelHud.ShowSkillRow || mouse == null || LanMenu.BlocksInput || LanWorld.StoryVisible)
             {
                 ResetPracticePointer();
                 return -1;

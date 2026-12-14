@@ -940,8 +940,9 @@ namespace ScholayGame
             yield return null; yield return null;
             Check(p.BackHops == hops + 1 && p.State == PlayerState.Air && p.Facing > 0, $"sys: L back-hop: airborne, still facing right (state {p.State})");
             yield return Until(() => p.Body.height > 0.15f, 0.4f);
-            Check(p.TryAttack(), "sys: an air shot works during the back-hop");
-            Check(!p.Melee(), "sys: firing spends this back-hop's melee opportunity");
+            // on the skill row a back-hop carries no ranged shot (the hop-and-shoot is the learned J+L, the lead 2026-12-11)
+            Check(!p.TryAttack(), "sys: no air shot during the back-hop on the skill row");
+            Check(p.Melee(), "sys: the back-hop can still open with melee");
             yield return Until(() => p.State != PlayerState.Air, 3f);
             Check(p.Body.x < bx - 1.0f && p.Facing > 0, $"sys: the back-hop moved {bx - p.Body.x:0.00} units backwards and kept the facing");
             yield return Until(() => p.State == PlayerState.Free, 2f);

@@ -30,6 +30,16 @@ namespace ScholayGame
         // the whole fan counts as much as the 8-spark fan did (.25 a spark), SYSTEMS.md rule 3
         const float ProcPerSpark = .125f;
         internal const float Gravity = 12f, Drag = 1.6f, MaxLife = 2.2f;
+
+        /// 压炮 (the lead, 2026-12-11, after Shadow Fiend's raze): a charged swing's sparks come down around one spot ahead
+        /// of the bat, and the longer J was held the further that spot is, in a straight line from RazeNear at the first
+        /// lamp (RangedHoldThreshold) to RazeFar at full charge (RangedFullChargeTime). Tunable as rhino.raze.*.
+        internal static float RazeNear = 2.5f, RazeFar = 9f;
+        /// How far ahead of the bat the sparks of a charged swing of `power` land, on the floor.
+        internal static float RazeReach(float power) =>
+            Mathf.Lerp(RazeNear, RazeFar, Mathf.InverseLerp(PlayerController.ChargedPower(PlayerController.RangedHoldThreshold),
+                PlayerController.ChargedPower(PlayerController.RangedFullChargeTime), power));
+        const float RazeScatter = .9f;   // the sparks land this far either side of the spot, along the floor
         const float Tolerance = .35f, BurstRadius = .85f, BurstDepth = .45f;
 
         internal struct Shape { public float pitchMin, pitchMax, speedMin, speedMax, spread; public int bounces; }
@@ -95,6 +105,14 @@ namespace ScholayGame
                 float pitch = Mathf.Lerp(shape.pitchMin, shape.pitchMax, (pitches[i] + R(.25f, .75f)) / n) * Mathf.Deg2Rad;
                 float speed = R(shape.speedMin, shape.speedMax);
                 float vx = fan.facing * speed * Mathf.Cos(pitch), vh = speed * Mathf.Sin(pitch);
+                if ((BatSwing)fan.swing == BatSwing.Charged && fan.power > 1f)
+                {   // 压炮: keep the lob's rise and time in the air, and set how fast it carries forward so it comes down at
+                    // the raze spot (from the floor; the cockpit and the air are both made up for below)
+                    float floorH = Mathf.Max(.1f, fan.h - fan.lift);
+                    float flight0 = (vh + Mathf.Sqrt(vh * vh + 2f * Gravity * floorH)) / Gravity;
+                    float want = Mathf.Max(.5f, RazeReach(fan.power) + Mathf.Lerp(-RazeScatter, RazeScatter, (pitches[i] + R(.25f, .75f)) / n));
+                    vx = fan.facing * want / Mathf.Max(.05f, flight0);
+                }
                 if (fan.lift > 0f)
                 {   // aimed down by the cockpit's height over the time the same lob takes from the floor: it lands where
                     // and when that one would

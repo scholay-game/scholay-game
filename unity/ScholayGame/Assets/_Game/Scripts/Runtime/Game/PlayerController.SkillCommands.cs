@@ -99,8 +99,12 @@ namespace ScholayGame
         {
             chosenSprint=false;
             directions=null;
-            if (!GameSettings.ComboCommands || Companion != null || Def == null || !IsAlive) return null;
-            bool sprint = button=='K' && !sprintCommandUsed && Def.id=="gorilla" && State==PlayerState.Free &&
+            // the main branch's A, B and ultimate answer only to 搓招 (no number keys since 2026-12-11), always on and
+            // with the player's own choice from the 技能板 (RunSkillGrowth.Command); the cores' 搓招 stay behind the setting
+            if (Companion != null || Def == null || !IsAlive) return null;
+            bool coreCombos = GameSettings.ComboCommands;
+            var growth = RunGrowth;
+            bool sprint = coreCombos && button=='K' && !sprintCommandUsed && Def.id=="gorilla" && State==PlayerState.Free &&
                           moveTime>=RunDelay && commandMove.x*Facing>.45f;
             if (commandCount == 0 && !sprint) return null;
             var rules = SkillCommandCatalog.ForHero(Def.id);
@@ -111,7 +115,12 @@ namespace ScholayGame
                 for (int i=0; i<rules.Count; i++)
                 {
                     var rule=rules[i];
-                    if (rule.button!=button || rule.directions.Length<=priority) continue;
+                    bool core=rule.id.EndsWith(".core");
+                    if (core && !coreCombos) continue;
+                    if (!core && growth != null && PracticeSkillBook.TryFind(Def.id, rule.id, out int bigRoute, out int bigStage) &&
+                        bigRoute == SkillLoadout.OpenRoute(Def.id))
+                        rule.directions=growth.Command(bigStage);
+                    if (rule.button!=button || rule.directions.Length==0 || rule.directions.Length<=priority) continue;
                     bool exact=MatchesCombatDirections(rule.directions);
                     bool alias=!exact && sprint && rule.id=="gorilla.tajriba.technique.core" && rule.directions=="FF";
                     if (!exact && !alias) continue;

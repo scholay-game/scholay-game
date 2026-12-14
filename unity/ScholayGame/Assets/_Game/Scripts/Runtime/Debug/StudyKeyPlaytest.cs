@@ -139,11 +139,13 @@ namespace ScholayGame
             yield return HintShows("P 研习");
             if (!Check(HintRow().Contains("P 研习") && Occurrences(HintRow(), "研习") == 1 && !HintRow().Contains("技能配置"),
                 "cleared: the hint row says P 研习 again: " + HintRow())) yield break;
-            // The backpack box and the cue under the skill bar name P as well (the lead, 2026-12-07: 改成 P).
-            const string cue = "已清场 · 按 P／十字键↑ 研习";
-            for (float until = Time.unscaledTime + 5; !Says(cue) && Time.unscaledTime < until;) yield return null;
-            if (!Check(Says(cue) && Says("研习P") && !Says("研习B") && !Says("B／十字键↑"),
-                "cleared: the backpack box says 研习P and the cue under the skill bar says " + cue)) yield break;
+            // The backpack box names P as well (the lead, 2026-12-07: 改成 P); the old cue line under the skill bar is gone
+            // (12-11), the book at the top right carries P instead while the backpack can pay for a move
+            static bool BookSaysP() => FindObjectsByType<RectTransform>().FirstOrDefault(r => r.name == "可研习提示") is { } book &&
+                book.gameObject.activeInHierarchy && book.GetComponentsInChildren<Text>().Any(t => t.enabled && t.text == "P");
+            for (float until = Time.unscaledTime + 5; !BookSaysP() && Time.unscaledTime < until;) yield return null;
+            if (!Check(BookSaysP() && Says("研习P") && !Says("研习B") && !Says("已清场 · 按"),
+                "cleared: the backpack box says 研习P and the book at the top right shows P (no cue line)")) yield break;
             yield return Capture("3a-清场后-背包栏和提示写P");
             string hero = level.Player.Def.id;
             int main = SkillLoadout.OpenRoute(hero);

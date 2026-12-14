@@ -198,7 +198,7 @@ namespace ScholayGame
                 if (p.split > 0f && p.age >= p.split)
                 {   // bursts again into three, with a crackle
                     p.split = -1f; p.life = 0f;
-                    GameAudio.At(GameAudio.Cue.IronCrackle, p.x, R(1.4f, 2.1f));
+                    GameAudio.At(GameAudio.Cue.IronCrackle, p.x, R(.9f, 1.3f));
                     for (int k = 0; k < 3; k++)
                     {
                         float a = R(0f, Mathf.PI * 2f), v = R(2.5f, 5.5f);

@@ -17,8 +17,16 @@ namespace ScholayGame
         public float LastRangedPower { get; private set; } = 1f;
         bool CanAcceptRangedInput => Def != null && Hp > 0 &&
             State is PlayerState.Free or PlayerState.Air or PlayerState.Attack or PlayerState.Reload or PlayerState.Punch;
-        public bool IsChargingRanged => rangedHeld && !pressedEmpty && CanAcceptRangedInput &&
+        public bool IsChargingRanged => rangedHeld && !pressedEmpty && CanAcceptRangedInput && ChargeUnlocked &&
             Time.time - rangedPressedAt >= RangedHoldThreshold;
+
+        /// 长按 J charges only once its route core is learned (the lead, 2026-12-11: 没学习之前是用不了的); before that a
+        /// held J is just a shot on release. Outside a run (no growth) RunSkillLevel is 1, so the camp trial charges.
+        internal bool ChargeUnlocked => Def != null && RunSkillLevel(PracticeSkillBook.GuideId(Def.id, ChargeSlot, 0)) > 0;
+
+        /// A back-hop no longer carries a ranged shot on the skill row (the lead, 2026-12-11: L then J out-hit the J+L
+        /// skill it was meant to lead up to). The hop-and-shoot is the learned J+L; the old item pages keep it.
+        bool BackHopShotAllowed => !UsesUniversalInputs;
         RhinoStorm GuidedStorm => Kit is RhinoKit rhino && rhino.Storm && FireButtonHeld &&
             !RhinoStrikes.Busy(this) && (State == PlayerState.Free || State == PlayerState.Air) ? rhino.Storm : null;
         public float RangedChargeProgress
@@ -45,7 +53,7 @@ namespace ScholayGame
             if (pressed == rangedHeld) return;
             if (pressed)
             {
-                if (!CanAcceptRangedInput) return;
+                if (!CanAcceptRangedInput || State == PlayerState.Air && backHopping && !BackHopShotAllowed) return;
                 rangedHeld = true;
                 rangedPressedAt = Time.time;
                 pressedEmpty = !Brawler && !Def.Unlimited && Ammo <= 0;
@@ -58,8 +66,9 @@ namespace ScholayGame
         {
             rangedHeld = false;
             float duration = Time.time - rangedPressedAt;
-            if (chargedOnly && duration < RangedHoldThreshold) return;
-            float power = ChargedPower(duration);
+            bool charge = ChargeUnlocked;
+            if (chargedOnly && (duration < RangedHoldThreshold || !charge)) return;
+            float power = charge ? ChargedPower(duration) : 1f;
             Vector2? bowTarget = (Kit as YamiKit)?.ReleaseBowAim(power);
             if (!CanAcceptRangedInput || rangedReleases.Count >= 2) return;
             rangedReleases.Enqueue((power, Time.time + RangedBufferTime, pressedEmpty, State == PlayerState.Air, bowTarget));

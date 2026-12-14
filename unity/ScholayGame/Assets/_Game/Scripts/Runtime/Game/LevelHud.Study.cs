@@ -51,6 +51,46 @@ namespace ScholayGame
                 backpackShown[i] = -1;
             }
             studyWidget.gameObject.SetActive(false);
+            BuildStudyAlert();
+        }
+
+        // Top right (the lead, 2026-12-11): a book with P on it shows while the backpack can pay for a move. It pulses
+        // once the room is clear, when P opens 研习; during a fight it waits, dimmer. Click it like the backpack box.
+        Image studyAlert;
+        Text studyAlertKey;
+        const float AlertSize = 60;
+
+        void BuildStudyAlert()
+        {
+            studyAlert = UiSkin.Apply(Box("可研习提示", transform, new Vector2(1920 - 24 - AlertSize, -12), new Vector2(AlertSize, AlertSize), Panel), UiSkin.Look.Slot, .6f);
+            var book = Box("图标", studyAlert.transform, new Vector2(8, -6), new Vector2(AlertSize - 16, AlertSize - 16), Color.white);
+            book.sprite = GameSprites.Get("book-common");
+            book.preserveAspect = true; book.raycastTarget = false;
+            studyAlertKey = PracticeText("键", studyAlert.transform, new Vector2(0, -AlertSize + 22), new Vector2(AlertSize - 4, 22), 16, TextAnchor.LowerRight);
+            studyAlertKey.fontStyle = FontStyle.Bold;
+            studyAlertKey.horizontalOverflow = HorizontalWrapMode.Overflow;
+            studyAlertKey.color = new Color32(155, 227, 127, 255);
+            studyAlertKey.gameObject.AddComponent<Outline>().effectColor = new Color32(10, 14, 14, 255);
+            studyAlertKey.text = "P";
+            studyAlert.gameObject.SetActive(false);
+        }
+
+        void UpdateStudyAlert(RunSkillGrowth growth, bool open, bool lanTeam)
+        {
+            if (!studyAlert) return;
+            bool can = growth != null && growth.AnyStudyable(growth.heroId);
+            if (studyAlert.gameObject.activeSelf != can) studyAlert.gameObject.SetActive(can);
+            if (!can) return;
+            // in co-op the teammates' panels run to the right edge of the top row: the book sits just under them
+            studyAlert.rectTransform.anchoredPosition = new Vector2(1920 - 24 - AlertSize, lanTeam ? -RowTop - RowHeight - 10 : -12);
+            float pulse = .5f + .5f * Mathf.Sin(Time.unscaledTime * 4f);
+            studyAlert.color = open ? Color.Lerp(Panel, new Color32(24, 92, 46, 255), pulse) : Panel;
+            studyAlert.transform.localScale = Vector3.one * (open ? 1f + .05f * pulse : 1f);
+            studyAlertKey.enabled = open;
+            var mouse = Mouse.current;
+            if (open && mouse != null && mouse.leftButton.wasPressedThisFrame && !LanMenu.BlocksInput &&
+                RectTransformUtility.RectangleContainsScreenPoint(studyAlert.rectTransform, mouse.position.ReadValue(), practiceCamera))
+                LanMenu.OpenStudyFromHud();
         }
 
         void ShowBackpack(int item, int value)
@@ -71,6 +111,7 @@ namespace ScholayGame
             var growth = LocalGrowth(level);
             studyWidget.gameObject.SetActive(growth != null);
             studyCue = "";
+            UpdateStudyAlert(growth, growth != null && level.StudyOpen, teamPanel);
             if (growth == null) { ShowStudyKey(null); return; }
             bool open = level.StudyOpen;
             ShowStudyKey(open ? "P 研习" : "");

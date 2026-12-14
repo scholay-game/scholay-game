@@ -96,16 +96,17 @@ namespace ScholayGame
                 $"devices: J and L together on the keyboard cast slot 3 {rapid?.name} (chords +{p.ChordCasts - chords}, uses +{(rapid?.Uses ?? 0) - uses})");
             yield return Settle();
 
-            // ---- the chord's skill not ready: nothing is swallowed, L still hops back and J still attacks
+            // ---- the chord's skill not ready: L still hops back, and the hop carries no shot (on the skill row the
+            // hop-and-shoot is the learned J+L only, the lead 2026-12-11)
             if (rapid != null) rapid.ReadyAt = Time.time + 30f;
             chords = p.ChordCasts;
             int hops = p.BackHops, shots = p.ShotsFired;
             uses = rapid?.Uses ?? 0;
             yield return Keys(kb, Key.J, Key.L);
             yield return Keys(kb);
-            yield return Until(() => p.BackHops > hops && p.ShotsFired > shots, 1.5f);
-            Check(rapid != null && p.ChordCasts == chords && rapid.Uses == uses && p.BackHops == hops + 1 && p.ShotsFired > shots,
-                $"devices: with {rapid?.name} on cooldown J+L swallows nothing: L hops back and J attacks (chords +{p.ChordCasts - chords}, hops +{p.BackHops - hops}, attacks +{p.ShotsFired - shots})");
+            yield return Until(() => p.BackHops > hops && p.State != PlayerState.Air, 1.5f);
+            Check(rapid != null && p.ChordCasts == chords && rapid.Uses == uses && p.BackHops == hops + 1 && p.ShotsFired == shots,
+                $"devices: with {rapid?.name} on cooldown J+L is a plain back-hop with no shot (chords +{p.ChordCasts - chords}, hops +{p.BackHops - hops}, attacks +{p.ShotsFired - shots})");
             if (rapid != null) rapid.ReadyAt = 0f;
             yield return Settle();
 
@@ -187,7 +188,9 @@ namespace ScholayGame
                 $"devices: J held on the keyboard charges to full and let go attacks (charge {charge:0.00}, attacks +{p.ShotsFired - shots})");
             yield return Settle();
 
-            // ---- keys 1-3: slots 7-9
+            // ---- the main branch's A, B and ultimate (slots 7-9): no number keys any more, each casts from its 搓招
+            // (the lead, 2026-12-11), the default ones here (SkillCommandCatalog), facing right
+            int main = SkillLoadout.OpenRoute(p.Def.id);
             for (int i = 0; i < PlayerController.NumberKeys; i++)
             {
                 p.Teleport(0f, 1.2f, 1f);
@@ -197,9 +200,22 @@ namespace ScholayGame
                 uses = skill?.Uses ?? 0;
                 yield return Keys(kb, Key.Digit1 + i);
                 yield return Keys(kb);
+                yield return GameTime(.3f);
+                bool digitQuiet = skill != null && skill.Uses == uses;
+                string id = PracticeSkillBook.GuideId(p.Def.id, main, i + 1);
+                SkillCommandCatalog.TryRule(id, out string directions, out char button);
+                p.Teleport(0f, 1.2f, 1f);
+                yield return null;
+                foreach (char c in directions)
+                {
+                    yield return Keys(kb, c switch { 'U' => Key.W, 'D' => Key.S, 'F' => Key.D, _ => Key.A });
+                    yield return Keys(kb);
+                }
+                yield return Keys(kb, button == 'J' ? Key.J : Key.K);
+                yield return Keys(kb);
                 yield return Until(() => skill == null || skill.Uses > uses, 1.5f);
-                Check(skill != null && skill.Uses == uses + 1,
-                    $"devices: key {i + 1} on the keyboard casts slot {slot + 1} {skill?.name} (uses +{(skill?.Uses ?? 0) - uses})");
+                Check(skill != null && digitQuiet && skill.Uses == uses + 1,
+                    $"devices: key {i + 1} casts nothing and the 搓招 {SkillCommandCatalog.Label(id)} casts slot {slot + 1} {skill?.name} (number key quiet {digitQuiet}, uses +{(skill?.Uses ?? 0) - uses})");
                 yield return Until(() => !Busy(p), 6f);
                 yield return Settle();
             }
@@ -278,34 +294,19 @@ namespace ScholayGame
                 $"devices: RT held on the gamepad charges to full and let go attacks (charge {charge:0.00}, attacks +{p.ShotsFired - shots})");
             yield return Settle();
 
-            // ---- the D-pad walks slots 7-9 and RB casts the one it points at
-            p.padSlot = SkillLoadout.Cores;
-            string walked = "";
-            for (int i = 0; i < PlayerController.NumberKeys; i++)
-            {
-                yield return Buttons(pad, GamepadButton.DpadRight);
-                yield return Buttons(pad);
-                walked += (p.padSlot + 1) + " ";
-            }
-            yield return Buttons(pad, GamepadButton.DpadLeft);
-            yield return Buttons(pad);
-            walked += "then left " + (p.padSlot + 1);
-            Check(walked == "8 9 7 then left 9", $"devices: the D-pad walks slots 7-9 and wraps around (right, right, right, left: {walked})");
-            for (int i = 0; i < PlayerController.NumberKeys; i++)
+            // ---- the D-pad and RB cast nothing any more: A, B and the ultimate are 搓招 only (the lead, 2026-12-11)
             {
                 p.Teleport(0f, 1.2f, 1f);
                 yield return null;
+                var skill = Ready(bar, SkillLoadout.Cores);
+                uses = skill?.Uses ?? 0;
                 yield return Buttons(pad, GamepadButton.DpadRight);
                 yield return Buttons(pad);
-                int slot = p.padSlot;
-                var skill = Ready(bar, slot);
-                uses = skill?.Uses ?? 0;
                 yield return Buttons(pad, GamepadButton.RightShoulder);
                 yield return Buttons(pad);
-                yield return Until(() => skill == null || skill.Uses > uses, 1.5f);
-                Check(skill != null && slot >= SkillLoadout.Cores && skill.Uses == uses + 1,
-                    $"devices: RB on the gamepad casts the slot the D-pad points at, slot {slot + 1} {skill?.name} (uses +{(skill?.Uses ?? 0) - uses})");
-                yield return Until(() => !Busy(p), 6f);
+                yield return GameTime(.4f);
+                Check(skill != null && skill.Uses == uses,
+                    $"devices: the D-pad and RB on the gamepad cast no skill-row move ({skill?.name} uses +{(skill?.Uses ?? 0) - uses})");
                 yield return Settle();
             }
         }

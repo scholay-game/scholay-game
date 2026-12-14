@@ -6,7 +6,7 @@ namespace ScholayGame
 {
     public static partial class LanProgress
     {
-        internal enum GrowthAction { Study, Drop, Sell, Buy, Arrange }
+        internal enum GrowthAction { Study, Drop, Sell, Buy, Arrange, Command }
 
         // One request per click or drag. The host checks it against its own copy, saves, then publishes the inventory.
         [Serializable] sealed class GrowthRequest
@@ -24,6 +24,7 @@ namespace ScholayGame
         {
             GrowthAction.Study => growth.Level(route, value),
             GrowthAction.Arrange => growth.KeyNode(value),
+            GrowthAction.Command => Array.IndexOf(SkillCommandCatalog.Choices, growth.Command(value)),
             _ => growth.Held(value),
         };
 
@@ -121,6 +122,9 @@ namespace ScholayGame
                     break;
                 case GrowthAction.Arrange:   // allowed mid-fight, like the solo drag
                     if (!updated.SwapKeys(request.value, request.other)) return false;
+                    break;
+                case GrowthAction.Command:   // the 技能板: stage `value` takes 搓招 Choices[other]
+                    if (!updated.SetCommand(request.value, request.other)) return false;
                     break;
                 case GrowthAction.Drop:
                     if (!actor || !updated.Take(request.value, 1)) return false;

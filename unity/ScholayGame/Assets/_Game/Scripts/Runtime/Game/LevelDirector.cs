@@ -885,21 +885,34 @@ namespace ScholayGame
         public void SnapCamera()
         {
             if (!parallax || (!lan && !Player)) return;
-            var want = CameraTarget();
+            var want = CameraTarget(snap: true);
             rig.position = new Vector3(want.x, want.y, 0);
             parallax.position = new Vector3(want.x * 0.35f, want.y * 0.35f, 0);
             cameraPlaced = true;
         }
 
-        /// Where the camera looks: a little ahead of the hero (in co-op this machine's own hero, LanWorld.Focus) and at the
-        /// height that suits the depth the hero stands at.
-        Vector2 CameraTarget()
+        /// Half the width of the band around the middle of the view the hero moves in without moving the camera.
+        internal const float CameraDeadZone = 1.6f;
+        float cameraFocusX;
+
+        /// Where the camera looks: the hero (in co-op this machine's own hero, LanWorld.Focus) left and right, at the height
+        /// that suits the depth the hero stands at. Left and right the camera holds still while the hero stays within
+        /// CameraDeadZone of the middle and only follows once the hero walks past that band, so turning round or stepping
+        /// back and forth in a fight does not swing the view (it used to look 1.2 ahead of the facing, which jumped 2.4
+        /// at every turn and made players dizzy; 2026-12-11).
+        Vector2 CameraTarget(bool snap = false)
         {
             var cam = Camera.main;   // half the view width: 9.6 at 16:9, less in narrower windows (CameraFit)
             float half = cam ? Mathf.Min(9.6f, cam.orthographicSize * cam.aspect) : 9.6f;
-            float focus = lan ? lan.ViewX + lan.ViewFacing * 1.2f : Player.Body.x + Player.Facing * 1.2f;
+            float hero = lan ? lan.ViewX : Player.Body.x;
             float depth = lan ? lan.ViewDepth : Player.Body.depth;
-            return new Vector2(Mathf.Clamp(focus, RoomMinX + half, RoomMaxX - half), CameraY(depth));
+            float lo = RoomMinX + half, hi = RoomMaxX - half;
+            // the band lives in clamped camera space, so against a room wall the hero does not first have to walk back
+            // through a band the camera never showed
+            if (snap) cameraFocusX = hero;
+            else cameraFocusX = Mathf.Clamp(cameraFocusX, hero - CameraDeadZone, hero + CameraDeadZone);
+            cameraFocusX = Mathf.Clamp(cameraFocusX, lo, hi);
+            return new Vector2(cameraFocusX, CameraY(depth));
         }
 
         /// Camera height for a hero standing at `depth`: centred on the hero's chest, but never past the painted room. Over the

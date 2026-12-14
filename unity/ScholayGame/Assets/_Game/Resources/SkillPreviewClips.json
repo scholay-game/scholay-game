@@ -1,0 +1,364 @@
+{
+ "note": "技能板右侧的动作预览：技能 ID → 游戏里的动作（LayeredClip id），按优先顺序。从设计台美术扫描（/api/art/scan，kind=action 且 links.skill）生成，2026-12-11。",
+ "items": [
+  {
+   "id": "giraffe.fumbo.summon.a",
+   "clips": [
+    "summon-yami-golden-eagle-attack",
+    "summon-yami-golden-eagle-idle",
+    "summon-yami-golden-eagle-move",
+    "summon-yami-golden-eagle-death"
+   ]
+  },
+  {
+   "id": "giraffe.fumbo.summon.b",
+   "clips": [
+    "summon-yami-boar-attack",
+    "summon-yami-boar-idle",
+    "summon-yami-boar-move",
+    "summon-yami-boar-death"
+   ]
+  },
+  {
+   "id": "giraffe.fumbo.summon.core",
+   "clips": [
+    "summon-yami-wood-hand-attack",
+    "summon-yami-wood-hand-idle",
+    "summon-yami-wood-hand-death"
+   ]
+  },
+  {
+   "id": "giraffe.fumbo.summon.ult",
+   "clips": [
+    "summon-yami-hyena-attack",
+    "summon-yami-hyena-idle",
+    "summon-yami-hyena-move",
+    "summon-yami-hyena-death"
+   ]
+  },
+  {
+   "id": "giraffe.fumbo.transform.a",
+   "clips": [
+    "deer-hd",
+    "deer"
+   ]
+  },
+  {
+   "id": "giraffe.fumbo.transform.b",
+   "clips": [
+    "yak-hd",
+    "yak"
+   ]
+  },
+  {
+   "id": "giraffe.fumbo.transform.core",
+   "clips": [
+    "archerfish"
+   ]
+  },
+  {
+   "id": "giraffe.fumbo.transform.ult",
+   "clips": [
+    "giraffe-hd",
+    "giraffe"
+   ]
+  },
+  {
+   "id": "gorilla.fumbo.ride.a",
+   "clips": [
+    "armor-knight"
+   ]
+  },
+  {
+   "id": "gorilla.fumbo.ride.b",
+   "clips": [
+    "armor-king"
+   ]
+  },
+  {
+   "id": "gorilla.fumbo.ride.core",
+   "clips": [
+    "gorilla-mech-wings"
+   ]
+  },
+  {
+   "id": "gorilla.fumbo.ride.ult",
+   "clips": [
+    "armor-rig"
+   ]
+  },
+  {
+   "id": "gorilla.fumbo.summon.a",
+   "clips": [
+    "move-recorder"
+   ]
+  },
+  {
+   "id": "gorilla.fumbo.summon.b",
+   "clips": [
+    "move-leaf-flute"
+   ]
+  },
+  {
+   "id": "gorilla.fumbo.summon.core",
+   "clips": [
+    "summon-buck-harmonica-monkey-attack",
+    "summon-buck-harmonica-monkey-idle",
+    "summon-buck-harmonica-monkey-move",
+    "summon-buck-harmonica-monkey-death"
+   ]
+  },
+  {
+   "id": "gorilla.fumbo.summon.ult",
+   "clips": [
+    "move-golden-hair"
+   ]
+  },
+  {
+   "id": "gorilla.tajriba.combo.a",
+   "clips": [
+    "move-thomas-flare"
+   ]
+  },
+  {
+   "id": "gorilla.tajriba.combo.b",
+   "clips": [
+    "move-giant-circle"
+   ]
+  },
+  {
+   "id": "gorilla.tajriba.combo.core",
+   "clips": [
+    "move-one-hand-flip"
+   ]
+  },
+  {
+   "id": "gorilla.tajriba.combo.ult",
+   "clips": [
+    "move-inch-punch"
+   ]
+  },
+  {
+   "id": "gorilla.tajriba.technique.a",
+   "clips": [
+    "gorilla-ground-hammer"
+   ]
+  },
+  {
+   "id": "gorilla.tajriba.technique.b",
+   "clips": [
+    "gorilla-siege-punch"
+   ]
+  },
+  {
+   "id": "gorilla.tajriba.technique.core",
+   "clips": [
+    "move-iron-shoulder"
+   ]
+  },
+  {
+   "id": "gorilla.tajriba.technique.ult",
+   "clips": [
+    "gorilla-sky-breaker-strike"
+   ]
+  },
+  {
+   "id": "gorilla.ustadi.charge.a",
+   "clips": [
+    "move-science-cannon"
+   ]
+  },
+  {
+   "id": "gorilla.ustadi.charge.b",
+   "clips": [
+    "move-rail-cannon"
+   ]
+  },
+  {
+   "id": "gorilla.ustadi.charge.core",
+   "clips": [
+    "move-double-barrel"
+   ]
+  },
+  {
+   "id": "gorilla.ustadi.charge.ult",
+   "clips": [
+    "move-flamethrower"
+   ]
+  },
+  {
+   "id": "gorilla.ustadi.rapid.a",
+   "clips": [
+    "move-origin-12"
+   ]
+  },
+  {
+   "id": "gorilla.ustadi.rapid.b",
+   "clips": [
+    "move-ts-12"
+   ]
+  },
+  {
+   "id": "gorilla.ustadi.rapid.core",
+   "clips": [
+    "move-sixgun"
+   ]
+  },
+  {
+   "id": "gorilla.ustadi.rapid.ult",
+   "clips": [
+    "move-twin-uzi"
+   ]
+  },
+  {
+   "id": "rhino.fumbo.ride.a",
+   "clips": [
+    "liquid-fire",
+    "liquid-drive",
+    "liquid-idle"
+   ]
+  },
+  {
+   "id": "rhino.fumbo.ride.b",
+   "clips": [
+    "chemical-drive",
+    "chemical-idle",
+    "chemical-warning"
+   ]
+  },
+  {
+   "id": "rhino.fumbo.ride.core",
+   "clips": [
+    "roadster-drive",
+    "roadster-break",
+    "roadster-explode",
+    "roadster-idle"
+   ]
+  },
+  {
+   "id": "rhino.fumbo.ride.ult",
+   "clips": [
+    "bus-fire",
+    "bus-drive",
+    "bus-idle",
+    "bus-warning"
+   ]
+  },
+  {
+   "id": "rhino.fumbo.summon.core",
+   "clips": [
+    "cow-attack",
+    "cow-idle",
+    "cow-move"
+   ]
+  },
+  {
+   "id": "rhino.tajriba.combo.a",
+   "clips": [
+    "rhino-schoolbag-xiliu-1"
+   ]
+  },
+  {
+   "id": "rhino.tajriba.combo.b",
+   "clips": [
+    "rhino-schoolbag-xiliu-2"
+   ]
+  },
+  {
+   "id": "rhino.tajriba.combo.core",
+   "clips": [
+    "rhino-strike-lotus"
+   ]
+  },
+  {
+   "id": "rhino.tajriba.combo.ult",
+   "clips": [
+    "rhino-schoolbag-xiliu-ult-arc",
+    "rhino-schoolbag-xiliu-ult-rush",
+    "rhino-schoolbag-xiliu-ult-shock"
+   ]
+  },
+  {
+   "id": "rhino.tajriba.technique.a",
+   "clips": [
+    "rhino-strike-roll"
+   ]
+  },
+  {
+   "id": "rhino.tajriba.technique.b",
+   "clips": [
+    "rhino-strike-rush"
+   ]
+  },
+  {
+   "id": "rhino.tajriba.technique.core",
+   "clips": [
+    "rhino-schoolbag-horn-flip"
+   ]
+  },
+  {
+   "id": "rhino.tajriba.technique.ult",
+   "clips": [
+    "rhino-strike-demon-headbutt"
+   ]
+  },
+  {
+   "id": "rhino.ustadi.charge.a",
+   "clips": [
+    "rhino-strike-trap"
+   ]
+  },
+  {
+   "id": "rhino.ustadi.charge.b",
+   "clips": [
+    "rhino-strike-magma"
+   ]
+  },
+  {
+   "id": "rhino.ustadi.rapid.core",
+   "clips": [
+    "rhino-schoolbag-bat-iai"
+   ]
+  },
+  {
+   "id": "rhino.ustadi.rapid.ult",
+   "clips": [
+    "rhino-strike-gatling"
+   ]
+  },
+  {
+   "id": "zebra.fumbo.summon.a",
+   "clips": [
+    "summon-relie-blue-attack",
+    "summon-relie-persian-attack",
+    "summon-relie-siamese-attack",
+    "summon-relie-blue-idle",
+    "summon-relie-blue-move",
+    "summon-relie-persian-idle",
+    "summon-relie-persian-move",
+    "summon-relie-siamese-idle",
+    "summon-relie-siamese-move",
+    "summon-relie-blue-death",
+    "summon-relie-persian-death",
+    "summon-relie-siamese-death"
+   ]
+  },
+  {
+   "id": "zebra.fumbo.summon.b",
+   "clips": [
+    "summon-relie-doberman-attack",
+    "summon-relie-retriever-attack",
+    "summon-relie-shepherd-attack",
+    "summon-relie-doberman-idle",
+    "summon-relie-doberman-move",
+    "summon-relie-retriever-idle",
+    "summon-relie-retriever-move",
+    "summon-relie-shepherd-idle",
+    "summon-relie-shepherd-move",
+    "summon-relie-doberman-death",
+    "summon-relie-retriever-death",
+    "summon-relie-shepherd-death"
+   ]
+  }
+ ]
+}

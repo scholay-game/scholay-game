@@ -90,27 +90,53 @@ namespace ScholayGame
             }
             if (!panel || !LanMenu.SoloPaused) { Fail("B did not open the study panel in a cleared room"); yield break; }
             if (settled < 3) { Fail("the study panel is redrawn every frame"); yield break; }
-            // the whole tree: the main branch's four moves are its column, top to bottom (LanMenu.DrawStudy)
+            // 技能板 (LanMenu.DrawStudy): only the moves that open are drawn, the six cores and the main branch's A, B
+            // and ultimate, growing up from the hero
             int main = SkillLoadout.OpenRoute(hero);
             var cards = Enumerable.Range(0, RunSkillGrowth.Stages)
                 .Select(stage => panel.transform.Find(PracticeSkillBook.GuideId(hero, main, stage))?.GetComponent<Button>()).ToArray();
             int nodes = Enumerable.Range(0, RunSkillGrowth.Nodes)
                 .Count(node => panel.transform.Find(PracticeSkillBook.GuideId(hero, node / RunSkillGrowth.Stages, node % RunSkillGrowth.Stages)));
-            if (cards.Any(c => !c) || cards.Any(c => !c.transform.Find("技能图标").GetComponent<Image>().sprite) || nodes != RunSkillGrowth.Nodes)
-            { Fail($"the 24-move tree with the main branch illustrated expected ({nodes})"); yield break; }
-            if (!cards[0].interactable || !cards[1].interactable || !cards[2].interactable || cards[3].interactable)
-            { Fail("core and both middles studyable, ultimate locked before a middle move"); yield break; }
+            int open = Enumerable.Range(0, RunSkillGrowth.Nodes)
+                .Count(node => SkillLoadout.Playable(hero, node / RunSkillGrowth.Stages, node % RunSkillGrowth.Stages));
+            if (cards.Any(c => !c) || cards.Any(c => !c.transform.Find("技能图标").GetComponent<Image>().sprite) || nodes != open)
+            { Fail($"the {open} open moves with the main branch illustrated expected ({nodes})"); yield break; }
+            var tiers = cards.Select(c => ((RectTransform)c.transform).anchoredPosition.y).ToArray();
+            if (!(tiers[0] < tiers[1] && tiers[1] == tiers[2] && tiers[2] < tiers[3]))
+            { Fail("the main branch grows up: core at the bottom, A and B side by side above it, the ultimate on top"); yield break; }
+            if (growth.StudyBlock(hero, main, 3) == null)
+            { Fail("the ultimate is blocked before a middle move"); yield break; }
             yield return rendered;
             cards[0].Select();
-            InputSystem.QueueStateEvent(kb, new KeyboardState(Key.DownArrow));
+            InputSystem.QueueStateEvent(kb, new KeyboardState(Key.UpArrow));
             yield return rendered;
             bool keyboardMoved = EventSystem.current.currentSelectedGameObject == cards[1].gameObject;
             InputSystem.QueueStateEvent(kb, new KeyboardState());
-            InputSystem.QueueStateEvent(pad, new GamepadState { leftStick = Vector2.down });
+            InputSystem.QueueStateEvent(pad, new GamepadState { leftStick = Vector2.right });
             yield return rendered;
             if (!keyboardMoved || EventSystem.current.currentSelectedGameObject != cards[2].gameObject)
-            { Fail("keyboard and gamepad navigation did not walk down the main branch"); yield break; }
+            { Fail("keyboard Up from the core to A and gamepad Right from A to B expected"); yield break; }
             InputSystem.QueueStateEvent(pad, new GamepadState());
+            yield return rendered;
+            // 换搓招 (the lead, 2026-12-11: 大招都是搓招，P 面板上可以设置): right from B, Enter gives B the next 搓招
+            string oldCommand = growth.Command(2);
+            InputSystem.QueueStateEvent(kb, new KeyboardState(Key.RightArrow));
+            yield return rendered;
+            InputSystem.QueueStateEvent(kb, new KeyboardState());
+            yield return rendered;
+            bool onCommand = EventSystem.current.currentSelectedGameObject?.name == "换搓招";
+            InputSystem.QueueStateEvent(kb, new KeyboardState(Key.Enter));
+            yield return rendered;
+            InputSystem.QueueStateEvent(kb, new KeyboardState());
+            yield return rendered;
+            yield return rendered;
+            string newCommand = level.SoloGrowth.Command(2);
+            if (!onCommand || newCommand == oldCommand || newCommand == level.SoloGrowth.Command(1))
+            { Fail($"right from B reaches 换搓招 and Enter gives B another 搓招 (on it {onCommand}, {oldCommand} → {newCommand})"); yield break; }
+            growth = level.SoloGrowth;
+            cards = Enumerable.Range(0, RunSkillGrowth.Stages)
+                .Select(s => StudyPage().transform.Find(PracticeSkillBook.GuideId(hero, main, s))?.GetComponent<Button>()).ToArray();
+            cards[2].Select();
             yield return rendered;
             int stage = useMouse ? 1 : 2, rank = growth.Level(main, stage);
             string name = cards[stage].name;
@@ -118,16 +144,23 @@ namespace ScholayGame
             var cost = growth.NextRecipe(main, stage);
             yield return Capture("01-研习");
             if (useMouse)
-            {
+            {   // the first click selects the move (nothing is spent), the second studies it
                 var mouse = InputSystem.AddDevice<Mouse>();
                 var rect = (RectTransform)cards[stage].transform;
                 var point = RectTransformUtility.WorldToScreenPoint(null, rect.TransformPoint(rect.rect.center));
                 var state = new MouseState { position = point };
                 InputSystem.QueueStateEvent(mouse, state);
                 yield return rendered;
-                InputSystem.QueueStateEvent(mouse, state.WithButton(MouseButton.Left));
-                yield return rendered;
-                InputSystem.QueueStateEvent(mouse, state.WithButton(MouseButton.Left, false));
+                for (int click = 0; click < 2; click++)
+                {
+                    InputSystem.QueueStateEvent(mouse, state.WithButton(MouseButton.Left));
+                    yield return rendered;
+                    InputSystem.QueueStateEvent(mouse, state.WithButton(MouseButton.Left, false));
+                    yield return rendered;
+                    yield return rendered;
+                    if (click == 0 && growth.Level(main, stage) != rank)
+                    { Fail("one click studied the move: it should only select it"); yield break; }
+                }
             }
             else if (useKeyboard) InputSystem.QueueStateEvent(kb, new KeyboardState(Key.Enter));
             else InputSystem.QueueStateEvent(pad, new GamepadState().WithButton(GamepadButton.South));
@@ -161,8 +194,8 @@ namespace ScholayGame
             yield return rendered;
             if (StudyPage() || LanMenu.BlocksInput || Time.timeScale == 0) { Fail("P did not return to play"); yield break; }
             string input = useMouse ? "mouse" : useKeyboard ? "keyboard" : "gamepad";
-            string result = $"PASS {Screen.width}x{Screen.height} first room, two waves, no forced draft, B opened the 24-move tree. " +
-                $"Keyboard Down / gamepad Down walked the main branch. {input} studied {name} Lv.{rank + 1} and paid its recipe. Input resumed. P opened 研习 with both learned moves and went back to play.";
+            string result = $"PASS {Screen.width}x{Screen.height} first room, two waves, no forced draft, B opened the skill board with only the open moves, growing up from the hero. " +
+                $"Keyboard Up / gamepad Right walked the main branch. {input} studied {name} Lv.{rank + 1} and paid its recipe. Input resumed. P opened 研习 with both learned moves and went back to play.";
             Debug.Log("[GrowthUI] " + result);
             File.WriteAllText(Path.Combine(output, "result.txt"), result + "\n");
             Application.Quit(0);

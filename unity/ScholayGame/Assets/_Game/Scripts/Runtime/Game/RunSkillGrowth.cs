@@ -59,6 +59,7 @@ namespace ScholayGame
         public int playthrough, version;
         public int[] levels;   // route * Stages + stage; version 2 and earlier kept only the main route's four stages
         public int[] keys;     // the move each number key casts (route * Stages + stage), in the order the player dragged them
+        public string[] commands;   // the 搓招 the player chose for the main branch's A, B and ultimate (stage - 1); "" = default
         public int[] resources, spent;
         public float[] meters;
         // Version 1 kept a draft card per cleared room. Read once to convert unspent points, then cleared.
@@ -74,7 +75,7 @@ namespace ScholayGame
             {
                 heroId = hero;
                 playthrough = cycle;
-                levels = null; keys = null; resources = null; spent = null; meters = null;
+                levels = null; keys = null; resources = null; spent = null; meters = null; commands = null;
                 clearedRooms = null; queuedRooms = null; pendingRoom = null;
                 version = Version;
             }
@@ -92,6 +93,9 @@ namespace ScholayGame
                     Mathf.Clamp(levels[node], route == main && stage == 0 ? 1 : 0, MaxLevel);
             }
             ArrangeKeys(main);
+            if (commands == null || commands.Length != Stages - 1) Array.Resize(ref commands, Stages - 1);
+            for (int i = 0; i < commands.Length; i++)
+                if (commands[i] != null && Array.IndexOf(SkillCommandCatalog.Choices, commands[i]) < 0) commands[i] = null;
             clearedRooms ??= new List<string>();
             queuedRooms ??= new List<string>();
         }
@@ -148,6 +152,33 @@ namespace ScholayGame
         {
             if (keys == null || a == b || a < 0 || b < 0 || a >= keys.Length || b >= keys.Length) return false;
             (keys[a], keys[b]) = (keys[b], keys[a]);
+            return true;
+        }
+
+        /// The 搓招 directions of the main branch's stage (1-3): the player's choice, or the default (SkillCommandCatalog).
+        internal string Command(int stage)
+        {
+            string chosen = commands != null && stage >= 1 && stage <= commands.Length ? commands[stage - 1] : null;
+            if (!string.IsNullOrEmpty(chosen)) return chosen;
+            int main = SkillLoadout.OpenRoute(heroId);
+            return main >= 0 && SkillCommandCatalog.TryRule(PracticeSkillBook.GuideId(heroId, main, stage), out string d, out _) ? d : "";
+        }
+
+        /// The 技能板: give stage (1-3) the 搓招 SkillCommandCatalog.Choices[choice]. A move of the branch on the same button
+        /// that had it takes this move's old one, so no two answer to the same 搓招.
+        internal bool SetCommand(int stage, int choice)
+        {
+            int main = SkillLoadout.OpenRoute(heroId);
+            if (main < 0 || stage < 1 || stage >= Stages || choice < 0 || choice >= SkillCommandCatalog.Choices.Length) return false;
+            if (commands == null || commands.Length != Stages - 1) Array.Resize(ref commands, Stages - 1);
+            string want = SkillCommandCatalog.Choices[choice], old = Command(stage);
+            if (want == old) return false;
+            SkillCommandCatalog.TryRule(PracticeSkillBook.GuideId(heroId, main, stage), out _, out char button);
+            for (int other = 1; other < Stages; other++)
+                if (other != stage && Command(other) == want &&
+                    SkillCommandCatalog.TryRule(PracticeSkillBook.GuideId(heroId, main, other), out _, out char b) && b == button)
+                    commands[other - 1] = old;
+            commands[stage - 1] = want;
             return true;
         }
 

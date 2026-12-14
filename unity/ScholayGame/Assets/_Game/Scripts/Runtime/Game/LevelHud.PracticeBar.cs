@@ -12,6 +12,10 @@ namespace ScholayGame
         const float PracticeSlotW = 110, PracticeSlotH = 70, PracticeStep = 114, PracticeGroupGap = 10;
         const float PracticeWidth = 12 + PracticeSlots * PracticeSlotW + (PracticeSlots - 1) * (PracticeStep - PracticeSlotW) + PracticeGroupGap;
         const float TipWidth = 1240;
+        /// The row is no longer drawn (the lead, 2026-12-11: 1-9 技能栏都不显示，从 P 技能板上看连招、背连招). It is still
+        /// built and kept up to date underneath, so its cooldowns, the number keys and the checks that read it work as
+        /// before; only its slots, its frame and its mouse clicks are gone. The prompt line moves up into its place.
+        internal const bool ShowSkillRow = false;
         Image practiceBar, practiceTip;
         readonly Image[] practiceSlot = new Image[PracticeSlots], practiceStripe = new Image[PracticeSlots];
         readonly Image[] practiceIcon = new Image[PracticeSlots], practiceCd = new Image[PracticeSlots];
@@ -86,7 +90,18 @@ namespace ScholayGame
             tipBody.resizeTextForBestFit = true; tipBody.resizeTextMinSize = 16; tipBody.resizeTextMaxSize = 21;
             UiSkin.NoDrop(tipName); UiSkin.NoDrop(tipRoute); UiSkin.NoDrop(tipBody);
             practiceTip.gameObject.SetActive(false);
+            if (!ShowSkillRow)
+            {
+                practiceBar.enabled = false;
+                // the bar's painted frame is a child layer (UiSkin.Apply): it goes with the bar
+                foreach (Transform child in root) if (child.name == "边框") child.gameObject.SetActive(false);
+                foreach (var cell in practiceSlot) cell.gameObject.SetActive(false);
+                // the prompt line only carries a short notice now (冷却中, 清场后才能研习 ...), under the status strip;
+                // the standing 已清场 cue is gone with the frame (the lead, 2026-12-11)
+                practiceMessage.rectTransform.anchoredPosition = new Vector2(4, -StatusCell - 10);
+            }
             BuildStudyWidget();
+            BuildStatusStrip();
         }
 
         void ResetPracticePointer()
@@ -126,7 +141,7 @@ namespace ScholayGame
         int ReadPracticeMouse(PracticeSkillBook book)
         {
             var mouse = Mouse.current;
-            if (mouse == null || LanMenu.BlocksInput || (level.Story && level.Story.Showing))
+            if (!ShowSkillRow || mouse == null || LanMenu.BlocksInput || (level.Story && level.Story.Showing))
             {
                 ResetPracticePointer();
                 return -1;
@@ -193,7 +208,8 @@ namespace ScholayGame
                 practiceSlot[i].color = i == hover || pad || held || (skill != null && player.LastSkill == skill) ? new Color32(24, 92, 46, 255) : UiSkin.SlotFill;
             }
             if (noticeLeft > 0) noticeLeft -= Time.unscaledDeltaTime;
-            practiceMessage.text = Dragging(pressedSlot, hover) ? DragHint : noticeLeft > 0 ? notice : studyCue;
+            practiceMessage.text = Dragging(pressedSlot, hover) ? DragHint : noticeLeft > 0 ? notice : ShowSkillRow ? studyCue : "";
+            UpdateStatusStrip(player.Status);
             var item = hover >= 0 ? book.At(hover) : null;
             practiceTip.gameObject.SetActive(item != null);
             if (item == null) return;

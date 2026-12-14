@@ -20,10 +20,30 @@ namespace ScholayGame
         public static float DrawSeconds = 0.05f, SheatheSeconds = 1.0f, DepthTolerance = 0.35f;
         public static float AirShotAngle = 40f, AirHover = 0.15f, DodgeInvuln = 0.25f, DodgeSeconds = 0.36f;
         public static int MaxAirShots = 3;
-        public static float JumpSpeed = 9.5f, Gravity = 26f;
+        /// The jump (2026-12-11): built from its height and timing rather than one gravity. It rises in about 0.33 s
+        /// (JumpSpeed, JumpGravity), slows to half gravity while slower than ApexHangSpeed so the top hangs a moment,
+        /// and falls JumpFallGravity times harder, about 0.26 s down. Peak about 1.7 (a little over at high frame rates), about 0.65 s in the air (it was a
+        /// symmetric 1.7 / 0.72 s arc at 26). Before: rise and fall alike, which read floaty on the way down.
+        public static float JumpSpeed = 10.6f, JumpGravity = 32f, JumpFallGravity = 1.6f, ApexHangSpeed = 1.5f, ApexHangGravity = .5f;
+        /// A jump pressed while the hero cannot jump yet (an attack's recovery, a landing) still jumps if the hero is free
+        /// again within this long.
+        public static float JumpBufferSeconds = .1f;
+        /// Everything else that flies under gravity: knock-downs, back-hops, the dive.
+        public static float Gravity = 26f;
+        float jumpBuffer;
+
+        /// Gravity on a jump going at vertical speed vz.
+        internal static float JumpGravityAt(float vz) =>
+            JumpGravity * (Mathf.Abs(vz) < ApexHangSpeed ? ApexHangGravity : 1f) * (vz < 0f ? JumpFallGravity : 1f);
+
+        /// How far through a jump the hero is at vertical speed vz, 0 at take-off, .5 at the top, 1 on landing; the fall
+        /// lands faster than it took off (JumpFallGravity), so each half is measured against its own end speed.
+        internal static float JumpProgress(float vz) => vz >= 0f
+            ? .5f * (1f - Mathf.Clamp01(vz / JumpSpeed))
+            : .5f + .5f * Mathf.Clamp01(-vz / (JumpSpeed * Mathf.Sqrt(JumpFallGravity)));
         /// Air shots start only this high (jump peak is about 1.7): a shot pressed at take-off waits until here,
         /// otherwise its hover would freeze the jump at the floor and the shot would hit the player's own feet.
-        public static float MinAirShotHeight = 0.9f;
+        public static float MinAirShotHeight = 0.8f;   // 0.9 until the 12-11 jump: keeps the 0.48 s window for three shots
         static readonly float[] FireFrameMs = { 60, 80, 120 };
 
         public GameAssets assets;
@@ -715,6 +735,8 @@ namespace ScholayGame
             int trigger = ResolveUniversalInputs(ref melee, ref hop);   // J+L, K+L, L at the jump's peak, letting go of a held K
             if (trigger >= 0) slot = trigger;
             if (InCatchStance && (jump || hop || jPressed || slot >= 0 || page >= 0)) DropCatch();   // anything else leaves 接招
+            // a 搓招's button counts as held only while it is: let go, it no longer claims a held K or J (接招 after a K 搓招)
+            if (commandButton != '\0' && !HoldingBuckCommand()) commandButton = '\0';
             if (melee && (LanSeat < 0 || !LanSession.InGame) && TryCombatCommand('K')) melee = false;
             if (TryGetComponent<ComboStance>(out var stance) && stance.Tick(melee)) melee = false;
             if (melee || (hop && move.magnitude > .2f) || slot >= 0 || !CanAcceptRangedInput) CancelRangedInput();
@@ -789,6 +811,12 @@ namespace ScholayGame
                 Refresh();
                 return;
             }
+            // 起跳缓冲: a jump pressed while the hero is busy fires once it is free again, within JumpBufferSeconds
+            if (jump && State != PlayerState.Free) jumpBuffer = JumpBufferSeconds;
+            else if (!jump && jumpBuffer > 0f && State == PlayerState.Free && !InCatchStance && !melee && !dodge && !hop &&
+                CastingSkill == null) jump = true;
+            if (jump && State == PlayerState.Free) jumpBuffer = 0f;
+            jumpBuffer = Mathf.Max(0f, jumpBuffer - dt);
             if (!jump && !hop && !melee) ConsumeRangedRelease(move);
             switch (State)
             {
@@ -1186,6 +1214,7 @@ namespace ScholayGame
             GameAudio.Action(GameAudio.Cue.BackHop, body.x, cancelledAttack ? 1.1f : 1f);
             airVx = -facing * BackHopRun;
             airFireQueued = false; reloadOnLand = false;
+            if (!BackHopShotAllowed) CancelRangedInput();   // a J held into the hop does not fire from it
             BackHops++;
             FxClip.Play("hop-dust", body.GroundPoint, body.SortingOrder - 1, width: 1.1f, flip: facing < 0f, share: true);
             return true;
@@ -1197,6 +1226,7 @@ namespace ScholayGame
         {
             if (Kit is BuckKit buck && buck.Combat && buck.Combat.RelayGunInFlight) return false;
             if (BackHopAttackSpent || airSlashTime > 0 || AirShotsThisJump >= MaxAirShots || cooldown > 0 || hover > 0) return false;
+            if (backHopping && !BackHopShotAllowed) return false;
             if (power <= 1f && !backHopping && body.height < MinAirShotHeight) { airFireQueued = vz > 0; return false; }
             airFireQueued = false;
             if (!Def.Unlimited && ammo[CharIndex] <= 0)
@@ -1347,7 +1377,7 @@ namespace ScholayGame
             float previous = posedHop ? BackHopProgress : 0f;
             // 机械翅膀 (Buck's 空格+L) holds him at the top of the jump; shots and punches carry on as usual
             if (!posedHop && Kit is BuckKit winged && winged.Combat && winged.Combat.HoldWings(vz)) vz = 0f;
-            else vz -= Gravity * dt;
+            else vz -= (airPunching ? Gravity : JumpGravityAt(vz)) * dt;
             float progress = posedHop ? BackHopProgress : 0f;
             if (posedHop)
             {
@@ -1405,13 +1435,13 @@ namespace ScholayGame
             {
                 showWeapon = true;
                 int pose = c.armedAir.HasBakedWeapon
-                    ? Mathf.RoundToInt(Mathf.InverseLerp(JumpSpeed, -JumpSpeed, vz) * (c.armedAir.FrameCount - 1))
+                    ? Mathf.RoundToInt(JumpProgress(vz) * (c.armedAir.FrameCount - 1))
                     : (vz > 0 ? 0 : 1);
                 Frame(c.armedAir, pose);
             }
             else if (c.jump)
             {
-                float jumpProgress = Mathf.InverseLerp(JumpSpeed, -JumpSpeed, vz);
+                float jumpProgress = JumpProgress(vz);
                 Frame(c.jump, Mathf.RoundToInt(jumpProgress * (c.jump.FrameCount - 1)));
             }
             else Frame(c.unarmedAir, 3);
@@ -2241,8 +2271,9 @@ namespace ScholayGame
                 if (!row && kb.uKey.wasPressedThisFrame) page = PageSkills;
                 if (!row && kb.iKey.wasPressedThisFrame) page = PageConsumables;
                 if (!row && kb.oKey.wasPressedThisFrame) page = PageEquipment;
-                if (row) { for (int i = 0; i < NumberKeys; i++) if (kb[SlotKeys[i]].wasPressedThisFrame) slot = SkillLoadout.Cores + i; }
-                else for (int i = 0; i < SlotKeys.Length; i++) if (kb[SlotKeys[i]].wasPressedThisFrame) slot = i;
+                // on the skill row the number keys cast nothing (the lead, 2026-12-11): the main branch's A, B and ultimate
+                // are 搓招 only (PlayerController.SkillCommands); the legacy test room keeps its pages and 1-0
+                if (!row) for (int i = 0; i < SlotKeys.Length; i++) if (kb[SlotKeys[i]].wasPressedThisFrame) slot = i;
             }
             var gp = keyboardEnabled ? Gamepad.current : null;
             if (gp != null)
@@ -2251,18 +2282,12 @@ namespace ScholayGame
                 hop |= gp.buttonEast.wasPressedThisFrame;
                 jump |= gp.buttonSouth.wasPressedThisFrame;
                 if (!row && gp.leftShoulder.wasPressedThisFrame) page = (Page + 1) % 3;   // on the row LB turns J and K into chords
-                if (row)
-                {
-                    if (padSlot < SkillLoadout.Cores) padSlot = SkillLoadout.Cores;
-                    if (gp.dpad.right.wasPressedThisFrame) padSlot = StepPadSlot(padSlot, 1);
-                    if (gp.dpad.left.wasPressedThisFrame) padSlot = StepPadSlot(padSlot, -1);
-                }
-                else
+                if (!row)
                 {
                     if (gp.dpad.right.wasPressedThisFrame) padSlot = (padSlot + 1) % 10;
                     if (gp.dpad.left.wasPressedThisFrame) padSlot = (padSlot + 9) % 10;
+                    if (gp.rightShoulder.wasPressedThisFrame) slot = padSlot;
                 }
-                if (gp.rightShoulder.wasPressedThisFrame) slot = padSlot;
             }
             move = Vector2.ClampMagnitude(move, 1f);
         }

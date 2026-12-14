@@ -222,7 +222,7 @@ namespace ScholayGame
             {
                 var key = page == Page.Room
                     ? string.Join("|", LanSession.Slots.Select(s => $"{s.seat}/{s.character}/{s.name}/{s.ready}/{s.online}")) + LanSession.CanStart
-                    : string.Join("|", LanSession.Discovered.Select(r => $"{r.address}/{r.port}/{r.players}/{r.inGame}/{r.name}")) + LanSession.Connecting + LanSession.CanReconnect;
+                    : string.Join("|", LanSession.Discovered.Select(r => $"{r.address}/{r.port}/{r.players}/{r.inGame}/{r.name}/{PingText(r)}")) + LanSession.Connecting + LanSession.CanReconnect;
                 if (key != viewKey && !(CurrentControl() is InputField editing && editing.isFocused)) { Draw(); viewKey = key; }
                 if (status) status.text = string.IsNullOrEmpty(notice) ? LanSession.Status : notice;
             }
@@ -564,7 +564,7 @@ namespace ScholayGame
             {
                 var room = rooms[i];
                 string state = room.inGame ? "战役中" : "准备中";
-                Button($"{room.name}    {room.players}/4    {state}    {room.address}", 34, 220 + (i - offset) * 47,
+                Button($"{room.name}    {room.players}/4    {state}    {room.address}{PingText(room)}", 34, 220 + (i - offset) * 47,
                     517, () => Join(room.address, room.port), false, !LanSession.Connecting);
             }
             Field(address, "房主 IP，例如 192.168.1.10", 45, 34, 422, 336, s => address = s);
@@ -575,6 +575,10 @@ namespace ScholayGame
             if (LanSession.CanReconnect)
                 Button("重新连接", 380, 492, 171, () => { notice = ""; LanSession.Reconnect(); }, false, !LanSession.Connecting);
         }
+
+        /// Coarse round trip for a room row (steps of 10 ms, so the list is not redrawn on every ping).
+        static string PingText(LanRoom room) =>
+            room.ping < 0 ? "" : room.ping < 10 ? "  <10ms" : $"  {Math.Min(999, room.ping / 10 * 10)}ms";
 
         void Saves()
         {

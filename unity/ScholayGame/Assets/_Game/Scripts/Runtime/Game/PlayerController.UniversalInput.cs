@@ -37,11 +37,10 @@ namespace ScholayGame
             "按住 J 蓄力，松开放出", "按住 K 接招，松开放出", "K、L 一起按" };
 
         /// What casts row slot i: a core's universal input, or the number key of slots 7-9.
-        internal static string TriggerLabel(int slot) => slot >= 0 && slot < SkillLoadout.Cores ? TriggerLabels[slot] :
-            (slot - SkillLoadout.Cores + 1).ToString();
+        internal static string TriggerLabel(int slot) => slot >= 0 && slot < SkillLoadout.Cores ? TriggerLabels[slot] : "搓招";
 
         internal static string TriggerHint(int slot) => slot >= 0 && slot < SkillLoadout.Cores ? TriggerHints[slot] :
-            "按 " + TriggerLabel(slot);
+            "搓招，按法在 P 技能板上看和改";
 
         /// Gamepad: the D-pad walks the number-key slots (7-9) and RB casts the one it points at.
         internal static int StepPadSlot(int slot, int step)
@@ -135,7 +134,7 @@ namespace ScholayGame
             }
         }
 
-        bool NearApex => Mathf.Abs(hover > 0f ? pausedVz : vz) <= Gravity * ApexWindow;
+        bool NearApex => Mathf.Abs(hover > 0f ? pausedVz : vz) <= JumpGravity * ApexWindow;
         /// In a jump (not the back-hop) and inside the 空格+L window.
         internal bool AtJumpPeak => State == PlayerState.Air && !backHopping && NearApex;
 

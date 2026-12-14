@@ -44,7 +44,14 @@ namespace ScholayGame
             Add(G, "hit.blurSeconds", "命中模糊时长（秒）", 0.05f, 0.6f, () => GameFeel.BlurSeconds, v => GameFeel.BlurSeconds = v);
             Add(G, "run.delay", "按住多久开始跑（秒）", 0f, 0.8f, () => PlayerController.RunDelay, v => PlayerController.RunDelay = v);
             Add(G, "jump.speed", "起跳速度", 5f, 14f, () => PlayerController.JumpSpeed, v => PlayerController.JumpSpeed = v);
-            Add(G, "jump.gravity", "重力", 12f, 45f, () => PlayerController.Gravity, v => PlayerController.Gravity = v);
+            Add(G, "jump.gravity", "跳跃上升重力", 12f, 60f, () => PlayerController.JumpGravity, v => PlayerController.JumpGravity = v);
+            Add(G, "jump.fall", "跳跃下落重力（上升的倍数）", 1f, 3f, () => PlayerController.JumpFallGravity, v => PlayerController.JumpFallGravity = v);
+            Add(G, "jump.apexSpeed", "顶点悬停：竖直速度低于多少", 0f, 4f, () => PlayerController.ApexHangSpeed, v => PlayerController.ApexHangSpeed = v);
+            Add(G, "jump.apexGravity", "顶点悬停：重力倍数", 0.2f, 1f, () => PlayerController.ApexHangGravity, v => PlayerController.ApexHangGravity = v);
+            Add(G, "jump.buffer", "起跳缓冲（秒）", 0f, 0.25f, () => PlayerController.JumpBufferSeconds, v => PlayerController.JumpBufferSeconds = v);
+            Add(G, "rhino.raze.near", "牛犀犀蓄力：刚亮第一格时落点距离", 0.5f, 6f, () => RhinoBatSpark.RazeNear, v => RhinoBatSpark.RazeNear = v);
+            Add(G, "rhino.raze.far", "牛犀犀蓄力：蓄满时落点距离", 3f, 14f, () => RhinoBatSpark.RazeFar, v => RhinoBatSpark.RazeFar = v);
+            Add(G, "body.gravity", "击倒、后跳、下扑的重力", 12f, 45f, () => PlayerController.Gravity, v => PlayerController.Gravity = v);
             Add(G, "backhop.up", "后跳高度（起跳速度）", 3f, 12f, () => PlayerController.BackHopSpeed, v => PlayerController.BackHopSpeed = v);
             Add(G, "backhop.run", "后跳距离（后退速度）", 1f, 10f, () => PlayerController.BackHopRun, v => PlayerController.BackHopRun = v);
             Add(G, "air.angle", "跳射角度（向下，度）", 15f, 70f, () => PlayerController.AirShotAngle, v => PlayerController.AirShotAngle = v);

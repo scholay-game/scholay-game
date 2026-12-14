@@ -104,6 +104,12 @@ namespace ScholayGame
         public bool Has(StatusDef d) => Stacks(d) > 0;
         public int Count => list.Count;
 
+        /// What is on this actor now, for the HUD's status strip: the status, its stacks and seconds left of its duration.
+        internal IEnumerable<(StatusDef def, int stacks, float left)> Active
+        {
+            get { foreach (var i in list) yield return (i.def, i.stacks, i.left); }
+        }
+
         public void Apply(StatusDef d, int stacks, ICombatant source)
         {
             if (d == null || stacks <= 0 || self == null || !self.Alive) return;
