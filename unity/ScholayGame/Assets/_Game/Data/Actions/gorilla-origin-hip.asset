@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: gorilla-origin-hip
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: gorilla-origin-hip
+  body:
+  - {fileID: 2159827085462943718, guid: 01331c593ba5148cda26aa53c80b4715, type: 3}
+  - {fileID: -7726121565305564753, guid: 01331c593ba5148cda26aa53c80b4715, type: 3}
+  - {fileID: 4233887032139740279, guid: 01331c593ba5148cda26aa53c80b4715, type: 3}
+  - {fileID: 5237190427030324588, guid: 01331c593ba5148cda26aa53c80b4715, type: 3}
+  - {fileID: 6720281050536628658, guid: 01331c593ba5148cda26aa53c80b4715, type: 3}
+  - {fileID: -7220256449320228988, guid: 01331c593ba5148cda26aa53c80b4715, type: 3}
+  - {fileID: 3650073484407984907, guid: 01331c593ba5148cda26aa53c80b4715, type: 3}
+  - {fileID: -3273600579472280622, guid: 01331c593ba5148cda26aa53c80b4715, type: 3}
+  - {fileID: 5930492460126098297, guid: 01331c593ba5148cda26aa53c80b4715, type: 3}
+  over: []
+  frameSeconds:
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle:
+  - {x: 1.13, y: 0.91}
+  - {x: 1.13, y: 0.91}
+  - {x: 1.01, y: 0.93}
+  - {x: 0.89, y: 0.98}
+  - {x: 0.77, y: 1.05}
+  - {x: 0.95, y: 0.96}
+  - {x: 1.05, y: 0.92}
+  - {x: 1.13, y: 0.91}
+  - {x: 1.13, y: 0.91}
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: 2
+  chargeHoldFrame: -1
+  impactFrame: -1
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

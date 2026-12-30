@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: liger-rise
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: liger-rise
+  body:
+  - {fileID: -7332711874562474136, guid: ea67a229ff8af4645b69a44afc40a219, type: 3}
+  - {fileID: 5370068445277841367, guid: ea67a229ff8af4645b69a44afc40a219, type: 3}
+  - {fileID: 3407213518707386541, guid: ea67a229ff8af4645b69a44afc40a219, type: 3}
+  - {fileID: -4708812657032234599, guid: ea67a229ff8af4645b69a44afc40a219, type: 3}
+  - {fileID: 4511314110419038027, guid: ea67a229ff8af4645b69a44afc40a219, type: 3}
+  - {fileID: -5797794096593857059, guid: ea67a229ff8af4645b69a44afc40a219, type: 3}
+  - {fileID: 7504169233129298546, guid: ea67a229ff8af4645b69a44afc40a219, type: 3}
+  - {fileID: 4231451277329379103, guid: ea67a229ff8af4645b69a44afc40a219, type: 3}
+  - {fileID: 8509536595569885305, guid: ea67a229ff8af4645b69a44afc40a219, type: 3}
+  - {fileID: 3919522118039952433, guid: ea67a229ff8af4645b69a44afc40a219, type: 3}
+  - {fileID: 2159620683678712443, guid: ea67a229ff8af4645b69a44afc40a219, type: 3}
+  over: []
+  frameSeconds:
+  - 0.26
+  - 0.14
+  - 0.14
+  - 0.15
+  - 0.12
+  - 0.11
+  - 0.11
+  - 0.12
+  - 0.12
+  - 0.14
+  - 0.5
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  bakedMuzzleLower: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

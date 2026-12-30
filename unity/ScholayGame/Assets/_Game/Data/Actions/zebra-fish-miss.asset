@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: zebra-fish-miss
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: zebra-fish-miss
+  body:
+  - {fileID: 4355013410731163755, guid: b2ccd8597b6034d6ca3f935cb8cd6762, type: 3}
+  - {fileID: -174360081675311185, guid: b2ccd8597b6034d6ca3f935cb8cd6762, type: 3}
+  - {fileID: 3551203261962718850, guid: b2ccd8597b6034d6ca3f935cb8cd6762, type: 3}
+  - {fileID: 4616962103099853351, guid: b2ccd8597b6034d6ca3f935cb8cd6762, type: 3}
+  - {fileID: 3538964216605821292, guid: b2ccd8597b6034d6ca3f935cb8cd6762, type: 3}
+  - {fileID: 8631520076684989998, guid: b2ccd8597b6034d6ca3f935cb8cd6762, type: 3}
+  - {fileID: 1714673433564399743, guid: b2ccd8597b6034d6ca3f935cb8cd6762, type: 3}
+  - {fileID: 1324810758115762953, guid: b2ccd8597b6034d6ca3f935cb8cd6762, type: 3}
+  over: []
+  frameSeconds:
+  - 0.06
+  - 0.09
+  - 0.08
+  - 0.12
+  - 0.13
+  - 0.09
+  - 0.09
+  - 0.1
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle:
+  - {x: 1.11, y: 1.58}
+  - {x: 1.14, y: 1.55}
+  - {x: 0.63, y: 1.68}
+  - {x: 0.41, y: 1.68}
+  - {x: 0.36, y: 1.68}
+  - {x: 0.5, y: 1.68}
+  - {x: 0.85, y: 1.67}
+  - {x: 1.08, y: 1.59}
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

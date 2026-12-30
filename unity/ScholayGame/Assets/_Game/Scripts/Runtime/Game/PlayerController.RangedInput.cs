@@ -7,18 +7,34 @@ namespace ScholayGame
     public partial class PlayerController
     {
         public const float RangedHoldThreshold = .22f;
-        public const float RangedFullChargeTime = .75f;
+        public const float RangedFullChargeTime = .75f;   // the scale power, lamps and pictures are written on; each hero's own seconds are ChargeSeconds
+        float chargeRestUntil = float.NegativeInfinity;
+        /// The charge counts from here: the press, or the end of the rest after the last charged shot (issue 431). Held through
+        /// the rest it starts charging by itself; let go before that it is a plain shot.
+        float ChargeFrom => Mathf.Max(rangedPressedAt, chargeRestUntil);
+        /// How long J has charged, on RangedFullChargeTime's scale: the threshold is the same for all, the rest is stretched to the hero's own time.
+        float ChargeHeld
+        {
+            get
+            {
+                float held = Time.time - ChargeFrom;
+                return held <= RangedHoldThreshold ? held : RangedHoldThreshold + (held - RangedHoldThreshold) *
+                    (RangedFullChargeTime - RangedHoldThreshold) / Mathf.Max(.05f, ChargeSeconds - RangedHoldThreshold);
+            }
+        }
         const float RangedBufferTime = .42f;
         readonly Queue<(float power, float expiry, bool empty, bool airborne, Vector2? bowTarget)> rangedReleases = new();
         bool rangedHeld, pressedEmpty, sampledFire;
-        float rangedPressedAt, activeRangedPower = 1f, windRecoveryUntil;
-        LayeredClip vajraWindClip, chargeWalk, farChargeWalk;
-        public int VajraWindShots { get; private set; }
+        float rangedPressedAt, activeRangedPower = 1f;
+        LayeredClip chargeWalk, farChargeWalk;
         public float LastRangedPower { get; private set; } = 1f;
         bool CanAcceptRangedInput => Def != null && Hp > 0 &&
             State is PlayerState.Free or PlayerState.Air or PlayerState.Attack or PlayerState.Reload or PlayerState.Punch;
         public bool IsChargingRanged => rangedHeld && !pressedEmpty && CanAcceptRangedInput && ChargeUnlocked &&
-            Time.time - rangedPressedAt >= RangedHoldThreshold;
+            Time.time - ChargeFrom >= RangedHoldThreshold;
+
+        /// When a hold turned into a charge.
+        internal float ChargeShownAt => ChargeFrom + RangedHoldThreshold;
 
         /// 长按 J charges only once its route core is learned (the lead, 2026-12-11: 没学习之前是用不了的); before that a
         /// held J is just a shot on release. Outside a run (no growth) RunSkillLevel is 1, so the camp trial charges.
@@ -27,29 +43,31 @@ namespace ScholayGame
         /// A back-hop no longer carries a ranged shot on the skill row (the lead, 2026-12-11: L then J out-hit the J+L
         /// skill it was meant to lead up to). The hop-and-shoot is the learned J+L; the old item pages keep it.
         bool BackHopShotAllowed => !UsesUniversalInputs;
-        RhinoStorm GuidedStorm => Kit is RhinoKit rhino && rhino.Storm && FireButtonHeld &&
-            !RhinoStrikes.Busy(this) && (State == PlayerState.Free || State == PlayerState.Air) ? rhino.Storm : null;
         public float RangedChargeProgress
         {
             get
             {
-                if (GuidedStorm is RhinoStorm storm) return storm.Charge;
-                if (IsChargingRanged) return Mathf.Clamp01((Time.time - rangedPressedAt) / RangedFullChargeTime);
+                if (IsChargingRanged) return Mathf.Clamp01(ChargeHeld / RangedFullChargeTime);
                 if (Kit is BuckKit buck && buck.Combat) return buck.Combat.RangedChargeProgress;
-                return rhinoStrikes ? rhinoStrikes.AimProgress : -1f;
+                return -1f;
             }
         }
 
+        /// The charge as it is drawn on the hero (here and on every guest's screen): 架挡's loaded shot keeps the full charge's light.
+        internal float ChargeShown => BraceLoaded ? ChargeFeedback.Kept : RangedChargeProgress;
+
         public void QueueRangedEdge(bool pressed)
         {
+            if (Kit is WizardKit beast && beast.Practice && beast.Practice.TakesFire(pressed)) return;   // 木之灵: J is only held
             if (CastingSkill != null || TryGetComponent<RhinoMachines>(out var machine) && machine.AimingDetonation) return;
+            if (RhinoMachines.TruckTrigger(this, pressed)) return;   // standing in the 酸液飞弹车: its launcher
             if (RhinoGatling.FireEdge(this, pressed)) return;
-            if (TryGetComponent<FireSupply>(out var fireSupply) && fireSupply.FireEdge(pressed)) { TapBuffCharge(pressed); return; }
+            if (TryGetComponent<FireSupply>(out var fireSupply) && fireSupply.FireEdge(pressed)) { if (!fireSupply.HoldRepeats) TapBuffCharge(pressed); return; }
             if (rhinoStrikes && rhinoStrikes.ConsumeFire(pressed)) return;
             if (pressed && TryCombatCommand('J')) return;
             if (Kit is BuckKit buck && buck.Combat && buck.Combat.FireEdge(pressed)) return;
+            if (Kit is YamiKit { Practice: { } forms } && forms.FormFire(pressed)) return;   // J in one of 雅美's beasts
             if (rhinoRapid && rhinoRapid.FireEdge(pressed)) return;
-            if (Kit is RhinoKit rhino && rhino.Storm) return;
             if (pressed == rangedHeld) return;
             if (pressed)
             {
@@ -65,7 +83,7 @@ namespace ScholayGame
         void ReleaseRanged(bool chargedOnly)
         {
             rangedHeld = false;
-            float duration = Time.time - rangedPressedAt;
+            float duration = ChargeHeld;
             bool charge = ChargeUnlocked;
             if (chargedOnly && (duration < RangedHoldThreshold || !charge)) return;
             float power = charge ? ChargedPower(duration) : 1f;
@@ -98,7 +116,6 @@ namespace ScholayGame
             sampledFire = autoFire;
             autoFirePress = false;
             airFireQueued = false;
-            windRecoveryUntil = 0f;
         }
 
         internal void ClearHeldAttack()
@@ -107,6 +124,7 @@ namespace ScholayGame
             ResetCombatCommands();
             RhinoGatling.Withdraw(this);
             CancelRangedInput();
+            if (Kit is WizardKit beast && beast.Practice) beast.Practice.TakesFire(false);
             if (rhinoRapid) rhinoRapid.FireEdge(false);
             if (TryGetComponent<FireSupply>(out var fireSupply)) fireSupply.FireEdge(false);
             if (Kit is BuckKit buck && buck.Combat) buck.Combat.ClearHeld();
@@ -120,17 +138,13 @@ namespace ScholayGame
             }
         }
 
-        bool FireButtonHeld => autoFire || (keyboardEnabled && (Keyboard.current?.jKey.isPressed == true ||
-            Gamepad.current?.buttonWest.isPressed == true || Gamepad.current?.rightTrigger.isPressed == true));
+        internal bool FireButtonHeld => autoFire || keyboardEnabled && KeyBinds.Held(GameKey.Fire);
 
         void SampleRangedInput()
         {
             if (LanSeat >= 0 && LanSession.InGame) return; // The host receives ordered edges directly for every seat.
-            var j = keyboardEnabled ? Keyboard.current?.jKey : null;
-            var pad = keyboardEnabled ? Gamepad.current : null;
             bool held = FireButtonHeld;
-            bool pressed = autoFirePress || j?.wasPressedThisFrame == true ||
-                pad?.buttonWest.wasPressedThisFrame == true || pad?.rightTrigger.wasPressedThisFrame == true;
+            bool pressed = autoFirePress || keyboardEnabled && KeyBinds.Down(GameKey.Fire);
             if (pressed || (autoFire && !sampledFire)) QueueRangedEdge(true);
             if (!held && (sampledFire || pressed)) QueueRangedEdge(false);
             sampledFire = held;
@@ -148,7 +162,7 @@ namespace ScholayGame
             var release = rangedReleases.Peek();
             if (release.airborne && State != PlayerState.Air) { rangedReleases.Dequeue(); return; }
             var relay = (Kit as BuckKit)?.Combat;
-            if (relay && (relay.RelayGunInFlight || relay.WaitingForRelay)) return;
+            if (relay && relay.WaitingForRelay) return;
             bool dryPress = release.empty && !(relay && relay.RecentlyReceivedShell(RangedBufferTime));
             if (!Brawler && (dryPress || (!Def.Unlimited && Ammo <= 0)))
             {
@@ -157,6 +171,12 @@ namespace ScholayGame
                 if (State == PlayerState.Air) { DryFire(); reloadOnLand = true; }
                 else StartReload(move.sqrMagnitude > .04f);
                 return;
+            }
+            var brace = release.empty ? null : LoadedBrace;
+            if (brace != null)
+            {   // 架挡: whatever the press was, it leaves fully charged
+                release.power = ChargedPower(RangedFullChargeTime);
+                release.bowTarget ??= (Kit as YamiKit)?.ReleaseBowAim(release.power);
             }
             if (State == PlayerState.Air && release.power <= 1f && !Brawler && !backHopping && body.height < MinAirShotHeight) return;
             if (release.bowTarget is Vector2 target)
@@ -167,17 +187,17 @@ namespace ScholayGame
             bool movingShot = move.sqrMagnitude > .04f && !Brawler && c.walkShoot;
             if (Mathf.Abs(move.x) > .2f) facing = Mathf.Sign(move.x);
             walkingShot = movingShot;
-            if (TryAttack(release.empty ? 1f : release.power, release.bowTarget)) rangedReleases.Dequeue();
+            if (TryAttack(release.empty ? 1f : release.power, release.bowTarget))
+            {
+                rangedReleases.Dequeue();
+                if (brace != null) SpendBrace(brace);   // no rest after it: he held nothing
+                else if (!release.empty && release.power > 1f) chargeRestUntil = Time.time + Def.chargeRest;
+            }
             else walkingShot = false;
         }
 
         bool ShowGroundRangedPose(float dt, Vector2 move)
         {
-            if (Brawler && Time.time < windRecoveryUntil)
-            {
-                ShowVajraWindRecovery();
-                return true;
-            }
             if (!IsChargingRanged) return false;
             WalkAndAim(dt, move, false);
             if (walkingShot)
@@ -197,10 +217,9 @@ namespace ScholayGame
 
         bool ShowRangedHoldPose(bool airborne, bool moving = false)
         {
-            if (Brawler && Time.time < windRecoveryUntil) { ShowVajraWindRecovery(); return true; }
             if (!IsChargingRanged) return false;
             LayeredClip clip;
-            if (Brawler) clip = vajraWindClip ? vajraWindClip : c.punch2;
+            if (Brawler) clip = c.punch2;
             else if (airborne)
             {
                 clip = backHopping ? c.backHopShot : c.airShot;
@@ -209,8 +228,11 @@ namespace ScholayGame
             else if (moving && c.walkFire) clip = Def.ThrowsBall ? ThrowClip(c.walkFire, farWalkThrow) : c.walkFire;
             else if (ShellLoading) clip = c.armedIdle;
             else clip = Def.ThrowsBall ? (batCharge ? batCharge : ThrowClip(c.shoot, farStandThrow)) : c.shoot;
+            if (!airborne && !moving && OwnChargeHold is { } held && held) clip = held;
             if (!clip) return false;
+            var brace = !airborne && !moving && !ShellReloadPending ? DoubleBarrelArt("gorilla-double-charge") : null;
             int pose = clip.chargeHoldFrame;
+            if (clip.id == "zebra-charge-hold") pose = clip.FrameAt(Mathf.Repeat(Time.time, ClipPlayer.Cycle(clip)));
             // 打铁花: she pulls the balls out one by one while J is held, then holds them up
             if (clip == batCharge) pose = Mathf.Min(clip.FrameCount - 1, Mathf.FloorToInt(RangedChargeProgress * clip.FrameCount));
             if (pose < 0)
@@ -218,6 +240,13 @@ namespace ScholayGame
                 if (Brawler) pose = Mathf.Max(0, clip.impactFrame - 1);
                 else if (Def.ThrowsBall && !airborne && !moving) pose = NextThrowFarHand ? 1 : 3;
                 else pose = Mathf.Max(0, clip.projectileReleaseFrame - 1);
+            }
+            if (Kit is YamiKit && !airborne && !moving && clip == c.shoot)   // 雅美 draws the bow, then holds it
+                pose = Mathf.Min(pose, 1 + (int)((Time.time - ChargeShownAt) / .045f));
+            if (brace)
+            {   // 双管齐下: he drops his weight behind the gun, then strains there until he lets go
+                int step = (int)((Time.time - ChargeShownAt) / .06f), settled = brace.FrameCount - 4;
+                clip = brace; pose = step < settled ? step : settled + (step - settled) / 2 % 4;
             }
             Armed = true;
             stowAfterCast = false;
@@ -227,49 +256,8 @@ namespace ScholayGame
             return true;
         }
 
-        static readonly CharacterDef VajraWind = new()
-        {
-            id = "vajra-fist-wave", ammo = 0, bulletSpeed = 18f, range = 8f, dmgMin = 36, dmgMax = 44,
-            shotSprite = SpriteFactory.Kind.FistWave, shotScale = 1.4f, hit = HitType.Heavy, knock = 7f, shake = .12f
-        };
-
-        bool TryVajraWind(float power)
-        {
-            if ((State != PlayerState.Free && State != PlayerState.Air) || cooldown > 0f) return false;
-            bool air = State == PlayerState.Air;
-            if (air && (airPunching || airSlashTime > 0f || BackHopAttackSpent || AirShotsThisJump >= MaxAirShots)) return false;
-            var clip = vajraWindClip ? vajraWindClip : c.punch2;
-            if (!clip) return false;
-            int release = clip.projectileReleaseFrame >= 0 ? clip.projectileReleaseFrame : Mathf.Max(0, clip.impactFrame);
-            Frame(clip, release);
-            ShowNow(0f);
-            Vector3 fist = view.MuzzleWorld() ?? (body.GroundPoint + new Vector3(facing * 1.4f, body.height + 1.25f, 0f));
-            bool down = air && !backHopping;
-            Shot.Spawn(VajraWind, fist.x, body.depth, fist.y - body.GroundPoint.y, facing, 0f, down, DepthTolerance, power,
-                owner: this, source: air ? DamageSource.AirShot : DamageSource.Weapon);
-            if (air) AirShotsThisJump++;
-            LastGroundMuzzle = LastAirMuzzle = fist;
-            LastGroundFacing = facing;
-            float downAngle = down ? Shot.DownAngle(power) : 0f;
-            LastAirShotAngle = facing > 0f ? -downAngle : 180f + downAngle;
-            LastShotAirborne = air;
-            ShotsFired++;
-            VajraWindShots++;
-            LastRangedPower = power;
-            cooldown = .32f / Stats.Get(Stat.AttackSpeed);
-            windRecoveryUntil = Time.time + .18f;
-            ChargeFeedback.Release(fist, LastAirShotAngle, power, body.SortingOrder + 10);
-            GameFeel.Shake(.1f, .1f);
-            CombatEvents.Attack(this, this, air ? DamageSource.AirShot : DamageSource.Weapon);
-            return true;
-        }
-
-        void ShowVajraWindRecovery()
-        {
-            var clip = vajraWindClip ? vajraWindClip : c.punch2;
-            if (!clip) return;
-            int release = clip.projectileReleaseFrame >= 0 ? clip.projectileReleaseFrame : Mathf.Max(0, clip.impactFrame);
-            Frame(clip, release + (int)((1f - Mathf.Clamp01((windRecoveryUntil - Time.time) / .18f)) * (clip.FrameCount - release)));
-        }
+        /// One of 双管齐下's own drawings, once 巴克 knows the move.
+        LayeredClip DoubleBarrelArt(string id) =>
+            Kit is BuckKit buck && buck.DoubleBarrelCritMultiplier(2f) > 1f ? assets.Clip(id) : null;
     }
 }

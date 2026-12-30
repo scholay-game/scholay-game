@@ -1,0 +1,429 @@
+fileFormatVersion: 2
+guid: 9cd0782d5d2548d0b826f41080f2b38a
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 80
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: yami-mantis-run_00
+      rect:
+        serializedVersion: 2
+        x: 491
+        y: 3
+        width: 120
+        height: 101
+      alignment: 9
+      pivot: {x: 0.525, y: 0.0099009901}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96da33fc8a0f576ba7a21c86afd318ec
+      internalID: 2855876478507358444
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-mantis-run_01
+      rect:
+        serializedVersion: 2
+        x: 1091
+        y: 6
+        width: 120
+        height: 98
+      alignment: 9
+      pivot: {x: 0.525, y: -0.010204082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f8646fd7e3d54c8ad44df933c4c997c
+      internalID: 3261977853587921276
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-mantis-run_02
+      rect:
+        serializedVersion: 2
+        x: 1211
+        y: 6
+        width: 120
+        height: 98
+      alignment: 9
+      pivot: {x: 0.525, y: -0.010204082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ff940063805575b847591281205cb28
+      internalID: 321322549713947432
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-mantis-run_03
+      rect:
+        serializedVersion: 2
+        x: 611
+        y: 3
+        width: 120
+        height: 101
+      alignment: 9
+      pivot: {x: 0.525, y: -0.0099009901}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f245b2fbeee3543fb19e828592fb54fd
+      internalID: 3575438664386958589
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-mantis-run_04
+      rect:
+        serializedVersion: 2
+        x: 371
+        y: 2
+        width: 120
+        height: 102
+      alignment: 9
+      pivot: {x: 0.525, y: -0.0098039216}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 831b8ee3dfe252d5952b4e440c0828bd
+      internalID: 1525398952961648829
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-mantis-run_05
+      rect:
+        serializedVersion: 2
+        x: 1462
+        y: 8
+        width: 135
+        height: 96
+      alignment: 9
+      pivot: {x: 0.46666667, y: -0.09375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 35b7bc1b2f0355f4844b62d70f606e1e
+      internalID: 309449675220479518
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-mantis-run_06
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 1
+        width: 131
+        height: 103
+      alignment: 9
+      pivot: {x: 0.48091603, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac3b917c359f561382c9325956c5c95f
+      internalID: 200747017683978591
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-mantis-run_07
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 120
+        height: 104
+      alignment: 9
+      pivot: {x: 0.525, y: 0.0096153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0266fb3e45cf5c108013c3dbf85bc44f
+      internalID: 5563374089520207
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-mantis-run_08
+      rect:
+        serializedVersion: 2
+        x: 731
+        y: 3
+        width: 120
+        height: 101
+      alignment: 9
+      pivot: {x: 0.525, y: 0.0099009901}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ea9be0831a35293941e9c9f24672ace
+      internalID: 1449768337384352462
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-mantis-run_09
+      rect:
+        serializedVersion: 2
+        x: 851
+        y: 3
+        width: 120
+        height: 101
+      alignment: 9
+      pivot: {x: 0.525, y: 0.0099009901}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f4233feecaa50779890eb661310395a
+      internalID: 1770173477195626842
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-mantis-run_10
+      rect:
+        serializedVersion: 2
+        x: 971
+        y: 3
+        width: 120
+        height: 101
+      alignment: 9
+      pivot: {x: 0.525, y: 0.01980198}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d780349abfdf58fe9fd53a71fecd8305
+      internalID: 2293803846495732485
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-mantis-run_11
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 0
+        width: 120
+        height: 104
+      alignment: 9
+      pivot: {x: 0.525, y: 0.0096153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5761949dffdc5a64966b32606482d464
+      internalID: 1615440280926999652
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-mantis-run_12
+      rect:
+        serializedVersion: 2
+        x: 1331
+        y: 7
+        width: 131
+        height: 97
+      alignment: 9
+      pivot: {x: 0.48091603, y: -0.082474227}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f122197b21b05371ac8d04ede499f9a0
+      internalID: 3210227529174088096
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 7ab6b8b4072d47d4af8af54bb94e297e
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      yami-mantis-run_00: 2855876478507358444
+      yami-mantis-run_01: 3261977853587921276
+      yami-mantis-run_02: 321322549713947432
+      yami-mantis-run_03: 3575438664386958589
+      yami-mantis-run_04: 1525398952961648829
+      yami-mantis-run_05: 309449675220479518
+      yami-mantis-run_06: 200747017683978591
+      yami-mantis-run_07: 5563374089520207
+      yami-mantis-run_08: 1449768337384352462
+      yami-mantis-run_09: 1770173477195626842
+      yami-mantis-run_10: 2293803846495732485
+      yami-mantis-run_11: 1615440280926999652
+      yami-mantis-run_12: 3210227529174088096
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

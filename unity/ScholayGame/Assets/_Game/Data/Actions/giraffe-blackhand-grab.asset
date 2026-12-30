@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: giraffe-blackhand-grab
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: giraffe-blackhand-grab
+  body:
+  - {fileID: 7053011709397194043, guid: ecfe36894383a49f49ef0230a92059e8, type: 3}
+  - {fileID: -2273527392645765463, guid: ecfe36894383a49f49ef0230a92059e8, type: 3}
+  - {fileID: 8425776526663319600, guid: ecfe36894383a49f49ef0230a92059e8, type: 3}
+  - {fileID: -2723664397374191260, guid: ecfe36894383a49f49ef0230a92059e8, type: 3}
+  - {fileID: 1435649238208469197, guid: ecfe36894383a49f49ef0230a92059e8, type: 3}
+  - {fileID: 197885871805365127, guid: ecfe36894383a49f49ef0230a92059e8, type: 3}
+  - {fileID: -73448073531330372, guid: ecfe36894383a49f49ef0230a92059e8, type: 3}
+  - {fileID: 2560120258201823046, guid: ecfe36894383a49f49ef0230a92059e8, type: 3}
+  - {fileID: 5894782082024743891, guid: ecfe36894383a49f49ef0230a92059e8, type: 3}
+  over: []
+  frameSeconds:
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: 4
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

@@ -9,7 +9,7 @@ using UnityEngine.SceneManagement;
 namespace ScholayGame
 {
     // Screenshots of the main screens for UI review: lobby, camp skill bar, a chapter room with a boss bar, P during the
-    // fight (refused: 清场后才能研习) and after the clear (研习), and P in the camp trial (技能配置).
+    // fight (open since 12-25) and after the clear (研习), and P in the camp trial (技能配置).
     // Only active with `-ui-shots <output dir>` in a development build; add `-campaign-progression` to see the release HUD.
     public sealed class UiShots : MonoBehaviour
     {
@@ -50,13 +50,13 @@ namespace ScholayGame
             if (level && p) level.SpawnBoss(Mathf.Clamp(p.Body.x + p.Facing * 6f, LevelDirector.PlayerMinX + 1f, LevelDirector.PlayerMaxX - 1f), p.Body.depth);
             yield return new WaitForSecondsRealtime(1.2f);
             yield return Shot("3-chapter");
-            // P during the fight opens nothing: the line under the skill bar says 清场后才能研习
+            // P during the fight opens 研习 as well (12-25)
             var growth = level ? level.SoloGrowth : null;
             if (growth != null) for (int r = 0; r < StudyResource.Count; r++) growth.Add(r, 3);   // moves to buy after the clear
             yield return SkipStory(level);
             LanMenu.PressSkillsKeyForShots();
             yield return new WaitForSecondsRealtime(.4f);
-            yield return Shot("3b-p-fight-refused");
+            yield return Shot("3b-p-fight");
             // the cleared room: P opens 研习, ready to study; P again goes straight back to the game
             float deadline = Time.realtimeSinceStartup + 20f;
             while (level && !level.Cleared && Time.realtimeSinceStartup < deadline)

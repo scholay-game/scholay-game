@@ -15,6 +15,24 @@ namespace ScholayGame
 
         DepthBody body;
 
+        readonly System.Collections.Generic.List<Vector2> way = new();
+        Vector2 wayGoal;
+        float rethinkAt;
+
+        /// In a painted place with fences and houses: the next corner on the way to the goal.
+        Vector2 Waypoint(WalkMap map, Vector2 goal)
+        {
+            var at = new Vector2(body.x, body.depth);
+            if (way.Count == 0 || (goal - wayGoal).sqrMagnitude > .04f && Time.time >= rethinkAt)
+            {
+                wayGoal = goal; rethinkAt = Time.time + .5f;
+                way.Clear(); way.AddRange(map.Path(at, goal));
+                if (way.Count == 0) way.Add(at);
+            }
+            while (way.Count > 1 && (way[0] - at).sqrMagnitude < .0025f) way.RemoveAt(0);
+            return way[0];
+        }
+
         void Awake() => body = GetComponent<DepthBody>();
 
         void Update()
@@ -22,8 +40,10 @@ namespace ScholayGame
             if (Target == null || !body) return;
             var goal = Target();
             goal.y = Mathf.Clamp(goal.y, DepthBody.MinDepth, DepthBody.MaxDepth);
+            if (RoomSpace.Walk != null) goal = Waypoint(RoomSpace.Walk, goal);
             var to = new Vector2(goal.x - body.x, goal.y - body.depth);
             float distance = to.magnitude;
+            float StopWithin = way.Count > 1 ? 0f : this.StopWithin;
             if (distance <= Mathf.Max(StopWithin, 0.02f))
             {
                 if (VanishAtEnd) Destroy(gameObject);

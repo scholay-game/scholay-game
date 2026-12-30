@@ -68,10 +68,10 @@ namespace ScholayGame
             pounceToX = Mathf.Clamp(target.X, minX, maxX);
             pounceToD = Mathf.Clamp(target.Depth, DepthBody.MinDepth, DepthBody.MaxDepth);
             if (Mathf.Abs(pounceToX - body.x) > .05f) facing = Mathf.Sign(pounceToX - body.x);
-            State = EnemyState.Windup; timer = windupTotal = pounce.windup;
+            State = EnemyState.Windup; timer = windupTotal = GearWarn(pounce.windup, "扑击", isElite);
             hitHeroes.Clear(); hitSummons.Clear(); vx = 0f;
             ShowTele(new AttackFootprint(pounceToX, pounceToD, pounce.radius, pounce.depthHalf, SpriteFactory.Kind.ThreatEllipse), TeleRed);
-            GameAudio.Action(GameAudio.Cue.BossWarn, body.x, 1.3f);
+            BeginWindup(GameAudio.Cue.WindupPounce, true);
         }
 
         /// The crouch is over: off its springs.

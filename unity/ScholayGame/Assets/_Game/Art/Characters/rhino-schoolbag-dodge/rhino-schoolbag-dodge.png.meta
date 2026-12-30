@@ -93,7 +93,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 0
@@ -309,6 +309,50 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: rhino-schoolbag-dodge_8
+      rect:
+        serializedVersion: 2
+        x: 2048
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.46875, y: 0.1796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: deeb0677879024e87bd753c680835468
+      internalID: -1076509814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rhino-schoolbag-dodge_9
+      rect:
+        serializedVersion: 2
+        x: 2304
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.46875, y: 0.1796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a4921612132b4db2a4f92e1abdad228
+      internalID: 1539873995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -331,6 +375,8 @@ TextureImporter:
       rhino-schoolbag-dodge_5: 172554532130198839
       rhino-schoolbag-dodge_6: -4651164100925673740
       rhino-schoolbag-dodge_7: -1565091756656886122
+      rhino-schoolbag-dodge_8: -1076509814
+      rhino-schoolbag-dodge_9: 1539873995
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

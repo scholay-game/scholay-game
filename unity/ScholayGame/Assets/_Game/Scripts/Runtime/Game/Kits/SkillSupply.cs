@@ -15,22 +15,6 @@ namespace ScholayGame
         string SupplyLabel { get; }
     }
 
-    /// The skill-bar corner badge: 「点 J」 or 「点 K」 marks a tap buff (one shot or round per tap), no badge a skill that fires at once.
-    internal static class TapBadge
-    {
-        static readonly System.Collections.Generic.Dictionary<string, char> Keys = new()
-        {
-            ["giraffe.ustadi.rapid.a"] = 'J', ["zebra.ustadi.rapid.a"] = 'J', ["zebra.ustadi.rapid.ult"] = 'J',
-            ["rhino.tajriba.combo.a"] = 'K', ["rhino.tajriba.combo.b"] = 'K', ["rhino.tajriba.combo.ult"] = 'K',
-            ["gorilla.tajriba.combo.a"] = 'K', ["gorilla.tajriba.combo.b"] = 'K',
-            ["giraffe.tajriba.combo.a"] = 'K', ["giraffe.tajriba.combo.b"] = 'K', ["giraffe.tajriba.combo.ult"] = 'K',
-            ["zebra.tajriba.combo.a"] = 'K', ["zebra.tajriba.combo.b"] = 'K',
-        };
-
-        internal static string Of(string guideId) =>
-            !string.IsNullOrEmpty(guideId) && Keys.TryGetValue(guideId, out char key) ? "点 " + key : null;
-    }
-
     /// A timed form or transformation (slot 1): the shared bar over the head shows its seconds left.
     internal interface ITimedForm
     {
@@ -38,6 +22,8 @@ namespace ScholayGame
         float FormSecondsLeft { get; }
         float FormSeconds { get; }
         string FormName { get; }
+        /// The move that turned the hero (a field guide id): the form's own blows are its (PlayMoves).
+        string FormGuide { get; }
     }
 
     public partial class PlayerController

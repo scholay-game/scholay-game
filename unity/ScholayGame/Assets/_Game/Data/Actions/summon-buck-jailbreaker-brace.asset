@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: summon-buck-jailbreaker-brace
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: summon-buck-jailbreaker-brace
+  body:
+  - {fileID: 2857111678679574304, guid: 8553b89b0d047492c9a1da4c68f0e69d, type: 3}
+  - {fileID: -220101537521978543, guid: 8553b89b0d047492c9a1da4c68f0e69d, type: 3}
+  - {fileID: 385812102881428771, guid: 8553b89b0d047492c9a1da4c68f0e69d, type: 3}
+  - {fileID: -177705615442279504, guid: 8553b89b0d047492c9a1da4c68f0e69d, type: 3}
+  - {fileID: -4818226665334370271, guid: 8553b89b0d047492c9a1da4c68f0e69d, type: 3}
+  - {fileID: 155713550115850992, guid: 8553b89b0d047492c9a1da4c68f0e69d, type: 3}
+  - {fileID: -3998347432154016613, guid: 8553b89b0d047492c9a1da4c68f0e69d, type: 3}
+  - {fileID: 5104305792173447471, guid: 8553b89b0d047492c9a1da4c68f0e69d, type: 3}
+  over: []
+  frameSeconds:
+  - 0.04
+  - 0.06
+  - 0.07
+  - 0.08
+  - 0.09
+  - 0.08
+  - 0.08
+  - 0.08
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

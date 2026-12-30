@@ -15,17 +15,18 @@ namespace ScholayGame
         float x, lane, facing, reach, travelled;
         int damage;
         HitType type;
+        string move;   // the move that knocked them off (SchoolGrowth)
         float knock;
         readonly HashSet<Enemy> struck = new();
 
         /// Knocks a spray from `bat` (the bat head at the swing's contact) toward the hero's facing.
         internal static RhinoIronSparks Spray(PlayerController owner, Vector3 bat, int damage, HitType type, float knock,
-            float reach = 4.2f, int sparks = 7)
+            string move, float reach = 4.2f, int sparks = 7)
         {
             var spray = new GameObject("iron-sparks").AddComponent<RhinoIronSparks>();
             spray.owner = owner;
             spray.x = owner.X; spray.lane = owner.Depth; spray.facing = owner.Facing;
-            spray.damage = damage; spray.type = type; spray.knock = knock; spray.reach = reach;
+            spray.damage = damage; spray.type = type; spray.knock = knock; spray.move = move; spray.reach = reach;
             int order = owner.Body.SortingOrder + 10;
             FxClip.Play("shot-fizzle", bat, order, width: .95f, tint: SparkColor, seconds: .2f, share: true);   // the bat meets the ball
             for (int i = 0; i < sparks; i++)
@@ -55,7 +56,7 @@ namespace ScholayGame
                 if (Mathf.Abs(enemy.Depth - lane) > .42f + .1f * Mathf.Max(0f, ahead)) continue;
                 struck.Add(enemy);
                 var packet = new DamagePacket {
-                    attacker = owner, owner = owner, source = DamageSource.Skill, min = damage, max = damage + 4, procCoef = .5f,
+                    attacker = owner, owner = owner, source = DamageSource.Skill, move = move, min = damage, max = damage + 4, procCoef = .5f,
                     reaction = new HitInfo { type = type, dirX = facing, knock = knock, point = enemy.Center, shake = .05f }
                 };
                 DamageSystem.Deal(packet, enemy);

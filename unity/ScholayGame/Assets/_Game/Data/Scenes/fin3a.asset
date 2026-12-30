@@ -12,81 +12,114 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7ffec6fe2e38344d0924be2d3a595c1b, type: 3}
   m_Name: fin3a
   m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.SceneArt
+  space:
+    width: 0
+    height: 0
+    front: 0
+    back: 0
+    ambient: 1
+  pieces: {fileID: 0}
+  standing: []
+  water: {fileID: 0}
+  waterAt: {x: 0, y: 0}
+  walkWidth: 0
+  walkHeight: 0
+  walk: 
+  outdoor: 0
   backdrop:
   - sprite: {fileID: 21300000, guid: f697692efebdb4d5cb36bc20c83b09be, type: 3}
     x: -9.6
     y: -5.4
     depth: 0
     parallax: 1
+    anchor: 
   - sprite: {fileID: 21300000, guid: aca8382d0ca8342e8a5ee4654430c6ea, type: 3}
     x: 14.4
     y: -5.4
     depth: 0
     parallax: 1
-  perspectiveFloor: {fileID: 0}
+    anchor: 
+  perspectiveFloor: {fileID: 21300000, guid: d1772537c893c4d5189055c60160fa22, type: 3}
   floorTile: {fileID: 0}
   floorTilePhase: 0
-  overlays:
-  - sprite: {fileID: 21300000, guid: a4fb3a98e6a3b4a0db668226a9d8a0b2, type: 3}
-    x: 14.4
-    y: -4.3
-    depth: 0
-    parallax: 1
-  props:
-  - sprite: {fileID: 21300000, guid: 667853fe84fec4e83ae48177d4a356b1, type: 3}
-    x: 1.2
-    y: -5.4
-    depth: 3
-    parallax: 1
-  - sprite: {fileID: 21300000, guid: 6f68b495d5e5f4c97a9e937f3d949258, type: 3}
-    x: 16.8
-    y: -5.4
-    depth: 3
-    parallax: 1
-  - sprite: {fileID: 21300000, guid: 6111976ae6a9c4f68b8f70fc3167bf0f, type: 3}
-    x: 12
-    y: -5.4
-    depth: 2.9
-    parallax: 1
-  - sprite: {fileID: 21300000, guid: f6f32b6a1eee941c5b954393e8e7b3a5, type: 3}
-    x: 31
-    y: -5.4
-    depth: 3
-    parallax: 1
-  - sprite: {fileID: 21300000, guid: 4f629e298859f467b9eb2a10cacdcc54, type: 3}
-    x: -7.8
-    y: -5.4
-    depth: 3
-    parallax: 1
-  - sprite: {fileID: 21300000, guid: 642c796c7e9ab43f0ab31fc7458bedce, type: 3}
-    x: 20.5
-    y: -5.4
-    depth: 2.9
-    parallax: 1
+  overlays: []
+  props: []
   foreground:
-  - sprite: {fileID: 21300000, guid: e4f2ac670836f4496a30e799243fa105, type: 3}
-    x: -8.307693
-    y: -5.4
+  - sprite: {fileID: 21300000, guid: 915874b5e91a94ef8a2bfb53ccbf5478, type: 3}
+    x: -1.46
+    y: -1.3
     depth: 0
     parallax: 1.3
-  - sprite: {fileID: 21300000, guid: a3f69eabadf4040ffb998d3f406600ef, type: 3}
-    x: 14.846154
-    y: -5.4
+    anchor: 
+  - sprite: {fileID: 21300000, guid: 844e71fa3b14c4e97a5b3e311f1bedec, type: 3}
+    x: -3.85
+    y: 0
     depth: 0
     parallax: 1.3
-  - sprite: {fileID: 21300000, guid: 78ec3ab7d23db43c4b8cfbcdcc808c3e, type: 3}
-    x: 14
-    y: -5.4
+    anchor: top
+  - sprite: {fileID: 21300000, guid: ccd449525c24f444981a937368114469, type: 3}
+    x: 24.27
+    y: 0
     depth: 0
     parallax: 1.3
-  - sprite: {fileID: 21300000, guid: f0a8ccc0640b649a9a6f5c4c908f49f6, type: 3}
-    x: 33.153847
-    y: -5.4
+    anchor: 
+  - sprite: {fileID: 21300000, guid: 7e9532bbf13a444268d31048bb5b8625, type: 3}
+    x: 31.49
+    y: -1.45
     depth: 0
     parallax: 1.3
-  doorLamp: {x: 36.52, y: 1.33}
-  floorPeriod: 60
-  lights: []
+    anchor: 
+  - sprite: {fileID: 21300000, guid: 9274e380a8c03423f9bf5e1b1375f0bc, type: 3}
+    x: 33.15
+    y: 1.4
+    depth: 0
+    parallax: 1.3
+    anchor: top
+  foregroundFill: 0
+  floorColor: {r: 0.174, g: 0.202, b: 0.243, a: 1}
+  doorLamp: {x: 36.52, y: 1.44}
+  floorPeriod: 0
+  lights:
+  - pos: {x: 12.3, y: 3.75}
+    radius: 3.2
+    intensity: 0.99
+    color: {r: 0.74, g: 0.66, b: 1, a: 1}
+    spillEnd: {x: 0, y: 0}
+    spillWidths: {x: 0, y: 0}
+    spillGain: 0
+    blocker: {x: 0, y: 0, z: 0}
+    mode: steady
+    follow: 0
+  - pos: {x: 16.13, y: 3.74}
+    radius: 3.2
+    intensity: 0.99
+    color: {r: 0.74, g: 0.66, b: 1, a: 1}
+    spillEnd: {x: 0, y: 0}
+    spillWidths: {x: 0, y: 0}
+    spillGain: 0
+    blocker: {x: 0, y: 0, z: 0}
+    mode: steady
+    follow: 0
+  - pos: {x: 12.15, y: -0.17}
+    radius: 2.4
+    intensity: 0.77
+    color: {r: 0.74, g: 0.66, b: 1, a: 1}
+    spillEnd: {x: 12.15, y: -8.5}
+    spillWidths: {x: 0.5, y: 9.11}
+    spillGain: 0.2
+    blocker: {x: 0, y: 0, z: 0}
+    mode: steady
+    follow: 0
+  - pos: {x: 16.29, y: -0.17}
+    radius: 2.4
+    intensity: 0.77
+    color: {r: 0.74, g: 0.66, b: 1, a: 1}
+    spillEnd: {x: 16.29, y: -8.5}
+    spillWidths: {x: 0.5, y: 9.11}
+    spillGain: 0.2
+    blocker: {x: 0, y: 0, z: 0}
+    mode: steady
+    follow: 0
   emitters:
   - kind: dust
     pos: {x: 0, y: 0}
@@ -100,3 +133,5 @@ MonoBehaviour:
     pos: {x: 25.4, y: -0.2}
     size: {x: 6, y: 1.2}
     order: -29
+  dressing: []
+  critters: []

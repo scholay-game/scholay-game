@@ -1,0 +1,73 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: rhino-xiliu-push-4
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: rhino-xiliu-push-4
+  body:
+  - {fileID: -3410837666286446290, guid: 871ced14997b146d38e10207b19f0ba1, type: 3}
+  - {fileID: -2499888164670139906, guid: 871ced14997b146d38e10207b19f0ba1, type: 3}
+  - {fileID: -7360191122862487083, guid: 871ced14997b146d38e10207b19f0ba1, type: 3}
+  - {fileID: -6359396427315484762, guid: 871ced14997b146d38e10207b19f0ba1, type: 3}
+  - {fileID: 1998340405662890725, guid: 871ced14997b146d38e10207b19f0ba1, type: 3}
+  - {fileID: -8172703746947258628, guid: 871ced14997b146d38e10207b19f0ba1, type: 3}
+  - {fileID: -4177022487817833163, guid: 871ced14997b146d38e10207b19f0ba1, type: 3}
+  - {fileID: 922540069318877576, guid: 871ced14997b146d38e10207b19f0ba1, type: 3}
+  - {fileID: 5606253451554565537, guid: 871ced14997b146d38e10207b19f0ba1, type: 3}
+  - {fileID: 637591335504303471, guid: 871ced14997b146d38e10207b19f0ba1, type: 3}
+  - {fileID: 3573512732645284214, guid: 871ced14997b146d38e10207b19f0ba1, type: 3}
+  - {fileID: 6696897541995049462, guid: 871ced14997b146d38e10207b19f0ba1, type: 3}
+  - {fileID: 2172724450771158399, guid: 871ced14997b146d38e10207b19f0ba1, type: 3}
+  - {fileID: 524053109552866250, guid: 871ced14997b146d38e10207b19f0ba1, type: 3}
+  - {fileID: -8081848621433737763, guid: 871ced14997b146d38e10207b19f0ba1, type: 3}
+  over: []
+  frameSeconds:
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  bakedMuzzleLower: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: 4
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

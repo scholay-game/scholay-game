@@ -4,8 +4,8 @@ using UnityEngine;
 
 namespace ScholayGame.EditorTools
 {
-    /// Story.scholaystory (written by planning/export_story.py from planning/剧情脚本.md) -> StoryScript.
-    [ScriptedImporter(1, "scholaystory")]
+    /// Story.scholaystory (written by planning/export_story.py from the script page) -> StoryScript.
+    [ScriptedImporter(2, "scholaystory")]
     public sealed class StoryScriptImporter : ScriptedImporter
     {
         public override void OnImportAsset(AssetImportContext context)

@@ -1,0 +1,337 @@
+fileFormatVersion: 2
+guid: 55fccf461c134dc6840614fff84a6497
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 80
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: yami-mantis-hurt_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 107
+        height: 143
+      alignment: 9
+      pivot: {x: 0.57009346, y: 0.006993007}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bccdb6e9fc81548d9324de2c9a35cddc
+      internalID: 1379471669029359068
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-mantis-hurt_01
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 0
+        width: 112
+        height: 143
+      alignment: 9
+      pivot: {x: 0.58928571, y: 0.006993007}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bab12edec89d5b72ba6e77a78ad434b7
+      internalID: 4210434263110399159
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-mantis-hurt_02
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 7
+        width: 109
+        height: 136
+      alignment: 9
+      pivot: {x: 0.70642202, y: 0.0073529412}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba522cf35e09554a8634d3615b2eff74
+      internalID: 447214678111616884
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-mantis-hurt_03
+      rect:
+        serializedVersion: 2
+        x: 550
+        y: 16
+        width: 123
+        height: 127
+      alignment: 9
+      pivot: {x: 0.78861789, y: 0.0078740157}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d6b07b81aa2547e8e5f1870993b7c4b
+      internalID: 1035573311204719691
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-mantis-hurt_04
+      rect:
+        serializedVersion: 2
+        x: 797
+        y: 17
+        width: 123
+        height: 126
+      alignment: 9
+      pivot: {x: 0.80487805, y: 0.0079365079}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b9c0242b910b59b8890115b354269169
+      internalID: 648823681273205097
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-mantis-hurt_05
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 17
+        width: 124
+        height: 126
+      alignment: 9
+      pivot: {x: 0.82258065, y: 0.0079365079}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd640607c8af546a8891139da4217f32
+      internalID: 617296191710920498
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-mantis-hurt_06
+      rect:
+        serializedVersion: 2
+        x: 673
+        y: 16
+        width: 124
+        height: 127
+      alignment: 9
+      pivot: {x: 0.79032258, y: 0.0078740157}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 74ec723a5d225a07a3c0c733263c5d62
+      internalID: 2576278009354673506
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-mantis-hurt_07
+      rect:
+        serializedVersion: 2
+        x: 435
+        y: 7
+        width: 115
+        height: 136
+      alignment: 9
+      pivot: {x: 0.71304348, y: 0.0073529412}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8f44685553395c64bcd3adba614d9489
+      internalID: 4383037878369621129
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-mantis-hurt_08
+      rect:
+        serializedVersion: 2
+        x: 219
+        y: 0
+        width: 107
+        height: 143
+      alignment: 9
+      pivot: {x: 0.57009346, y: 0.006993007}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5997b2cf1f0a59c88bc112cee7281adb
+      internalID: 846978884773092059
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 7ab6b8b4072d47d4af8af54bb94e297e
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      yami-mantis-hurt_00: 1379471669029359068
+      yami-mantis-hurt_01: 4210434263110399159
+      yami-mantis-hurt_02: 447214678111616884
+      yami-mantis-hurt_03: 1035573311204719691
+      yami-mantis-hurt_04: 648823681273205097
+      yami-mantis-hurt_05: 617296191710920498
+      yami-mantis-hurt_06: 2576278009354673506
+      yami-mantis-hurt_07: 4383037878369621129
+      yami-mantis-hurt_08: 846978884773092059
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

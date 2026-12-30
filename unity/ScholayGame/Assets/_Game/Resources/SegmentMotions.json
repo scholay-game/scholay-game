@@ -1,0 +1,29 @@
+{
+  "moves": [
+    { "skill": "rhino.tajriba.combo.a", "motions": ["rhino-xiliu-push-1", "rhino-xiliu-push-2", "rhino-xiliu-push-3", "rhino-xiliu-push-4", "rhino-xiliu-push-5", "rhino-xiliu-push-6"] },
+    { "skill": "rhino.tajriba.combo.b", "motions": ["rhino-xiliu-lift-1", "rhino-xiliu-lift-2", "rhino-xiliu-lift-3"] },
+    { "skill": "rhino.tajriba.technique.b", "motions": ["rhino-rush-1", "rhino-rush-2", "rhino-rush-3"] },
+    { "skill": "rhino.ustadi.rapid.a", "motions": ["rhino-meteor-spin-1", "rhino-meteor-spin-2", "rhino-meteor-spin-3"] },
+    { "skill": "rhino.ustadi.rapid.b", "motions": ["rhino-flowers-flick-1", "rhino-flowers-flick-2"] },
+    { "skill": "rhino.ustadi.rapid.ult", "motions": ["rhino-gatling-hip", "rhino-gatling-high"] },
+    { "skill": "gorilla.tajriba.combo.a", "motions": ["gorilla-thomas-1", "gorilla-thomas-2", "gorilla-thomas-3", "gorilla-thomas-4"] },
+    { "skill": "gorilla.tajriba.combo.b", "motions": ["gorilla-circle-1", "gorilla-circle-2", "gorilla-circle-3", "gorilla-circle-4"] },
+    { "skill": "gorilla.tajriba.combo.ult", "motions": ["gorilla-inch-jab", "gorilla-inch-cross", "gorilla-inch-finish"] },
+    { "skill": "gorilla.ustadi.rapid.a", "motions": ["gorilla-origin-hip", "gorilla-origin-shoulder"] },
+    { "skill": "gorilla.ustadi.rapid.b", "motions": ["gorilla-ts12-hip", "gorilla-ts12-shoulder", "gorilla-ts12-pump", "gorilla-ts12-hip", "gorilla-ts12-shoulder", "gorilla-ts12-pump", "gorilla-ts12-hip", "gorilla-ts12-shoulder", "gorilla-ts12-pump", "gorilla-ts12-heavy"] },
+    { "skill": "gorilla.ustadi.rapid.ult", "motions": ["gorilla-uzi-forward", "gorilla-uzi-both"] },
+    { "skill": "giraffe.tajriba.combo.a", "motions": ["giraffe-xingyi-beng", "giraffe-xingyi-pi", "giraffe-xingyi-zuan"] },
+    { "skill": "giraffe.tajriba.combo.b", "motions": ["giraffe-kick-front", "giraffe-kick-side", "giraffe-kick-high"] },
+    { "skill": "giraffe.tajriba.combo.ult", "motions": ["giraffe-blackhand-grab", "giraffe-blackhand-tear"] },
+    { "skill": "giraffe.ustadi.rapid.a", "motions": ["giraffe-homing-shot-1", "giraffe-homing-shot-2", "giraffe-homing-shot-3"] },
+    { "skill": "giraffe.ustadi.rapid.b", "motions": ["giraffe-rain-shot-1", "giraffe-rain-shot-2"] },
+    { "skill": "giraffe.ustadi.rapid.ult", "motions": ["giraffe-sword-send-1", "giraffe-sword-send-2"] },
+    { "skill": "zebra.tajriba.combo.a", "motions": ["zebra-fist-1", "zebra-fist-2", "zebra-fist-3", "zebra-palm-1"] },
+    { "skill": "zebra.tajriba.combo.b", "motions": ["zebra-fist-1", "zebra-palm-1", "zebra-palm-2", "zebra-palm-3"] },
+    { "skill": "zebra.tajriba.combo.ult", "motions": ["zebra-bagua-2", "zebra-bagua-4", "zebra-bagua-3", "zebra-bagua-5", "zebra-bagua-2", "zebra-bagua-4", "zebra-bagua-3", "zebra-bagua-finish"] },
+    { "skill": "zebra.shoot", "motions": ["zebra-sword-peach-shoot", "zebra-flick-back", "zebra-flick-finger"] },
+    { "skill": "zebra.ustadi.rapid.a", "motions": ["zebra-fall-cast-1", "zebra-fall-cast-2", "zebra-fall-cast-3"] },
+    { "skill": "zebra.ustadi.rapid.b", "motions": ["zebra-surge-raise", "zebra-surge-press", "zebra-surge-push"] },
+    { "skill": "zebra.ustadi.rapid.ult", "motions": ["zebra-gate-push-1", "zebra-gate-push-2"] }
+  ]
+}

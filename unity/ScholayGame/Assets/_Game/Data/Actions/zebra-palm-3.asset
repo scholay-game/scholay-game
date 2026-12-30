@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: zebra-palm-3
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: zebra-palm-3
+  body:
+  - {fileID: 1895473256874920130, guid: 92c2914493a734c04aaaa0dbfb00bb9e, type: 3}
+  - {fileID: -890906820243111879, guid: 92c2914493a734c04aaaa0dbfb00bb9e, type: 3}
+  - {fileID: 8681955168105832680, guid: 92c2914493a734c04aaaa0dbfb00bb9e, type: 3}
+  - {fileID: -2398400033465932357, guid: 92c2914493a734c04aaaa0dbfb00bb9e, type: 3}
+  - {fileID: 409182925699941844, guid: 92c2914493a734c04aaaa0dbfb00bb9e, type: 3}
+  - {fileID: -6583195383563343436, guid: 92c2914493a734c04aaaa0dbfb00bb9e, type: 3}
+  - {fileID: -4668627948190995279, guid: 92c2914493a734c04aaaa0dbfb00bb9e, type: 3}
+  - {fileID: 1714692621176517101, guid: 92c2914493a734c04aaaa0dbfb00bb9e, type: 3}
+  - {fileID: 9069402542102083992, guid: 92c2914493a734c04aaaa0dbfb00bb9e, type: 3}
+  over: []
+  frameSeconds:
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: 5
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

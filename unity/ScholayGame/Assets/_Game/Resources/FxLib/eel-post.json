@@ -1,0 +1,38 @@
+{
+ "id": "eel-post",
+ "source": "scripts/eel_art.py",
+ "credit": "Scholay Game (own)",
+ "frames": 4,
+ "rects": [
+  4,
+  43,
+  30,
+  35,
+  38,
+  43,
+  30,
+  35,
+  72,
+  43,
+  30,
+  35,
+  4,
+  4,
+  30,
+  35
+ ],
+ "pivot": [
+  0.5,
+  0.5
+ ],
+ "ppu": 50.0,
+ "fps": 9,
+ "loop": true,
+ "contact": 0,
+ "blend": "alpha",
+ "pixel": true,
+ "light": [],
+ "light_range": 0.0,
+ "spawn_from": 0,
+ "spawn_life": 1.0
+}

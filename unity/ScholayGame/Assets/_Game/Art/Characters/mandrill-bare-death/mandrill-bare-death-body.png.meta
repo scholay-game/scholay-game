@@ -1,0 +1,364 @@
+fileFormatVersion: 2
+guid: 34e6edebbdbe847839d53b3d9fa92253
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -9071097185734227411
+    second: mandrill-bare-death-body_0
+  - first:
+      213: -7754448676887245389
+    second: mandrill-bare-death-body_1
+  - first:
+      213: -3261837802855438004
+    second: mandrill-bare-death-body_2
+  - first:
+      213: 1900210344077429686
+    second: mandrill-bare-death-body_3
+  - first:
+      213: -8376476531352661909
+    second: mandrill-bare-death-body_4
+  - first:
+      213: -4921091493212728808
+    second: mandrill-bare-death-body_5
+  - first:
+      213: 4180218199529123441
+    second: mandrill-bare-death-body_6
+  - first:
+      213: -443092165508830651
+    second: mandrill-bare-death-body_7
+  - first:
+      213: 302621383447310994
+    second: mandrill-bare-death-body_8
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: mandrill-bare-death-body_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 453
+        height: 453
+      alignment: 9
+      pivot: {x: 0.49823397, y: 0.030905077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2a04499b2dfc1280800000000000000
+      internalID: -9071097185734227411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mandrill-bare-death-body_1
+      rect:
+        serializedVersion: 2
+        x: 453
+        y: 0
+        width: 453
+        height: 453
+      alignment: 9
+      pivot: {x: 0.49823397, y: 0.030905077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bd4321630aa26490800000000000000
+      internalID: -7754448676887245389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mandrill-bare-death-body_2
+      rect:
+        serializedVersion: 2
+        x: 906
+        y: 0
+        width: 453
+        height: 453
+      alignment: 9
+      pivot: {x: 0.49823397, y: 0.030905077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c496cdddccf9bb2d0800000000000000
+      internalID: -3261837802855438004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mandrill-bare-death-body_3
+      rect:
+        serializedVersion: 2
+        x: 1359
+        y: 0
+        width: 453
+        height: 453
+      alignment: 9
+      pivot: {x: 0.49823397, y: 0.030905077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bb024d7d37ee5a10800000000000000
+      internalID: 1900210344077429686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mandrill-bare-death-body_4
+      rect:
+        serializedVersion: 2
+        x: 1812
+        y: 0
+        width: 453
+        height: 453
+      alignment: 9
+      pivot: {x: 0.49823397, y: 0.030905077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b601457a9f6c0cb80800000000000000
+      internalID: -8376476531352661909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mandrill-bare-death-body_5
+      rect:
+        serializedVersion: 2
+        x: 2265
+        y: 0
+        width: 453
+        height: 453
+      alignment: 9
+      pivot: {x: 0.49823397, y: 0.030905077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 812dbd72c55c4bbb0800000000000000
+      internalID: -4921091493212728808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mandrill-bare-death-body_6
+      rect:
+        serializedVersion: 2
+        x: 2718
+        y: 0
+        width: 453
+        height: 453
+      alignment: 9
+      pivot: {x: 0.49823397, y: 0.030905077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17e6e820e4e130a30800000000000000
+      internalID: 4180218199529123441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mandrill-bare-death-body_7
+      rect:
+        serializedVersion: 2
+        x: 3171
+        y: 0
+        width: 453
+        height: 453
+      alignment: 9
+      pivot: {x: 0.49823397, y: 0.030905077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54a6618e502d9d9f0800000000000000
+      internalID: -443092165508830651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mandrill-bare-death-body_8
+      rect:
+        serializedVersion: 2
+        x: 3624
+        y: 0
+        width: 453
+        height: 453
+      alignment: 9
+      pivot: {x: 0.49823397, y: 0.030905077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29270dd7b80233400800000000000000
+      internalID: 302621383447310994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: b66277545286944b49970676135721ec
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      mandrill-bare-death-body_0: -9071097185734227411
+      mandrill-bare-death-body_1: -7754448676887245389
+      mandrill-bare-death-body_2: -3261837802855438004
+      mandrill-bare-death-body_3: 1900210344077429686
+      mandrill-bare-death-body_4: -8376476531352661909
+      mandrill-bare-death-body_5: -4921091493212728808
+      mandrill-bare-death-body_6: 4180218199529123441
+      mandrill-bare-death-body_7: -443092165508830651
+      mandrill-bare-death-body_8: 302621383447310994
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

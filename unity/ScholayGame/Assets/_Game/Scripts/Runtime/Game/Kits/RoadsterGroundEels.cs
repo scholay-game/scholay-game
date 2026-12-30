@@ -29,6 +29,7 @@ namespace ScholayGame
                 var layer = RhinoFieldFx.Layer(parent,"地鳗拱路",RhinoFieldFx.GroundRise);
                 RhinoFieldFx.Fit(layer,ArchWidth,ArchHeight);
                 layer.enabled = false;
+                RoomStand.Dress(layer);   // the floor's light, like the car above them
                 layers[i] = layer;
             }
         }

@@ -40,6 +40,33 @@ namespace ScholayGame.EditorTools
             f is TextureFormat.BC7 or TextureFormat.DXT5 or TextureFormat.DXT1 or TextureFormat.BC6H
                 or TextureFormat.ASTC_4x4 or TextureFormat.ASTC_6x6 or TextureFormat.ASTC_8x8 or TextureFormat.ETC2_RGBA8;
 
+        /// The particle prefabs (FxBurst) keep to the pixel rules: frames from a point-filtered sheet, nothing additive; and,
+        /// all but the casting ones (Shaped), whole multiples of one texel, never turned, each ends by itself. A particle may
+        /// change its size over its life anywhere since 主创 12-23 had the effects rebuilt with Unity's own features.
+        static bool Shaped(string prefab) => prefab.StartsWith("cast-") || prefab.StartsWith("charge-");   // built by FxCastPrefabs
+
+        static void Bursts()
+        {
+            var prefabs = Resources.LoadAll<GameObject>("FxParticles");
+            if (prefabs.Length == 0) Fail("no particle prefabs in Resources/FxParticles");
+            foreach (var prefab in prefabs)
+                foreach (var ps in prefab.GetComponentsInChildren<ParticleSystem>(true))
+                {
+                    string at = $"FxParticles/{prefab.name}/{ps.name}: ";
+                    var main = ps.main; var sheet = ps.textureSheetAnimation; var r = ps.GetComponent<ParticleSystemRenderer>();
+                    var tex = r.sharedMaterial ? r.sharedMaterial.mainTexture : null;
+                    bool shaped = Shaped(prefab.name);
+                    if (!shaped && (main.loop || main.playOnAwake)) Fail(at + "loops or plays by itself");
+                    if (!shaped && (ps.rotationOverLifetime.enabled || ps.rotationBySpeed.enabled || main.startRotation.constantMax != 0f)) Fail(at + "turns its pixels");
+                    if (!tex) { Fail(at + "no sheet"); continue; }
+                    if (tex.filterMode != FilterMode.Point) Fail(at + "sheet is not point filtered");
+                    if (!sheet.enabled || tex.width % sheet.numTilesX != 0 || tex.height % sheet.numTilesY != 0) { Fail(at + "sheet does not divide into frames"); continue; }
+                    float times = main.startSize.constant / (tex.width / sheet.numTilesX * FxBurst.Texel);
+                    if (!shaped && (Mathf.Abs(times - Mathf.Round(times)) > .001f || times < .5f)) Fail(at + $"drawn at x{times:0.###}, not a whole multiple");
+                    if (r.sharedMaterial.shader.name.Contains("Additive")) Fail(at + "adds light");
+                }
+        }
+
         public static void Run()
         {
             failures = 0;
@@ -59,6 +86,7 @@ namespace ScholayGame.EditorTools
             var rows = new List<string>();
             float y = 0f, width = 0f;
 
+            Bursts();
             foreach (var id in ids)
             {
                 var clip = FxClip.Get(id);

@@ -7,38 +7,47 @@ namespace ScholayGame
 {
     /// Life for a painted room: 2D lights over the glowing paint (pulsing chambers, flickering monitors),
     /// ambient particles (dust, bubbles, steam, sparks) and a light post-processing pass (bloom, vignette, grade).
-    /// Only scenery uses the lit sprite material. The actors' SpriteFlash shader takes part of the same light through
-    /// ActorLighting, so they sit in the room without going as dark as the paint.
+    /// Only scenery uses the lit sprite material. The actors' SpriteFlash shader gets its light from ActorLighting (the
+    /// colour of the room's ground and the same lamps), so they sit in the room without going as dark as the paint.
     public static class SceneAmbience
     {
         public const float AmbientLight = 0.78f;   // global light under the room (1 = as painted)
+
+        public static readonly Color Tone = new Color(0.9f, 1f, 0.97f);   // a cool, slightly teal room tone
 
         public static void Build(SceneArt art, Transform world, SpriteRenderer doorLamp)
         {
             var root = new GameObject("Ambience").transform;
             root.SetParent(world);
-            ActorLighting.Attach(root);
+            ActorLighting.Attach(root, art.floorColor, art.space.width > 0f);
 
             foreach (var l in Object.FindObjectsByType<Light2D>(FindObjectsSortMode.None))
                 if (l.lightType == Light2D.LightType.Global)
                 {
-                    l.intensity = AmbientLight;
-                    l.color = new Color(0.9f, 1f, 0.97f);   // a cool, slightly teal room tone
+                    bool place = art.space.width > 0f;   // painted with its own lamps and night: shown as it is
+                    l.intensity = place ? art.space.ambient : AmbientLight;
+                    l.color = place ? Color.white : Tone;
                 }
 
             var glows = new List<GlowAnim>();
             int i = 0;
             foreach (var g in art.lights)
             {
-                var point = PointLight(root, $"Glow_{g.mode}_{i}", g.pos, g.radius, g.color, g.intensity);
+                var point = PointLight(root, $"{(g.follow == SceneArt.Glow.StaysWithDoor ? "Stays" : "Glow")}_{g.mode}_{i}", g.pos, g.radius, g.color, g.intensity);
                 RoomSpill.Build(point, g);
                 var anim = point.gameObject.AddComponent<GlowAnim>();
                 anim.Init(g.mode, g.intensity, i++ * 1.37f);
                 glows.Add(anim);
+                if (art.space.width <= 0f) continue;
+                point.targetSortingLayers = new int[0];   // its glow is in the painting: it lights only the people (ActorLighting)
+                if (g.mode != "fire") continue;
+                var glow = PointLight(root, $"FireGlow_{i}", g.pos, g.radius, g.color, .3f);   // a fire also moves the light on the ground
+                glow.gameObject.AddComponent<GroundGlow>();
+                glow.gameObject.AddComponent<GlowAnim>().Init("ember", .3f, i * 1.37f);
             }
             if (doorLamp)
             {
-                var lamp = PointLight(root, "DoorLampLight", doorLamp.transform.position, 1.3f, doorLamp.color, 1.4f);
+                var lamp = PointLight(root, "DoorLampLight", doorLamp.transform.position, 1.3f, PaintedRoom.LampTone(doorLamp), 1.4f);
                 lamp.gameObject.AddComponent<LampLight>().source = doorLamp;
             }
 
@@ -72,6 +81,11 @@ namespace ScholayGame
             return l;
         }
 
+        static Bloom bloomNow;
+        /// 光晕 on or off (GraphicsSettings).
+        internal static bool GlowShown => bloomNow && bloomNow.active;
+        internal static void ShowGlow(bool on) { if (bloomNow) bloomNow.active = on; }
+
         static void BuildPostFx(Transform parent)
         {
             var cam = Camera.main;
@@ -88,6 +102,8 @@ namespace ScholayGame
             bloom.intensity.value = 1.3f;
             bloom.scatter.value = 0.62f;
             bloom.tint.value = new Color(0.85f, 1f, 0.97f);
+            bloomNow = bloom;
+            ShowGlow(GraphicsSettings.Glow);
             var vig = profile.Add<Vignette>(true);
             vig.intensity.value = 0.2f;
             vig.smoothness.value = 0.5f;
@@ -98,14 +114,17 @@ namespace ScholayGame
         }
 
         // ---------------------------------------------------------------- soft sprites
-        static Sprite soft, bubble, contact;
+        static Sprite soft, bubble, contact, ellipse;
 
         /// Grounded core with a soft edge that spreads as the caster rises.
-        public static Sprite Contact => contact ? contact : contact = MakeSprite(40, (r, _) =>
+        public static Sprite Contact => contact ? contact : contact = Named("shade-contact", 40, (r, _) =>
             1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.48f, 1f, r)));
 
         /// Radial falloff dot (dust, steam, glints).
-        public static Sprite Soft => soft ? soft : soft = MakeSprite(64, (r, _) => Mathf.Pow(Mathf.Clamp01(1f - r), 2.2f));
+        public static Sprite Soft => soft ? soft : soft = Named("shade-soft", 64, (r, _) => Mathf.Pow(Mathf.Clamp01(1f - r), 2.2f));
+
+        /// A flat disc with a clear edge (FloorShadow).
+        internal static Sprite Ellipse => ellipse ? ellipse : ellipse = Named("shade-ellipse", 128, (r, _) => Mathf.Clamp01((1f - r) * 32f));
 
         /// Thin bubble ring with a small highlight.
         public static Sprite Bubble => bubble ? bubble : bubble = MakeSprite(32, (r, a) =>
@@ -114,6 +133,16 @@ namespace ScholayGame
             float hi = r < 0.5f && Mathf.Abs(a - 2.3f) < 0.5f && r > 0.3f ? 0.9f : 0f;
             return Mathf.Max(ring * 0.9f, hi) + 0.12f * Mathf.Clamp01(1f - r);
         });
+
+        /// The two shadows under shared things, by the names guests hear (LanVisual).
+        internal static Sprite Resolve(string name) => name == "shade-contact" ? Contact : name == "shade-soft" ? Soft : name == "shade-ellipse" ? Ellipse : null;
+
+        static Sprite Named(string name, int size, System.Func<float, float, float> alpha)
+        {
+            var sprite = MakeSprite(size, alpha);
+            sprite.name = name;
+            return sprite;
+        }
 
         static Sprite MakeSprite(int size, System.Func<float, float, float> alpha)
         {
@@ -163,6 +192,9 @@ namespace ScholayGame
                     if (Time.time >= nextDip) { dipUntil = Time.time + Random.Range(0.06f, 0.16f); nextDip = Time.time + Random.Range(3f, 8f); }
                     if (Time.time < dipUntil) k *= 0.45f;
                     break;
+                case "still": k = 1f; break;
+                case "fire": k = 0.78f + 0.34f * Mathf.PerlinNoise(t * 4.5f, phase); break;   // uneven, never dips out
+                case "ember": k = Mathf.Max(0f, Mathf.PerlinNoise(t * 4.5f, phase) * 1.6f - .3f); break;
                 default:
                     k = 0.95f + 0.05f * Mathf.Sin(t * 1.3f);
                     break;
@@ -171,6 +203,9 @@ namespace ScholayGame
             l.intensity = baseIntensity * k + kick;
         }
     }
+
+    /// A light on the scenery only: ActorLighting leaves it out.
+    public class GroundGlow : MonoBehaviour { }
 
     /// Keeps the exit lamp's light the same colour as the lamp sprite (red while locked, teal once open).
     public class LampLight : MonoBehaviour
@@ -181,7 +216,8 @@ namespace ScholayGame
         void LateUpdate()
         {
             if (!source || !l) return;
-            var c = source.color; c.a = 1f;
+            l.enabled = source.enabled;   // no lamp where the room has no door (DoorPaint)
+            var c = PaintedRoom.LampTone(source); c.a = 1f;
             l.color = c;
             l.intensity = 1.2f + 0.25f * Mathf.Sin(Time.time * 4f);
         }
@@ -250,7 +286,7 @@ namespace ScholayGame
             float dt = Time.deltaTime;
             if (dt <= 0f) return;
             Vector2 c = transform.position;
-            timer -= dt;
+            timer -= GraphicsSettings.FewerParticles && kind != "sparks" ? dt * .5f : dt;
             switch (kind)
             {
                 case "bubbles":
@@ -283,7 +319,7 @@ namespace ScholayGame
                     if (timer <= 0f)
                     {
                         timer = Random.Range(2.2f, 5f);
-                        int n = Random.Range(7, 12);
+                        int n = GraphicsSettings.Some(Random.Range(7, 12));
                         for (int i = 0; i < n; i++)
                         {
                             var m = Spawn(SceneAmbience.Soft);
@@ -300,11 +336,15 @@ namespace ScholayGame
             }
 
             float camX = CamX, camY = CamY;
+            int drawn = GraphicsSettings.Some(motes.Count), nth = 0;
             foreach (var m in motes)
             {
                 if (!m.alive) continue;
                 if (kind == "dust")
                 {
+                    bool show = nth++ % 2 == 0 || drawn == motes.Count;   // every other one: the few big ones in front thin out too
+                    if (m.sr.enabled != show) m.sr.enabled = show;
+                    if (!show) continue;
                     m.pos += (m.vel + new Vector2(0, 0.05f * Mathf.Sin(Time.time * 0.7f + m.phase))) * dt;
                     if (m.pos.x > camX + ViewHalfW) m.pos.x -= 2 * ViewHalfW;
                     if (m.pos.x < camX - ViewHalfW) m.pos.x += 2 * ViewHalfW;

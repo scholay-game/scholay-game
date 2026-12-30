@@ -6,7 +6,7 @@ namespace ScholayGame
 {
     public static partial class LanProgress
     {
-        internal enum GrowthAction { Study, Drop, Sell, Buy, Arrange, Command }
+        internal enum GrowthAction { Study, Drop, Sell, Buy, Arrange, Command, Place, Forget }
 
         // One request per click or drag. The host checks it against its own copy, saves, then publishes the inventory.
         [Serializable] sealed class GrowthRequest
@@ -22,9 +22,9 @@ namespace ScholayGame
 
         static int Expected(RunSkillGrowth growth, GrowthAction action, int value, int route) => action switch
         {
-            GrowthAction.Study => growth.Level(route, value),
-            GrowthAction.Arrange => growth.KeyNode(value),
-            GrowthAction.Command => Array.IndexOf(SkillCommandCatalog.Choices, growth.Command(value)),
+            GrowthAction.Study or GrowthAction.Forget => growth.Level(route, value),
+            GrowthAction.Arrange or GrowthAction.Place => growth.KeyNode(value),
+            GrowthAction.Command => SkillCommandCatalog.Code(growth.SlotCommand(value)),
             _ => growth.Held(value),
         };
 
@@ -32,6 +32,7 @@ namespace ScholayGame
         {
             member.growth ??= new RunSkillGrowth();
             member.growth.Ensure(CharacterDef.Roster[member.character].id, Campaign.playthrough);
+            member.growth.bag = LearnBag(member);
             return member.growth;
         }
 
@@ -67,6 +68,22 @@ namespace ScholayGame
             var growth = PrepareGrowth(m);
             string hero = CharacterDef.Roster[m.character].id;
             int main = SkillLoadout.OpenRoute(hero);
+            if (growth.Occupies)
+            {   // learning takes the gear's attributes: lend the seat's bag what the next core level needs (授权's room boost)
+                var take = SkillOccupancy.Step(growth.order, main, 0, growth.Level(main, 0) + 1, out int needAttr, out double needN);
+                var boost = growth.bag.RoomBoost;
+                var have = growth.bag.Attrs();
+                var used = growth.Used;
+                for (int k = 0; k < 3; k++)
+                {
+                    double want = used[k] + take[k];
+                    if (k == needAttr) want = Math.Max(want, needN);
+                    if (want > have[k]) boost[k] += want - have[k];
+                }
+                growth.bag.RoomBoost = boost;
+                GearBag.Version++;
+                return growth.StudyBlock(hero, main, 0) == null && Commit();
+            }
             var cost = growth.NextRecipe(main, 0);
             for (int r = 0; r < StudyResource.Count; r++)
                 if (growth.Held(r) < cost[r]) growth.Add(r, cost[r] - growth.Held(r));
@@ -95,12 +112,6 @@ namespace ScholayGame
             ApplyGrowth(seat, request);
         }
 
-        static bool RoomHasEnemies()
-        {
-            foreach (var e in Enemy.All) if (e && e.Living) return true;
-            return false;
-        }
-
         static bool ApplyGrowth(int seat, GrowthRequest request)
         {
             if (!LanSession.IsHost || !LanSession.InGame || DeveloperSkillAccess.LocalStudy || blocked ||
@@ -113,18 +124,27 @@ namespace ScholayGame
             // Change copies so a failed disk write leaves the backpack, the purse and the floor as they were.
             var previous = m.growth;
             var updated = JsonUtility.FromJson<RunSkillGrowth>(JsonUtility.ToJson(previous));
+            updated.bag = LearnBag(m);
+            bool resources = (GrowthAction)request.action is GrowthAction.Drop or GrowthAction.Sell or GrowthAction.Buy;
+            if (resources && updated.Occupies) return false;   // no 文献 / 数据 / 样本 in a maze run
             int currency = m.run?.Currency ?? m.currency;
             ResourceDrop dropped = null;
             switch ((GrowthAction)request.action)
             {
                 case GrowthAction.Study:
-                    if (RoomHasEnemies() || !updated.Study(hero, request.route, request.value)) return false;
+                    if ((actor && !actor.IsAlive) || !updated.Study(hero, request.route, request.value)) return false;
+                    break;
+                case GrowthAction.Forget:   // coop101
+                    if (!OutfitSwapOpen() || actor && actor.MoveStillOn(request.route, request.value) || !updated.Forget(request.route, request.value)) return false;
                     break;
                 case GrowthAction.Arrange:   // allowed mid-fight, like the solo drag
                     if (!updated.SwapKeys(request.value, request.other)) return false;
                     break;
-                case GrowthAction.Command:   // the 技能板: stage `value` takes 搓招 Choices[other]
-                    if (!updated.SetCommand(request.value, request.other)) return false;
+                case GrowthAction.Place:   // the 技能板: learned move `other` (a node) onto number key `value`
+                    if (!updated.PlaceKey(request.value, request.other)) return false;
+                    break;
+                case GrowthAction.Command:   // the 技能板: quick slot `value` takes the 搓招 `other` stands for (SkillCommandCatalog.Code; coop100)
+                    if (!updated.SetCommand(request.value, SkillCommandCatalog.Decode(request.other))) return false;
                     break;
                 case GrowthAction.Drop:
                     if (!actor || !updated.Take(request.value, 1)) return false;
@@ -132,7 +152,7 @@ namespace ScholayGame
                     break;
                 case GrowthAction.Sell:
                 case GrowthAction.Buy:
-                    if (!actor || m.run == null || !Merchant.Near(new Vector2(actor.Body.x, actor.Body.depth))) return false;
+                    if (!actor || m.run == null || LanWorld.Away(m.seat) || !Merchant.Near(new Vector2(actor.Body.x, actor.Body.depth))) return false;
                     if ((GrowthAction)request.action == GrowthAction.Buy)
                     {
                         if (!StudyResource.Valid(request.value) || !m.run.Spend(Merchant.BuyPrice)) return false;
@@ -154,7 +174,7 @@ namespace ScholayGame
                 if (dropped != null) active.drops.Remove(dropped);
                 return false;
             }
-            if (actor) actor.BindRunSkills(updated);
+            SkillRebind.Ask(actor, updated);
             return true;
         }
 
@@ -172,7 +192,7 @@ namespace ScholayGame
         // Each kill fills every online player's own meter; whatever comes out lands where the enemy fell, for that player only.
         static void DropForKill(Enemy enemy)
         {
-            if (DeveloperSkillAccess.LocalStudy || enemy.studyWorth <= 0f) return;
+            if (DeveloperSkillAccess.LocalStudy || Occupies || enemy.studyWorth <= 0f) return;
             int resource = StudyDrops.ResourceOf(enemy.clipPrefix);
             foreach (var m in Roster)
             {
@@ -185,7 +205,7 @@ namespace ScholayGame
 
         static void DropForClear(NodeKind kind)
         {
-            if (DeveloperSkillAccess.LocalStudy || !StudyDrops.ClearPaysTexts(kind)) return;
+            if (DeveloperSkillAccess.LocalStudy || Occupies || !StudyDrops.ClearPaysTexts(kind)) return;
             foreach (var m in Roster)
             {
                 var actor = !Online(m) ? null : m.run?.Player ? m.run.Player : LanWorld.ForSeat(m.seat);
@@ -203,7 +223,7 @@ namespace ScholayGame
             bool changed = false;
             foreach (var m in Roster)
             {
-                if (!Online(m) || m.growth == null || m.run == null || !m.run.Player || !m.run.Player.IsAlive) continue;
+                if (!Online(m) || m.growth == null || m.run == null || !m.run.Player || !m.run.Player.IsAlive || LanWorld.Away(m.seat)) continue;
                 var body = m.run.Player.Body;
                 for (int i = active.drops.Count - 1; i >= 0; i--)
                 {
@@ -214,7 +234,7 @@ namespace ScholayGame
                     if (!near) continue;
                     m.growth.Add(d.resource, d.amount);
                     active.drops.RemoveAt(i);
-                    m.run.Player.Say(StudyDrops.Label(d.resource, d.amount));
+                    m.run.Player.Signal('r', d.resource);   // the seat's backpack counter bumps (LevelHud), no words
                     GameAudio.Pickup(m.run.Player);
                     changed = true;
                 }

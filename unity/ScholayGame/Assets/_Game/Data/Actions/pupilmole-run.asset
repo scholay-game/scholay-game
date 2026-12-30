@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: pupilmole-run
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: pupilmole-run
+  body:
+  - {fileID: -4499108305688248893, guid: 32a040da1729a42bd8f08c2f1c9d0cab, type: 3}
+  - {fileID: 8279733638580002022, guid: 32a040da1729a42bd8f08c2f1c9d0cab, type: 3}
+  - {fileID: -5357354110702395154, guid: 32a040da1729a42bd8f08c2f1c9d0cab, type: 3}
+  - {fileID: -3808525831635085816, guid: 32a040da1729a42bd8f08c2f1c9d0cab, type: 3}
+  - {fileID: -1263738607029439620, guid: 32a040da1729a42bd8f08c2f1c9d0cab, type: 3}
+  - {fileID: -4963772831612081123, guid: 32a040da1729a42bd8f08c2f1c9d0cab, type: 3}
+  - {fileID: 1957445947326672782, guid: 32a040da1729a42bd8f08c2f1c9d0cab, type: 3}
+  - {fileID: 2348633072905536877, guid: 32a040da1729a42bd8f08c2f1c9d0cab, type: 3}
+  over: []
+  frameSeconds:
+  - 0.07
+  - 0.07
+  - 0.07
+  - 0.07
+  - 0.07
+  - 0.07
+  - 0.07
+  - 0.07
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

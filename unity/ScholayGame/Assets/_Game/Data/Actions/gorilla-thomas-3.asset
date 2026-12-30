@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: gorilla-thomas-3
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: gorilla-thomas-3
+  body:
+  - {fileID: 29590468460942906, guid: a26ecd05bcffa4441b2507956db30716, type: 3}
+  - {fileID: -399196263420604802, guid: a26ecd05bcffa4441b2507956db30716, type: 3}
+  - {fileID: 527194055200846766, guid: a26ecd05bcffa4441b2507956db30716, type: 3}
+  - {fileID: 1418101712841739185, guid: a26ecd05bcffa4441b2507956db30716, type: 3}
+  - {fileID: 1746554299855481163, guid: a26ecd05bcffa4441b2507956db30716, type: 3}
+  - {fileID: -4064353310036190183, guid: a26ecd05bcffa4441b2507956db30716, type: 3}
+  - {fileID: 7116083898674715631, guid: a26ecd05bcffa4441b2507956db30716, type: 3}
+  - {fileID: 5059356624474932325, guid: a26ecd05bcffa4441b2507956db30716, type: 3}
+  - {fileID: 7013241249918745527, guid: a26ecd05bcffa4441b2507956db30716, type: 3}
+  - {fileID: 541177828, guid: a26ecd05bcffa4441b2507956db30716, type: 3}
+  - {fileID: 1237273947, guid: a26ecd05bcffa4441b2507956db30716, type: 3}
+  - {fileID: -2145897234, guid: a26ecd05bcffa4441b2507956db30716, type: 3}
+  - {fileID: 1622940447, guid: a26ecd05bcffa4441b2507956db30716, type: 3}
+  over: []
+  frameSeconds:
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: 6
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

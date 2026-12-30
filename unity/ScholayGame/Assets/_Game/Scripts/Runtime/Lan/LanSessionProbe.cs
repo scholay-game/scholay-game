@@ -22,13 +22,13 @@ namespace ScholayGame
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         static void Boot()
         {
-            string[] args=Environment.GetCommandLineArgs();
+            string[] args=LaunchArgs.Get();
             if (!args.Contains("-lanProbe") || FindFirstObjectByType<LanSessionProbe>()) return;
             new GameObject("LAN session regression").AddComponent<LanSessionProbe>();
         }
         static string Arg(string key)
         {
-            string[] args=Environment.GetCommandLineArgs(); int i=Array.IndexOf(args,key);
+            string[] args=LaunchArgs.Get(); int i=Array.IndexOf(args,key);
             return i>=0 && i+1<args.Length ? args[i+1] : "";
         }
         void Marker(string name) => File.WriteAllText(Path.Combine(syncPath,name),"1");

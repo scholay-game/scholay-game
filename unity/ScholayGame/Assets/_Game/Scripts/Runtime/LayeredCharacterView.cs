@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace ScholayGame
@@ -26,7 +27,11 @@ namespace ScholayGame
         [Tooltip("Multiplies the weapon scale (used for the 0.05 s pop-in).")]
         public float weaponPop = 1f;
         public Color tint = Color.white;
+        /// How much of tint's alpha is a cloak's doing (1 none): the body goes, its shadow on the floor stays (ContactShadow).
+        internal float cloak = 1f;
         [Range(0, 1)] public float flash;
+        /// What the flash turns the body to: white for a light wind-up or the hero's own signals, red for an enemy's heavy wind-up or an enraged boss.
+        public Color flashColor = Color.white;
         [Tooltip("Optional material (Scholay/SpriteFlash). Each renderer gets its own copy in play mode.")]
         public Material material;
         MaterialPropertyBlock mpb;
@@ -34,6 +39,8 @@ namespace ScholayGame
         SpriteRenderer body, over, nearSprite, farSprite, behindBody;
         Transform nearPivot, farPivot;
         ChargeFeedback charge;
+        [System.NonSerialized] public float chargeLift;   // a card's body holds its dart higher than her bow is (YamiPracticeCombat.HandRise)
+        SpriteRenderer halo;   // GoldFlash
 
         internal void SetCharge(float progress, string hero = null)
         {
@@ -41,7 +48,8 @@ namespace ScholayGame
             if (charge) charge.SetProgress(this, progress, hero);
         }
 
-        void OnEnable() { Build(); Apply(); }
+        void OnEnable() { Live.Add(this); Build(); Apply(); }
+        void OnDisable() => Live.Remove(this);
         void OnValidate() { if (isActiveAndEnabled) { Build(); Apply(); } }
         void LateUpdate() => Apply();
 
@@ -73,6 +81,13 @@ namespace ScholayGame
             return r;
         }
 
+        /// The drawn layers, for the shadow that has the actor's own shape (Silhouette).
+        internal void Layers(System.Collections.Generic.List<SpriteRenderer> into)
+        {
+            into.Add(body); into.Add(over); into.Add(nearSprite); into.Add(farSprite);
+            if (behindBody) into.Add(behindBody);
+        }
+
         public void Apply()
         {
             if (!body) Build();
@@ -93,14 +108,95 @@ namespace ScholayGame
             if (Application.isPlaying)
             {
                 if (mpb == null) mpb = new MaterialPropertyBlock();
+                var part = GoldFlash.Part(this, ref halo);
                 foreach (var r in new[] { body, over, nearSprite, farSprite, behindBody })
                 {
                     if (!r) continue;
                     r.GetPropertyBlock(mpb);
                     mpb.SetFloat("_Flash", flash);
+                    mpb.SetColor("_FlashColor", flashColor);
+                    mpb.SetVector(GoldFlash.PartId, part);
                     r.SetPropertyBlock(mpb);
                 }
             }
+        }
+
+        static readonly List<LayeredCharacterView> Live = new();
+        static readonly int BodyId = Shader.PropertyToID("_Body"), UvRectId = Shader.PropertyToID("_UvRect");
+        /// Per frame sprite: its place in the sheet, and how far its drawing reaches above and below its pivot (the feet).
+        static readonly Dictionary<Sprite, (Vector4 uv, float top, float bottom)> Frames = new();
+        float shadeTop;
+
+        /// Enemies so dark that several standing together run into one dark lump: the line along their upper edges is this
+        /// much brighter than everyone else's (1 = twice as bright). By clip name, so a co-op guest's copy has it too.
+        internal static float BlackRim = .8f;
+        static readonly string[] Black = { "shieldmech-", "netguard-", "scrubber-", "apeknight-foot-", "apeknight-fall", "apeknight-kneel", "apeknight-rise", "apeknight-guard", "apeknight-attack", "apeknight-leap", "apeknight-spin" };
+        LayeredClip rimClip;
+        bool black;
+
+        internal static (Vector4 uv, float top, float bottom) FrameOf(Sprite s)
+        {
+            if (Frames.TryGetValue(s, out var f)) return f;
+            float top = 0f, bottom = 0f;
+            foreach (var v in s.vertices) { top = Mathf.Max(top, v.y); bottom = Mathf.Min(bottom, v.y); }   // the mesh follows the drawing
+            var at = s.textureRect;
+            float w = s.texture.width, h = s.texture.height;
+            return Frames[s] = (new Vector4(at.xMin / w, at.yMin / h, at.xMax / w, at.yMax / h), top, bottom);
+        }
+
+        static readonly Dictionary<Sprite, Rect> Heads = new();
+        /// Where the head of the picture shown now is, in the world: the top quarter of what is drawn, as wide as it is there.
+        /// 猿骑士: everything above his knees, for a raised sabre or lance would be the whole top quarter.
+        internal bool Head(out Rect at) => HeadOf(body, out at);
+        internal static bool HeadOf(SpriteRenderer body, out Rect at)
+        {
+            at = default;
+            if (!body || !body.enabled || !body.sprite) return false;
+            var s = body.sprite;
+            if (!Heads.TryGetValue(s, out var h))
+            {
+                float top = FrameOf(s).top, low = top * (s.name.StartsWith("apeknight-", System.StringComparison.Ordinal) ? .45f : .75f), left = 99f, right = -99f; var v = s.vertices; var t = s.triangles;
+                for (int i = 0; i < t.Length; i += 3)
+                    for (int k = 0; k < 3; k++)
+                    {   // the drawing's own mesh, cut at `low`
+                        Vector2 a = v[t[i + k]], b = v[t[i + (k + 1) % 3]];
+                        if (a.y >= low) { left = Mathf.Min(left, a.x); right = Mathf.Max(right, a.x); }
+                        if (a.y < low == b.y < low) continue;
+                        float x = Mathf.Lerp(a.x, b.x, (low - a.y) / (b.y - a.y)); left = Mathf.Min(left, x); right = Mathf.Max(right, x);
+                    }
+                Heads[s] = h = left > right ? default : Rect.MinMaxRect(left, low, right, top);
+            }
+            Vector2 p = body.transform.TransformPoint(h.min), q = body.transform.TransformPoint(h.max);
+            at = Rect.MinMaxRect(Mathf.Min(p.x, q.x), Mathf.Min(p.y, q.y), Mathf.Max(p.x, q.x), Mathf.Max(p.y, q.y));
+            return h.height > 0f;
+        }
+
+        /// ActorLighting, once everything stands where it is drawn: tells each layer where the actor's feet are and how tall
+        /// it is (foot shade), and where its frame lies in the sheet (rim).
+        internal static void ShadeAll() { foreach (var v in Live) v.Shade(); }
+
+        void Shade()
+        {
+            if (!body || !body.sprite) return;
+            if (rimClip != clip) { rimClip = clip; black = clip && System.Array.Exists(Black, b => clip.id.StartsWith(b, System.StringComparison.Ordinal)); }
+            // the height it has been drawn at lately: a raised arm does not move the shade, lying down does within a moment
+            float top = FrameOf(body.sprite).top;
+            shadeTop = shadeTop <= 0f ? top : Mathf.Lerp(shadeTop, top, 1f - Mathf.Exp(-4f * Time.deltaTime));
+            float height = shadeTop * Mathf.Abs(transform.lossyScale.y);
+            var at = new Vector4(transform.position.y, height > .05f ? 1f / height : 0f, 1f, black ? BlackRim : 0f);
+            Shade(body, at); Shade(nearSprite, at); Shade(farSprite, at); Shade(behindBody, at);
+            at.z = 0f;   // the gripping hand lies on the body: its edges are not the actor's
+            Shade(over, at);
+        }
+
+        void Shade(SpriteRenderer r, Vector4 at)
+        {
+            if (!r || !r.enabled || !r.sprite) return;
+            mpb ??= new MaterialPropertyBlock();
+            r.GetPropertyBlock(mpb);
+            mpb.SetVector(BodyId, at);
+            mpb.SetVector(UvRectId, FrameOf(r.sprite).uv);
+            r.SetPropertyBlock(mpb);
         }
 
         /// Give all four layers their own copy of a material (e.g. Scholay/SpriteFlash for hit flashes).

@@ -6,48 +6,49 @@
    "clips": [
     "summon-yami-golden-eagle-attack",
     "summon-yami-golden-eagle-idle",
-    "summon-yami-golden-eagle-move",
-    "summon-yami-golden-eagle-death"
+    "summon-yami-golden-eagle-move"
    ]
   },
   {
    "id": "giraffe.fumbo.summon.b",
    "clips": [
-    "summon-yami-boar-attack",
-    "summon-yami-boar-idle",
-    "summon-yami-boar-move",
-    "summon-yami-boar-death"
+    "summon-yami-porcupine-attack",
+    "summon-yami-porcupine-idle",
+    "summon-yami-porcupine-move",
+    "summon-yami-porcupine-appear"
    ]
   },
   {
    "id": "giraffe.fumbo.summon.core",
    "clips": [
-    "summon-yami-wood-hand-attack",
-    "summon-yami-wood-hand-idle",
-    "summon-yami-wood-hand-death"
+    "summon-yami-withered-hand-attack",
+    "summon-yami-withered-hand-idle",
+    "summon-yami-withered-hand-appear"
    ]
   },
   {
    "id": "giraffe.fumbo.summon.ult",
    "clips": [
-    "summon-yami-hyena-attack",
-    "summon-yami-hyena-idle",
-    "summon-yami-hyena-move",
-    "summon-yami-hyena-death"
+    "summon-yami-hyena-spot-attack",
+    "summon-yami-hyena-stripe-attack",
+    "summon-yami-hyena-spot-idle",
+    "summon-yami-hyena-stripe-idle",
+    "summon-yami-hyena-spot-move",
+    "summon-yami-hyena-stripe-move",
+    "summon-yami-hyena-spot-appear",
+    "summon-yami-hyena-stripe-appear"
    ]
   },
   {
    "id": "giraffe.fumbo.transform.a",
    "clips": [
-    "deer-hd",
-    "deer"
+    "yami-crane-kick"
    ]
   },
   {
    "id": "giraffe.fumbo.transform.b",
    "clips": [
-    "yak-hd",
-    "yak"
+    "yami-mantis-fist"
    ]
   },
   {
@@ -102,10 +103,10 @@
   {
    "id": "gorilla.fumbo.summon.core",
    "clips": [
-    "summon-buck-harmonica-monkey-attack",
-    "summon-buck-harmonica-monkey-idle",
-    "summon-buck-harmonica-monkey-move",
-    "summon-buck-harmonica-monkey-death"
+    "summon-buck-stripper-monkey-attack",
+    "summon-buck-stripper-monkey-idle",
+    "summon-buck-stripper-monkey-move",
+    "summon-buck-stripper-monkey-appear"
    ]
   },
   {
@@ -165,13 +166,13 @@
   {
    "id": "gorilla.ustadi.charge.a",
    "clips": [
-    "move-science-cannon"
+    "gorilla-quad-fire"
    ]
   },
   {
    "id": "gorilla.ustadi.charge.b",
    "clips": [
-    "move-rail-cannon"
+    "gorilla-twin-fire"
    ]
   },
   {
@@ -183,7 +184,7 @@
   {
    "id": "gorilla.ustadi.charge.ult",
    "clips": [
-    "move-flamethrower"
+    "gorilla-croc-spray"
    ]
   },
   {
@@ -211,22 +212,6 @@
    ]
   },
   {
-   "id": "rhino.fumbo.ride.a",
-   "clips": [
-    "liquid-fire",
-    "liquid-drive",
-    "liquid-idle"
-   ]
-  },
-  {
-   "id": "rhino.fumbo.ride.b",
-   "clips": [
-    "chemical-drive",
-    "chemical-idle",
-    "chemical-warning"
-   ]
-  },
-  {
    "id": "rhino.fumbo.ride.core",
    "clips": [
     "roadster-drive",
@@ -245,37 +230,64 @@
    ]
   },
   {
+   "id": "rhino.fumbo.summon.a",
+   "clips": [
+    "summon-rhino-frog-engine-attack",
+    "summon-rhino-frog-engine-idle",
+    "summon-rhino-frog-engine-move",
+    "summon-rhino-frog-engine-appear"
+   ]
+  },
+  {
+   "id": "rhino.fumbo.summon.b",
+   "clips": [
+    "summon-rhino-ferment-cannon-attack",
+    "summon-rhino-ferment-cannon-idle",
+    "summon-rhino-ferment-cannon-appear"
+   ]
+  },
+  {
    "id": "rhino.fumbo.summon.core",
    "clips": [
-    "cow-attack",
-    "cow-idle",
-    "cow-move"
+    "summon-rhino-hermit-crab-attack",
+    "summon-rhino-hermit-crab-idle",
+    "summon-rhino-hermit-crab-move",
+    "summon-rhino-hermit-crab-appear"
+   ]
+  },
+  {
+   "id": "rhino.fumbo.summon.ult",
+   "clips": [
+    "summon-rhino-woolly-attack",
+    "summon-rhino-woolly-idle",
+    "summon-rhino-woolly-move",
+    "summon-rhino-woolly-appear"
    ]
   },
   {
    "id": "rhino.tajriba.combo.a",
    "clips": [
-    "rhino-schoolbag-xiliu-1"
+    "rhino-xiliu-push-1"
    ]
   },
   {
    "id": "rhino.tajriba.combo.b",
    "clips": [
-    "rhino-schoolbag-xiliu-2"
+    "rhino-xiliu-lift-1"
    ]
   },
   {
    "id": "rhino.tajriba.combo.core",
    "clips": [
-    "rhino-strike-lotus"
+    "rhino-lotus"
    ]
   },
   {
    "id": "rhino.tajriba.combo.ult",
    "clips": [
-    "rhino-schoolbag-xiliu-ult-arc",
-    "rhino-schoolbag-xiliu-ult-rush",
-    "rhino-schoolbag-xiliu-ult-shock"
+    "rhino-xiliu-wan-1",
+    "rhino-xiliu-wan-2",
+    "rhino-xiliu-wan-3"
    ]
   },
   {
@@ -329,18 +341,10 @@
   {
    "id": "zebra.fumbo.summon.a",
    "clips": [
-    "summon-relie-blue-attack",
-    "summon-relie-persian-attack",
-    "summon-relie-siamese-attack",
-    "summon-relie-blue-idle",
-    "summon-relie-blue-move",
-    "summon-relie-persian-idle",
-    "summon-relie-persian-move",
-    "summon-relie-siamese-idle",
-    "summon-relie-siamese-move",
-    "summon-relie-blue-death",
-    "summon-relie-persian-death",
-    "summon-relie-siamese-death"
+    "summon-relie-lion-attack",
+    "summon-relie-lion-idle",
+    "summon-relie-lion-move",
+    "summon-relie-lion-appear"
    ]
   },
   {
@@ -354,10 +358,7 @@
     "summon-relie-retriever-idle",
     "summon-relie-retriever-move",
     "summon-relie-shepherd-idle",
-    "summon-relie-shepherd-move",
-    "summon-relie-doberman-death",
-    "summon-relie-retriever-death",
-    "summon-relie-shepherd-death"
+    "summon-relie-shepherd-move"
    ]
   }
  ]

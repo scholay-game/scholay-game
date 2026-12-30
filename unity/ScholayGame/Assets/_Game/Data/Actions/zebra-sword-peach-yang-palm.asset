@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: zebra-sword-peach-yang-palm
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: zebra-sword-peach-yang-palm
+  body:
+  - {fileID: -4539589257737108947, guid: 7e9872c0330824b3fb994b63287a58e6, type: 3}
+  - {fileID: 834895405074931222, guid: 7e9872c0330824b3fb994b63287a58e6, type: 3}
+  - {fileID: -1840024216124524661, guid: 7e9872c0330824b3fb994b63287a58e6, type: 3}
+  - {fileID: 1128013188877628105, guid: 7e9872c0330824b3fb994b63287a58e6, type: 3}
+  - {fileID: 6507072973793432985, guid: 7e9872c0330824b3fb994b63287a58e6, type: 3}
+  - {fileID: -2942758005677915860, guid: 7e9872c0330824b3fb994b63287a58e6, type: 3}
+  - {fileID: 5827958884259857955, guid: 7e9872c0330824b3fb994b63287a58e6, type: 3}
+  - {fileID: -5034576992984833518, guid: 7e9872c0330824b3fb994b63287a58e6, type: 3}
+  over: []
+  frameSeconds:
+  - 0.055
+  - 0.055
+  - 0.055
+  - 0.055
+  - 0.055
+  - 0.055
+  - 0.055
+  - 0.055
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: 3
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

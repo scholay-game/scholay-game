@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: oathidol-wolfhowl
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: oathidol-wolfhowl
+  body:
+  - {fileID: 1291165649438641781, guid: f4cc56f2721a9432bbed9dd215733e45, type: 3}
+  - {fileID: -8920005797005192966, guid: f4cc56f2721a9432bbed9dd215733e45, type: 3}
+  - {fileID: -8352298135583182665, guid: f4cc56f2721a9432bbed9dd215733e45, type: 3}
+  - {fileID: 4298669185817177522, guid: f4cc56f2721a9432bbed9dd215733e45, type: 3}
+  - {fileID: 1047573774039641530, guid: f4cc56f2721a9432bbed9dd215733e45, type: 3}
+  - {fileID: -5123863432859102744, guid: f4cc56f2721a9432bbed9dd215733e45, type: 3}
+  - {fileID: 2569113533867661743, guid: f4cc56f2721a9432bbed9dd215733e45, type: 3}
+  - {fileID: -2049090331096935957, guid: f4cc56f2721a9432bbed9dd215733e45, type: 3}
+  - {fileID: -875625173513230608, guid: f4cc56f2721a9432bbed9dd215733e45, type: 3}
+  over: []
+  frameSeconds:
+  - 0.1
+  - 0.11
+  - 0.11
+  - 0.12
+  - 0.12
+  - 0.12
+  - 0.12
+  - 0.12
+  - 0.12
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: 3
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

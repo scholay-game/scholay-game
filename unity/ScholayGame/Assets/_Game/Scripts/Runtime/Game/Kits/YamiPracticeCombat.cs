@@ -1,51 +1,51 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 namespace ScholayGame
 {
     // The guide and the practice loadout share these six routes and their live skills.
     internal sealed partial class YamiPracticeCombat : MonoBehaviour, ISkillSupply, ITimedForm
     {
-        // The card forms that last (deer, yak, white giraffe) show their seconds on the shared bar; the archerfish dive is a dodge.
+        // The card forms that last (crane, mantis, white giraffe) show their seconds on the shared bar; the archerfish dive is a dodge.
         public bool FormActive => form > 0;
         public float FormSecondsLeft => Mathf.Max(0f, formTime);
-        public float FormSeconds => form == 3 ? 15f : 10f;
+        public float FormSeconds => formFull;
+        float formFull = 10f;   // taken as the form begins (BeginForm)
+        /// The lamps over her head make room for the giraffe, which is taller, and for whoever rides it.
+        internal float BarLift => form == 3 ? 2.4f : TwoLegged ? barLift : 0f;   // over the giraffe's horns and its rider's head
         public string FormName => form >= 0 ? FormNames[form] : "";
+        public string FormGuide => form >= 0 ? PracticeSkillBook.GuideId("giraffe", 0, form) : null;
         static readonly Color Water = new Color32(74,203,243,255), Ember = new Color32(252,117,47,255),
             Frost = new Color32(181,235,255,255), Gold = new Color32(255,212,109,255),
             Leaf = new Color32(138,212,118,255), Violet = new Color32(197,108,255,255);
-        static readonly string[] FormNames = { "射水鱼", "梅花鹿", "牦牛", "白色精灵长颈鹿" };
+        static readonly string[] FormNames = { "射水鱼", "白鹤镖客", "螳螂忍者", "白色精灵长颈鹿" };
         readonly Dictionary<string, Skill> cards = new();
         PlayerController p;
         Transform effects;
-        int aimRoute = -1, aimSlot, form = -1;
-        float aimTime, aimLimit, idleAim, formTime, jumpSpeed, fieldBeat;
-        Vector2 aim, start;
-        SpriteRenderer cursor;
+        int form = -1;
+        float formTime, jumpSpeed, fieldBeat;
+        Vector2 start;
         SpriteRenderer formVisual;
         readonly List<SpriteRenderer> hidden = new();
         PlayerController rider;
-        float fistUntil, legUntil, handUntil;
         bool performing;
-        public string Readout => aimRoute >= 0 ? (aimRoute == 3 ? $"蓄力 {aimTime:0.0}/{aimLimit:0.0}秒" : "方向键瞄准　J / K 确认") :
-            form >= 0 ? $"卡牌变身 · {FormNames[form]}　{FormSecondsLeft:0.0}秒" :
-            Time.time < legUntil ? $"无影腿　{legUntil-Time.time:0}秒" : Time.time < handUntil ? $"黑手　{handUntil-Time.time:0}秒" :
-            Time.time < fistUntil ? $"形意拳　{fistUntil-Time.time:0}秒" : "雅美 · 卡牌、弓术与体术";
-        internal float Progress => aimRoute >= 0 ? Mathf.Clamp01(aimTime / Mathf.Max(.1f, aimLimit)) : -1f;
-        internal bool OccupiesControls => form >= 0 || aimRoute >= 0 || performing;
+        public string Readout => form >= 0 ? $"卡牌变身 · {FormNames[form]}　{FormSecondsLeft:0.0}秒" : "雅美";   // route names stay out of play (主创 12-21: players see codes)
+        // 主创 12-21: none of her moves aims any more (Ub's 恶魔之剑 and 迫击箭 used to), so there is no aim gauge
+        internal float Progress => -1f;
+        internal bool OccupiesControls => form >= 0 && !TwoLegged || performing;   // on two legs her keys are her own (YamiTwoLegged)
         internal bool Submerged => form == 0 && formTime <= .58f && formTime >= .2f;
-        internal bool MeleeBuffActive => Time.time < legUntil || Time.time < handUntil || Time.time < fistUntil;
-        // The body-art buffs count down on the meter like the other supplies (in seconds).
-        float BuffUntil => Time.time < handUntil ? handUntil : Time.time < legUntil ? legUntil : fistUntil;
-        float BuffTotal => Time.time < handUntil ? 10f : Time.time < legUntil ? 30f : 60f;
-        public bool SupplyActive => MeleeBuffActive && form < 0 && aimRoute < 0;
-        public int SupplyRemaining => Mathf.CeilToInt(Mathf.Max(0f, BuffUntil - Time.time));
-        public int SupplyCapacity => Mathf.RoundToInt(BuffTotal);
-        public bool SupplyExpiring => SupplyActive && BuffUntil - Time.time <= 3f;
-        public string SupplyLabel => $"剩 {SupplyRemaining} 秒";
-        internal float ReachBonus => Time.time < legUntil ? 2.1f : Time.time < fistUntil ? 1.6f : 0f;
+        /// The archerfish of 空格+L, from the dive to the jet out (PlayerController.AirEvade).
+        internal bool Diving => form == 0;
+        // 主创 12-21: 形意拳, 无影腿 and 黑手 are counted stances now (ComboStance), not timed melee buffs. These stay
+        // for the shared callers (MeleeHoldRepeat, the meter, MeleeReachGrowth) and are always off.
+        internal bool MeleeBuffActive => false;
+        public bool SupplyActive => false;
+        public int SupplyRemaining => 0;
+        public int SupplyCapacity => 0;
+        public bool SupplyExpiring => false;
+        public string SupplyLabel => "";
+        internal float ReachBonus => 0f;
         Vector2 At => new(p.X,p.Depth);
         internal void Bind(PlayerController owner)
         {
@@ -61,18 +61,18 @@ namespace ScholayGame
             if (ReferenceEquals(p,null)) return;
             CombatEvents.Hit -= OnHit;
             StopAllCoroutines(); ClearSeals();
-            EndAim(); EndForm();
+            EndForm();
             if (effects) Destroy(effects.gameObject);
-            if (performing && p) p.Body.height = 0f;   // a move cut off mid-hop (居合, 侧身挑弓, 后撩踢) lands
-            pets.Clear(); arrowMark = null; performing = false;
-            fistUntil = legUntil = handUntil = 0f;
+            if (performing && p) p.Body.height = 0f;   // a move cut off mid-hop (居合, 侧身挑弓) lands
+            if (p) ComboStance.Withdraw(p);   // a Tb stance ends with her moves (its cooldown starts)
+            pets.Clear(); quills.Clear(); arrowMark = null; performing = false; lastFollower = null; travelSlot = -1;
             p = null;
         }
 
         void OnDestroy() => Unbind();
 
-        // 浮空追踪箭 (a supply) starts its timer when it runs out; 古式居合 (the J+L 居合) is instant
-        internal static float BaseCooldown(int route, int stage) => route == 2 && stage == 1 ? 8f : route == 2 && stage == 0 ? 3f : .35f;
+        // Ua's three moves (supplies) start their timers when they run out; 古式居合 (the J+L 居合) is instant
+        internal static float BaseCooldown(int route, int stage) => stage > 0 ? SkillRules.Cooldown(route, stage, 1f) : route == 2 ? 3f : .35f;
 
         internal Skill Resolve(string id)
         {
@@ -81,49 +81,61 @@ namespace ScholayGame
             {
                 skill = new Skill { id=id, name=PracticeSkillBook.Name(id), desc=PracticeSkillBook.Detail(id),
                     cooldown=BaseCooldown(route, slot), castAnim=false, activate=()=>Cast(route,slot) };
-                if (route==2 && slot==1)
-                {   // tracking arrows are a J supply (see FireSupply)
+                if (route==2 && slot>0)
+                {   // Ua (主创 12-21): 浮空追踪箭, 神圣箭雨 and 神剑御雷 are J supplies (FireSupply, YamiPracticeArchery)
                     var supply=skill;
                     supply.cooldownOnEnd=true;
-                    supply.activate=()=>RapidSupply(supply);
+                    supply.activate=()=>RapidSupply(supply,slot);
                 }
+                else if(route<=1 && slot>0) Lasting(skill,route,slot);
+                // Ub (route 3, 主创 12-21): one big blow, cooled down from the cast (YamiPracticeArchery.HeavyShot)
+                else if(route==5 && slot>0)
+                {   // Tb: the skill enters the stance; ComboStance starts the cooldown when the segments or the 15 s run out
+                    var stance=skill;
+                    stance.cooldownOnEnd=true;
+                    stance.activate=()=>BeginCombo(stance,slot);
+                }
+                // on two legs she casts her cards and what her own keys do on that body (侧身挑弓); the rest leaves the keys alone
+                if(route!=0 && !(route==4 && slot==0)) { var why=skill.blocked; skill.blocked=()=>TwoLegged ? "变身中" : why?.Invoke(); }
                 cards.Add(id,skill);
             }
             return skill;
         }
 
+        // 主创 12-21: a move whose effect outlasts the cast starts its cooldown when the effect ends (Skill.Lasting). A card's
+        // flight and its form count as its effect; the card forms can still be pressed to turn back. Pets cannot be called
+        // again while they are out. Ub (route 3) and Ta (route 4) cool down from the cast; Tb (route 5) is a ComboStance (YamiPracticeMartial).
+        void Lasting(Skill skill,int route,int slot)
+        {
+            if(route==0) { skill.Lasting(()=>travelSlot==slot || form==slot || divedFrom==slot); return; }
+            skill.Lasting(()=>PetsOut(slot)); skill.blocked=()=>PetsOut(slot) ? "召唤物还在场" : null;
+        }
+
+        /// 主创 12-21: every move's damage grows with its own level (RunSkillTuning.Power), taken when it is cast.
+        float PowerOf(int route,int stage) => RunSkillTuning.Power(p,PracticeSkillBook.GuideId("giraffe",route,stage));
+        int Scaled(int route,int stage,int damage) => Mathf.RoundToInt(damage*PowerOf(route,stage));
+
         bool Cast(int route, int slot)
         {
             if (!p || !p.IsAlive || performing) return false;
-            if (aimRoute >= 0)
-            {
-                if (aimRoute != route || aimSlot != slot) return false;
-                if (aimRoute != 3 || aimTime >= aimLimit) ReleaseAim();
-                return true;
-            }
+            if (TwoLegged && route==4 && slot==0) return BowFlick();
+            if (TwoLegged && route==0 && slot==0) { DiveFrom(); return true; }
             if (form >= 0)
             {
-                if (route != 0) { p.Say("再按变身技能可恢复原身"); return false; }
+                if (route != 0) { GameAudio.Action(GameAudio.Cue.Denied, p.X); return false; }
                 bool same = form == slot;
-                EndForm();
-                if (same) return true;
+                if (TwoLegged) LeaveTwoLegged(); else EndForm();
+                if (same) { if (slot==3) TurnBack(slot); return true; }
             }
             switch (route)
             {
                 case 0:
-                    if (slot==0) BeginForm(0); else BeginAim(route,slot);
+                    // 主创 12-21: no aiming a card; its arrow flies a fixed way ahead and she lands where it stops
+                    if (slot==0) BeginForm(0); else StartCoroutine(CardTravel(slot));
                     break;
                 case 1: SummonPet(slot); break;
-                case 2:
-                    if (slot==2) BeginAim(route,slot);
-                    else if (slot==3) return SealStrongest(false);
-                    else if (slot==0) return AncientIai();
-                    else StartCoroutine(TrackingVolley());
-                    break;
-                case 3:
-                    if (slot==0) return false;
-                    if (slot==3) return SealStrongest(true);
-                    BeginAim(route,slot); break;
+                case 2: return slot==0 && AncientIai();   // the other three are supplies (RapidSupply)
+                case 3: return slot>0 && HeavyShot(slot);   // Ub: draw half a second, one big blow (no aim, no homing)
                 case 4: return Technique(slot);
                 case 5: return BodyArt(slot);
                 default: return false;
@@ -131,60 +143,11 @@ namespace ScholayGame
             return true;
         }
 
-        void BeginAim(int route,int slot)
-        {
-            aimRoute=route; aimSlot=slot; aimTime=idleAim=0f;
-            aimLimit=route==3 ? 3f : 1.2f;
-            var nearest = route==3 && slot<2 ? null : Nearest(At + new Vector2(p.Facing*1.8f,0), 6f);
-            aim = nearest ? new Vector2(nearest.X, nearest.Depth) : At + new Vector2(p.Facing*3.5f,0);
-            aim=Clamp(aim);
-            cursor=WorldUtil.Rect(effects,"落点",Floor.Point(aim.x,aim.y,.05f),new Vector2(1.15f,.36f),
-                route==3 ? Ember : Gold, Floor.Order(aim.y)+4,SpriteFactory.Kind.Ring);
-            FloorDecal.Target(cursor,aim.x,aim.y,.575f,cursor.color);
-            LanVisual.Track(cursor);   // in co-op she aims on her own screen, and her team sees where it will land
-            p.CancelRangedInput();
-            p.Say(route==3 ? "方向键调落点，蓄满发射" : "方向键调落点，J / K 确认");
-            GameAudio.Action(route==3?GameAudio.Cue.ChargeReady:GameAudio.Cue.Magic,p.X);
-        }
-
-        void EndAim()
-        {
-            aimRoute=-1;
-            if(cursor) { LanVisual.End(cursor); Destroy(cursor.gameObject); }
-            cursor=null;
-        }
-
-        void ReleaseAim()
-        {
-            int route=aimRoute,slot=aimSlot;
-            EndAim(); p.CancelRangedInput();
-            if(route==0) StartCoroutine(CardTravel(slot,aim));
-            else if(route==2) { AscendArrow(); StartCoroutine(HolyRain(aim)); }
-            else ReleaseCharged(slot,aim);
-        }
-
         internal bool Controls(float dt,Vector2 move,bool jump,bool melee)
         {
             if (!p || !p.IsAlive) return false;
-            if(aimRoute>=0)
-            {
-                if(p.State is PlayerState.Hurt or PlayerState.Down)
-                {   // A hit breaks the aim, so the hurt and down timers run as usual.
-                    string name=PracticeSkillBook.Name(PracticeSkillBook.GuideId("giraffe",aimRoute,aimSlot));
-                    p.Say((name==""?"瞄准":name)+" 被打断");
-                    EndAim(); p.CancelRangedInput();
-                    return false;
-                }
-                aimTime+=dt;
-                aim=Clamp(aim+new Vector2(move.x*6f,move.y*3.4f)*dt);
-                p.YamiAimPose(aimTime, aim.x - p.X);
-                idleAim=move.sqrMagnitude<.04f? idleAim+dt : 0f;
-                FloorDecal.Target(cursor,aim.x,aim.y,.575f,cursor.color);cursor.sortingOrder=Floor.Order(aim.y)+4;
-                bool confirm=melee || (p.keyboardEnabled && (Keyboard.current?.jKey.wasPressedThisFrame==true ||
-                    Gamepad.current?.buttonWest.wasPressedThisFrame==true));
-                if(aimRoute==3 ? aimTime>=aimLimit : confirm || idleAim>=aimLimit) ReleaseAim();
-                return true;
-            }
+            if(TwoLegged) return performing;
+            if(form>0 && p.State==PlayerState.Down) { FormDown(dt); return false; }
             if(form>=0) { FormControls(dt,move,jump,melee); return true; }
             return performing;
         }
@@ -194,12 +157,12 @@ namespace ScholayGame
             if (!p.IsAlive)
             {
                 if (form>=0) EndForm();
-                if (aimRoute>=0) EndAim();
                 return;
             }
             // A skill's wind-up skips Controls (PlayerController.TickSkillWindup): no keys reach the form, as for any hero
             // winding up, but it goes on as if she had let go of them instead of holding one picture until the cast lands.
-            if (form>=0 && p.CastingSkill!=null) FormControls(dt,Vector2.zero,false,false);
+            if (TwoLegged) TickTwoLegged(dt);
+            else if (form>=0 && p.CastingSkill!=null) FormControls(dt,Vector2.zero,false,false);
             TickPets(dt);
         }
 
@@ -210,7 +173,7 @@ namespace ScholayGame
             Enemy best=null; float distance=range*range;
             foreach(var enemy in Enemy.AttackTargets)
             {
-                if(!Valid(enemy)) continue;
+                if(!Valid(enemy) || enemy.Cage) continue;
                 float d=(pos-new Vector2(enemy.X,enemy.Depth)).sqrMagnitude;
                 if(d<distance) { distance=d; best=enemy; }
             }
@@ -218,33 +181,43 @@ namespace ScholayGame
         }
 
         void Deal(Enemy enemy,int damage,HitType hit=HitType.Light, Element element=Element.None,
-            StatusDef status=null, DamageSource source=DamageSource.Skill,bool arrow=false,bool charged=false,float knock=-1f)
+            StatusDef status=null, DamageSource source=DamageSource.Skill,bool arrow=false,bool charged=false,float knock=-1f,
+            [System.Runtime.CompilerServices.CallerMemberName] string by=null)
         {
             if(!p || !p.IsAlive || !Valid(enemy)) return;
             var result=DamageSystem.Deal(new DamagePacket {attacker=p,owner=p,source=source,element=element,
                 min=damage,max=damage,procCoef=source==DamageSource.Summon ? CombatEvents.SummonProcCoef : .65f,
-                status=status,statusStacks=1,reaction=new HitInfo{type=hit,dirX=Mathf.Sign(enemy.X-p.X),
+                status=status,statusStacks=1,move=PlayMoves.Yami(by),reaction=new HitInfo{type=hit,dirX=Mathf.Sign(enemy.X-p.X),
                 knock=knock>=0f ? knock : hit==HitType.Launch ? 5f : .35f, shake=hit==HitType.Heavy ? .09f : .045f,point=enemy.Center,meleeFinisher=hit==HitType.Launch,
-                chargePower=charged?2f:1f,chargeAccent=charged}},enemy);
+                chargePower=charged?2f:1f,chargeAccent=charged,chargeBurst=ChargeBurst.Plain}},enemy);
             if(arrow && result.damage>0) arrowMark=enemy;
         }
 
-        void Area(Vector2 center,float width,float depth,int damage,HitType hit=HitType.Light,Element element=Element.None,StatusDef status=null)
+        void Area(Vector2 center,float width,float depth,int damage,HitType hit=HitType.Light,Element element=Element.None,StatusDef status=null,
+            [System.Runtime.CompilerServices.CallerMemberName] string by=null)
         {
             foreach(var e in Enemy.AttackTargets.ToArray())
-                if(Valid(e) && Mathf.Abs(e.X-center.x)<width+e.halfWidth && Mathf.Abs(e.Depth-center.y)<depth) Deal(e,damage,hit,element,status);
+                if(Valid(e) && Mathf.Abs(e.X-center.x)<width+e.halfWidth && Mathf.Abs(e.Depth-center.y)<depth) Deal(e,damage,hit,element,status,by:by);
         }
 
         void Pulse(Vector3 pos,Color col,float width,float life=.23f)
         {
+            if(FxBurst.Flash(pos,1700,width,col,share:true)) return;
             if(!FxClip.Play("spell-flash",pos,1700,width:width,tint:col,seconds:life*1.6f,share:true))
                 Fx.Spawn(SpriteFactory.Kind.Ring,pos,col,life,.12f,growTo:width,order:1700);
         }
         void Sound(GameAudio.Cue cue) => GameAudio.Action(cue,p.X);
         void AscendArrow()
         {
-            LanVisual.Track(Fx.Spawn(SpriteFactory.Kind.Bullet,p.Center,Color.white,.29f,.72f,Vector2.up*14f,angle:88f,order:1700,art:"shot-arrow"));
+            Loosed(Fx.Spawn(SpriteFactory.Kind.Bullet,p.Center,Color.white,.29f,.72f,Vector2.up*14f,angle:88f,order:1700,art:"shot-arrow"),.29f,null);
             Sound(GameAudio.Cue.Shot);
+        }
+        /// An arrow that only flies (up out of sight, or down in the rain): shared, with its particles as long as it is seen.
+        void Loosed(FxParticle arrow,float seconds,AmmoRound round)
+        {
+            if(!arrow) return;
+            LanVisual.Track(arrow);
+            ShotTrail.Follow(arrow.GetComponent<SpriteRenderer>(),round?.Color,seconds:seconds);
         }
 
         SpriteRenderer Shape(string name,Vector3 origin,Vector2 size,Color col,SpriteFactory.Kind shape=SpriteFactory.Kind.Square)

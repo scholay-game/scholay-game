@@ -11,18 +11,24 @@ namespace ScholayGame
     /// drifts after the hero, so from a spin it runs instead (across the floor first, where the spin follows slowest),
     /// rolls through the beats it cannot outrun and does not turn back to fight until the spin is over. The reaction time
     /// is what makes quicker wind-ups (an enraged boss) and crowded rooms cost hits. Otherwise it fights like the solo
-    /// companions (SoloCompanion): up to the nearest enemy at its hero's range (a boss from just outside its bite, backing
-    /// off again while there is room when the boss walks in), lined up in depth, firing or striking on the fire interval,
+    /// companions (SoloCompanion): up to the nearest enemy at its hero's range (a boss from just outside its bite). When the
+    /// boss walks in, or a grunt walks up to a hero who shoots from afar (雅美, 热烈), it backs off in one go, past its range,
+    /// then turns and fights for a while before it backs off again. A warning that comes while it swings K is left by L's
+    /// back-hop once the swing has struck, as a player does. These three came 12-22: numbers from before do not compare.
+    /// It fights lined up in depth, firing or striking on the fire interval,
     /// and every few seconds the ready skill furthest along the skill row, unless something is about to go off nearby,
     /// a grunt stands within striking distance or a boss close by is not in an opening (a skill roots the hero: a
-    /// rhino's leap or roll for a second or more). A skill that waits for its aim (a rhino's trap or magma, Yami's card
-    /// throw or arrow rain) is let go at once, where the reticle starts (the nearest enemy). Skills come from the row only: J or K and L are never pressed within a chord's
+    /// rhino's leap or roll for a second or more). Skills come from the row only: J or K and L are never pressed within a chord's
     /// window of each other (PlayerController.ChordWindow), where they would cast a core instead of shooting or rolling.
     /// Its numbers compare playthroughs, heroes and tuning passes with each other, not with people, so keep its behaviour
     /// fixed between baseline runs (planning/二周目数值台账.md).
-    internal sealed class CampaignBot
+    internal sealed partial class CampaignBot
     {
         const float SkillEvery = 2.5f;
+        /// While a move has loaded J (FireSupply: 雅美's 浮空追踪箭, 神圣箭雨 and 神剑御雷), the bot mashes J this fast, as the
+        /// move is meant to be played: about 6 taps a second. At its normal pace, and only from the ground, most of
+        /// the shots ran out of time and learning such a move made her weaker (12-23).
+        const float MashEvery = .16f;
         /// A warning is acted on this long after it shows. The ledger's runs use the default; a slower one
         /// (-campaign-reaction, tools/unity check campaign reaction=0.5) estimates how a less practised player fares.
         internal const float DefaultReaction = .25f;
@@ -38,7 +44,10 @@ namespace ScholayGame
         const float SpinBeat = .35f;      // Enemy.BossStrike: a spin hits around the boss this often, from its first frame on
         const float SpinNearX = 2.5f, SpinNearDepth = 1f;   // it starts running from a spin this close to the spin's area
         const float SpinFarX = 6f, SpinFarDepth = 2.5f;     // and keeps running until this far (stopping loses the run-up)
-        const float BackOff = .6f;        // a boss this far inside the hero's range is kited back out to it
+        const float BackOff = .6f;        // a boss this far inside the hero's range is kited back out
+        const float GruntBackOff = 2.2f;  // a grunt this near a hero who shoots from afar is
+        const float BackPast = .3f;       // how far past the range a retreat goes (it still fires from there: reach + .5)
+        const float BackSeconds = 1.4f, FightSeconds = 1.6f;   // a retreat ends after so long; the next one waits so long
         const float StrikeX = 2.5f, StrikeDepth = .6f;   // a grunt this close strikes before a skill's cast is over
         static float ChordGap => PlayerController.ChordWindow + .05f;   // J or K and L at least this far apart
 
@@ -60,11 +69,13 @@ namespace ScholayGame
         readonly List<Threat> threats = new List<Threat>();
         // when each enemy's current wind-up was first seen (stamp: its boss move count and wind-up or strike)
         readonly Dictionary<Enemy, (int stamp, float seen)> sighted = new Dictionary<Enemy, (int, float)>();
-        float nextAttack, nextSkill, rolledAt = -9f;
+        float nextAttack, nextSkill, nextMash, rolledAt = -9f;
+        internal int Mashed;   // J taps spent on a loaded move
         float holdFrom = -1f;   // when it went down on J for a charged shot (Hold)
         float attackPressed = -9f, rollPressed = -9f;   // the last J or K press, the last L press
         Vector2 refuge;   // the safe spot it is heading for (x, depth)
-        bool fleeing, rolling, backingOff;
+        bool fleeing, rolling, hopping, backingOff;
+        float backFrom, backAgainAt;   // when this retreat began, when the next may
         // a boss winding up a spin or spinning (seen for the reaction time), the area it hits and the time to its next beat
         Enemy spinner;
         AttackFootprint spinArea;
@@ -72,7 +83,9 @@ namespace ScholayGame
         bool spinning, spinFleeing;
         Vector2 spinFlee;   // the way it runs from this spin (kept while the spin lasts: turning back costs the run-up)
 
+        /// Rolls and back-hops out of a warned area.
         internal int Dodges { get; private set; }
+        int hops = -1;   // the hero's back-hops when last looked
         internal int SkillsUsed { get; private set; }
         /// What it was doing on its last tick (idle, evade, back, close, turn, wait, aim, fire, melee, skill): the hit log names it.
         internal string Doing { get; private set; } = "idle";
@@ -89,8 +102,8 @@ namespace ScholayGame
             fleeing = spinFleeing = backingOff = false;
             if (holdFrom >= 0f) LetGo();
             if (!p) return;
-            p.autoMove = Vector2.zero;
-            p.autoFirePress = p.autoMeleePress = p.autoDodgePress = false;
+            p.autoMove = Vector2.zero; p.autoHolds = 0;
+            p.autoFirePress = p.autoMeleePress = p.autoDodgePress = p.autoBackHopPress = false;
         }
 
         internal void Tick()
@@ -113,23 +126,11 @@ namespace ScholayGame
             bool roll = p.State == PlayerState.Dodge;
             if (roll && !rolling) { Dodges++; rolledAt = Time.time; }   // a roll the hero did start (Roll)
             rolling = roll;
+            if (p.BackHops != hops) { if (hops >= 0 && hopping) Dodges++; hops = p.BackHops; hopping = false; }
             p.autoMove = Vector2.zero;
-            // a throw waiting for its aim ("方向键选落点 · J 投掷") roots the hero until J throws it
-            if (p.rhinoStrikes && p.rhinoStrikes.AimProgress >= 0f)
-            {
-                if (Time.time - rollPressed > ChordGap) { p.autoFirePress = true; attackPressed = Time.time; }
-                Doing = "aim";
-                return;
-            }
-            // Yami's aimed skills ("方向键调落点，J / K 确认") take the controls until K (or the keyboard's J) confirms them or
-            // the stick rests for their aim time; a charged one fires when full. Until then the hero does not move, and
-            // a knockdown does not end (she stays down), so the bot confirms at once instead of walking on.
-            if (p.Kit is YamiKit yami && yami.Practice && yami.Practice.Progress >= 0f)
-            {
-                if (Time.time - rollPressed > ChordGap) { p.autoMeleePress = true; attackPressed = Time.time; }
-                Doing = "aim";
-                return;
-            }
+            if (Rides && Ride()) return;
+            // (the rhino's Ub trap and magma no longer aim since 12-21: a half-second wind-up, then they go down by themselves.)
+            // (Yami's Ub moves no longer aim since 12-21: a half-second bow draw, then the blow goes off by itself.)
             Collect();
             if (Evade()) { Doing = "evade"; backingOff = false; return; }
             fleeing = false;
@@ -141,12 +142,9 @@ namespace ScholayGame
             float dx = target.X - p.X, dd = target.Depth - p.Depth;
             float direction = Mathf.Sign(dx), distance = Mathf.Abs(dx);
             float reach = Reach(target), gap = distance - reach;
-            // a boss walks in to bite: back off out to the hero's range while there is room behind (Toward stops within .1)
-            float behind = direction > 0f ? p.X - LevelDirector.PlayerMinX : LevelDirector.PlayerMaxX - p.X;
-            backingOff = target.isBoss && behind > 1f && gap < (backingOff ? -.15f : -BackOff);
-            if (backingOff)
+            if (BackingOff(target, direction, distance, gap))
             {
-                p.autoMove = Safe(Toward(direction * gap, dd));
+                p.autoMove = Safe(Toward(direction * (gap - BackPast - .3f), dd));   // aims a little past it: Toward eases off at the end
                 Doing = "back";
                 return;
             }
@@ -161,6 +159,18 @@ namespace ScholayGame
             }
             if (distance > reach + .5f || Mathf.Abs(dd) > .28f) return;
             Doing = "wait";
+            if (p.TryGetComponent<FireSupply>(out var loaded) && loaded.SupplyActive)
+            {   // no other skill meanwhile: one of the same route would throw the rest of the shots away
+                if (holdFrom >= 0f) LetGo();
+                if (Time.time < nextMash || Time.time - rollPressed <= ChordGap ||
+                    p.State is not (PlayerState.Free or PlayerState.Air or PlayerState.Attack)) return;
+                nextMash = Time.time + MashEvery;
+                p.autoFirePress = true;
+                attackPressed = Time.time;
+                Mashed++;
+                Doing = "fire";
+                return;
+            }
             if (holdFrom >= 0f)
             {   // charging a shot (Hold): let go once it has charged that long
                 if (Time.time - holdFrom >= Hold) { LetGo(); attackPressed = Time.time; Doing = "fire"; }
@@ -178,6 +188,37 @@ namespace ScholayGame
             else p.autoFirePress = true;
             attackPressed = Time.time;
             Doing = melee ? "melee" : "fire";
+        }
+
+        /// The hero shoots from afar (雅美, 热烈): grunts are kept away too.
+        bool FromAfar => !p.Def.blunderbuss && !p.Def.ThrowsBall;
+
+        /// A retreat from `target`, begun when it is too near and there is room behind, kept up until the hero is past its
+        /// range (or BackSeconds): no turning back and forth on the edge of the range.
+        bool BackingOff(Enemy target, float direction, float distance, float gap)
+        {
+            float behind = direction > 0f ? p.X - LevelDirector.PlayerMinX : LevelDirector.PlayerMaxX - p.X;
+            bool room = behind > 1f && !Behind(direction);
+            if (backingOff)
+            {
+                if (room && gap < BackPast && Time.time - backFrom < BackSeconds) return true;
+                backingOff = false;
+                backAgainAt = Time.time + FightSeconds;
+                return false;
+            }
+            bool near = target.isBoss ? gap < -BackOff : FromAfar && distance < GruntBackOff;
+            if (!near || !room || Time.time < backAgainAt) return false;
+            backingOff = true;
+            backFrom = Time.time;
+            return true;
+        }
+
+        /// Another enemy stands close behind the hero, where a retreat would run into it.
+        bool Behind(float direction)
+        {
+            foreach (var e in Enemy.All)
+                if (e && e.Alive && (p.X - e.X) * direction is > 0f and < 2.5f && Mathf.Abs(e.Depth - p.Depth) < .8f) return true;
+            return false;
         }
 
         /// How far from the target it fights: the hero's range, and against a boss at least just outside its bite.
@@ -215,6 +256,10 @@ namespace ScholayGame
         }
 
         /// The ready skill furthest along the row (core moves come first, learned middle moves and the ultimate later).
+        /// The id of the skill the bot cast last (CampaignAutopilot puts skill damage down to its route).
+        internal string LastSkill;
+        internal int LastSlot = -1;
+
         bool UseReadySkill()
         {
             nextSkill = Time.time + SkillEvery;
@@ -223,8 +268,8 @@ namespace ScholayGame
             for (int i = skills.Count - 1; i >= 0; i--)
             {
                 var skill = skills[i];
-                if (skill == null || skill.passive || skill.CooldownLeft > 0f) continue;
-                if (p.UseSkill(i)) { SkillsUsed++; return true; }
+                if (skill == null || skill.passive || skill.CooldownLeft > 0f || skill.WaitingForEnd && skill.turnBack != null) continue;
+                if (p.UseSkill(i)) { SkillsUsed++; LastSkill = skill.id; LastSlot = i; return true; }
             }
             return false;
         }
@@ -248,6 +293,7 @@ namespace ScholayGame
             foreach (var e in Enemy.All)
             {
                 if (!e) continue;
+                e.Kit<Enemy.ConciergeKit>()?.Lines(p.X, p.Depth, Reaction, (area, soon) => threats.Add(new Threat { area = area, inSeconds = soon }));
                 bool windup = e.State == EnemyState.Windup;
                 // Living: a blinked-out enemy (Enemy.Blink.cs) is not to be hit, but its warning is to be dodged
                 if (!e.Living || !e.Telegraph || !e.Telegraph.enabled || (!windup && e.State != EnemyState.Strike)) { sighted.Remove(e); continue; }
@@ -312,8 +358,24 @@ namespace ScholayGame
             // head for the quickest safe spot (and keep heading for it while it stays safe: turning back costs the run-up)
             if (!fleeing || Unsafe(refuge.x, refuge.y, Margin, DepthMargin)) fleeing = FindRefuge(x, depth, out refuge);
             p.autoMove = fleeing ? Toward(refuge.x - x, refuge.y - depth) : Vector2.zero;
+            if (p.State == PlayerState.Melee) { HopOut(soonest); return true; }   // it cannot walk or roll out of a swing
             if (soonest <= RollLead) Roll(p.autoMove);   // too late to walk out: roll through it, towards the safe spot
             return true;
+        }
+
+        /// L alone during a K swing: a back-hop, which the hero takes once the swing has struck (PlayerController.BackHop) and
+        /// which is as invulnerable as a roll. Pressed when the hit is about to land, or sooner when it lands clear of every
+        /// warning; not within a chord's window of the K.
+        void HopOut(float soonest)
+        {
+            if (Time.time - attackPressed <= ChordGap) return;
+            float far = 2f * PlayerController.BackHopSpeed / PlayerController.Gravity * PlayerController.BackHopRun;
+            float x = Mathf.Clamp(p.X - p.Facing * far, LevelDirector.PlayerMinX, LevelDirector.PlayerMaxX);
+            if (soonest > RollLead && Unsafe(x, p.Depth, .1f, .05f)) return;
+            p.autoMove = Vector2.zero;   // with a direction L would be a roll, which a swing refuses
+            p.autoBackHopPress = true;
+            hopping = true;
+            rollPressed = Time.time;
         }
 
         /// Press roll (counted once the hero rolls, in Tick). The hero refuses it while the first shot of a string still
@@ -398,7 +460,7 @@ namespace ScholayGame
         /// AttackFootprint.Contains with the area grown by a margin.
         static bool Covers(in AttackFootprint a, float x, float depth, float mx, float md)
         {
-            float dx = Mathf.Abs(x - a.X), dd = Mathf.Abs(depth - a.Depth), hw = a.HalfWidth + mx, hd = a.HalfDepth + md;
+            float dx = Mathf.Abs(x - a.X), dd = Mathf.Abs(depth - a.Depth), hw = a.HalfWidthAt(depth) + mx, hd = a.HalfDepth + md;
             if (dx > hw || dd > hd) return false;
             if (!a.Elliptical) return true;
             float u = dx / hw, v = dd / hd;

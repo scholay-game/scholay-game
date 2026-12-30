@@ -5,7 +5,7 @@ namespace ScholayGame
 {
     // None: a story NPC (interlude rooms, the meerkat children) nobody talks to. Tapir stays in the list for the LAN
     // numbering but no longer lives in the camp. Merchant: the mute tribe trader of a cleared elite room (gestures only).
-    internal enum Resident { None, Tapir, Lookout, Scout, Merchant }
+    internal enum Resident { None, Tapir, Lookout, Scout, Merchant, Chief }
 
     // One local interaction prompt: E talks and trades, F gets on and off vehicles and mounts (lead, 2026-12-05); a
     // gamepad's LT does whichever is shown. Vehicles in LAN are operated by the host.
@@ -17,7 +17,22 @@ namespace ScholayGame
         float pendingTap = -1;
         string interactionHint;
         Vector3 interactionLabelPosition;
-        GUIStyle bubble;
+        // the piece of gear the prompt is about (GearPlate in place of the plain plate)
+        GearCard piece;
+        bool pieceLive, piecePaid, pieceKeyed;
+        int piecePrice;
+        (string id, string q, string hero, GearBag bag, int version) cardOf;
+        GearCard card;
+
+        /// GearCard.Of lists everything worn, so it is asked again only for another piece or once a bag has changed.
+        void About(GearOwned o, bool live, int price = -1, bool paid = true, bool keyed = true)
+        {
+            var bag = GearMaze.Mine;
+            var now = (o.item.id, o.q, LanMenu.HeroHere, bag, GearBag.Version);
+            if (card == null || !cardOf.Equals(now)) { cardOf = now; card = GearCard.Of(o, bag, LanMenu.HeroHere); }
+            piece = card; pieceLive = live; piecePrice = price; piecePaid = paid; pieceKeyed = keyed;
+        }
+
         void Awake() => level = GetComponent<LevelDirector>();
 
         bool LocalPosition(out Vector2 position)
@@ -52,25 +67,106 @@ namespace ScholayGame
             return closest;
         }
 
+        /// The piece on the floor this machine's hero stands at (null: none), whether it is its own (another's: look, no key)
+        /// and whether its bag has room (full: the key greyed). For the gear plate (GearCard.Of with GearMaze.Mine); the
+        /// prompt over the hero is this frame's.
+        internal static GearOwned FloorPiece { get; private set; }
+        internal static bool FloorPieceMine { get; private set; }
+        internal static bool FloorPieceRoom { get; private set; }
+
         void Update()
         {
+            FloorPiece = null;
             bool available = LocalPosition(out var at);
+            piece = null;
             interactionHint = available ? (LanSession.InGame ? LanWorld.LocalVehicleHint : RhinoMachines.InteractionHint(level.Player)) : null;
-            var key = Keyboard.current?.eKey;
-            var pad = Gamepad.current?.leftTrigger;
-            bool pressed = key?.wasPressedThisFrame == true || pad?.wasPressedThisFrame == true;
-            bool ride = Keyboard.current?.fKey.wasPressedThisFrame == true || pad?.wasPressedThisFrame == true;
+            // co-op: the piece on the floor in this seat's reach, as the host saw it (GearField.HintFor)
+            bool lanPiece = GearField.FromHint(interactionHint, out var floorPiece, out bool pieceMine, out bool pieceRoom);
+            if (lanPiece) interactionHint = null;
+            bool pressed = KeyBinds.Down(GameKey.Interact), ride = KeyBinds.Down(GameKey.Ride);
             if (!string.IsNullOrEmpty(interactionHint))
             {
                 Select(null);
-                interactionLabelPosition = Floor.Point(at.x, at.y, 2.45f + LocalLift());   // above a hero standing in a car
+                interactionLabelPosition = Floor.Point(at.x, at.y, (LanSession.InGame ? Mathf.Max(2.45f, LanWorld.SeatMeterHeight(LanSession.LocalSeat) + .25f) : 2.45f) + LocalLift());   // above a hero standing in a car, or a mount's head
                 if (ride && !LanSession.InGame) RhinoMachines.TryInteract(level.Player);
+                return;
+            }
+            // 空投箱 (主创 12-22): F beside one's own opens it (co-op: F reaches the host, LanWorld); LT takes a piece in reach first
+            bool crate = available && !LanSession.InGame && level.GearFloor && level.GearFloor.CanOpen(level.Player);
+            if (crate && ride && (!pressed || !level.GearFloor.PieceNear(level.Player, out _, out bool own, out _) || !own))
+            {
+                Select(null);
+                level.GearFloor.OpenAt(level.Player);
+                return;
+            }
+            if (available && (lanPiece || !LanSession.InGame && level.GearFloor && level.GearFloor.PieceNear(level.Player, out floorPiece, out pieceMine, out pieceRoom)))
+            {   // 按 E 捡 (主创 12-21): a piece on the floor; the key only for one's own with room in the bag (co-op: E reaches the host, LanWorld)
+                Select(null);
+                FloorPiece = floorPiece; FloorPieceMine = pieceMine; FloorPieceRoom = pieceRoom;
+                interactionHint = GearField.Prompt(floorPiece, pieceMine, pieceRoom);
+                About(floorPiece, pieceMine && pieceRoom, keyed: pieceMine);   // another's piece: look only, no key
+                interactionLabelPosition = Floor.Point(at.x, at.y, 2.45f);
+                if (pressed && !LanSession.InGame) level.GearFloor.TakeAt(level.Player);
+                return;
+            }
+            if (crate)
+            {
+                Select(null);
+                interactionHint = "F";   // the key alone
+                interactionLabelPosition = Floor.Point(at.x, at.y, 2.45f);
+                return;
+            }
+            var alarm = available ? FireAlarmTriggers.AlarmSpot() : null;
+            if (alarm != null && FireAlarmTriggers.Near(alarm.Value, at))
+            {   // 第 1 章火警 (迷宫变换): co-op heroes pull it through their E on the host (LanWorld)
+                Select(null);
+                interactionHint = "E";   // the key alone: the alarm on the wall says the rest
+                interactionLabelPosition = Floor.Point(at.x, at.y, 2.45f);
+                if (pressed && !LanSession.InGame) FireAlarmTriggers.Interact(level.Player);
+                return;
+            }
+            string turing = available ? MazeTuring.Hint(at) : null;
+            if (turing != null)
+            {   // 第 4 章图灵测试房: name a booth the machine (co-op heroes through their E on the host, LanWorld)
+                Select(null);
+                interactionHint = turing;
+                interactionLabelPosition = Floor.Point(at.x, at.y, 2.45f);
+                if (pressed && !LanSession.InGame) MazeTuring.Interact(level.Player);
+                return;
+            }
+            string said = null;
+            var prop = available ? RoomProp.At(at, LanSession.InGame ? null : level.Player, out said) : null;
+            if (prop && prop.Shown(said) == null) prop = null;   // a sign that only told: it says nothing now
+            if (prop)
+            {   // a room's thing (第 7 阶段房间线: the 挑战房 signs …); co-op heroes' E reaches the host (LanWorld)
+                Select(null);
+                interactionHint = prop.Shown(said);
+                interactionLabelPosition = Floor.Point(at.x, at.y, 2.45f);
+                if (pressed && (prop.Local || !LanSession.InGame) && said.StartsWith("E ")) prop.Use(at, level.Player);
+                return;
+            }
+            string stall = available && level.GearStall ? level.GearStall.Hint(at) : null;
+            if (stall != null)
+            {   // the stall: buy where the shelf stands, no panel
+                Select(null);
+                interactionHint = stall;
+                if (level.GearStall.PieceAt(at, out int price) is { } ware) About(ware, LevelHud.LocalCurrency >= price, price, LevelHud.LocalCurrency >= price, KeyFirst(stall));
+                interactionLabelPosition = Floor.Point(at.x, at.y, 2.45f);
+                if (pressed) level.GearStall.Use(at, level.Player);
+                return;
+            }
+            if (available && CampChief.Near(at))
+            {   // 老狐獴族长: 肖莱币 for the camp's next level
+                Select(null);
+                interactionHint = CampChief.Hint;
+                interactionLabelPosition = Floor.Point(at.x, at.y, 2.45f);
+                if (pressed) CampChief.Use();
                 return;
             }
             if (available && Merchant.Near(at))
             {   // the trader gestures: one panel to sell and buy resources
                 Select(null);
-                interactionHint = "E 交易";
+                interactionHint = "E [funds]";
                 interactionLabelPosition = Floor.Point(at.x, at.y, 2.45f);
                 if (pressed) LanMenu.OpenMerchant(level);
                 return;
@@ -84,16 +180,10 @@ namespace ScholayGame
                     interactionHint = OnF(YamiPracticeCombat.RideHint(level.Player) ?? WizardPractice.RideHint(level.Player));
                     if (!string.IsNullOrEmpty(interactionHint))
                     {
-                        interactionLabelPosition = Floor.Point(at.x, at.y, 2.45f);
+                        interactionLabelPosition = Floor.Point(at.x, at.y, Mathf.Max(2.45f, level.Player.MeterHeight + .25f) + level.Player.Body.seatLift);   // over the mount's head, or their own up on it
                         if (ride && !YamiPracticeCombat.TryRide(level.Player)) WizardPractice.TryRide(level.Player);
                         return;
                     }
-                }
-                if (available && CampTrainingRange.InHeroSwitchZone(level.Player))
-                {
-                    interactionHint = "E 切换试炼角色";
-                    interactionLabelPosition = Floor.Point(at.x, at.y, 2.45f);
-                    if (pressed) LanMenu.OpenPracticeHeroPicker(level);
                 }
                 return;
             }
@@ -103,7 +193,7 @@ namespace ScholayGame
                 if (LanSession.InGame && LanWorld.DownedAllyNearby(at)) pendingTap = Time.unscaledTime;
                 else Advance();
             }
-            if (pendingTap >= 0 && (key?.wasReleasedThisFrame == true || pad?.wasReleasedThisFrame == true))
+            if (pendingTap >= 0 && !KeyBinds.Held(GameKey.Interact))
             {
                 if (Time.unscaledTime - pendingTap < .35f) Advance();
                 pendingTap = -1;
@@ -137,36 +227,56 @@ namespace ScholayGame
         // The meerkats do not speak: their bubbles hold sounds only and no name (planning/剧情脚本.md, 营地).
         string Words() => LevelDirector.MeerkatWords(target.Role, line, chatterSeed);
 
+        void LateUpdate()
+        {   // 触屏: the 互动 button stands only where it does something
+            if (!TouchPad.Live || LanMenu.BlocksInput) return;
+            if (piece != null ? pieceKeyed : target || KeyFirst(interactionHint) || interactionHint == RhinoMachines.QuietHint && interactionHint != null ||
+                LanSession.InGame && LocalPosition(out var at) && LanWorld.DownedAllyNearby(at)) TouchPad.Offer();
+        }
+
         void OnGUI()
         {
             bool hasHint = !string.IsNullOrEmpty(interactionHint);
-            if ((!hasHint && !target) || LanMenu.BlocksInput || !Camera.main) return;
-            if (bubble == null)
-            {
-                bubble = new GUIStyle(GUI.skin.box) {
-                    font = LanWorld.HudFont, fontSize = 18, alignment = TextAnchor.MiddleCenter,
-                    wordWrap = true, padding = new RectOffset(12, 12, 6, 6)
-                };
-            }
-            float scale = Mathf.Min(Screen.width / 1280f, Screen.height / 720f);
-            if (scale <= 0) return;
-            var head = Camera.main.WorldToScreenPoint(hasHint ? interactionLabelPosition : target.Body.GroundPoint + Vector3.up * 2.25f);
-            if (head.z <= 0) return;
-            var old = GUI.matrix;
-            GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1));
-            float width = line < 0 ? 235 : 420;
-            float height = line < 0 ? 38 : 102;
-            float x = Mathf.Clamp(head.x / scale - width / 2, 8, Screen.width / scale - width - 8);
-            float y = Mathf.Clamp((Screen.height - head.y) / scale - height, 8, Screen.height / scale - height - 8);
-            string pad = Gamepad.current != null ? " / LT" : "", hint = "E" + pad;
-            string message = hasHint ? KeyLabel(interactionHint, pad) : line < 0 ? $"{hint}  逗逗狐獴" :
-                $"{Words()}\n{hint}  {(line == 0 ? "继续" : "结束")}";
-            GUI.Box(new Rect(x, y, width, height), message, bubble);
-            GUI.matrix = old;
+            if (interactionHint == RhinoMachines.QuietHint) return;   // aboard for a while: F works, its cap is put away
+            if ((!hasHint && !target) || LanMenu.BlocksInput || !Camera.main || StonePlate.Scale <= 0f) return;
+            var foot = Camera.main.WorldToScreenPoint(hasHint ? interactionLabelPosition : target.Body.GroundPoint + Vector3.up * 2.25f);
+            if (foot.z <= 0f) return;
+            if (piece != null) { GearPlate.Draw(piece, foot, pieceKeyed && !TouchPad.InUse ? KeyName('E') : null, pieceLive, piecePrice, piecePaid); return; }
+            // a meerkat: the E key alone to come up, then its sounds and the key under them (no 「逗逗狐獴」「继续」「结束」, 第五张清单)
+            if (!TouchPad.InUse || hasHint && !(KeyFirst(interactionHint) && After(interactionHint).Length == 0)) DrawPlate(foot, hasHint ? interactionHint : "E");
+            if (!hasHint && line >= 0) StonePlate.Say(foot + Vector3.up * (StonePlate.Height + 4f) * StonePlate.Scale, Words(), 420f, 18);
         }
 
-        // "F 上车" -> "F / LT  上车"
-        static string KeyLabel(string prompt, string pad) =>
-            prompt.Length > 2 && prompt[1] == ' ' && (prompt[0] == 'E' || prompt[0] == 'F') ? prompt[0] + pad + "  " + prompt.Substring(2) : prompt;
+        // ------------------------------------------------------------------ the stone plate (StonePlate; its art is image2's)
+        // The key's cell, then the words: text and icons ([sprite] tokens, PromptArt). A prompt without a leading key
+        // (nothing can be done about it now) shows the words alone.
+        const int WordSize = 18;
+
+        // the key as it stands on what the player holds (K, the melee key, is Y on a gamepad)
+        static string KeyName(char key) => KeyBinds.OfLetter(key) is { } k ? KeyBinds.Name(k, PadInHand.Now) : key.ToString();
+
+        static void DrawPlate(Vector3 foot, string prompt)
+        {
+            bool keyed = KeyFirst(prompt);
+            string words = keyed ? After(prompt) : prompt;
+            keyed &= !TouchPad.InUse;   // the button itself has come up
+            string key = keyed ? KeyName(prompt[0]) : null;
+            var was = GUI.matrix; GUI.matrix = Matrix4x4.identity;
+            float lead = keyed ? StonePlate.Edge + StonePlate.KeyWidth(key) : StonePlate.Edge + 4f;
+            float width = words.Length == 0 ? lead + StonePlate.Edge : lead + (keyed ? 7f : 0f) + PromptArt.Width(words, WordSize) + StonePlate.Edge + 4f;
+            var r = StonePlate.Over(foot, new Vector2(width, StonePlate.Height));
+            StonePlate.Prompt(r);
+            StonePlate.Plate(r);
+            if (keyed) StonePlate.Key(r.x + StonePlate.Edge, r.y + (StonePlate.Height - StonePlate.KeyHeight) / 2f, key);
+            PromptArt.Draw(new Rect(r.x + lead + (keyed ? 7f : 0f), r.y, r.width, r.height), words, WordSize, StonePlate.Ink);
+            GUI.matrix = was;
+        }
+
+        /// The prompt starts with a key: "E ", "F " or "K " (nothing after it is a key alone).
+        static bool KeyFirst(string prompt) =>
+            prompt != null && prompt.Length >= 1 && (prompt[0] == 'E' || prompt[0] == 'F' || prompt[0] == 'K')
+            && (prompt.Length == 1 || prompt[1] == ' ');
+        /// what follows the key ("E" alone and "E " both: nothing)
+        static string After(string prompt) => prompt.Length > 2 ? prompt.Substring(2) : "";
     }
 }

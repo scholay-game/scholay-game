@@ -17,8 +17,10 @@ namespace ScholayGame
         LayeredClip wingsClip;
         SpriteRenderer wings;
         float wingsCast = -1f, wingsHeld = -1f, wingsFolded = -1f, thrusterAt;
+        bool evadeWings;   // cast by 空中 L: they hold while L is held (PlayerController.AirEvade), not WingSeconds
 
         internal bool WingsOut => wingsCast >= 0f;
+        internal bool WingsHolding => WingsOut && wingsHeld >= 0f && wingsFolded < 0f;
         /// For tests: how long the wings have held him in the air so far (or held him, once folded).
         internal float WingsHeldSeconds => wingsHeld < 0f ? 0f : (wingsFolded >= 0f ? wingsFolded : Time.time) - wingsHeld;
         internal int WingCasts { get; private set; }
@@ -33,6 +35,7 @@ namespace ScholayGame
             if (!wingsClip) return false;
             if (p.State != PlayerState.Air && !p.Jump()) return false;   // from the floor: jump, the wings catch him at the top
             wingsCast = Time.time;
+            evadeWings = p.Evading;
             wingsHeld = wingsFolded = -1f;
             thrusterAt = 0f;
             var go = new GameObject("机械翅膀");
@@ -62,7 +65,8 @@ namespace ScholayGame
             if (!WingsOut) return;
             bool landed = p.State != PlayerState.Air && Time.time - wingsCast > .05f;
             if (!p.IsAlive || p.State is PlayerState.Hurt or PlayerState.Down || landed || !wings) { EndWings(); return; }
-            if (wingsFolded < 0f && (wingsHeld >= 0f && Time.time - wingsHeld >= WingSeconds || Time.time - wingsCast >= WingSeconds + 1.5f))
+            bool hold = evadeWings ? p.EvadeHeld : wingsHeld < 0f || Time.time - wingsHeld < WingSeconds;
+            if (wingsFolded < 0f && (wingsHeld >= 0f && !hold || !evadeWings && Time.time - wingsCast >= WingSeconds + 1.5f))
                 wingsFolded = Time.time;
             int frame;
             if (wingsFolded >= 0f)

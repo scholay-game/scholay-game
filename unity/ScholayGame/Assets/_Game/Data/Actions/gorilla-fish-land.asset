@@ -1,0 +1,84 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: gorilla-fish-land
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: gorilla-fish-land
+  body:
+  - {fileID: -9005672177987167710, guid: ef1b366f98c444ad2b5955955e16a3ce, type: 3}
+  - {fileID: 3345982779153791930, guid: ef1b366f98c444ad2b5955955e16a3ce, type: 3}
+  - {fileID: 5082663690737469324, guid: ef1b366f98c444ad2b5955955e16a3ce, type: 3}
+  - {fileID: 9169658697678728428, guid: ef1b366f98c444ad2b5955955e16a3ce, type: 3}
+  - {fileID: -6036676415037584129, guid: ef1b366f98c444ad2b5955955e16a3ce, type: 3}
+  - {fileID: 2500979351585885229, guid: ef1b366f98c444ad2b5955955e16a3ce, type: 3}
+  - {fileID: -2071287784282795825, guid: ef1b366f98c444ad2b5955955e16a3ce, type: 3}
+  - {fileID: 1474468193891759080, guid: ef1b366f98c444ad2b5955955e16a3ce, type: 3}
+  - {fileID: -2552149241230229233, guid: ef1b366f98c444ad2b5955955e16a3ce, type: 3}
+  - {fileID: 7692451017358256125, guid: ef1b366f98c444ad2b5955955e16a3ce, type: 3}
+  - {fileID: 8806411592437275087, guid: ef1b366f98c444ad2b5955955e16a3ce, type: 3}
+  - {fileID: 546790648667003427, guid: ef1b366f98c444ad2b5955955e16a3ce, type: 3}
+  - {fileID: 4148484429886260638, guid: ef1b366f98c444ad2b5955955e16a3ce, type: 3}
+  - {fileID: 585663595888534692, guid: ef1b366f98c444ad2b5955955e16a3ce, type: 3}
+  over: []
+  frameSeconds:
+  - 0.08
+  - 0.09
+  - 0.11
+  - 0.07
+  - 0.06
+  - 0.055
+  - 0.05
+  - 0.09
+  - 0.16
+  - 0.16
+  - 0.08
+  - 0.07
+  - 0.08
+  - 0.1
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle:
+  - {x: 1.58, y: 1.4}
+  - {x: 1.53, y: 1.24}
+  - {x: 1.54, y: 1.14}
+  - {x: 1.48, y: 1.33}
+  - {x: 0.68, y: 2.49}
+  - {x: -0.24, y: 2.69}
+  - {x: -0.1, y: -0.15}
+  - {x: -0.08, y: -0.27}
+  - {x: -0.05, y: -0.24}
+  - {x: -0.06, y: -0.28}
+  - {x: -0.2, y: 0.1}
+  - {x: -0.1, y: 2.54}
+  - {x: 1.45, y: 1.87}
+  - {x: 1.49, y: 1.77}
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: giraffe-rain-shot-1
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: giraffe-rain-shot-1
+  body:
+  - {fileID: 5284499353453149329, guid: 6234e5ba2c1294a7984742ada821ac79, type: 3}
+  - {fileID: 684232474570289114, guid: 6234e5ba2c1294a7984742ada821ac79, type: 3}
+  - {fileID: -8172159970165992750, guid: 6234e5ba2c1294a7984742ada821ac79, type: 3}
+  - {fileID: -2276465788231326093, guid: 6234e5ba2c1294a7984742ada821ac79, type: 3}
+  - {fileID: 1746112481419236456, guid: 6234e5ba2c1294a7984742ada821ac79, type: 3}
+  - {fileID: -6027683132416552607, guid: 6234e5ba2c1294a7984742ada821ac79, type: 3}
+  - {fileID: -8831316529930453865, guid: 6234e5ba2c1294a7984742ada821ac79, type: 3}
+  - {fileID: -840614528986977605, guid: 6234e5ba2c1294a7984742ada821ac79, type: 3}
+  over: []
+  frameSeconds:
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  bakedMuzzleLower: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: 5
+  chargeHoldFrame: -1
+  impactFrame: -1
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

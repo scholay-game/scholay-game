@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: summon-rhino-hermit-crab-move
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: summon-rhino-hermit-crab-move
+  body:
+  - {fileID: 289604844894886198, guid: 622b3f6f30f064b09bfda32225d9e88d, type: 3}
+  - {fileID: 4825736752943760734, guid: 622b3f6f30f064b09bfda32225d9e88d, type: 3}
+  - {fileID: 3139900284448216638, guid: 622b3f6f30f064b09bfda32225d9e88d, type: 3}
+  - {fileID: -1577570528036941518, guid: 622b3f6f30f064b09bfda32225d9e88d, type: 3}
+  - {fileID: -7959132806025479708, guid: 622b3f6f30f064b09bfda32225d9e88d, type: 3}
+  - {fileID: -7196272258584147562, guid: 622b3f6f30f064b09bfda32225d9e88d, type: 3}
+  - {fileID: -7280810155437763822, guid: 622b3f6f30f064b09bfda32225d9e88d, type: 3}
+  - {fileID: -5858880094578132210, guid: 622b3f6f30f064b09bfda32225d9e88d, type: 3}
+  over: []
+  frameSeconds:
+  - 0.07
+  - 0.07
+  - 0.07
+  - 0.07
+  - 0.07
+  - 0.07
+  - 0.07
+  - 0.07
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

@@ -1,0 +1,728 @@
+fileFormatVersion: 2
+guid: 9706c8077319d4282bec6347e627803a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2107196856333845253
+    second: rhino-lotus_0
+  - first:
+      213: 7547711148007717476
+    second: rhino-lotus_1
+  - first:
+      213: -5642968028418341296
+    second: rhino-lotus_2
+  - first:
+      213: -1907619660978956980
+    second: rhino-lotus_3
+  - first:
+      213: -7094232282486766656
+    second: rhino-lotus_4
+  - first:
+      213: 8622138996298085717
+    second: rhino-lotus_5
+  - first:
+      213: 3812247950847530102
+    second: rhino-lotus_6
+  - first:
+      213: -5469829939852290141
+    second: rhino-lotus_7
+  - first:
+      213: 9184646340802758823
+    second: rhino-lotus_8
+  - first:
+      213: 7637215699182247568
+    second: rhino-lotus_9
+  - first:
+      213: 7120719109392895347
+    second: rhino-lotus_10
+  - first:
+      213: 2113942805150841437
+    second: rhino-lotus_11
+  - first:
+      213: 8054442577400213339
+    second: rhino-lotus_12
+  - first:
+      213: -8069022190935914608
+    second: rhino-lotus_13
+  - first:
+      213: -3355809691462896417
+    second: rhino-lotus_14
+  - first:
+      213: -5646070739350587793
+    second: rhino-lotus_15
+  - first:
+      213: 6896641517864430700
+    second: rhino-lotus_16
+  - first:
+      213: 1871939658436706640
+    second: rhino-lotus_17
+  - first:
+      213: -3858777189276639408
+    second: rhino-lotus_18
+  - first:
+      213: 9218162565316349027
+    second: rhino-lotus_19
+  - first:
+      213: -7057334074279965471
+    second: rhino-lotus_20
+  - first:
+      213: 7312406437542189654
+    second: rhino-lotus_21
+  - first:
+      213: 6381277581251671775
+    second: rhino-lotus_22
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: rhino-lotus_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 344
+        height: 256
+      alignment: 9
+      pivot: {x: 0.47674417, y: 0.1796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 503499d50644e3d10800000000000000
+      internalID: 2107196856333845253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rhino-lotus_1
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 0
+        width: 344
+        height: 256
+      alignment: 9
+      pivot: {x: 0.47674417, y: 0.1796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46a7144bc4bdeb860800000000000000
+      internalID: 7547711148007717476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rhino-lotus_2
+      rect:
+        serializedVersion: 2
+        x: 688
+        y: 0
+        width: 344
+        height: 256
+      alignment: 9
+      pivot: {x: 0.47674417, y: 0.1796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0560d33d97620b1b0800000000000000
+      internalID: -5642968028418341296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rhino-lotus_3
+      rect:
+        serializedVersion: 2
+        x: 1032
+        y: 0
+        width: 344
+        height: 256
+      alignment: 9
+      pivot: {x: 0.47674417, y: 0.1796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c455ccc7606c685e0800000000000000
+      internalID: -1907619660978956980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rhino-lotus_4
+      rect:
+        serializedVersion: 2
+        x: 1376
+        y: 0
+        width: 344
+        height: 256
+      alignment: 9
+      pivot: {x: 0.47674417, y: 0.1796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c3844073593c8d90800000000000000
+      internalID: -7094232282486766656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rhino-lotus_5
+      rect:
+        serializedVersion: 2
+        x: 1720
+        y: 0
+        width: 344
+        height: 256
+      alignment: 9
+      pivot: {x: 0.47674417, y: 0.1796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 555f36e2cbdf7a770800000000000000
+      internalID: 8622138996298085717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rhino-lotus_6
+      rect:
+        serializedVersion: 2
+        x: 2064
+        y: 0
+        width: 344
+        height: 256
+      alignment: 9
+      pivot: {x: 0.47674417, y: 0.1796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6745af92053d7e430800000000000000
+      internalID: 3812247950847530102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rhino-lotus_7
+      rect:
+        serializedVersion: 2
+        x: 2408
+        y: 0
+        width: 344
+        height: 256
+      alignment: 9
+      pivot: {x: 0.47674417, y: 0.1796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a7de4d66a24714b0800000000000000
+      internalID: -5469829939852290141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rhino-lotus_8
+      rect:
+        serializedVersion: 2
+        x: 2752
+        y: 0
+        width: 344
+        height: 256
+      alignment: 9
+      pivot: {x: 0.47674417, y: 0.1796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a8c3234f2b667f70800000000000000
+      internalID: 9184646340802758823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rhino-lotus_9
+      rect:
+        serializedVersion: 2
+        x: 3096
+        y: 0
+        width: 344
+        height: 256
+      alignment: 9
+      pivot: {x: 0.47674417, y: 0.1796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09e5bc6f637dcf960800000000000000
+      internalID: 7637215699182247568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rhino-lotus_10
+      rect:
+        serializedVersion: 2
+        x: 3440
+        y: 0
+        width: 344
+        height: 256
+      alignment: 9
+      pivot: {x: 0.47674417, y: 0.1796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37d03b48d40e1d260800000000000000
+      internalID: 7120719109392895347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rhino-lotus_11
+      rect:
+        serializedVersion: 2
+        x: 3784
+        y: 0
+        width: 344
+        height: 256
+      alignment: 9
+      pivot: {x: 0.47674417, y: 0.1796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5a3288f7cb365d10800000000000000
+      internalID: 2113942805150841437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rhino-lotus_12
+      rect:
+        serializedVersion: 2
+        x: 4128
+        y: 0
+        width: 344
+        height: 256
+      alignment: 9
+      pivot: {x: 0.47674417, y: 0.1796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5fa8b199d027cf60800000000000000
+      internalID: 8054442577400213339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rhino-lotus_13
+      rect:
+        serializedVersion: 2
+        x: 4472
+        y: 0
+        width: 344
+        height: 256
+      alignment: 9
+      pivot: {x: 0.47674417, y: 0.1796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0974580a113150090800000000000000
+      internalID: -8069022190935914608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rhino-lotus_14
+      rect:
+        serializedVersion: 2
+        x: 4816
+        y: 0
+        width: 344
+        height: 256
+      alignment: 9
+      pivot: {x: 0.47674417, y: 0.1796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd47a8e8dd4cd61d0800000000000000
+      internalID: -3355809691462896417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rhino-lotus_15
+      rect:
+        serializedVersion: 2
+        x: 5160
+        y: 0
+        width: 344
+        height: 256
+      alignment: 9
+      pivot: {x: 0.47674417, y: 0.1796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f66f744a39025a1b0800000000000000
+      internalID: -5646070739350587793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rhino-lotus_16
+      rect:
+        serializedVersion: 2
+        x: 5504
+        y: 0
+        width: 344
+        height: 256
+      alignment: 9
+      pivot: {x: 0.47674417, y: 0.1796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6c2587abeac5bf50800000000000000
+      internalID: 6896641517864430700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rhino-lotus_17
+      rect:
+        serializedVersion: 2
+        x: 5848
+        y: 0
+        width: 344
+        height: 256
+      alignment: 9
+      pivot: {x: 0.47674417, y: 0.1796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 051061e83377af910800000000000000
+      internalID: 1871939658436706640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rhino-lotus_18
+      rect:
+        serializedVersion: 2
+        x: 6192
+        y: 0
+        width: 344
+        height: 256
+      alignment: 9
+      pivot: {x: 0.47674417, y: 0.1796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05f19cd479ed27ac0800000000000000
+      internalID: -3858777189276639408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rhino-lotus_19
+      rect:
+        serializedVersion: 2
+        x: 6536
+        y: 0
+        width: 344
+        height: 256
+      alignment: 9
+      pivot: {x: 0.47674417, y: 0.1796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36c0c73630e7def70800000000000000
+      internalID: 9218162565316349027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rhino-lotus_20
+      rect:
+        serializedVersion: 2
+        x: 6880
+        y: 0
+        width: 344
+        height: 256
+      alignment: 9
+      pivot: {x: 0.47674417, y: 0.1796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ec48410d005f0e90800000000000000
+      internalID: -7057334074279965471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rhino-lotus_21
+      rect:
+        serializedVersion: 2
+        x: 7224
+        y: 0
+        width: 344
+        height: 256
+      alignment: 9
+      pivot: {x: 0.47674417, y: 0.1796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65a5bf289e2ea7560800000000000000
+      internalID: 7312406437542189654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rhino-lotus_22
+      rect:
+        serializedVersion: 2
+        x: 7568
+        y: 0
+        width: 344
+        height: 256
+      alignment: 9
+      pivot: {x: 0.47674417, y: 0.1796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd67ba3962ade8850800000000000000
+      internalID: 6381277581251671775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 1421b015c80254fa0809059ab1915ce4
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      rhino-lotus_0: 2107196856333845253
+      rhino-lotus_1: 7547711148007717476
+      rhino-lotus_10: 7120719109392895347
+      rhino-lotus_11: 2113942805150841437
+      rhino-lotus_12: 8054442577400213339
+      rhino-lotus_13: -8069022190935914608
+      rhino-lotus_14: -3355809691462896417
+      rhino-lotus_15: -5646070739350587793
+      rhino-lotus_16: 6896641517864430700
+      rhino-lotus_17: 1871939658436706640
+      rhino-lotus_18: -3858777189276639408
+      rhino-lotus_19: 9218162565316349027
+      rhino-lotus_2: -5642968028418341296
+      rhino-lotus_20: -7057334074279965471
+      rhino-lotus_21: 7312406437542189654
+      rhino-lotus_22: 6381277581251671775
+      rhino-lotus_3: -1907619660978956980
+      rhino-lotus_4: -7094232282486766656
+      rhino-lotus_5: 8622138996298085717
+      rhino-lotus_6: 3812247950847530102
+      rhino-lotus_7: -5469829939852290141
+      rhino-lotus_8: 9184646340802758823
+      rhino-lotus_9: 7637215699182247568
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: tapirmech-release
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: tapirmech-release
+  body:
+  - {fileID: -3202837638382969718, guid: b2cfdba459bf5436997fe88e21221d54, type: 3}
+  - {fileID: 7778083808927029359, guid: b2cfdba459bf5436997fe88e21221d54, type: 3}
+  - {fileID: -6836903844043732100, guid: b2cfdba459bf5436997fe88e21221d54, type: 3}
+  - {fileID: 2122151900582347522, guid: b2cfdba459bf5436997fe88e21221d54, type: 3}
+  - {fileID: -4455161897659848041, guid: b2cfdba459bf5436997fe88e21221d54, type: 3}
+  - {fileID: 8710246689912048327, guid: b2cfdba459bf5436997fe88e21221d54, type: 3}
+  - {fileID: 7187182049453862611, guid: b2cfdba459bf5436997fe88e21221d54, type: 3}
+  - {fileID: 5349223650918832904, guid: b2cfdba459bf5436997fe88e21221d54, type: 3}
+  - {fileID: -313879208343261616, guid: b2cfdba459bf5436997fe88e21221d54, type: 3}
+  over: []
+  frameSeconds:
+  - 0.08
+  - 0.1
+  - 0.11
+  - 0.12
+  - 0.12
+  - 0.08
+  - 0.11
+  - 0.12
+  - 0.12
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: 5
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

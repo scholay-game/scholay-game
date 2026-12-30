@@ -5,7 +5,9 @@ namespace ScholayGame
     /// The six-chapter, three-playthrough campaign (CAMPAIGN.md). Rooms, enemies and bosses live here; the story is
     /// StoryScript (planning/剧情脚本.md). Each chapter is a short linear run of rooms; its boss room draws one boss at
     /// random from the chapter's pool, and chapters 1-5 end in a story room (the interlude) instead of the camp.
-    public enum NodeKind { Hub, Normal, Elite, Fun, Boss, Final, Interlude, RandomRoom } // RandomRoom is only shown on the route map.
+    // RandomRoom is only shown on the route map. Curio..Fixed are the maze's rooms without a fight yet (phase 1 shells:
+    // 趣 without a lab, 商, 宝, 剧, 固); their contents come in a later phase (planning/地牢关卡与装备-2026-12-17.md 房间清单).
+    public enum NodeKind { Hub, Normal, Elite, Fun, Boss, Final, Interlude, RandomRoom, Curio, Shop, Chest, Story, Fixed, Supply }
     public enum EnemyTier { Mob, Elite, Boss }
 
     public class EnemyDef
@@ -101,9 +103,22 @@ namespace ScholayGame
             Boss("apeknight", "猿骑士", "fin2a"),
             Boss("mandrill", "巨型山魈", "fin3a"),
         };
-        public static readonly EnemyDef Hidden = Boss("tapirmech", "食梦貘 · 智能机甲", "fin4a");
+        public static readonly EnemyDef Hidden = Boss("tapirmech", "食梦貘 · 智能机甲", "fin3a")   /* 3-H plays where 3-F ended (the script page); its own painting is fin4a */;
 
         public static ChapterDef Chapter(int number) => number >= 1 && number <= Chapters.Length ? Chapters[number - 1] : null;
+
+        /// The chapter whose grunts, elite or bosses include this enemy (by its art prefix); 0 when none does.
+        public static int ChapterOf(EnemyDef def)
+        {
+            if (def == null) return 0;
+            foreach (var c in Chapters)
+            {
+                if (c.elite != null && c.elite.prefix == def.prefix) return c.number;
+                if (c.mobs != null) foreach (var m in c.mobs) if (m.prefix == def.prefix) return c.number;
+                if (c.bosses != null) foreach (var b in c.bosses) if (b.prefix == def.prefix) return c.number;
+            }
+            return 0;
+        }
 
         /// Every enemy prefix the campaign can spawn (for asset checks).
         public static IEnumerable<EnemyDef> AllEnemies()

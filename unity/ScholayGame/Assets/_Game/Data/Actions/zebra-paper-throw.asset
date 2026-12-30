@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: zebra-paper-throw
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: zebra-paper-throw
+  body:
+  - {fileID: 1588970173413438047, guid: 8f358bda6caf5457c86bd1d3aa7f2e28, type: 3}
+  - {fileID: 4166100677913718742, guid: 8f358bda6caf5457c86bd1d3aa7f2e28, type: 3}
+  - {fileID: -5704721404889378114, guid: 8f358bda6caf5457c86bd1d3aa7f2e28, type: 3}
+  - {fileID: 2590300132223719315, guid: 8f358bda6caf5457c86bd1d3aa7f2e28, type: 3}
+  - {fileID: -816493910819480224, guid: 8f358bda6caf5457c86bd1d3aa7f2e28, type: 3}
+  - {fileID: -5024027819922499764, guid: 8f358bda6caf5457c86bd1d3aa7f2e28, type: 3}
+  - {fileID: 5992256248403915674, guid: 8f358bda6caf5457c86bd1d3aa7f2e28, type: 3}
+  - {fileID: 7654144712563241654, guid: 8f358bda6caf5457c86bd1d3aa7f2e28, type: 3}
+  - {fileID: -596664337914818494, guid: 8f358bda6caf5457c86bd1d3aa7f2e28, type: 3}
+  over: []
+  frameSeconds:
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle:
+  - {x: 0.64, y: -0.1}
+  - {x: 0.66, y: -0.01}
+  - {x: 0.82, y: 0.03}
+  - {x: 0.71, y: -0.04}
+  - {x: 0.69, y: -0.08}
+  - {x: 0.66, y: -0.09}
+  - {x: 0.64, y: -0.1}
+  - {x: 0.64, y: -0.1}
+  - {x: 0.64, y: -0.1}
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: 3
+  chargeHoldFrame: -1
+  impactFrame: -1
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

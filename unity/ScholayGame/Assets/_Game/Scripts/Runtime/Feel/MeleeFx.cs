@@ -3,11 +3,11 @@ using UnityEngine;
 
 namespace ScholayGame
 {
-    public enum MeleeStyle { None, Horn, Fist, LeafBow, PrismWand, Vajra }
+    public enum MeleeStyle { None, Horn, Fist, LeafBow, PrismWand, ApeFist, MantisClaw, CraneLeg }
 
     // Small pixel marks beside the limb. Hits and misses use the same authoritative swing;
     // a separate contact mark sits on each struck target.
-    internal sealed class MeleeFx : MonoBehaviour
+    internal sealed partial class MeleeFx : MonoBehaviour
     {
         [System.Serializable] internal struct Swing
         {
@@ -16,7 +16,13 @@ namespace ScholayGame
             public Vector3 point, origin;
             public float facing, reach;
             public bool air, slam, finisher, overhead;
+            public float growth;        // reach over the ungrown reach (0 from punches and older hosts: drawn as 1)
+            public Element element;     // the bullet element of the hero's form, for a light effect on the swing
+            public Color tint;          // the round a finisher spent (3b): the swing light takes its colour; alpha 0 = none
         }
+
+        /// Raised on every machine as a swing is drawn: where a light effect for the K melee attaches.
+        internal static event System.Action<Swing> Swung;
 
         enum Shape { Horn, Dust, Knuckle, Bow, Leaf, Prism, Facet, Earth }
         internal enum Path { Cuff, Cross, LowSweep, Shoulder, Downstroke, Upswing }
@@ -32,7 +38,8 @@ namespace ScholayGame
         }
         readonly List<Mark> marks = new();
 
-        internal static MeleeStyle Style(PlayerController player) => player.Brawler ? MeleeStyle.Vajra : player.Def.id switch
+        internal static MeleeStyle Style(PlayerController player) => player.Brawler ? MeleeStyle.ApeFist :
+            player.Kit is YamiKit { Practice: { TwoLegged: true } card } ? card.CraneForm ? MeleeStyle.CraneLeg : MeleeStyle.MantisClaw : player.Def.id switch
         {
             "rhino" => MeleeStyle.Horn, "gorilla" => MeleeStyle.Fist,
             "giraffe" => MeleeStyle.LeafBow, "zebra" => MeleeStyle.PrismWand, _ => MeleeStyle.None
@@ -41,23 +48,52 @@ namespace ScholayGame
         internal static void Strike(PlayerController player, Vector3 point, int stage, bool air = false, bool slam = false,
             float reach = 0f, bool finisher = false, bool overhead = false)
         {
-            var swing = new Swing { epoch = LanSession.RoomEpoch, style = Style(player), point = point, facing = player.Facing,
+            Send(new Swing { epoch = LanSession.RoomEpoch, style = Style(player), point = point, facing = player.Facing,
                 order = player.Body.SortingOrder + 7, stage = stage, air = air, slam = slam, reach = reach,
-                origin = player.Body.GroundPoint + Vector3.up * player.Body.height, finisher = finisher, overhead = overhead };
+                origin = player.Body.FeetPoint + Vector3.up * player.Body.height, finisher = finisher, overhead = overhead });
+        }
+
+        /// A K swing, from its MeleeStrike.
+        internal static void Strike(PlayerController player, Vector3 point, in MeleeStrike strike, float reach, bool overhead)
+        {
+            Send(new Swing { epoch = LanSession.RoomEpoch, style = strike.style, point = point, facing = player.Facing,
+                order = player.Body.SortingOrder + 7, stage = strike.stage, air = strike.airborne, reach = reach,
+                origin = player.Body.FeetPoint + Vector3.up * player.Body.height, finisher = strike.finisher,
+                overhead = overhead, growth = strike.growth, element = strike.element, tint = strike.tint });
+        }
+
+        static void Send(Swing swing)
+        {
             DrawSwing(swing);
             if (LanWorld.HostWorld) LanSession.Broadcast("world.meleeswing", JsonUtility.ToJson(swing));
         }
 
+        /// The colour the marks of the swing being drawn take (Swing.tint), white otherwise.
+        static Color swingTint = Color.white;
+        /// For the checks: the colour of the last swing drawn.
+        internal static Color LastSwingTint = Color.white;
+
         internal static void DrawSwing(Swing s)
         {
+            swingTint = s.tint.a > 0f ? s.tint : Color.white;
+            LastSwingTint = swingTint;
+            try { DrawSwingMarks(s); }
+            finally { swingTint = Color.white; }
+        }
+
+        static void DrawSwingMarks(Swing s)
+        {
+            Swung?.Invoke(s);
+            if (s.style is MeleeStyle.MantisClaw or MeleeStyle.CraneLeg) { TwoLegged(s); return; }
             float f = s.facing < 0 ? -1f : 1f;
             bool heavy = s.finisher || s.slam;
-            float strength = heavy ? 1.22f : 1f;
+            // marks beside the limb grow with the reach (an arc is already drawn to the reach)
+            float strength = (heavy ? 1.22f : 1f) * (s.growth > 0f ? s.growth : 1f);
             float tilt = s.air ? -26f : s.stage == 1 ? 14f : -5f;
             var p = s.point;
-            if (s.reach > 0f && (s.style == MeleeStyle.Fist || s.style == MeleeStyle.Vajra || (s.style == MeleeStyle.Horn && heavy)))
+            if (s.reach > 0f && (s.style == MeleeStyle.Fist || s.style == MeleeStyle.ApeFist || (s.style == MeleeStyle.Horn && heavy)))
             {
-                bool gold = s.style == MeleeStyle.Vajra;
+                bool gold = s.style == MeleeStyle.ApeFist;
                 Path path = s.style == MeleeStyle.Horn ? Path.Upswing : s.overhead ? Path.Downstroke :
                     heavy ? (gold ? Path.Upswing : Path.Shoulder) : s.air || s.stage == 1 ? Path.Cross :
                     s.stage == 2 ? Path.LowSweep : Path.Cuff;
@@ -66,9 +102,9 @@ namespace ScholayGame
                     path == Path.Downstroke ? 1.3f : gold ? 1.40f : .97f;
                 var center = s.origin + new Vector3(f * (s.reach - width * .5f), centerY);
                 var mark = Acquire();
-                var arc = FxClip.Get(WindClip(path));   // the library's pixel arc for this path, warm gold for the vajra
+                var arc = FxClip.Get(WindClip(path));   // the library's pixel arc for this path, warm gold for the ape rig
                 mark.wind = arc != null ? arc.frames : FistWind.Frames(path, gold);
-                mark.tint = gold && arc != null ? new Color(1f, .84f, .5f) : Color.white;
+                mark.tint = gold && arc != null ? new Color(1f, .84f, .5f) : swingTint;
                 mark.alpha = 1f; mark.velocity = Vector3.zero;
                 var height = path == Path.Upswing || path == Path.Downstroke ? 1.85f : path == Path.Shoulder ? 1.03f : .74f;
                 var sr = mark.image;
@@ -104,7 +140,7 @@ namespace ScholayGame
                     if (heavy) Stamp(Shape.Facet,p + new Vector3(.36f*f,.22f),f,12,.13f,.72f,.10f,
                         new Vector2(.55f*f,.30f),s.order);
                     break;
-                case MeleeStyle.Vajra:
+                case MeleeStyle.ApeFist:
                     if (s.slam)
                     {
                         Stamp(Shape.Earth,p + Vector3.up*.09f,f,0,1.48f,.72f,.19f,Vector2.zero,s.order);
@@ -119,23 +155,26 @@ namespace ScholayGame
             }
         }
 
-        internal static void Contact(MeleeStyle style, Vector3 point, float facing, bool heavy, int order)
+        internal static void Contact(MeleeStyle style, Vector3 point, float facing, bool heavy, int order, float grow = 1f, float linger = 1f)
         {
+            if (style is MeleeStyle.MantisClaw or MeleeStyle.CraneLeg) { TwoLeggedContact(style, point, facing, heavy, order, grow); return; }
             Shape shape = style switch { MeleeStyle.Horn => Shape.Dust, MeleeStyle.Fist => Shape.Knuckle,
                 MeleeStyle.LeafBow => Shape.Leaf, MeleeStyle.PrismWand => Shape.Facet, _ => Shape.Earth };
-            float size = style == MeleeStyle.Vajra ? .46f : style == MeleeStyle.Fist ? .34f : .26f;
+            float size = style == MeleeStyle.ApeFist ? .46f : style == MeleeStyle.Fist ? .34f : .26f;
+            size *= grow;
             float f = facing < 0 ? -1f : 1f;
-            if (style == MeleeStyle.Fist || style == MeleeStyle.Vajra || (style == MeleeStyle.Horn && heavy))
+            // on a boss (grow > 1) every blow has the bright flash: dust or a leaf alone is lost on it
+            if (grow > 1f || style == MeleeStyle.Fist || style == MeleeStyle.ApeFist || (style == MeleeStyle.Horn && heavy))
             {
-                var flash = style == MeleeStyle.Vajra ? Fx.Cream : (Color)new Color32(240,245,237,255);
-                if (!FxClip.Play("punch-flash",point,order+2,width:heavy ? .95f : .7f,flip:f < 0,seconds:heavy ? .3f : .22f))
-                    Fx.Spawn(SpriteFactory.Kind.Star,point,flash,heavy ? .13f : .09f,heavy ? .51f : .33f,
+                var flash = style == MeleeStyle.ApeFist ? Fx.Cream : (Color)new Color32(240,245,237,255);
+                if (!FxClip.Play("punch-flash",point,order+2,width:(heavy ? .95f : .7f)*grow,flip:f < 0,seconds:(heavy ? .3f : .22f)*linger))
+                    Fx.Spawn(SpriteFactory.Kind.Star,point,flash,(heavy ? .13f : .09f)*linger,(heavy ? .51f : .33f)*grow,
                         growTo:.08f,angle:21f*f,order:order+2);
             }
             Stamp(shape,point,f,style == MeleeStyle.LeafBow ? 32f : -16f,size*(heavy ? 1.34f : 1f),
-                heavy ? .83f : .65f,heavy ? .135f : .095f,new Vector2(.60f*f,.35f),order);
+                heavy ? .83f : .65f,(heavy ? .135f : .095f)*linger,new Vector2(.60f*f,.35f),order);
             if (heavy)
-                Stamp(shape,point + new Vector3(.12f*f,.10f),f,42,size*.42f,.60f,.14f,new Vector2(1.15f*f,.80f),order+1);
+                Stamp(shape,point + new Vector3(.12f*f,.10f)*grow,f,42,size*.42f,.60f,.14f*linger,new Vector2(1.15f*f,.80f),order+1);
         }
 
         static Mark Acquire()
@@ -168,7 +207,7 @@ namespace ScholayGame
             // the library's animated pixel mark, played over a slightly longer life; the drawn rows are the fallback
             var clip = FxClip.Get(StampClip(shape));
             mark.wind = clip?.frames;
-            mark.tint = Color.white;
+            mark.tint = swingTint;
             var sr = mark.image;
             if (clip != null)
             {

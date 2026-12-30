@@ -5,7 +5,12 @@ namespace ScholayGame
     public sealed partial class RhinoStrikes
     {
         static readonly float[] LotusContacts = { .16f, .39f, .66f, .94f };
-        static readonly Color HoofLight = new Color32(255, 232, 173, 230);
+        /// 莲华's drawing (12-25, scripts/rhino_fists.py lotus): when each of its frames comes up; frames 2, 7, 14 and 19 land its blows.
+        internal const string LotusClip = "rhino-lotus";
+        static readonly float[] LotusStarts = { 0f, .06f, .13f, .23f, .27f, .31f, .35f, .385f, .42f, .46f, .505f, .55f, .59f, .625f, .655f, .76f, .80f, .845f, .89f, .94f, .98f, 1.15f, 1.19f };
+        /// He goes .22 forward into the knee and .32 into the spinning kick, there when the blow lands (it was one jump each).
+        static readonly (float from, float to, float length)[] LotusPaces = { (.23f, .39f, .22f), (.44f, .66f, .32f) };
+        bool lotusOff;
 
         bool ShowMartialMotion()
         {
@@ -17,7 +22,7 @@ namespace ScholayGame
                         : elapsed < .65f ? 4 : Mathf.Min(8, 5 + Mathf.FloorToInt((elapsed - .65f) / .093f));
                     break;
                 case Move.Lotus:
-                    frame = beats == 0 ? 0 : elapsed - LotusContacts[beats - 1] < .105f ? beats * 2 - 1 : beats * 2;
+                    frame = System.Array.FindLastIndex(LotusStarts, t => t <= elapsed);
                     break;
                 default:
                     return false;
@@ -28,6 +33,14 @@ namespace ScholayGame
 
         void AdvanceLotus()
         {
+            float due = 0f;
+            foreach (var (from, to, length) in LotusPaces) due += length * Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(from, to, elapsed));
+            if (due > stepDone) { Shift(Vector2.right * player.Facing, due - stepDone); stepDone = due; }
+            if (!lotusOff && elapsed >= .44f)
+            {
+                lotusOff = true;
+                FxBurst.Play("fist-step", player.Body.GroundPoint, player.Body.SortingOrder + 2, player.Facing < 0f, share: true);
+            }
             const float liftOff = .44f, apex = .66f, landing = .94f;
             if (elapsed < liftOff || elapsed >= landing) player.Body.height = 0f;
             else if (elapsed <= apex)
@@ -49,40 +62,32 @@ namespace ScholayGame
             switch (beat)
             {
                 case 0:
-                    MartialHit(player, x + facing * .82f, lane, 1.02f, .60f, 0f, .75f, 12, HitType.Light, .30f, facing, false, strikePower);
-                    HoofTrail(.77f, .27f, 1.43f, -8f);
+                    MartialHit(player, x + facing * .82f, lane, 1.02f, .60f, 0f, .75f, 12, HitType.Light, .30f, facing, false, strikePower, xiliuId);
+                    KickedAir(1, .95f, .2f);
                     GameAudio.Action(GameAudio.Cue.SwingHoof,x,1.17f);
                     break;
                 case 1:
-                    Shift(Vector2.right * facing,.22f);
-                    MartialHit(player, x + facing * .79f, lane, .86f, .65f, 0f, 1.9f, 16, HitType.Launch, .68f, facing, true, strikePower);
-                    HoofTrail(.62f, .79f, 1.23f, 66f);
+                    MartialHit(player, x + facing * .79f, lane, .86f, .65f, 0f, 1.9f, 16, HitType.Launch, .68f, facing, true, strikePower, xiliuId);
+                    KickedAir(2, .45f, .75f);
                     GameAudio.Action(GameAudio.Cue.SwingHeavy,x,1.13f);
                     break;
                 case 2:
-                    Shift(Vector2.right * facing,.32f);
-                    MartialHit(player, x + facing * .32f, lane, 1.48f, .87f, .28f, 2.95f, 19, HitType.Heavy, .7f, facing, false, strikePower);
-                    HoofTrail(.55f, .28f, 2.05f, -12f);
+                    MartialHit(player, x + facing * .32f, lane, 1.48f, .87f, .28f, 2.95f, 19, HitType.Heavy, .7f, facing, false, strikePower, xiliuId);
+                    KickedAir(3, .85f, .6f);
                     GameAudio.Action(GameAudio.Cue.SwingHoof,x,.94f);
                     break;
                 case 3:
-                    MartialHit(player, x + facing * .49f, lane, 1.72f, 1.05f, 0f, 3.0f, 38, HitType.Down, 7.5f, facing, true, strikePower);
-                    Stamp(x + facing * .55f, lane, 1.75f);
+                    MartialHit(player, x + facing * .49f, lane, 1.72f, 1.05f, 0f, 3.0f, 38, HitType.Down, 7.5f, facing, true, strikePower, xiliuId);
+                    KickedAir(4, .1f, .05f);
                     GameAudio.Action(GameAudio.Cue.GroundSlam,x,.89f);
                     break;
             }
         }
 
-        void HoofTrail(float ahead, float height, float size, float angle)
-        {
-            var ground = player.Body.GroundPoint;
-            var origin = ground + new Vector3(ahead * player.Facing, player.Body.height + height);
-            var wind = Fx.Spawn(SpriteFactory.Kind.FistWave,origin,HoofLight,.18f,size,
-                new Vector2(player.Facing * 2.4f,0f),growTo:size * 1.12f,angle:angle * player.Facing,
-                order:player.Body.SortingOrder + 10,art:"fx-rhino-fury");
-            wind.GetComponent<SpriteRenderer>().flipX = player.Facing < 0f;
-            LanVisual.Track(wind);
-        }
+        /// The air a kick of 莲华 throws, and what it raises off the floor (FxCastPrefabs.Fists.cs).
+        void KickedAir(int kick, float ahead, float height) =>
+            FxBurst.Play("lotus-" + kick, player.Body.GroundPoint + new Vector3(ahead * player.Facing, player.Body.height + height),
+                player.Body.SortingOrder + 10, player.Facing < 0f, share: true);
 
         internal static void Stamp(float x, float lane, float radius)
         {
@@ -97,7 +102,7 @@ namespace ScholayGame
 
         // Horizontal overlap includes the target's body. Vertical limits differ for sweep, knee, spin and stomp.
         internal static void MartialHit(PlayerController owner, float x, float lane, float xRadius, float laneRadius,
-            float bottom, float top, int damage, HitType reaction, float knock, float facing, bool accent, float power = 1f)
+            float bottom, float top, int damage, HitType reaction, float knock, float facing, bool accent, float power, string move)
         {
             foreach (var enemy in Enemy.AttackTargets.ToArray())
             {
@@ -107,7 +112,7 @@ namespace ScholayGame
                 if (dx * dx + dy * dy > 1f) continue;
                 float dir = facing != 0f ? facing : enemy.X < x ? -1f : 1f;
                 var packet = new DamagePacket {
-                    attacker=owner, owner=owner, source=DamageSource.Skill, min=Mathf.RoundToInt(damage * power), max=Mathf.RoundToInt((damage + 3) * power), procCoef=.48f,
+                    attacker=owner, owner=owner, source=DamageSource.Skill, move=move, min=Mathf.RoundToInt(damage * power), max=Mathf.RoundToInt((damage + 3) * power), procCoef=.48f,
                     reaction=new HitInfo { type=reaction, dirX=dir, knock=knock, point=enemy.Center,
                         meleeStyle=MeleeStyle.Horn, meleeFinisher=accent, shake=accent ? .13f : .045f }
                 };

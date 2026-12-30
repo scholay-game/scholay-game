@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: zebra-ride-fire
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: zebra-ride-fire
+  body:
+  - {fileID: -7128971741713099550, guid: 489d7a57c2131412f9825c291fe818a8, type: 3}
+  - {fileID: 2336390762352004039, guid: 489d7a57c2131412f9825c291fe818a8, type: 3}
+  - {fileID: -9115313549793516327, guid: 489d7a57c2131412f9825c291fe818a8, type: 3}
+  - {fileID: -2822774676969000922, guid: 489d7a57c2131412f9825c291fe818a8, type: 3}
+  - {fileID: 2108873706172489814, guid: 489d7a57c2131412f9825c291fe818a8, type: 3}
+  - {fileID: -8575692243059052627, guid: 489d7a57c2131412f9825c291fe818a8, type: 3}
+  over: []
+  frameSeconds:
+  - 0.06
+  - 0.06
+  - 0.045
+  - 0.045
+  - 0.045
+  - 0.045
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle:
+  - {x: 0.98, y: 0.87}
+  - {x: 0.98, y: 0.87}
+  - {x: 0.98, y: 0.87}
+  - {x: 0.98, y: 0.87}
+  - {x: 0.98, y: 0.87}
+  - {x: 0.98, y: 0.87}
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: zebra-meteor-call
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: zebra-meteor-call
+  body:
+  - {fileID: -841082168038958030, guid: f7edd9daa7c254587b95a0a3a50ecdb1, type: 3}
+  - {fileID: 794049374258706881, guid: f7edd9daa7c254587b95a0a3a50ecdb1, type: 3}
+  - {fileID: 3296078907434115867, guid: f7edd9daa7c254587b95a0a3a50ecdb1, type: 3}
+  - {fileID: -8894186446266955751, guid: f7edd9daa7c254587b95a0a3a50ecdb1, type: 3}
+  - {fileID: 2093926307534975670, guid: f7edd9daa7c254587b95a0a3a50ecdb1, type: 3}
+  - {fileID: 517107433602876698, guid: f7edd9daa7c254587b95a0a3a50ecdb1, type: 3}
+  - {fileID: 4670964481740669836, guid: f7edd9daa7c254587b95a0a3a50ecdb1, type: 3}
+  - {fileID: 3205022854546063184, guid: f7edd9daa7c254587b95a0a3a50ecdb1, type: 3}
+  over: []
+  frameSeconds:
+  - 0.09
+  - 0.14
+  - 0.14
+  - 0.13
+  - 0.09
+  - 0.13
+  - 0.13
+  - 0.09
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle:
+  - {x: 0.9, y: 0.05}
+  - {x: -0.01, y: 2.4}
+  - {x: -0.01, y: 2.4}
+  - {x: -0.01, y: 2.4}
+  - {x: 1.06, y: 0.42}
+  - {x: 1.06, y: 0.42}
+  - {x: 1.06, y: 0.42}
+  - {x: 1.01, y: 0.01}
+  bakedMuzzleLower: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: 4
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

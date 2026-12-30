@@ -62,6 +62,8 @@ namespace ScholayGame
             yield return VerticalRoll(Key.W, 1);
             yield return VerticalRoll(Key.S, -1);
             yield return VerifyChain();
+            yield return VerifyStride();
+            yield return VerifyBackHop();
             InputSystem.RemoveDevice(keyboard);
             Record(failures == 0, "Completed four characters in both directions");
             Application.Quit(failures == 0 ? 0 : 1);
@@ -190,9 +192,15 @@ namespace ScholayGame
         {
             for (int i = 0; i < 180 && player.State != PlayerState.Free; i++) yield return rendered;
             CombatEvents.Acted += OnAction;
-            Record(LanProgress.CanChainRoll(player), "A fresh character has 二段翻滚 from the start");
-            yield return ChainCase("unlocked held key", true, 1);
-            yield return ChainCase("unlocked re-press and attempted third roll", false, 2);
+            // 12-17 lead: one roll at a time by default; a second needs PlayerController.ExtraRolls (attributes later)
+            Record(!LanProgress.CanChainRoll(player), "A fresh character cannot roll twice in a row");
+            yield return ChainCase("default re-press", false, 1);
+            int extra = PlayerController.ExtraRolls;
+            PlayerController.ExtraRolls = 1;
+            Record(LanProgress.CanChainRoll(player), "With one extra roll the hero can roll twice in a row");
+            yield return ChainCase("one extra roll, held key", true, 1);
+            yield return ChainCase("one extra roll, re-press and attempted third roll", false, 2);
+            PlayerController.ExtraRolls = extra;
             CombatEvents.Acted -= OnAction;
         }
 
@@ -244,6 +252,65 @@ namespace ScholayGame
             bool complete = frames.Take(expected).All(segment => segment.SequenceEqual(Enumerable.Range(0, RollFrames)));
             Record(rollStarts.Count == expected && (hold || repeated) && ordered && hidden && complete && player.State == PlayerState.Free,
                 $"{label}: {rollStarts.Count} roll starts, full sequences {complete}, reversed {reversed}, third press {third}");
+        }
+
+        /// 12-17 lead: walking into a run and stopping from one should be smooth. Hold D 1.2 s and let go: the speed only
+        /// rises, never by a jolt; the strip changes from walk to run once, on the step it was on; letting go carries the hero
+        /// on a little, slowing, instead of stopping dead.
+        IEnumerator VerifyStride()
+        {
+            InputSystem.QueueStateEvent(keyboard, new KeyboardState());
+            for (int i = 0; i < 120 && player.State != PlayerState.Free; i++) yield return rendered;
+            player.Teleport(-4f, 1.2f, 1);
+            for (int i = 0; i < 30; i++) yield return rendered;
+            var speeds = new List<float>();
+            string clip = null, switchedFrom = null;
+            int switches = 0, before = -1, after = -1;
+            float x = player.X, t0 = Time.time;
+            InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.D));
+            while (Time.time - t0 < 1.2f)
+            {
+                yield return rendered;
+                speeds.Add((player.X - x) / Mathf.Max(Time.deltaTime, 1e-4f));
+                x = player.X;
+                var now = player.View.clip ? player.View.clip.id : "";
+                if (clip == null && !now.EndsWith("walk")) continue;   // still standing
+                if (clip != null && now != clip) { switches++; switchedFrom = clip; after = player.View.frame; }
+                else if (switches == 0) before = player.View.frame;
+                clip = now;
+            }
+            InputSystem.QueueStateEvent(keyboard, new KeyboardState());
+            float released = player.X, top = speeds.Count > 0 ? speeds[^1] : 0f;
+            for (int i = 0; i < 60; i++) yield return rendered;
+            float carried = player.X - released;
+            float jolt = 0f;
+            for (int i = 2; i < speeds.Count; i++) jolt = Mathf.Max(jolt, speeds[i] - speeds[i - 1]);
+            bool rising = speeds.Skip(1).Zip(speeds.Skip(2), (a, b) => b >= a - .05f).All(ok => ok);
+            int count = player.View.clip ? player.View.clip.FrameCount : 8;
+            // the new strip carries on the step: the same frame number (both have 8 frames), or the next one
+            bool inStep = after == before || after == (before + 1) % count;
+            Record(rising && jolt < 1.2f && switches == 1 && switchedFrom != null && switchedFrom.EndsWith("walk") && inStep &&
+                   top > player.Def.runSpeed * .95f && carried > .15f && carried < .6f && player.State == PlayerState.Free,
+                $"walk to run and stop: top speed {top:0.00}, largest rise in a frame {jolt:0.00}, strip changes {switches} " +
+                $"(from {switchedFrom} frame {before} to {after}), carried on {carried:0.00} after letting go");
+        }
+
+        /// 12-17 lead: the back-hop went too far (about 3.2); now about 2.4.
+        IEnumerator VerifyBackHop()
+        {
+            InputSystem.QueueStateEvent(keyboard, new KeyboardState());
+            for (int i = 0; i < 120 && player.State != PlayerState.Free; i++) yield return rendered;
+            player.Teleport(2f, 1.2f, 1);
+            for (int i = 0; i < 30; i++) yield return rendered;
+            float start = player.X;
+            InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.L));
+            yield return rendered;
+            InputSystem.QueueStateEvent(keyboard, new KeyboardState());
+            for (int i = 0; i < 240 && player.State != PlayerState.Free; i++) yield return rendered;
+            float distance = start - player.X;
+            float expected = PlayerController.BackHopRun * 2f * PlayerController.BackHopSpeed / PlayerController.Gravity;
+            Record(Mathf.Abs(distance - expected) < .25f && distance < 2.8f,
+                $"back-hop travels {distance:0.00} (expected {expected:0.00}, 3.17 before 12-17)");
         }
 
         void Record(bool ok, string result)

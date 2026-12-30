@@ -1,0 +1,843 @@
+fileFormatVersion: 2
+guid: 4e31ba30dad64fb98d915b516520063d
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: giraffe-low_00
+      rect:
+        serializedVersion: 2
+        x: 1186
+        y: 1622
+        width: 366
+        height: 404
+      alignment: 9
+      pivot: {x: 0.43989071, y: 0.0024752475}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8edf567452f354cb85b2eec53254a85e
+      internalID: 410653046764513374
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-low_01
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 110
+        width: 470
+        height: 198
+      alignment: 9
+      pivot: {x: 0.33829787, y: 0.0050505051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ce3b62767eb752fd8fadaa8426f7834c
+      internalID: 1129746566106022732
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-low_02
+      rect:
+        serializedVersion: 2
+        x: 934
+        y: 170
+        width: 458
+        height: 138
+      alignment: 9
+      pivot: {x: 0.27292576, y: 0.0072463768}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8cd2f98563bc51eab017e5dc837f599c
+      internalID: 3465491173546613148
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-low_03
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 492
+        height: 100
+      alignment: 9
+      pivot: {x: 0.32317073, y: 0.01}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b766928b1ea5c8ca66a7bddd91d7f93
+      internalID: 2768161113733169043
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-low_04
+      rect:
+        serializedVersion: 2
+        x: 492
+        y: 0
+        width: 492
+        height: 100
+      alignment: 9
+      pivot: {x: 0.32317073, y: 0.01}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3cd94dd97c0059749c30748a08342749
+      internalID: 2031251568136038217
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-low_05
+      rect:
+        serializedVersion: 2
+        x: 984
+        y: 0
+        width: 492
+        height: 100
+      alignment: 9
+      pivot: {x: 0.32317073, y: 0.01}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb1057d0dfb5563ebf85548ac57dc20b
+      internalID: 4577157551287550475
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-low_06
+      rect:
+        serializedVersion: 2
+        x: 1476
+        y: 0
+        width: 492
+        height: 100
+      alignment: 9
+      pivot: {x: 0.32317073, y: 0.01}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b77098b7cc554c58e9210778c2fab44
+      internalID: 1049919768769833796
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-low_07
+      rect:
+        serializedVersion: 2
+        x: 1392
+        y: 204
+        width: 492
+        height: 104
+      alignment: 9
+      pivot: {x: 0.32317073, y: 0.0096153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f25beb1076d857d0b3d0da483e37c0e4
+      internalID: 3733724094906482916
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-low_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 100
+        width: 464
+        height: 208
+      alignment: 9
+      pivot: {x: 0.34267241, y: 0.0048076923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ede12bf26222577a81e0758ca4b8fb14
+      internalID: 135237235740572436
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-low_09
+      rect:
+        serializedVersion: 2
+        x: 1164
+        y: 320
+        width: 456
+        height: 254
+      alignment: 9
+      pivot: {x: 0.35745614, y: 0.0039370079}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 08db33f35fbc5ca49d83de2afd449681
+      internalID: 2126787725268129409
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-low_10
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 904
+        width: 436
+        height: 314
+      alignment: 9
+      pivot: {x: 0.36009174, y: 0.0031847134}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 46e08e76718f5728ab2690724e6cdbf3
+      internalID: 3109331413362334707
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-low_11
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 1230
+        width: 400
+        height: 374
+      alignment: 9
+      pivot: {x: 0.3525, y: 0.0026737968}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d6e34dc64f15b4586d61ccae69586bc
+      internalID: 492612867021178556
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-low_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1604
+        width: 390
+        height: 422
+      alignment: 9
+      pivot: {x: 0.4025641, y: 0.0023696682}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0189cd3a246b59b8b52caf58fa162f75
+      internalID: 3831630179673190261
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-low_13
+      rect:
+        serializedVersion: 2
+        x: 796
+        y: 1614
+        width: 390
+        height: 412
+      alignment: 9
+      pivot: {x: 0.4025641, y: 0.0024271845}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b9bd336eced53c093e07ad15b711a74
+      internalID: 1432279721104710260
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-low_14
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1218
+        width: 390
+        height: 386
+      alignment: 9
+      pivot: {x: 0.39230769, y: 0.0025906736}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a55456e7f49f5b04886d02b074efaff7
+      internalID: 607144481664249847
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-low_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 874
+        width: 402
+        height: 344
+      alignment: 9
+      pivot: {x: 0.39552239, y: 0.0029069767}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cd5e7523d4c75921bd3c1ba80a25d1d5
+      internalID: 4412432143454949845
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-low_16
+      rect:
+        serializedVersion: 2
+        x: 1588
+        y: 916
+        width: 402
+        height: 302
+      alignment: 9
+      pivot: {x: 0.39054726, y: 0.0033112583}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf8ba1e68c355414a925633b3b745601
+      internalID: 2964885035745039873
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-low_17
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 574
+        width: 388
+        height: 300
+      alignment: 9
+      pivot: {x: 0.39948454, y: 0.0033333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 01df7dd95bcb5a4db0c63b27d1ca305c
+      internalID: 3514561601418702940
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-low_18
+      rect:
+        serializedVersion: 2
+        x: 1210
+        y: 910
+        width: 378
+        height: 308
+      alignment: 9
+      pivot: {x: 0.41534392, y: 0.0032467532}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4438f8058c7851efaa071171268a667c
+      internalID: 3028408452105528956
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-low_19
+      rect:
+        serializedVersion: 2
+        x: 838
+        y: 904
+        width: 372
+        height: 314
+      alignment: 9
+      pivot: {x: 0.42204301, y: 0.0031847134}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: abea7c6e1c7b5f9391eacf0b8157c130
+      internalID: 1291071891516670256
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-low_20
+      rect:
+        serializedVersion: 2
+        x: 790
+        y: 1232
+        width: 438
+        height: 372
+      alignment: 9
+      pivot: {x: 0.34931507, y: 0.002688172}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 50043ba28bce5d689e3b826e0679d7e3
+      internalID: 2178478253830428643
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-low_21
+      rect:
+        serializedVersion: 2
+        x: 806
+        y: 606
+        width: 406
+        height: 268
+      alignment: 9
+      pivot: {x: 0.36699507, y: 0.0037313433}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 67d727b38d1f58fb9e334c88e8b6a653
+      internalID: 2176167195853629011
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-low_22
+      rect:
+        serializedVersion: 2
+        x: 1212
+        y: 608
+        width: 390
+        height: 266
+      alignment: 9
+      pivot: {x: 0.37692308, y: 0.0037593985}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 788218e6aab75e2fb8a38ad99edf2e15
+      internalID: 4081258354605764117
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-low_23
+      rect:
+        serializedVersion: 2
+        x: 1602
+        y: 608
+        width: 378
+        height: 266
+      alignment: 9
+      pivot: {x: 0.38359788, y: 0.0037593985}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de9056ecb33050bbb15a785c6e7fe8ba
+      internalID: 3556287194148628666
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-low_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 308
+        width: 380
+        height: 266
+      alignment: 9
+      pivot: {x: 0.38157895, y: 0.0037593985}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 31009de95c4d5a14aceb6486884acff2
+      internalID: 3236791286170832882
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-low_25
+      rect:
+        serializedVersion: 2
+        x: 380
+        y: 308
+        width: 386
+        height: 266
+      alignment: 9
+      pivot: {x: 0.37564767, y: 0.0037593985}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6f01a598bd555e5f8027d4fe6651c655
+      internalID: 11211713195132501
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-low_26
+      rect:
+        serializedVersion: 2
+        x: 766
+        y: 308
+        width: 398
+        height: 266
+      alignment: 9
+      pivot: {x: 0.36934673, y: 0.0037593985}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 900f91a50c195bc6801315fdb0086986
+      internalID: 5372203881752966
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-low_27
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 602
+        width: 418
+        height: 272
+      alignment: 9
+      pivot: {x: 0.36124402, y: 0.0036764706}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d3da2e41aca54938e43b657ac299e3f
+      internalID: 1027865627637423679
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-low_28
+      rect:
+        serializedVersion: 2
+        x: 1228
+        y: 1258
+        width: 436
+        height: 346
+      alignment: 9
+      pivot: {x: 0.35091743, y: 0.0028901734}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3556e3a1876a5b23b607ea50e2740a4c
+      internalID: 3893338036002622028
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-low_29
+      rect:
+        serializedVersion: 2
+        x: 1552
+        y: 1628
+        width: 430
+        height: 398
+      alignment: 9
+      pivot: {x: 0.36046512, y: 0.0025125628}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ca656b7d8605078b417fd593985425b
+      internalID: 3753747374095549019
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-low_30
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 1608
+        width: 406
+        height: 418
+      alignment: 9
+      pivot: {x: 0.38669951, y: 0.0023923445}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c66c000004c501d99f84351e5fb2faf
+      internalID: 1871319664202297263
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 7ab6b8b4072d47d4af8af54bb94e297e
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      giraffe-low_00: 410653046764513374
+      giraffe-low_01: 1129746566106022732
+      giraffe-low_02: 3465491173546613148
+      giraffe-low_03: 2768161113733169043
+      giraffe-low_04: 2031251568136038217
+      giraffe-low_05: 4577157551287550475
+      giraffe-low_06: 1049919768769833796
+      giraffe-low_07: 3733724094906482916
+      giraffe-low_08: 135237235740572436
+      giraffe-low_09: 2126787725268129409
+      giraffe-low_10: 3109331413362334707
+      giraffe-low_11: 492612867021178556
+      giraffe-low_12: 3831630179673190261
+      giraffe-low_13: 1432279721104710260
+      giraffe-low_14: 607144481664249847
+      giraffe-low_15: 4412432143454949845
+      giraffe-low_16: 2964885035745039873
+      giraffe-low_17: 3514561601418702940
+      giraffe-low_18: 3028408452105528956
+      giraffe-low_19: 1291071891516670256
+      giraffe-low_20: 2178478253830428643
+      giraffe-low_21: 2176167195853629011
+      giraffe-low_22: 4081258354605764117
+      giraffe-low_23: 3556287194148628666
+      giraffe-low_24: 3236791286170832882
+      giraffe-low_25: 11211713195132501
+      giraffe-low_26: 5372203881752966
+      giraffe-low_27: 1027865627637423679
+      giraffe-low_28: 3893338036002622028
+      giraffe-low_29: 3753747374095549019
+      giraffe-low_30: 1871319664202297263
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

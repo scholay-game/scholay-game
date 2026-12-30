@@ -1,15 +1,15 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 namespace ScholayGame
 {
-    /// 热烈 with the rainbow staff (SYSTEMS.md 六): every swing of the staff launches a magic orb (unlimited, no reload).
+    /// 热烈 with the peach-wood sword (SYSTEMS.md 六; the rainbow staff until 12-18): every thrust sends a paper talisman
+    /// (unlimited, no reload).
     /// Starting skills:
     ///   1 追踪法弹: five orbs that home in on enemies across depth lines.
     ///   2 范围挥击: a close-range sweep of the staff that launches enemies in front (and a little behind).
     ///   3 魔法护盾: absorbs damage for a few seconds.
-    ///   4 元素倾泻: five straight orbs from the Ustadi rapid-fire core.
+    /// (The fourth, 元素倾泻, was deleted 12-21: its fan of five bolts lives on in 元素狂涌, WizardPractice.Rapid.cs.)
     public class WizardKit : CharacterKit
     {
         public static float ShieldHp = 55f, ShieldSeconds = 6f;
@@ -26,8 +26,13 @@ namespace ScholayGame
         internal WizardPractice Practice { get; private set; }
         internal override bool AddFollower(Enemy victim) => Practice && Practice.AddFollower(victim);
         internal override int Followers => Practice ? Practice.Followers : 0;
+        internal override GameObject LastFollower => Practice ? Practice.LastFollower : null;
+        internal override void DropFollower(GameObject follower) { if (Practice) Practice.DropFollower(follower); }
+        internal override void LeaveRoom() { if (Practice) Practice.SendSummonsAway(); }
         internal override void ClearFollowers() { if (Practice) Practice.ClearFollowers(); }
+        internal override (LayeredClip clip, int frame)? CatchPose(float held) => Practice && Practice.SealGuard is { } guard && guard ? (guard, guard.FrameAt(held)) : null;
         internal override bool Concealed => Practice && Practice.Concealed;
+        internal override SpriteRenderer FormBody => Practice ? Practice.FormBody : null;
         internal override bool OccupiesControls => Practice && Practice.OccupiesControls;
 
         internal override Skill PracticeSkill(string id)
@@ -44,49 +49,32 @@ namespace ScholayGame
             skills = new List<Skill>
             {
                 new Skill { id = "zebra-homing", name = "追踪法弹", desc = "放出 5 颗会追人的法弹（不受深度线限制）", cooldown = 6f, castTime = 0.5f, run = Homing },
-                new Skill { id = "zebra-sweep", name = "范围挥击", desc = "法杖横扫身前，挑飞近处的敌人", cooldown = 4f, castTime = 0.3f, run = Sweep },
+                new Skill { id = "zebra-sweep", name = "范围挥击", desc = "木剑横扫身前，挑飞近处的敌人", cooldown = 4f, castTime = 0.3f, run = Sweep },
                 new Skill { id = "zebra-shield", name = "魔法护盾", desc = $"获得 {ShieldHp:0} 点护盾，持续 {ShieldSeconds:0} 秒", cooldown = 12f, castTime = 0.35f,
                             run = () => P.GiveShield(ShieldHp, ShieldSeconds, new Color32(200, 160, 255, 255)) },
-                new Skill { id = "re-ustadi-rapid-core", name = "元素倾泻", desc = "装填 8 组法弹，15 秒内每点一下 J，朝面向的方向沿同一条水平线发射 5 颗",
-                            cooldown = 4f, castAnim = false, cooldownOnEnd = true },
             };
-            var barrage = skills[3];
-            barrage.activate = () => FireSupply.Begin(P, barrage, "zebra.ustadi.rapid", 8, "组", 15f, .55f,
-                _ => P.StartCoroutine(ElementalBarrage()));
         }
 
         static readonly Color ChargedOrb = new Color32(147, 250, 230, 255);
+        /// What the charge's level adds to the shot being fired (1 = a plain tap; 主创 12-22: it grows like 雅美's).
+        internal float ChargeRank { get; private set; } = 1f;
         const string ChargeSkill = "zebra.ustadi.charge.core";
 
         public override void OnFire(ref BulletMod b)
         {
-            b.color = Rainbow[shot++ % Rainbow.Length];
+            b.color = Color.white;   // the talisman keeps its own yellow paper and red spiral
+            shot++;
+            ChargeRank = 1f;
             if (P.LastRangedPower <= 1f) return;
             // Practice grants the whole book on entry. An unlocked solo skill also works without a hotbar slot.
             if (P.RunSkillLevel(ChargeSkill) <= 0) return;
             if (P.PracticeBook == null && !KnowsGuide(ChargeSkill) && !(GuideChoice < 0 && P.keyboardEnabled && !LanSession.Active && LanProgress.HasUnlockedSkill(ChargeSkill))) return;
             b.color = ChargedOrb;
+            ChargeRank = RunSkillTuning.Power(P, ChargeSkill);
             b.extraPierce = int.MaxValue - P.Def.pierce;
+            if (Practice && Practice.ThrowsItself) return;   // a stone or a glob of lava, no staff light
             var muzzle = P.View.MuzzleWorld() ?? P.Center;
             FxClip.Play("magic-cast", muzzle, P.Body.SortingOrder + 12, width: 1.05f, tint: ChargedOrb, seconds: .3f, share: true);
-        }
-
-        IEnumerator ElementalBarrage()
-        {
-            var facing = P.Facing;
-            var muzzle = P.View.MuzzleWorld() ?? (P.Body.GroundPoint + new Vector3(facing * .8f, .8f));
-            float depth = P.Depth;
-            float height = muzzle.y - P.Body.GroundPoint.y;
-            var interval = new WaitForSeconds(.1f);
-            for (int i = 0; i < 5 && P.IsAlive && P.Kit == this; i++)
-            {
-                var color = Rainbow[i];
-                Shot.Spawn(P.Def, muzzle.x, depth, height, facing, 0f, false, PlayerController.DepthTolerance,
-                    owner: P, source: DamageSource.Skill, tint: color);
-                FxClip.Play("magic-cast", muzzle, P.Body.SortingOrder + 8, width: .7f, tint: color, seconds: .25f, share: true);
-                GameAudio.Action(GameAudio.Cue.Magic, muzzle.x, .92f + .05f * i);
-                if (i < 4) yield return interval;
-            }
         }
 
         void Homing()

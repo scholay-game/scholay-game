@@ -1,0 +1,498 @@
+fileFormatVersion: 2
+guid: 473bb9d37a4c5b74817880722440bbaa
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: giraffe-run_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1672
+        width: 505
+        height: 367
+      alignment: 9
+      pivot: {x: 0.48712871, y: 0.0081743869}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c530d498414251a49909c50d60167a65
+      internalID: 1804189786975926885
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-run_01
+      rect:
+        serializedVersion: 2
+        x: 1006
+        y: 1678
+        width: 513
+        height: 361
+      alignment: 9
+      pivot: {x: 0.48732943, y: 0.0083102493}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2904920a04bf5be7a3b6adb6fee31820
+      internalID: 2573435238560765984
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-run_02
+      rect:
+        serializedVersion: 2
+        x: 532
+        y: 1317
+        width: 521
+        height: 355
+      alignment: 9
+      pivot: {x: 0.47792706, y: 0.0084507042}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 221cb84a3e7b5097b1e4a8d59c5c261c
+      internalID: 3595184037953283612
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-run_03
+      rect:
+        serializedVersion: 2
+        x: 1053
+        y: 1324
+        width: 518
+        height: 348
+      alignment: 9
+      pivot: {x: 0.45752896, y: 0.0086206897}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 851d964e06be5d50bc490269f0841d09
+      internalID: 4344005969605565705
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-run_04
+      rect:
+        serializedVersion: 2
+        x: 1060
+        y: 978
+        width: 507
+        height: 338
+      alignment: 9
+      pivot: {x: 0.42406312, y: 0.0088757396}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2e43edcfbee256e7ba02428ffc8ed2a6
+      internalID: 4179976590338216614
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-run_05
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 643
+        width: 514
+        height: 328
+      alignment: 9
+      pivot: {x: 0.41828794, y: 0.0091463415}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 30b316dfe7d153f48da79e5d22a5cb77
+      internalID: 983929166454180727
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-run_06
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 315
+        width: 532
+        height: 320
+      alignment: 9
+      pivot: {x: 0.42857143, y: 0.009375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a4ea721e23a351bfb985e448e1738e7e
+      internalID: 4144970033735634558
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-run_07
+      rect:
+        serializedVersion: 2
+        x: 1078
+        y: 319
+        width: 532
+        height: 316
+      alignment: 9
+      pivot: {x: 0.42481203, y: 0.0094936709}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9fee3fc3bbe651c3a28e10eb1a5e0bef
+      internalID: 2489946245928193007
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-run_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 538
+        height: 315
+      alignment: 9
+      pivot: {x: 0.43122677, y: 0.0095238095}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 076bb348357152938a5873291813b7a3
+      internalID: 745472358664615843
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-run_09
+      rect:
+        serializedVersion: 2
+        x: 532
+        y: 316
+        width: 546
+        height: 319
+      alignment: 9
+      pivot: {x: 0.44505495, y: 0.0094043887}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 478799d4654b5302b982a714b8c94284
+      internalID: 4144058314575659652
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-run_10
+      rect:
+        serializedVersion: 2
+        x: 1066
+        y: 645
+        width: 548
+        height: 326
+      alignment: 9
+      pivot: {x: 0.4580292, y: 0.009202454}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 93cd7275d7ae5a318266bfee03c9033e
+      internalID: 173036664686969662
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-run_11
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 635
+        width: 552
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47101449, y: 0.0089285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d081fe75988a512f8998915ddd4ab1d2
+      internalID: 691462375132017106
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-run_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 971
+        width: 547
+        height: 345
+      alignment: 9
+      pivot: {x: 0.48263254, y: 0.0086956522}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: afdb9a2f59e357ed9f1bfa60d69442c4
+      internalID: 2241660533370798788
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-run_13
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1316
+        width: 532
+        height: 356
+      alignment: 9
+      pivot: {x: 0.4887218, y: 0.0084269663}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cde0889c40c95b3fa6bd2680f04f5936
+      internalID: 2791429679268976950
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-run_14
+      rect:
+        serializedVersion: 2
+        x: 547
+        y: 973
+        width: 513
+        height: 343
+      alignment: 9
+      pivot: {x: 0.48538012, y: -0.052478134}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: deb6fd408497540d903d8c697ed67ce9
+      internalID: 1170245862913637609
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-run_15
+      rect:
+        serializedVersion: 2
+        x: 505
+        y: 1677
+        width: 501
+        height: 362
+      alignment: 9
+      pivot: {x: 0.48103792, y: -0.0055248619}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a467643ed59b57bd9950e37821e88e73
+      internalID: 1824207954189520499
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 7ab6b8b4072d47d4af8af54bb94e297e
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      giraffe-run_00: 1804189786975926885
+      giraffe-run_01: 2573435238560765984
+      giraffe-run_02: 3595184037953283612
+      giraffe-run_03: 4344005969605565705
+      giraffe-run_04: 4179976590338216614
+      giraffe-run_05: 983929166454180727
+      giraffe-run_06: 4144970033735634558
+      giraffe-run_07: 2489946245928193007
+      giraffe-run_08: 745472358664615843
+      giraffe-run_09: 4144058314575659652
+      giraffe-run_10: 173036664686969662
+      giraffe-run_11: 691462375132017106
+      giraffe-run_12: 2241660533370798788
+      giraffe-run_13: 2791429679268976950
+      giraffe-run_14: 1170245862913637609
+      giraffe-run_15: 1824207954189520499
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

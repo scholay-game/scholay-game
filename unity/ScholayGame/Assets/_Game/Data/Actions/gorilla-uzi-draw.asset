@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: gorilla-uzi-draw
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: gorilla-uzi-draw
+  body:
+  - {fileID: -2218627375119170577, guid: 23fbccce4cace4220a2cd54aa0f342d7, type: 3}
+  - {fileID: 2188820252651479379, guid: 23fbccce4cace4220a2cd54aa0f342d7, type: 3}
+  - {fileID: 1244216217034222910, guid: 23fbccce4cace4220a2cd54aa0f342d7, type: 3}
+  - {fileID: 7288748850615460269, guid: 23fbccce4cace4220a2cd54aa0f342d7, type: 3}
+  - {fileID: 2215470776993349872, guid: 23fbccce4cace4220a2cd54aa0f342d7, type: 3}
+  - {fileID: -7018273330582863794, guid: 23fbccce4cace4220a2cd54aa0f342d7, type: 3}
+  - {fileID: 3603608760838167314, guid: 23fbccce4cace4220a2cd54aa0f342d7, type: 3}
+  - {fileID: -3414984595889543388, guid: 23fbccce4cace4220a2cd54aa0f342d7, type: 3}
+  over: []
+  frameSeconds:
+  - 0.048
+  - 0.048
+  - 0.048
+  - 0.048
+  - 0.048
+  - 0.048
+  - 0.048
+  - 0.048
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle:
+  - {x: 0.66, y: 0.77}
+  - {x: 0.71, y: 1.01}
+  - {x: 0.83, y: 0.98}
+  - {x: 0.85, y: 0.86}
+  - {x: 0.69, y: 0.39}
+  - {x: 0.66, y: 0.42}
+  - {x: 0.62, y: 0.68}
+  - {x: 1.07, y: 1.24}
+  bakedMuzzleLower: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

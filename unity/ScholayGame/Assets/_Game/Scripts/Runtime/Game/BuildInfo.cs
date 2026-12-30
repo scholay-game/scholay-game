@@ -20,6 +20,9 @@ namespace ScholayGame
         public static string Number => Field(0);
         public static string Day => Field(1);
         public static string Commit => Field(2);
+        /// When the commit was made (Unix seconds): the same for every platform, and higher in a later package of the same version.
+        /// Only the update check reads it (GameUpdate); players never see it. 0: unknown.
+        internal static long Order => long.TryParse(Field(3), out long n) ? n : 0;
 
         /// 例：「0.1.0 · 第 12 次构建 · 12-04」
         public static string Line

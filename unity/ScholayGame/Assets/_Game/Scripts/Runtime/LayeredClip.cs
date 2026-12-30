@@ -15,6 +15,8 @@ namespace ScholayGame
         public ProxyTrack far = new ProxyTrack();
         /// Local muzzle positions for frames whose weapon is already painted on the body.
         public Vector2[] bakedMuzzle = Array.Empty<Vector2>();
+        /// The same for the second gun of a pair (双乌兹).
+        public Vector2[] bakedMuzzleLower = Array.Empty<Vector2>();
         public int[] firstShellPoses = Array.Empty<int>();
         public int[] nextShellPoses = Array.Empty<int>();
         public int[] settleShellPoses = Array.Empty<int>();

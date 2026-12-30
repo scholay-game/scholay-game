@@ -10,9 +10,9 @@ above the page's buttons, and that the keyboard focus frame is drawn on every pa
 and how the page looks is for a person to see in the screenshots. This run opens a 1280x720 window (they need one).
 
 --continue-save FILE puts a copy of that solo save (campaign.json) in the profile instead of starting a new adventure:
-单人游戏, 继续冒险 and 出发 are pressed in the lobby, the save's place, hero and study record must arrive in play
+单人游戏 and 继续游戏 are pressed in the lobby, the save's place, hero and study record must arrive in play
 unchanged (a study record left from an earlier playthrough must give way to one that starts from nothing), and the
-hero walks out of camp into the room the save stands at. The file itself is not touched.
+hero stands in the room the save stands at (a save at camp: 出发, then out of camp into chapter 1). The file itself is not touched.
 """
 
 import argparse
@@ -34,8 +34,8 @@ CYCLE_STEPS = ("[ReleaseSmoke] starting playthrough 2 at camp", "[ReleaseSmoke] 
                "[ReleaseSmoke] playthrough 2 chapter 1 walked: ")
 # --updates: the 更新内容 page was turned to its last page: every note on some page and inside its box, the focus drawn.
 UPDATES_STEP = "[ReleaseSmoke] 更新内容 walked: "
-# --continue-save: the save as the lobby describes it, as it arrived in play, and the room outside the camp.
-CONTINUE_STEPS = ("[ReleaseSmoke] save found: ", "[ReleaseSmoke] continued: ", "[ReleaseSmoke] left camp into: ")
+# --continue-save: the save as the lobby describes it, as it arrived in play, and the room it leads to.
+CONTINUE_STEPS = ("[ReleaseSmoke] save found: ", "[ReleaseSmoke] continued: ", "[ReleaseSmoke] the save's room: ")
 
 
 def unpack_player(archive, destination):

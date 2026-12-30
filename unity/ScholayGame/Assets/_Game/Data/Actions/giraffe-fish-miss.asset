@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: giraffe-fish-miss
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: giraffe-fish-miss
+  body:
+  - {fileID: -6922001732828377350, guid: c223180c46a574350947842d69e8c630, type: 3}
+  - {fileID: -7366354243359621911, guid: c223180c46a574350947842d69e8c630, type: 3}
+  - {fileID: -178808894061645765, guid: c223180c46a574350947842d69e8c630, type: 3}
+  - {fileID: -1356482199404217529, guid: c223180c46a574350947842d69e8c630, type: 3}
+  - {fileID: 3587586189251401882, guid: c223180c46a574350947842d69e8c630, type: 3}
+  - {fileID: -7352492325498394832, guid: c223180c46a574350947842d69e8c630, type: 3}
+  - {fileID: 3416438108274352618, guid: c223180c46a574350947842d69e8c630, type: 3}
+  - {fileID: -6268027430678000386, guid: c223180c46a574350947842d69e8c630, type: 3}
+  over: []
+  frameSeconds:
+  - 0.06
+  - 0.09
+  - 0.08
+  - 0.12
+  - 0.13
+  - 0.09
+  - 0.09
+  - 0.1
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle:
+  - {x: 1.38, y: 1.67}
+  - {x: 1.04, y: 1.89}
+  - {x: 0.73, y: 2.04}
+  - {x: 0.72, y: 2.03}
+  - {x: 0.77, y: 1.98}
+  - {x: 0.92, y: 1.9}
+  - {x: 1.22, y: 1.77}
+  - {x: 1.4, y: 1.66}
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

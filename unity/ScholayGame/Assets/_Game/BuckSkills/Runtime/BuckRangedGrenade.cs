@@ -2,29 +2,27 @@ using UnityEngine;
 
 namespace ScholayGame
 {
-    // Detonates once on the first body along its swept path, or when it reaches the floor.
+    // 科学重炮's shell (Ub, 主创 12-21), seen as the four rockets round it (BuckRocket): flies straight along his facing at the muzzle's height and blows up on the first
+    // body along its swept path, or at the end of its range, in one big ring (BuckSkillCombat.Cannon*).
     internal sealed class BuckRangedGrenade : MonoBehaviour
     {
         PlayerController owner;
-        LayeredClip art;
-        SpriteRenderer sprite;
         CampTrainingRange.Shell rangeShell;
-        float x, depth, height, facing, speedY, rangeLeft, speed;
+        BuckRocket.Flight flight;
+        int order;
+        float x, depth, height, facing, rangeLeft, speed, power = 1f;
 
-        internal static void Launch(PlayerController owner, Vector3 muzzle, float facing, LayeredClip clip)
+        internal static BuckRocket.Flight Launch(PlayerController owner, Vector3 muzzle, float facing, float power = 1f)
         {
             var grenade = new GameObject("Buck science grenade").AddComponent<BuckRangedGrenade>();
-            grenade.owner = owner; grenade.art = clip; grenade.x = muzzle.x; grenade.depth = owner.Depth;
+            grenade.owner = owner; grenade.power = power; grenade.x = muzzle.x; grenade.depth = owner.Depth;
             grenade.height = muzzle.y - owner.Body.GroundPoint.y; grenade.facing = facing;
             grenade.speed = owner.Def.bulletSpeed * .52f;
-            grenade.speedY = 1.8f; grenade.rangeLeft = owner.Def.range;
+            grenade.rangeLeft = BuckSkillCombat.CannonRange;
             grenade.rangeShell = BuckRangedDamage.Track(owner);
             grenade.transform.position = muzzle;
-            grenade.transform.localScale = new Vector3(facing, 1f, 1f);
-            grenade.sprite = grenade.gameObject.AddComponent<SpriteRenderer>();
-            grenade.sprite.sprite = clip && clip.FrameCount > 1 ? clip.body[1] : SpriteFactory.Get(SpriteFactory.Kind.Bullet);
-            grenade.sprite.sortingOrder = owner.Body.SortingOrder + 9;
-            LanVisual.Track(grenade);
+            grenade.order = owner.Body.SortingOrder + 9;
+            return grenade.flight = new BuckRocket.Flight { at = muzzle, speed = grenade.speed };
         }
 
         void Update()
@@ -34,38 +32,35 @@ namespace ScholayGame
             if (dt <= 0f) return;
             float distance = Mathf.Min(speed * dt, rangeLeft);
             float hitDistance = distance;
-            float endHeight = height + speedY * dt - 5f * dt * dt;
-            bool explode = rangeLeft <= distance || endHeight <= .08f;
-            if (endHeight <= .08f && height > .08f) hitDistance = distance * Mathf.InverseLerp(height, endHeight, .08f);
+            bool explode = rangeLeft <= distance;
             foreach (var target in Enemy.AttackTargets)
-            {
-                if (!target || !target.Alive || Mathf.Abs(target.Depth - depth) > .42f) continue;
+            {   // anyone in its lane on the floor or low in the air (a flyer well above the shell lets it pass)
+                if (!target || !target.Alive || Mathf.Abs(target.Depth - depth) > .42f || target.Height > height + .3f) continue;
                 float offset = (target.X - x) * facing;
                 if (offset < -target.halfWidth || offset - target.halfWidth > hitDistance) continue;
-                float entry = Mathf.Max(0f, offset - target.halfWidth);
-                float impactHeight = Mathf.Lerp(height, endHeight, entry / Mathf.Max(.001f, distance));
-                if (impactHeight < target.Height - .18f || impactHeight > target.Height + target.bodyHeight + .18f) continue;
-                hitDistance = entry; explode = true;
+                if (target.LetsPast) { BuckRangedDamage.Hit(owner, target, 1, facing, Element.None, rangeShell, power, move: BuckSkillCombat.CannonGuide); continue; }   // a crate: it flies on
+                hitDistance = Mathf.Max(0f, offset - target.halfWidth); explode = true;
             }
-            height = Mathf.Max(.08f, Mathf.Lerp(height, endHeight, hitDistance / Mathf.Max(.001f, distance)));
-            x += facing * hitDistance; speedY -= 10f * dt; rangeLeft -= hitDistance;
-            transform.position = Floor.Point(x, depth, height);
+            x += facing * hitDistance; rangeLeft -= hitDistance;
+            transform.position = flight.at = Floor.Point(x, depth, height);
             if (!explode) return;
-            BuckRangedEffect.Play(art, transform.position, facing, sprite.sortingOrder + 1, .3f, firstFrame:2);
-            FxClip.Play("bomb-blast", transform.position, sprite.sortingOrder, width: 2.4f, share: true);
-            GameAudio.Action(GameAudio.Cue.Heavy, x, .67f);
+            var ground = Floor.Point(x, depth);
+            SkillMoments.Segment(owner, BuckSkillCombat.CannonGuide, 0, 1, new Vector2(x, depth));   // 每段回调: the blast (美术的特效接口)
+            BuckHeavyFx.Blast(transform.position, ground, order + 2, Floor.Order(depth) - 1, facing);
+            GameAudio.Action(GameAudio.Cue.RocketBlast, x);
+            GameFeel.Shake(.24f, .2f);
             for (int i = Enemy.AttackTargets.Count - 1; i >= 0; i--)
             {
                 var target = Enemy.AttackTargets[i];
                 if (!target || !target.Alive) continue;
-                float dx = Mathf.Max(0f, Mathf.Abs(target.X - x) - target.halfWidth) / 1.75f;
-                float dz = (target.Depth - depth) / .86f;
-                float dy = (Mathf.Clamp(height, target.Height, target.Height + target.bodyHeight) - height) / 1.4f;
+                float dx = Mathf.Max(0f, Mathf.Abs(target.X - x) - target.halfWidth) / BuckSkillCombat.CannonRadius;
+                float dz = (target.Depth - depth) / BuckSkillCombat.CannonDepth;
+                float dy = (Mathf.Clamp(height, target.Height, target.Height + target.bodyHeight) - height) / 1.6f;
                 if (dx*dx + dz*dz + dy*dy <= 1f)
-                    BuckRangedDamage.Hit(owner, target, owner.Def.pellets, target.X >= x ? 1f : -1f, Element.None, rangeShell);
+                    BuckRangedDamage.Hit(owner, target, BuckSkillCombat.CannonPellets, target.X >= x ? 1f : -1f, Element.None, rangeShell, power, move: BuckSkillCombat.CannonGuide);
             }
             Destroy(gameObject);
         }
-        void OnDestroy() { if (rangeShell != null) rangeShell.pending--; }
+        void OnDestroy() { flight.over = true; if (rangeShell != null) rangeShell.pending--; }
     }
 }

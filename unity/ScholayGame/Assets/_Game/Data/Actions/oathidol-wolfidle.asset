@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: oathidol-wolfidle
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: oathidol-wolfidle
+  body:
+  - {fileID: 4605699222983453790, guid: d4ffd3643b46a4df6b79e3c86ed74bac, type: 3}
+  - {fileID: 8520811830364639824, guid: d4ffd3643b46a4df6b79e3c86ed74bac, type: 3}
+  - {fileID: 6961023769475658388, guid: d4ffd3643b46a4df6b79e3c86ed74bac, type: 3}
+  - {fileID: 8383509925959924179, guid: d4ffd3643b46a4df6b79e3c86ed74bac, type: 3}
+  - {fileID: 3424579204522726371, guid: d4ffd3643b46a4df6b79e3c86ed74bac, type: 3}
+  - {fileID: 4074021830930532465, guid: d4ffd3643b46a4df6b79e3c86ed74bac, type: 3}
+  over: []
+  frameSeconds:
+  - 0.17
+  - 0.17
+  - 0.17
+  - 0.17
+  - 0.17
+  - 0.17
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

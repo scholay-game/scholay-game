@@ -15,8 +15,7 @@ MonoBehaviour:
   id: owl-hurt
   body:
   - {fileID: 2545248803868447108, guid: 967d956b70bbc4a2ebe93335923519a5, type: 3}
-  over:
-  - {fileID: 6942467925424949142, guid: afe22733711fd47be979e4d4b7775e81, type: 3}
+  over: []
   frameSeconds:
   - 0.2
   near:

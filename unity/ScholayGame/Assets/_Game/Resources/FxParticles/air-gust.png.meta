@@ -1,0 +1,3562 @@
+fileFormatVersion: 2
+guid: bfa97a96b8c2c491996506dbe370e70f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2754217339664449596
+    second: air-gust_0
+  - first:
+      213: -664154715992175760
+    second: air-gust_1
+  - first:
+      213: -5294210404998269763
+    second: air-gust_2
+  - first:
+      213: 4234557792582541718
+    second: air-gust_3
+  - first:
+      213: 5658078959361120562
+    second: air-gust_4
+  - first:
+      213: 4922466420317033368
+    second: air-gust_5
+  - first:
+      213: -4656339492023823029
+    second: air-gust_6
+  - first:
+      213: -6114842275418156777
+    second: air-gust_7
+  - first:
+      213: 3420290978292253933
+    second: air-gust_8
+  - first:
+      213: -4788566204406270519
+    second: air-gust_9
+  - first:
+      213: -4735757538241018864
+    second: air-gust_10
+  - first:
+      213: -6484276186510757931
+    second: air-gust_11
+  - first:
+      213: -4043545726625672096
+    second: air-gust_12
+  - first:
+      213: -2515545581597922749
+    second: air-gust_13
+  - first:
+      213: -1881634905005191304
+    second: air-gust_14
+  - first:
+      213: -131122796991944804
+    second: air-gust_15
+  - first:
+      213: 1055043811060348343
+    second: air-gust_16
+  - first:
+      213: 1144347648740643678
+    second: air-gust_17
+  - first:
+      213: 6152687794961767137
+    second: air-gust_18
+  - first:
+      213: 6913651463352651465
+    second: air-gust_19
+  - first:
+      213: -479916160367574481
+    second: air-gust_20
+  - first:
+      213: -1200715264946984990
+    second: air-gust_21
+  - first:
+      213: -4599243901695056256
+    second: air-gust_22
+  - first:
+      213: 6331463904156566974
+    second: air-gust_23
+  - first:
+      213: 4370084258669884128
+    second: air-gust_24
+  - first:
+      213: 1076567268368951021
+    second: air-gust_25
+  - first:
+      213: 3023533829114562759
+    second: air-gust_26
+  - first:
+      213: 1250404437709239040
+    second: air-gust_27
+  - first:
+      213: -4509618914032339969
+    second: air-gust_28
+  - first:
+      213: 9157519026033798766
+    second: air-gust_29
+  - first:
+      213: 6377551125338475441
+    second: air-gust_30
+  - first:
+      213: -7475482150839590681
+    second: air-gust_31
+  - first:
+      213: -2910084766628848237
+    second: air-gust_32
+  - first:
+      213: -3377646080921068646
+    second: air-gust_33
+  - first:
+      213: 1887127057533244002
+    second: air-gust_34
+  - first:
+      213: -8160677626921371478
+    second: air-gust_35
+  - first:
+      213: -8112517920695796598
+    second: air-gust_36
+  - first:
+      213: 8293594141288413590
+    second: air-gust_37
+  - first:
+      213: 480382801075532399
+    second: air-gust_38
+  - first:
+      213: 3470575945685880707
+    second: air-gust_39
+  - first:
+      213: 1008978298746730278
+    second: air-gust_40
+  - first:
+      213: 6852488181331329754
+    second: air-gust_41
+  - first:
+      213: 7615076433733068198
+    second: air-gust_42
+  - first:
+      213: 1610840410945262407
+    second: air-gust_43
+  - first:
+      213: -8193172215541664749
+    second: air-gust_44
+  - first:
+      213: 6942184129691182974
+    second: air-gust_45
+  - first:
+      213: 1626881798884293107
+    second: air-gust_46
+  - first:
+      213: 898692635775354545
+    second: air-gust_47
+  - first:
+      213: 1680415839990772281
+    second: air-gust_48
+  - first:
+      213: 4769478600570175525
+    second: air-gust_49
+  - first:
+      213: -60651346942646225
+    second: air-gust_50
+  - first:
+      213: -3751865829797071398
+    second: air-gust_51
+  - first:
+      213: 2366384905369844508
+    second: air-gust_52
+  - first:
+      213: -4899777670942719326
+    second: air-gust_53
+  - first:
+      213: 8585265608831517258
+    second: air-gust_54
+  - first:
+      213: -3510020330749506342
+    second: air-gust_55
+  - first:
+      213: -8219050886836078904
+    second: air-gust_56
+  - first:
+      213: -3049657016112803406
+    second: air-gust_57
+  - first:
+      213: -5623989305388224792
+    second: air-gust_58
+  - first:
+      213: -2698250025468819831
+    second: air-gust_59
+  - first:
+      213: -4980762664236577841
+    second: air-gust_60
+  - first:
+      213: 8079848767665531571
+    second: air-gust_61
+  - first:
+      213: -1204750820418657402
+    second: air-gust_62
+  - first:
+      213: 8233540655715312847
+    second: air-gust_63
+  - first:
+      213: -3583659205273716332
+    second: air-gust_64
+  - first:
+      213: -1976753980247399508
+    second: air-gust_65
+  - first:
+      213: 2381730035896778292
+    second: air-gust_66
+  - first:
+      213: 656816822099947254
+    second: air-gust_67
+  - first:
+      213: -641746072347414961
+    second: air-gust_68
+  - first:
+      213: -5974402491221587832
+    second: air-gust_69
+  - first:
+      213: -4681633114593807529
+    second: air-gust_70
+  - first:
+      213: -1979678948708286400
+    second: air-gust_71
+  - first:
+      213: 1148855914936416151
+    second: air-gust_72
+  - first:
+      213: 2847795880574330849
+    second: air-gust_73
+  - first:
+      213: 732261215270321541
+    second: air-gust_74
+  - first:
+      213: 954153928663296825
+    second: air-gust_75
+  - first:
+      213: 8641804777683671196
+    second: air-gust_76
+  - first:
+      213: -7129049275275046052
+    second: air-gust_77
+  - first:
+      213: 8889653924359451988
+    second: air-gust_78
+  - first:
+      213: -2670659330958563078
+    second: air-gust_79
+  - first:
+      213: 3273835243500849451
+    second: air-gust_80
+  - first:
+      213: -4568512183115554889
+    second: air-gust_81
+  - first:
+      213: -3000790666539677755
+    second: air-gust_82
+  - first:
+      213: 714008722587670838
+    second: air-gust_83
+  - first:
+      213: 5055835661905882243
+    second: air-gust_84
+  - first:
+      213: 2269688661036903365
+    second: air-gust_85
+  - first:
+      213: 7936910401278031574
+    second: air-gust_86
+  - first:
+      213: 4464051813002369464
+    second: air-gust_87
+  - first:
+      213: 6570868332698768482
+    second: air-gust_88
+  - first:
+      213: -903343456259412027
+    second: air-gust_89
+  - first:
+      213: 8619238616762016897
+    second: air-gust_90
+  - first:
+      213: -2452471492513888037
+    second: air-gust_91
+  - first:
+      213: -3653563405547439307
+    second: air-gust_92
+  - first:
+      213: 6721107882977355502
+    second: air-gust_93
+  - first:
+      213: -3699341816152693557
+    second: air-gust_94
+  - first:
+      213: 7587238350935160916
+    second: air-gust_95
+  - first:
+      213: -4158526290306403171
+    second: air-gust_96
+  - first:
+      213: -8732650997227429492
+    second: air-gust_97
+  - first:
+      213: 2726555613596453557
+    second: air-gust_98
+  - first:
+      213: -6545037631200037123
+    second: air-gust_99
+  - first:
+      213: -7909060577740055925
+    second: air-gust_100
+  - first:
+      213: -7410332467334463715
+    second: air-gust_101
+  - first:
+      213: -3707603696152609635
+    second: air-gust_102
+  - first:
+      213: 4129551584765291039
+    second: air-gust_103
+  - first:
+      213: 580859593788123476
+    second: air-gust_104
+  - first:
+      213: -4871702893965513630
+    second: air-gust_105
+  - first:
+      213: -7386920798496958286
+    second: air-gust_106
+  - first:
+      213: -928610746319261879
+    second: air-gust_107
+  - first:
+      213: 4753709723485834898
+    second: air-gust_108
+  - first:
+      213: 3574451376746576678
+    second: air-gust_109
+  - first:
+      213: 1567556821178752996
+    second: air-gust_110
+  - first:
+      213: -6926768072053111791
+    second: air-gust_111
+  - first:
+      213: -609383974705834289
+    second: air-gust_112
+  - first:
+      213: -1194045758058381681
+    second: air-gust_113
+  - first:
+      213: 3445317039899690385
+    second: air-gust_114
+  - first:
+      213: 3588984962655421693
+    second: air-gust_115
+  - first:
+      213: 5459478774782048448
+    second: air-gust_116
+  - first:
+      213: 1558796354036837930
+    second: air-gust_117
+  - first:
+      213: -4349230875252225680
+    second: air-gust_118
+  - first:
+      213: -1319469239726165888
+    second: air-gust_119
+  - first:
+      213: 3059589451407489961
+    second: air-gust_120
+  - first:
+      213: -9136976366822698967
+    second: air-gust_121
+  - first:
+      213: -2187146705916600306
+    second: air-gust_122
+  - first:
+      213: 9145539008135074967
+    second: air-gust_123
+  - first:
+      213: 580827853903138994
+    second: air-gust_124
+  - first:
+      213: 6991415107008982387
+    second: air-gust_125
+  - first:
+      213: 9035416329506539914
+    second: air-gust_126
+  - first:
+      213: -8334193842227897068
+    second: air-gust_127
+  - first:
+      213: -2625307394393557660
+    second: air-gust_128
+  - first:
+      213: -8452252494632744513
+    second: air-gust_129
+  - first:
+      213: -4626877644663211783
+    second: air-gust_130
+  - first:
+      213: 5187525822180048073
+    second: air-gust_131
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: air-gust_0
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 1252
+        width: 117
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c30cbe4f312f83620800000000000000
+      internalID: 2754217339664449596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_1
+      rect:
+        serializedVersion: 2
+        x: 246
+        y: 1237
+        width: 191
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07bc26dfdc278c6f0800000000000000
+      internalID: -664154715992175760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_2
+      rect:
+        serializedVersion: 2
+        x: 486
+        y: 1236
+        width: 229
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db4b6e3cfaf2786b0800000000000000
+      internalID: -5294210404998269763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_3
+      rect:
+        serializedVersion: 2
+        x: 806
+        y: 1236
+        width: 149
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 691aebf60eb24ca30800000000000000
+      internalID: 4234557792582541718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_4
+      rect:
+        serializedVersion: 2
+        x: 1102
+        y: 1236
+        width: 86
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 239d4d3f5d8858e40800000000000000
+      internalID: 5658078959361120562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_5
+      rect:
+        serializedVersion: 2
+        x: 1186
+        y: 1254
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89319c1012d105440800000000000000
+      internalID: 4922466420317033368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_6
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 1197
+        width: 31
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b451c4007eb516fb0800000000000000
+      internalID: -4656339492023823029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_7
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 1187
+        width: 79
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 711d82c2957b32ba0800000000000000
+      internalID: -6114842275418156777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_8
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 1185
+        width: 30
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de44595f580577f20800000000000000
+      internalID: 3420290978292253933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_9
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 1174
+        width: 164
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c57ce278689b8db0800000000000000
+      internalID: -4788566204406270519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_10
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 1183
+        width: 34
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01404ce2c95374eb0800000000000000
+      internalID: -4735757538241018864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_11
+      rect:
+        serializedVersion: 2
+        x: 503
+        y: 1160
+        width: 192
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5df608dd9293306a0800000000000000
+      internalID: -6484276186510757931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_12
+      rect:
+        serializedVersion: 2
+        x: 663
+        y: 1183
+        width: 34
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0649d63d59072e7c0800000000000000
+      internalID: -4043545726625672096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_13
+      rect:
+        serializedVersion: 2
+        x: 744
+        y: 1171
+        width: 134
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34a6d881f9cf61dd0800000000000000
+      internalID: -2515545581597922749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_14
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 1160
+        width: 25
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87f8032f50713e5e0800000000000000
+      internalID: -1881634905005191304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_15
+      rect:
+        serializedVersion: 2
+        x: 991
+        y: 1171
+        width: 78
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c97e657c2882e2ef0800000000000000
+      internalID: -131122796991944804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_16
+      rect:
+        serializedVersion: 2
+        x: 1039
+        y: 1160
+        width: 15
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b5f9bc91c444ae00800000000000000
+      internalID: 1055043811060348343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_17
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 1094
+        width: 98
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e535dbe9f1a81ef00800000000000000
+      internalID: 1144347648740643678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_18
+      rect:
+        serializedVersion: 2
+        x: 281
+        y: 1094
+        width: 153
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ead39083fcb26550800000000000000
+      internalID: 6152687794961767137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_19
+      rect:
+        serializedVersion: 2
+        x: 521
+        y: 1094
+        width: 159
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ce8ef5306932ff50800000000000000
+      internalID: 6913651463352651465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_20
+      rect:
+        serializedVersion: 2
+        x: 807
+        y: 1101
+        width: 111
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f22425b7bcef659f0800000000000000
+      internalID: -479916160367574481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_21
+      rect:
+        serializedVersion: 2
+        x: 1090
+        y: 1105
+        width: 64
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e7227404d3365fe0800000000000000
+      internalID: -1200715264946984990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_22
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 1042
+        width: 99
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 086a51c0a043c20c0800000000000000
+      internalID: -4599243901695056256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_23
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 1052
+        width: 58
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb5c57310e0edd750800000000000000
+      internalID: 6331463904156566974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_24
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 1030
+        width: 169
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e27b84ca78a5ac30800000000000000
+      internalID: 4370084258669884128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_25
+      rect:
+        serializedVersion: 2
+        x: 414
+        y: 1052
+        width: 58
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de6a1f70a3cb0fe00800000000000000
+      internalID: 1076567268368951021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_26
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 1025
+        width: 210
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c800ca8fffb5f920800000000000000
+      internalID: 3023533829114562759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_27
+      rect:
+        serializedVersion: 2
+        x: 654
+        y: 1052
+        width: 58
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0033b3f06345a5110800000000000000
+      internalID: 1250404437709239040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_28
+      rect:
+        serializedVersion: 2
+        x: 728
+        y: 1026
+        width: 132
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff338bc9d7d9a61c0800000000000000
+      internalID: -4509618914032339969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_29
+      rect:
+        serializedVersion: 2
+        x: 969
+        y: 1026
+        width: 70
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6e20aa190b061f70800000000000000
+      internalID: 9157519026033798766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_30
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 944
+        width: 90
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bb41b275fc918850800000000000000
+      internalID: 6377551125338475441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_31
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 961
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e0ee623790c14890800000000000000
+      internalID: -7475482150839590681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_32
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 957
+        width: 49
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39ddfc2b25d4d97d0800000000000000
+      internalID: -2910084766628848237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_33
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 944
+        width: 140
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9b95b1f8c03021d0800000000000000
+      internalID: -3377646080921068646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_34
+      rect:
+        serializedVersion: 2
+        x: 369
+        y: 974
+        width: 24
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2621c467f0c603a10800000000000000
+      internalID: 1887127057533244002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_35
+      rect:
+        serializedVersion: 2
+        x: 430
+        y: 961
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa8bfd87fe27fbe80800000000000000
+      internalID: -8160677626921371478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_36
+      rect:
+        serializedVersion: 2
+        x: 498
+        y: 957
+        width: 52
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8cbfeedeeb8a6f80800000000000000
+      internalID: -8112517920695796598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_37
+      rect:
+        serializedVersion: 2
+        x: 530
+        y: 944
+        width: 141
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 699b1ce1ee3c81370800000000000000
+      internalID: 8293594141288413590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_38
+      rect:
+        serializedVersion: 2
+        x: 670
+        y: 961
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f627056cc99aaa600800000000000000
+      internalID: 480382801075532399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_39
+      rect:
+        serializedVersion: 2
+        x: 740
+        y: 959
+        width: 32
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38f4f984f66f92030800000000000000
+      internalID: 3470575945685880707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_40
+      rect:
+        serializedVersion: 2
+        x: 773
+        y: 957
+        width: 91
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62770eaba6c900e00800000000000000
+      internalID: 1008978298746730278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_41
+      rect:
+        serializedVersion: 2
+        x: 846
+        y: 980
+        width: 25
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad201d3e1bde81f50800000000000000
+      internalID: 6852488181331329754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_42
+      rect:
+        serializedVersion: 2
+        x: 914
+        y: 977
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a5ab1a8baf2ea960800000000000000
+      internalID: 7615076433733068198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_43
+      rect:
+        serializedVersion: 2
+        x: 981
+        y: 960
+        width: 116
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7439c34b1dada5610800000000000000
+      internalID: 1610840410945262407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_44
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 895
+        width: 23
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 314f90d77410c4e80800000000000000
+      internalID: -8193172215541664749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_45
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 903
+        width: 60
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e77e8974fa7975060800000000000000
+      internalID: 6942184129691182974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_46
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 884
+        width: 92
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f9fb026068d39610800000000000000
+      internalID: 1626881798884293107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_47
+      rect:
+        serializedVersion: 2
+        x: 540
+        y: 881
+        width: 120
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b646a5d03cc87c00800000000000000
+      internalID: 898692635775354545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_48
+      rect:
+        serializedVersion: 2
+        x: 801
+        y: 882
+        width: 98
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 932f691ad49025710800000000000000
+      internalID: 1680415839990772281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_49
+      rect:
+        serializedVersion: 2
+        x: 1063
+        y: 882
+        width: 76
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52000d67487903240800000000000000
+      internalID: 4769478600570175525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_50
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 825
+        width: 47
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f28a55adbe5882ff0800000000000000
+      internalID: -60651346942646225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_51
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 825
+        width: 56
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad5f402f7e1beebc0800000000000000
+      internalID: -3751865829797071398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_52
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 810
+        width: 113
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1b7a66a88617d020800000000000000
+      internalID: 2366384905369844508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_53
+      rect:
+        serializedVersion: 2
+        x: 525
+        y: 805
+        width: 151
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a2811d1b2e700cb0800000000000000
+      internalID: -4899777670942719326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_54
+      rect:
+        serializedVersion: 2
+        x: 813
+        y: 805
+        width: 101
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a42c7c4a59df42770800000000000000
+      internalID: 8585265608831517258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_55
+      rect:
+        serializedVersion: 2
+        x: 1085
+        y: 805
+        width: 59
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adcc6472b17e94fc0800000000000000
+      internalID: -3510020330749506342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_56
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 756
+        width: 42
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c6b64bc3c010fd80800000000000000
+      internalID: -8219050886836078904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_57
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 758
+        width: 13
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b191d30a117da5d0800000000000000
+      internalID: -3049657016112803406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_58
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 741
+        width: 77
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ee2dbf168393f1b0800000000000000
+      internalID: -5623989305388224792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_59
+      rect:
+        serializedVersion: 2
+        x: 561
+        y: 731
+        width: 78
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9860eb4d5e3ed8ad0800000000000000
+      internalID: -2698250025468819831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_60
+      rect:
+        serializedVersion: 2
+        x: 811
+        y: 731
+        width: 68
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcb86affeb6c0eab0800000000000000
+      internalID: -4980762664236577841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_61
+      rect:
+        serializedVersion: 2
+        x: 1063
+        y: 732
+        width: 49
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bae49335a3612070800000000000000
+      internalID: 8079848767665531571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_62
+      rect:
+        serializedVersion: 2
+        x: 1111
+        y: 741
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 683e51a038dd74fe0800000000000000
+      internalID: -1204750820418657402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_63
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 686
+        width: 67
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc4e5ab6a99634270800000000000000
+      internalID: 8233540655715312847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_64
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 679
+        width: 115
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 499f99990f8444ec0800000000000000
+      internalID: -3583659205273716332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_65
+      rect:
+        serializedVersion: 2
+        x: 533
+        y: 668
+        width: 135
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca3a30f6ab82194e0800000000000000
+      internalID: -1976753980247399508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_66
+      rect:
+        serializedVersion: 2
+        x: 822
+        y: 672
+        width: 86
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43e718449da9d0120800000000000000
+      internalID: 2381730035896778292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_67
+      rect:
+        serializedVersion: 2
+        x: 1102
+        y: 673
+        width: 45
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fea4c37b6b7d1900800000000000000
+      internalID: 656816822099947254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_68
+      rect:
+        serializedVersion: 2
+        x: 874
+        y: 669
+        width: 22
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4eeab9e85f0817f0800000000000000
+      internalID: -641746072347414961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_69
+      rect:
+        serializedVersion: 2
+        x: 1118
+        y: 669
+        width: 17
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88847858698a61da0800000000000000
+      internalID: -5974402491221587832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_70
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 608
+        width: 64
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7533ee39c7f770fb0800000000000000
+      internalID: -4681633114593807529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_71
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 602
+        width: 101
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0408ce42c74c684e0800000000000000
+      internalID: -1979678948708286400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_72
+      rect:
+        serializedVersion: 2
+        x: 538
+        y: 599
+        width: 124
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79734e32e5e81ff00800000000000000
+      internalID: 1148855914936416151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_73
+      rect:
+        serializedVersion: 2
+        x: 818
+        y: 600
+        width: 83
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e7247ed347658720800000000000000
+      internalID: 2847795880574330849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_74
+      rect:
+        serializedVersion: 2
+        x: 1084
+        y: 600
+        width: 31
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58dbbf212b3892a00800000000000000
+      internalID: 732261215270321541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_75
+      rect:
+        serializedVersion: 2
+        x: 1092
+        y: 607
+        width: 44
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93be40b51f5dd3d00800000000000000
+      internalID: 954153928663296825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_76
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 515
+        width: 93
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c98db18b8abdde770800000000000000
+      internalID: 8641804777683671196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_77
+      rect:
+        serializedVersion: 2
+        x: 370
+        y: 538
+        width: 35
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5399f89477801d90800000000000000
+      internalID: -7129049275275046052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_78
+      rect:
+        serializedVersion: 2
+        x: 526
+        y: 515
+        width: 96
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4553a9115256e5b70800000000000000
+      internalID: 8889653924359451988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_79
+      rect:
+        serializedVersion: 2
+        x: 610
+        y: 538
+        width: 64
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af8e12efc79efead0800000000000000
+      internalID: -2670659330958563078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_80
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 535
+        width: 29
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b29c506fecffe6d20800000000000000
+      internalID: 3273835243500849451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_81
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 535
+        width: 38
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bf5a5ddf526990c0800000000000000
+      internalID: -4568512183115554889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_82
+      rect:
+        serializedVersion: 2
+        x: 859
+        y: 542
+        width: 54
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c74893a9cc0b56d0800000000000000
+      internalID: -3000790666539677755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_83
+      rect:
+        serializedVersion: 2
+        x: 1116
+        y: 550
+        width: 30
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6395e54762ba8e900800000000000000
+      internalID: 714008722587670838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_84
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 515
+        width: 64
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38ce6ae5fbfe92640800000000000000
+      internalID: 5055835661905882243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_85
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 454
+        width: 107
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cb26d7dfcd8f7f10800000000000000
+      internalID: 2269688661036903365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_86
+      rect:
+        serializedVersion: 2
+        x: 543
+        y: 454
+        width: 114
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d6b74a55f1952e60800000000000000
+      internalID: 7936910401278031574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_87
+      rect:
+        serializedVersion: 2
+        x: 547
+        y: 474
+        width: 15
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b9d1fce87f73fd30800000000000000
+      internalID: 4464051813002369464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_88
+      rect:
+        serializedVersion: 2
+        x: 783
+        y: 455
+        width: 63
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2649f544fe9603b50800000000000000
+      internalID: 6570868332698768482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_89
+      rect:
+        serializedVersion: 2
+        x: 787
+        y: 475
+        width: 13
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cfeb73a9eda673f0800000000000000
+      internalID: -903343456259412027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_90
+      rect:
+        serializedVersion: 2
+        x: 1027
+        y: 475
+        width: 13
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 184ed62fadfad9770800000000000000
+      internalID: 8619238616762016897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_91
+      rect:
+        serializedVersion: 2
+        x: 1044
+        y: 465
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd800fadb2217fdd0800000000000000
+      internalID: -2452471492513888037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_92
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 454
+        width: 66
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53b7af7a07feb4dc0800000000000000
+      internalID: -3653563405547439307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_93
+      rect:
+        serializedVersion: 2
+        x: 1023
+        y: 459
+        width: 28
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee661f5720c264d50800000000000000
+      internalID: 6721107882977355502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_94
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 395
+        width: 33
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc46879d73c49acc0800000000000000
+      internalID: -3699341816152693557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_95
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 383
+        width: 26
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 458f5bdc4194b4960800000000000000
+      internalID: 7587238350935160916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_96
+      rect:
+        serializedVersion: 2
+        x: 362
+        y: 382
+        width: 28
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d94f92d2f52f946c0800000000000000
+      internalID: -4158526290306403171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_97
+      rect:
+        serializedVersion: 2
+        x: 567
+        y: 377
+        width: 28
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c816cc28f246fc680800000000000000
+      internalID: -8732650997227429492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_98
+      rect:
+        serializedVersion: 2
+        x: 602
+        y: 374
+        width: 32
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ba83c872eba6d520800000000000000
+      internalID: 2726555613596453557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_99
+      rect:
+        serializedVersion: 2
+        x: 808
+        y: 377
+        width: 24
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df6f1c693fa5b25a0800000000000000
+      internalID: -6545037631200037123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_100
+      rect:
+        serializedVersion: 2
+        x: 843
+        y: 375
+        width: 30
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8a12ccfe4f5d3290800000000000000
+      internalID: -7909060577740055925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_101
+      rect:
+        serializedVersion: 2
+        x: 1057
+        y: 377
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1f3cf0f1e5392990800000000000000
+      internalID: -7410332467334463715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_102
+      rect:
+        serializedVersion: 2
+        x: 1085
+        y: 375
+        width: 28
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9cf5e20512fb8cc0800000000000000
+      internalID: -3707603696152609635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_103
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 324
+        width: 32
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1a269b794d1f4930800000000000000
+      internalID: 4129551584765291039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_104
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 313
+        width: 59
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4596e1819b0af0800800000000000000
+      internalID: 580859593788123476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_105
+      rect:
+        serializedVersion: 2
+        x: 567
+        y: 308
+        width: 66
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26c61f1870c346cb0800000000000000
+      internalID: -4871702893965513630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_106
+      rect:
+        serializedVersion: 2
+        x: 807
+        y: 309
+        width: 55
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b8d4addba26c7990800000000000000
+      internalID: -7386920798496958286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_107
+      rect:
+        serializedVersion: 2
+        x: 1050
+        y: 309
+        width: 38
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94fa70b3279ec13f0800000000000000
+      internalID: -928610746319261879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_108
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 253
+        width: 26
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29e81b9aec198f140800000000000000
+      internalID: 4753709723485834898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_109
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 240
+        width: 56
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62bb2e1c6900b9130800000000000000
+      internalID: 3574451376746576678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_110
+      rect:
+        serializedVersion: 2
+        x: 563
+        y: 236
+        width: 75
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ef9993af9411c510800000000000000
+      internalID: 1567556821178752996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_111
+      rect:
+        serializedVersion: 2
+        x: 803
+        y: 237
+        width: 58
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 114c1c7532d2fdf90800000000000000
+      internalID: -6926768072053111791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_112
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 243
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc6d7dfe0880b87f0800000000000000
+      internalID: -609383974705834289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_113
+      rect:
+        serializedVersion: 2
+        x: 615
+        y: 230
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8e3e5995b5ed6fe0800000000000000
+      internalID: -1194045758058381681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_114
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 230
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19542ddf79930df20800000000000000
+      internalID: 3445317039899690385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_115
+      rect:
+        serializedVersion: 2
+        x: 1048
+        y: 237
+        width: 39
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df48b4beec2aec130800000000000000
+      internalID: 3588984962655421693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_116
+      rect:
+        serializedVersion: 2
+        x: 1095
+        y: 230
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c83ba52507f3cb40800000000000000
+      internalID: 5459478774782048448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_117
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 181
+        width: 43
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2e2a8f6605f1a510800000000000000
+      internalID: 1558796354036837930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_118
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 171
+        width: 65
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0790e6aef8d64a3c0800000000000000
+      internalID: -4349230875252225680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_119
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 165
+        width: 79
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0803112a7bd40bde0800000000000000
+      internalID: -1319469239726165888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_120
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 166
+        width: 47
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9abfca94568d57a20800000000000000
+      internalID: 3059589451407489961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_121
+      rect:
+        serializedVersion: 2
+        x: 1041
+        y: 166
+        width: 27
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 920d4667760f23180800000000000000
+      internalID: -9136976366822698967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_122
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 101
+        width: 41
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e00ec22b8a1b5a1e0800000000000000
+      internalID: -2187146705916600306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_123
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 100
+        width: 66
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7949e53d54b7bee70800000000000000
+      internalID: 9145539008135074967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_124
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 100
+        width: 81
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b09c831bd38f0800800000000000000
+      internalID: 580827853903138994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_125
+      rect:
+        serializedVersion: 2
+        x: 828
+        y: 103
+        width: 53
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37de19a6ffe760160800000000000000
+      internalID: 6991415107008982387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_126
+      rect:
+        serializedVersion: 2
+        x: 1090
+        y: 106
+        width: 29
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a89400ea74f346d70800000000000000
+      internalID: 9035416329506539914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_127
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 37
+        width: 32
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41d12c06bdef65c80800000000000000
+      internalID: -8334193842227897068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_128
+      rect:
+        serializedVersion: 2
+        x: 332
+        y: 28
+        width: 47
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46537f295d8019bd0800000000000000
+      internalID: -2625307394393557660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_129
+      rect:
+        serializedVersion: 2
+        x: 572
+        y: 26
+        width: 57
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb98189532193ba80800000000000000
+      internalID: -8452252494632744513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_130
+      rect:
+        serializedVersion: 2
+        x: 835
+        y: 26
+        width: 34
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f837a2eb470acfb0800000000000000
+      internalID: -4626877644663211783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: air-gust_131
+      rect:
+        serializedVersion: 2
+        x: 1087
+        y: 26
+        width: 22
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cc3536204bcdf740800000000000000
+      internalID: 5187525822180048073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      air-gust_0: 2754217339664449596
+      air-gust_1: -664154715992175760
+      air-gust_10: -4735757538241018864
+      air-gust_100: -7909060577740055925
+      air-gust_101: -7410332467334463715
+      air-gust_102: -3707603696152609635
+      air-gust_103: 4129551584765291039
+      air-gust_104: 580859593788123476
+      air-gust_105: -4871702893965513630
+      air-gust_106: -7386920798496958286
+      air-gust_107: -928610746319261879
+      air-gust_108: 4753709723485834898
+      air-gust_109: 3574451376746576678
+      air-gust_11: -6484276186510757931
+      air-gust_110: 1567556821178752996
+      air-gust_111: -6926768072053111791
+      air-gust_112: -609383974705834289
+      air-gust_113: -1194045758058381681
+      air-gust_114: 3445317039899690385
+      air-gust_115: 3588984962655421693
+      air-gust_116: 5459478774782048448
+      air-gust_117: 1558796354036837930
+      air-gust_118: -4349230875252225680
+      air-gust_119: -1319469239726165888
+      air-gust_12: -4043545726625672096
+      air-gust_120: 3059589451407489961
+      air-gust_121: -9136976366822698967
+      air-gust_122: -2187146705916600306
+      air-gust_123: 9145539008135074967
+      air-gust_124: 580827853903138994
+      air-gust_125: 6991415107008982387
+      air-gust_126: 9035416329506539914
+      air-gust_127: -8334193842227897068
+      air-gust_128: -2625307394393557660
+      air-gust_129: -8452252494632744513
+      air-gust_13: -2515545581597922749
+      air-gust_130: -4626877644663211783
+      air-gust_131: 5187525822180048073
+      air-gust_14: -1881634905005191304
+      air-gust_15: -131122796991944804
+      air-gust_16: 1055043811060348343
+      air-gust_17: 1144347648740643678
+      air-gust_18: 6152687794961767137
+      air-gust_19: 6913651463352651465
+      air-gust_2: -5294210404998269763
+      air-gust_20: -479916160367574481
+      air-gust_21: -1200715264946984990
+      air-gust_22: -4599243901695056256
+      air-gust_23: 6331463904156566974
+      air-gust_24: 4370084258669884128
+      air-gust_25: 1076567268368951021
+      air-gust_26: 3023533829114562759
+      air-gust_27: 1250404437709239040
+      air-gust_28: -4509618914032339969
+      air-gust_29: 9157519026033798766
+      air-gust_3: 4234557792582541718
+      air-gust_30: 6377551125338475441
+      air-gust_31: -7475482150839590681
+      air-gust_32: -2910084766628848237
+      air-gust_33: -3377646080921068646
+      air-gust_34: 1887127057533244002
+      air-gust_35: -8160677626921371478
+      air-gust_36: -8112517920695796598
+      air-gust_37: 8293594141288413590
+      air-gust_38: 480382801075532399
+      air-gust_39: 3470575945685880707
+      air-gust_4: 5658078959361120562
+      air-gust_40: 1008978298746730278
+      air-gust_41: 6852488181331329754
+      air-gust_42: 7615076433733068198
+      air-gust_43: 1610840410945262407
+      air-gust_44: -8193172215541664749
+      air-gust_45: 6942184129691182974
+      air-gust_46: 1626881798884293107
+      air-gust_47: 898692635775354545
+      air-gust_48: 1680415839990772281
+      air-gust_49: 4769478600570175525
+      air-gust_5: 4922466420317033368
+      air-gust_50: -60651346942646225
+      air-gust_51: -3751865829797071398
+      air-gust_52: 2366384905369844508
+      air-gust_53: -4899777670942719326
+      air-gust_54: 8585265608831517258
+      air-gust_55: -3510020330749506342
+      air-gust_56: -8219050886836078904
+      air-gust_57: -3049657016112803406
+      air-gust_58: -5623989305388224792
+      air-gust_59: -2698250025468819831
+      air-gust_6: -4656339492023823029
+      air-gust_60: -4980762664236577841
+      air-gust_61: 8079848767665531571
+      air-gust_62: -1204750820418657402
+      air-gust_63: 8233540655715312847
+      air-gust_64: -3583659205273716332
+      air-gust_65: -1976753980247399508
+      air-gust_66: 2381730035896778292
+      air-gust_67: 656816822099947254
+      air-gust_68: -641746072347414961
+      air-gust_69: -5974402491221587832
+      air-gust_7: -6114842275418156777
+      air-gust_70: -4681633114593807529
+      air-gust_71: -1979678948708286400
+      air-gust_72: 1148855914936416151
+      air-gust_73: 2847795880574330849
+      air-gust_74: 732261215270321541
+      air-gust_75: 954153928663296825
+      air-gust_76: 8641804777683671196
+      air-gust_77: -7129049275275046052
+      air-gust_78: 8889653924359451988
+      air-gust_79: -2670659330958563078
+      air-gust_8: 3420290978292253933
+      air-gust_80: 3273835243500849451
+      air-gust_81: -4568512183115554889
+      air-gust_82: -3000790666539677755
+      air-gust_83: 714008722587670838
+      air-gust_84: 5055835661905882243
+      air-gust_85: 2269688661036903365
+      air-gust_86: 7936910401278031574
+      air-gust_87: 4464051813002369464
+      air-gust_88: 6570868332698768482
+      air-gust_89: -903343456259412027
+      air-gust_9: -4788566204406270519
+      air-gust_90: 8619238616762016897
+      air-gust_91: -2452471492513888037
+      air-gust_92: -3653563405547439307
+      air-gust_93: 6721107882977355502
+      air-gust_94: -3699341816152693557
+      air-gust_95: 7587238350935160916
+      air-gust_96: -4158526290306403171
+      air-gust_97: -8732650997227429492
+      air-gust_98: 2726555613596453557
+      air-gust_99: -6545037631200037123
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

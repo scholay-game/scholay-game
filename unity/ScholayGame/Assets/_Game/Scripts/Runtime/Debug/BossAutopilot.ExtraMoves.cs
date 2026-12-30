@@ -91,11 +91,11 @@ namespace ScholayGame
             int slots = Enemy.AttackSlots, from = Enemy.ExtraMovesFrom;
             var defs = Campaign.AllEnemies().GroupBy(e => e.prefix).ToDictionary(g => g.Key, g => g.First());
 
-            // ---- who: grunts of the first two chapters, and nobody else
+            // ---- who: grunts (and, since 主创 12-21, the 双索 elite's hook) of the first two chapters, and nobody else
             var owners = Enemy.Pounces.Keys.Concat(Enemy.Hooks.Keys).Concat(Enemy.Spits.Keys).ToList();
-            var early = Campaign.Chapters.Take(2).SelectMany(c => c.mobs).Select(m => m.prefix).ToHashSet();
+            var early = Campaign.Chapters.Take(2).SelectMany(c => c.mobs.Append(c.elite)).Where(m => m != null).Select(m => m.prefix).ToHashSet();
             var strangers = owners.Where(id => !early.Contains(id)).ToList();
-            Check(owners.Count == 3 && strangers.Count == 0,
+            Check(owners.Count == 4 && strangers.Count == 0,
                 $"second-playthrough moves: {string.Join(", ", owners)}" + (strangers.Count > 0 ? "  NOT A CHAPTER 1–2 GRUNT " + string.Join(", ", strangers) : ""));
 
             // ---- their effects load and every frame comes back by its name, as on a co-op guest
@@ -110,9 +110,11 @@ namespace ScholayGame
 
             var hopper = defs["hopper"]; var tether = defs["tether"]; var indicator = defs["indicator"];
 
-            // ---- the playthrough decides: none in the first, all in the second; enemy.extraMovesFrom 1 and 0
+            // ---- the playthrough decides (enemy.extraMovesFrom 2, the rule before 主创 12-21: none in the first, all in the
+            // second); 1 (the default since) and 0
             yield return Fresh(d, p);
             p.Teleport(8f, 1.5f, 1f);
+            Enemy.ExtraMovesFrom = 2;
             var first = new[] { d.SpawnCampaignEnemy(hopper, 14f, .8f, 1), d.SpawnCampaignEnemy(tether, 15f, 2.2f, 1), d.SpawnCampaignEnemy(indicator, 16f, 1.5f, 1) };
             var second = new[] { d.SpawnCampaignEnemy(hopper, 14f, .8f, 2), d.SpawnCampaignEnemy(tether, 15f, 2.2f, 2), d.SpawnCampaignEnemy(indicator, 16f, 1.5f, 2) };
             Enemy.ExtraMovesFrom = 1;
@@ -122,7 +124,7 @@ namespace ScholayGame
             Enemy.ExtraMovesFrom = from;
             bool none = !first[0].CanPounce && !first[1].CanHook && !first[2].CanSpit, all = second[0].CanPounce && second[1].CanHook && second[2].CanSpit;
             Check(none && all && always.CanPounce && !never.CanHook,
-                $"playthroughs: the first has none of the moves ({none}), the second all three ({all}); enemy.extraMovesFrom 1 gives them " +
+                $"playthroughs (enemy.extraMovesFrom 2): the first has none of the moves ({none}), the second all three ({all}); enemy.extraMovesFrom 1 gives them " +
                 $"to the first ({always.CanPounce}), 0 takes them away ({!never.CanHook})");
 
             // ---- pounce: crouches still over the hero's circle, leaps through the air onto it, knocks the hero down

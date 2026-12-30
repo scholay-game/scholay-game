@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: grub-knockdown
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: grub-knockdown
+  body:
+  - {fileID: -2578814743242854039, guid: fcd0fdb4ec56d4cb39da223c560a2c3a, type: 3}
+  - {fileID: -508363627029650318, guid: fcd0fdb4ec56d4cb39da223c560a2c3a, type: 3}
+  - {fileID: 1945709931516027220, guid: fcd0fdb4ec56d4cb39da223c560a2c3a, type: 3}
+  - {fileID: -4116237628022893612, guid: fcd0fdb4ec56d4cb39da223c560a2c3a, type: 3}
+  - {fileID: -376931561894612147, guid: fcd0fdb4ec56d4cb39da223c560a2c3a, type: 3}
+  - {fileID: 1572352221041985004, guid: fcd0fdb4ec56d4cb39da223c560a2c3a, type: 3}
+  - {fileID: 7793443280201245631, guid: fcd0fdb4ec56d4cb39da223c560a2c3a, type: 3}
+  over: []
+  frameSeconds:
+  - 0.07
+  - 0.07
+  - 0.07
+  - 0.07
+  - 0.07
+  - 0.07
+  - 0.07
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  airFrame: 1
+  downFrame: 3
+  riseFrame: 4
+  weaponVariant: []

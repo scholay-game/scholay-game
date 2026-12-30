@@ -63,19 +63,20 @@ namespace ScholayGame
             panel = Box(root, "Field guide", 0, 0, 1140, 638);
             panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(.5f, .5f);
             panel.anchoredPosition = Vector2.zero;
-            UiSkin.Apply(panel.gameObject.AddComponent<UnityEngine.UI.Image>(), UiSkin.Look.Panel, 1.3f).color = UiSkin.PanelFill;
-            Label(panel, "肖莱图鉴", 36, Cream, 26, 14, 248, 58, true);
+            if (RuneKit) RunePanelArt(50, 27);
+            else UiSkin.Apply(panel.gameObject.AddComponent<UnityEngine.UI.Image>(), UiSkin.Look.Panel, 1.3f).color = UiSkin.PanelFill;
+            Label(panel, "肖莱图鉴", 34, Cream, 30, 30, 248, 58, true);
             for (int i = 0; i < GuideCategories.Length; i++)
             {
                 string category = GuideCategories[i];
-                Button(category, 290 + 138 * i, 22, 128, () =>
+                TabButton(category, 290 + 138 * i, 38, 134, () =>
                 {
                     guideCategory = category;
                     PrepareGuidePages();
                     Draw();
                 }, guideCategory == category);
             }
-            Button("返回", 991, 22, 121, () => Show(guideOrigin));
+            Button("返回", 991, 36, 121, () => Show(guideOrigin));
             Rule(panel, 26, 86, 1086, 1, Slate);
             if (guideCategory == MapCategory) { DrawCityMap(panel); return; }
             if (guideCategory == AchievementCategory) { DrawAchievements(panel); return; }
@@ -91,7 +92,7 @@ namespace ScholayGame
             for (int i = 0; i < entries.Length; i++)
             {
                 int row = i;
-                Button(entries[i].title, 30, 171 + i * 50, 352,
+                RowButton(PracticeSkillBook.GuideTitle(entries[i]), 30, 171 + i * 50, 352,
                     () => { guideRow = row; Draw(); }, i == guideRow);
             }
             Button("上一页", 30, 551, 100, () => TurnGuidePage(-1), enabled: guidePage > 0);
@@ -103,7 +104,7 @@ namespace ScholayGame
 
         void DrawGuideEntry(FieldGuideEntry entry)
         {
-            var paper = Rule(panel, 405, 106, 706, 490, new Color32(244, 236, 214, 255));
+            var paper = Rule(panel, 405, 106, 706, 474, new Color32(244, 236, 214, 255));
             UiSkin.Apply(paper.GetComponent<UnityEngine.UI.Image>(), UiSkin.Look.Paper);
             var textInk = new Color32(36, 54, 54, 255);
             var captionInk = new Color32(72, 93, 87, 255);
@@ -123,7 +124,7 @@ namespace ScholayGame
             }
             Label(paper, entry.kind, 19, captionInk, kindX, 20, 415, 40, true);
             Sprite displayArt = SkillIconArt.Get(entry.id) ?? entry.art;
-            var title = Label(paper, entry.title, 40, textInk, 26, 70, displayArt ? 408 : 650, 104, true);
+            var title = Label(paper, PracticeSkillBook.GuideTitle(entry), 40, textInk, 26, 70, displayArt ? 408 : 650, 104, true);
             title.resizeTextForBestFit = true;
             title.resizeTextMinSize = 24;
             title.resizeTextMaxSize = 40;
@@ -136,12 +137,12 @@ namespace ScholayGame
             }
             int ruleY = displayArt ? 209 : 175;
             Rule(paper, 28, ruleY, 650, 2, new Color32(184, 166, 119, 255));
-            var body = Label(paper, entry.body, 22, textInk, 28, ruleY + 20, 648, 452 - ruleY);
+            var body = Label(paper, PracticeSkillBook.GuideBody(entry), 22, textInk, 28, ruleY + 20, 648, 436 - ruleY);
             body.alignment = TextAnchor.UpperLeft;
             body.resizeTextForBestFit = true;
             body.resizeTextMinSize = 16;
             body.resizeTextMaxSize = 22;
-            Label(panel, "开发期全部可见", 16, Muted, 406, 596, 420, 39);
+            Label(panel, "开发期全部可见", 16, Muted, 406, 581, 420, 26);
         }
     }
 }

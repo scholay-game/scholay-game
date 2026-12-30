@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: zebra-flick-back
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: zebra-flick-back
+  body:
+  - {fileID: 5689165497402786068, guid: 8efd59b7225f047a1a080ab99bdd5fb6, type: 3}
+  - {fileID: 1459204510313596191, guid: 8efd59b7225f047a1a080ab99bdd5fb6, type: 3}
+  - {fileID: 4965137058171354190, guid: 8efd59b7225f047a1a080ab99bdd5fb6, type: 3}
+  - {fileID: -8860897546883377919, guid: 8efd59b7225f047a1a080ab99bdd5fb6, type: 3}
+  - {fileID: -8996838514968150480, guid: 8efd59b7225f047a1a080ab99bdd5fb6, type: 3}
+  over: []
+  frameSeconds:
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle:
+  - {x: 0.41, y: 0.34}
+  - {x: 0.69, y: 0.68}
+  - {x: 0.59, y: 0.59}
+  - {x: 0.48, y: 0.5}
+  - {x: 0.41, y: 0.34}
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: 1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

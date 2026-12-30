@@ -12,64 +12,2483 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7ffec6fe2e38344d0924be2d3a595c1b, type: 3}
   m_Name: campa
   m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.SceneArt
-  backdrop:
-  - sprite: {fileID: 21300000, guid: ca03f9440fa6245ae80c72b0750ada46, type: 3}
-    x: -9.6
-    y: -5.4
-    depth: 0
-    parallax: 1
-  - sprite: {fileID: 21300000, guid: d44cc84f50dde4cc68906c11187b038c, type: 3}
+  space:
+    width: 76.8
+    height: 25.6
+    front: -19.6
+    back: -0.8
+    ambient: 1
+  pieces: {fileID: 21300000, guid: 10340fce26fa04c1080ff490575d3da4, type: 3}
+  standing:
+  - name: stall-1
+    rect:
+      serializedVersion: 2
+      x: 3024
+      y: 732
+      width: 339
+      height: 246
+    x: 5.01
+    y: -7.05
+    foot: -7.05
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 1
+  - name: stall-2
+    rect:
+      serializedVersion: 2
+      x: 3375
+      y: 732
+      width: 312
+      height: 246
+    x: 10.86
+    y: -7.05
+    foot: -7.05
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 1
+  - name: stall-3
+    rect:
+      serializedVersion: 2
+      x: 3699
+      y: 741
+      width: 324
+      height: 237
     x: 14.4
-    y: -5.4
+    y: -7.77
+    foot: -7.78
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 1
+  - name: stall-4
+    rect:
+      serializedVersion: 2
+      x: 12
+      y: 417
+      width: 351
+      height: 231
+    x: 4.05
+    y: -9.81
+    foot: -9.82
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 1
+  - name: stall-5
+    rect:
+      serializedVersion: 2
+      x: 375
+      y: 417
+      width: 357
+      height: 231
+    x: 12.21
+    y: -9.81
+    foot: -9.82
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 1
+  - name: lamp-post
+    rect:
+      serializedVersion: 2
+      x: 729
+      y: 714
+      width: 237
+      height: 264
+    x: 8.58
+    y: -6.9
+    foot: -6.92
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: counter
+    rect:
+      serializedVersion: 2
+      x: 378
+      y: 63
+      width: 333
+      height: 66
+    x: 8.37
+    y: -9.84
+    foot: -9.86
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: log-1
+    rect:
+      serializedVersion: 2
+      x: 1056
+      y: 147
+      width: 348
+      height: 102
+    x: 21.15
+    y: -6.36
+    foot: -6.38
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: log-2
+    rect:
+      serializedVersion: 2
+      x: 1416
+      y: 147
+      width: 345
+      height: 102
+    x: 29.94
+    y: -6.36
+    foot: -6.38
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: log-3
+    rect:
+      serializedVersion: 2
+      x: 3354
+      y: 297
+      width: 372
+      height: 108
+    x: 20.94
+    y: -10.08
+    foot: -10.08
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: log-4
+    rect:
+      serializedVersion: 2
+      x: 12
+      y: 141
+      width: 378
+      height: 108
+    x: 29.94
+    y: -10.08
+    foot: -10.08
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: bench
+    rect:
+      serializedVersion: 2
+      x: 2328
+      y: 162
+      width: 300
+      height: 87
+    x: 25.8
+    y: -10.98
+    foot: -10.98
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: fire-ring
+    rect:
+      serializedVersion: 2
+      x: 1263
+      y: 459
+      width: 720
+      height: 189
+    x: 23.7
+    y: -8.61
+    foot: -8.6
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: shed
+    rect:
+      serializedVersion: 2
+      x: 12
+      y: 660
+      width: 705
+      height: 318
+    x: 30.42
+    y: -14.43
+    foot: -14.45
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 1
+  - name: stone-1
+    rect:
+      serializedVersion: 2
+      x: 1113
+      y: 450
+      width: 138
+      height: 198
+    x: 35.88
+    y: -17.07
+    foot: -17.05
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: stone-2
+    rect:
+      serializedVersion: 2
+      x: 3684
+      y: 504
+      width: 159
+      height: 144
+    x: 37.5
+    y: -15.63
+    foot: -15.6
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: stone-3
+    rect:
+      serializedVersion: 2
+      x: 2136
+      y: 285
+      width: 201
+      height: 120
+    x: 40.08
+    y: -15.03
+    foot: -15.02
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: stone-4
+    rect:
+      serializedVersion: 2
+      x: 3855
+      y: 504
+      width: 165
+      height: 144
+    x: 43.02
+    y: -15.48
+    foot: -15.45
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: stone-5
+    rect:
+      serializedVersion: 2
+      x: 744
+      y: 417
+      width: 123
+      height: 231
+    x: 45.12
+    y: -17.07
+    foot: -17.05
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: stone-6
+    rect:
+      serializedVersion: 2
+      x: 2520
+      y: 486
+      width: 180
+      height: 162
+    x: 37.08
+    y: -17.88
+    foot: -17.85
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: stone-7
+    rect:
+      serializedVersion: 2
+      x: 2712
+      y: 486
+      width: 189
+      height: 162
+    x: 43.38
+    y: -17.88
+    foot: -17.85
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: rifle-bench
+    rect:
+      serializedVersion: 2
+      x: 1383
+      y: 276
+      width: 435
+      height: 129
+    x: 59.01
+    y: -8.85
+    foot: -8.85
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: range-lamp-1
+    rect:
+      serializedVersion: 2
+      x: 2046
+      y: 153
+      width: 51
+      height: 96
+    x: 57.99
+    y: -8.76
+    foot: -8.78
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: range-lamp-2
+    rect:
+      serializedVersion: 2
+      x: 2109
+      y: 153
+      width: 51
+      height: 96
+    x: 63.93
+    y: -8.76
+    foot: -8.78
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: pad-lamp-1
+    rect:
+      serializedVersion: 2
+      x: 2232
+      y: 159
+      width: 36
+      height: 90
+    x: 22.56
+    y: -3.75
+    foot: -3.75
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: pad-lamp-2
+    rect:
+      serializedVersion: 2
+      x: 2280
+      y: 159
+      width: 36
+      height: 90
+    x: 33.09
+    y: -3.75
+    foot: -3.75
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: rack
+    rect:
+      serializedVersion: 2
+      x: 879
+      y: 429
+      width: 222
+      height: 219
+    x: 45.24
+    y: -9.78
+    foot: -9.78
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: range-bench
+    rect:
+      serializedVersion: 2
+      x: 1398
+      y: 75
+      width: 270
+      height: 54
+    x: 42.12
+    y: -9.81
+    foot: -9.82
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: flag
+    rect:
+      serializedVersion: 2
+      x: 2316
+      y: 471
+      width: 120
+      height: 177
+    x: 50.1
+    y: -6.09
+    foot: -7.25
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: gate-post-1
+    rect:
+      serializedVersion: 2
+      x: 2382
+      y: 1605
+      width: 111
+      height: 408
+    x: 22.89
+    y: -19.74
+    foot: -19.75
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: gate-post-2
+    rect:
+      serializedVersion: 2
+      x: 2505
+      y: 1605
+      width: 111
+      height: 408
+    x: 29.58
+    y: -19.74
+    foot: -19.75
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: gate-side-1
+    rect:
+      serializedVersion: 2
+      x: 3132
+      y: 1038
+      width: 192
+      height: 324
+    x: 20.91
+    y: -19.77
+    foot: -19.75
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: gate-side-2
+    rect:
+      serializedVersion: 2
+      x: 3336
+      y: 1038
+      width: 87
+      height: 324
+    x: 30.9
+    y: -19.77
+    foot: -19.75
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: mound-1
+    rect:
+      serializedVersion: 2
+      x: 3126
+      y: 501
+      width: 486
+      height: 147
+    x: -3.6
+    y: -14.01
+    foot: -13.98
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: mound-2
+    rect:
+      serializedVersion: 2
+      x: 12
+      y: 261
+      width: 450
+      height: 144
+    x: -6.57
+    y: -15.48
+    foot: -15.45
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: mound-3
+    rect:
+      serializedVersion: 2
+      x: 474
+      y: 261
+      width: 444
+      height: 144
+    x: 1.8
+    y: -16.41
+    foot: -16.38
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: tree-crown
+    rect:
+      serializedVersion: 2
+      x: 12
+      y: 990
+      width: 1875
+      height: 372
+    x: 3.12
+    y: -13.32
+    foot: -17.95
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 1
+  - name: tree-house
+    rect:
+      serializedVersion: 2
+      x: 12
+      y: 1374
+      width: 1365
+      height: 639
+    x: 6.78
+    y: -17.97
+    foot: -17.95
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 1
+  - name: yard-top-post-0
+    rect:
+      serializedVersion: 2
+      x: 2583
+      y: 291
+      width: 45
+      height: 114
+    x: 36.78
+    y: -7.23
+    foot: -7.25
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: yard-top-post-1
+    rect:
+      serializedVersion: 2
+      x: 930
+      y: 264
+      width: 48
+      height: 141
+    x: 37.5
+    y: -6.3
+    foot: -6.3
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: yard-top-post-2
+    rect:
+      serializedVersion: 2
+      x: 2406
+      y: 288
+      width: 48
+      height: 117
+    x: 38.79
+    y: -5.67
+    foot: -5.68
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: yard-top-post-3
+    rect:
+      serializedVersion: 2
+      x: 3000
+      y: 294
+      width: 48
+      height: 111
+    x: 41.04
+    y: -5.61
+    foot: -5.62
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: yard-top-post-4
+    rect:
+      serializedVersion: 2
+      x: 402
+      y: 141
+      width: 48
+      height: 108
+    x: 43.17
+    y: -5.58
+    foot: -5.6
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: yard-top-post-5
+    rect:
+      serializedVersion: 2
+      x: 3060
+      y: 294
+      width: 45
+      height: 111
+    x: 45.42
+    y: -5.61
+    foot: -5.62
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: yard-top-post-6
+    rect:
+      serializedVersion: 2
+      x: 2640
+      y: 291
+      width: 48
+      height: 114
+    x: 48.6
+    y: -5.64
+    foot: -5.66
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: yard-top-post-7
+    rect:
+      serializedVersion: 2
+      x: 1263
+      y: 273
+      width: 48
+      height: 132
+    x: 49.71
+    y: -6.3
+    foot: -6.3
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: yard-top-post-8
+    rect:
+      serializedVersion: 2
+      x: 3117
+      y: 294
+      width: 48
+      height: 111
+    x: 50.04
+    y: -7.2
+    foot: -7.22
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: yard-top-rail-0-0
+    rect:
+      serializedVersion: 2
+      x: 1737
+      y: 78
+      width: 18
+      height: 51
+    x: 37.23
+    y: -6.27
+    foot: -6.88
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: yard-top-rail-0-1
+    rect:
+      serializedVersion: 2
+      x: 1767
+      y: 78
+      width: 18
+      height: 51
+    x: 37.38
+    y: -6.03
+    foot: -6.67
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: yard-top-rail-1-0
+    rect:
+      serializedVersion: 2
+      x: 1068
+      y: 69
+      width: 90
+      height: 60
+    x: 37.95
+    y: -5.49
+    foot: -5.99
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: yard-top-rail-2-0
+    rect:
+      serializedVersion: 2
+      x: 3603
+      y: 96
+      width: 186
+      height: 33
+    x: 39.24
+    y: -5.1
+    foot: -5.65
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: yard-top-rail-3-0
+    rect:
+      serializedVersion: 2
+      x: 3801
+      y: 96
+      width: 174
+      height: 33
+    x: 41.49
+    y: -5.1
+    foot: -5.61
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: yard-top-rail-4-0
+    rect:
+      serializedVersion: 2
+      x: 12
+      y: 12
+      width: 186
+      height: 33
+    x: 43.62
+    y: -5.1
+    foot: -5.61
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: yard-top-rail-5-0
+    rect:
+      serializedVersion: 2
+      x: 210
+      y: 12
+      width: 279
+      height: 33
+    x: 45.87
+    y: -5.1
+    foot: -5.64
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: yard-top-rail-6-0
+    rect:
+      serializedVersion: 2
+      x: 1170
+      y: 72
+      width: 72
+      height: 57
+    x: 49.05
+    y: -5.46
+    foot: -5.98
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: yard-top-rail-7-0
+    rect:
+      serializedVersion: 2
+      x: 819
+      y: 18
+      width: 6
+      height: 27
+    x: 50.13
+    y: -6.24
+    foot: -6.82
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: yard-top-rail-7-1
+    rect:
+      serializedVersion: 2
+      x: 837
+      y: 18
+      width: 9
+      height: 27
+    x: 50.07
+    y: -6.24
+    foot: -6.7
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: yard-low-post-0
+    rect:
+      serializedVersion: 2
+      x: 2349
+      y: 285
+      width: 45
+      height: 120
+    x: 36.78
+    y: -9.45
+    foot: -9.45
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: yard-low-post-1
+    rect:
+      serializedVersion: 2
+      x: 2466
+      y: 288
+      width: 45
+      height: 117
+    x: 38.82
+    y: -10.32
+    foot: -10.32
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: yard-low-post-2
+    rect:
+      serializedVersion: 2
+      x: 2700
+      y: 291
+      width: 48
+      height: 114
+    x: 41.13
+    y: -10.68
+    foot: -10.68
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: yard-low-post-3
+    rect:
+      serializedVersion: 2
+      x: 3177
+      y: 294
+      width: 48
+      height: 111
+    x: 44.01
+    y: -10.71
+    foot: -10.72
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: yard-low-post-4
+    rect:
+      serializedVersion: 2
+      x: 3237
+      y: 294
+      width: 48
+      height: 111
+    x: 46.56
+    y: -10.71
+    foot: -10.72
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: yard-low-post-5
+    rect:
+      serializedVersion: 2
+      x: 1323
+      y: 273
+      width: 48
+      height: 132
+    x: 48.93
+    y: -10.68
+    foot: -10.68
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: yard-low-post-6
+    rect:
+      serializedVersion: 2
+      x: 3624
+      y: 501
+      width: 48
+      height: 147
+    x: 50.1
+    y: -9.72
+    foot: -9.72
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: yard-low-rail-0-0
+    rect:
+      serializedVersion: 2
+      x: 105
+      y: 60
+      width: 84
+      height: 69
+    x: 37.23
+    y: -9.57
+    foot: -9.71
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: yard-low-rail-0-1
+    rect:
+      serializedVersion: 2
+      x: 1797
+      y: 78
+      width: 84
+      height: 51
+    x: 38.04
+    y: -9.81
+    foot: -10.06
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: yard-low-rail-1-0
+    rect:
+      serializedVersion: 2
+      x: 2436
+      y: 84
+      width: 192
+      height: 45
+    x: 39.27
+    y: -10.11
+    foot: -10.5
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: yard-low-rail-2-0
+    rect:
+      serializedVersion: 2
+      x: 558
+      y: 15
+      width: 249
+      height: 30
+    x: 41.58
+    y: -10.17
+    foot: -10.7
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: yard-low-rail-3-0
+    rect:
+      serializedVersion: 2
+      x: 858
+      y: 18
+      width: 216
+      height: 27
+    x: 44.46
+    y: -10.17
+    foot: -10.72
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: yard-low-rail-4-0
+    rect:
+      serializedVersion: 2
+      x: 2697
+      y: 87
+      width: 198
+      height: 42
+    x: 47.01
+    y: -10.17
+    foot: -10.7
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: yard-low-rail-5-0
+    rect:
+      serializedVersion: 2
+      x: 1893
+      y: 81
+      width: 42
+      height: 48
+    x: 49.38
+    y: -9.87
+    foot: -10.35
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: yard-low-rail-5-1
+    rect:
+      serializedVersion: 2
+      x: 768
+      y: 66
+      width: 39
+      height: 63
+    x: 49.77
+    y: -9.66
+    foot: -10.05
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: den-top-post-0
+    rect:
+      serializedVersion: 2
+      x: 2640
+      y: 165
+      width: 45
+      height: 84
+    x: -7.62
+    y: -14.79
+    foot: -14.8
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: den-top-post-1
+    rect:
+      serializedVersion: 2
+      x: 990
+      y: 267
+      width: 45
+      height: 138
+    x: -6.9
+    y: -14.43
+    foot: -14.45
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: den-top-post-2
+    rect:
+      serializedVersion: 2
+      x: 2016
+      y: 279
+      width: 48
+      height: 126
+    x: -5.85
+    y: -13.71
+    foot: -13.72
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: den-top-post-3
+    rect:
+      serializedVersion: 2
+      x: 462
+      y: 141
+      width: 48
+      height: 108
+    x: -4.47
+    y: -13.08
+    foot: -13.1
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: den-top-post-4
+    rect:
+      serializedVersion: 2
+      x: 1773
+      y: 147
+      width: 48
+      height: 102
+    x: -3.63
+    y: -12.9
+    foot: -12.9
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: den-top-post-5
+    rect:
+      serializedVersion: 2
+      x: 2172
+      y: 156
+      width: 48
+      height: 93
+    x: -2.04
+    y: -12.78
+    foot: -12.78
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: den-top-post-6
+    rect:
+      serializedVersion: 2
+      x: 999
+      y: 144
+      width: 45
+      height: 105
+    x: 0.18
+    y: -12.9
+    foot: -12.9
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: den-top-post-7
+    rect:
+      serializedVersion: 2
+      x: 2760
+      y: 291
+      width: 48
+      height: 114
+    x: 1.5
+    y: -13.2
+    foot: -13.2
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: den-top-post-8
+    rect:
+      serializedVersion: 2
+      x: 2820
+      y: 291
+      width: 48
+      height: 114
+    x: 2.46
+    y: -13.65
+    foot: -13.66
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: den-top-post-9
+    rect:
+      serializedVersion: 2
+      x: 522
+      y: 141
+      width: 48
+      height: 108
+    x: 3.3
+    y: -14.04
+    foot: -14.05
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: den-top-post-10
+    rect:
+      serializedVersion: 2
+      x: 2523
+      y: 288
+      width: 48
+      height: 117
+    x: 4.32
+    y: -14.49
+    foot: -14.5
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: den-top-post-11
+    rect:
+      serializedVersion: 2
+      x: 2076
+      y: 282
+      width: 48
+      height: 123
+    x: 5.37
+    y: -15.15
+    foot: -15.16
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: den-top-post-12
+    rect:
+      serializedVersion: 2
+      x: 2880
+      y: 291
+      width: 48
+      height: 114
+    x: 6.36
+    y: -15.78
+    foot: -15.78
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: den-top-rail-0-0
+    rect:
+      serializedVersion: 2
+      x: 723
+      y: 63
+      width: 33
+      height: 66
+    x: -7.17
+    y: -14.19
+    foot: -14.62
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: den-top-rail-1-0
+    rect:
+      serializedVersion: 2
+      x: 1947
+      y: 81
+      width: 33
+      height: 48
+    x: -6.45
+    y: -13.53
+    foot: -14.2
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: den-top-rail-1-1
+    rect:
+      serializedVersion: 2
+      x: 1992
+      y: 81
+      width: 36
+      height: 48
+    x: -6.15
+    y: -13.32
+    foot: -13.97
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: den-top-rail-2-0
+    rect:
+      serializedVersion: 2
+      x: 819
+      y: 66
+      width: 99
+      height: 63
+    x: -5.4
+    y: -12.96
+    foot: -13.41
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: den-top-rail-3-0
+    rect:
+      serializedVersion: 2
+      x: 501
+      y: 12
+      width: 45
+      height: 33
+    x: -4.02
+    y: -12.51
+    foot: -13
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: den-top-rail-4-0
+    rect:
+      serializedVersion: 2
+      x: 1086
+      y: 18
+      width: 120
+      height: 27
+    x: -3.18
+    y: -12.39
+    foot: -12.84
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: den-top-rail-5-0
+    rect:
+      serializedVersion: 2
+      x: 1218
+      y: 18
+      width: 183
+      height: 27
+    x: -1.59
+    y: -12.36
+    foot: -12.84
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: den-top-rail-6-0
+    rect:
+      serializedVersion: 2
+      x: 2040
+      y: 81
+      width: 93
+      height: 48
+    x: 0.63
+    y: -12.57
+    foot: -13.05
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: den-top-rail-7-0
+    rect:
+      serializedVersion: 2
+      x: 1254
+      y: 72
+      width: 57
+      height: 57
+    x: 1.95
+    y: -12.99
+    foot: -13.43
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: den-top-rail-8-0
+    rect:
+      serializedVersion: 2
+      x: 1680
+      y: 75
+      width: 45
+      height: 54
+    x: 2.91
+    y: -13.41
+    foot: -13.86
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: den-top-rail-9-0
+    rect:
+      serializedVersion: 2
+      x: 1323
+      y: 72
+      width: 63
+      height: 57
+    x: 3.75
+    y: -13.83
+    foot: -14.28
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: den-top-rail-10-0
+    rect:
+      serializedVersion: 2
+      x: 201
+      y: 60
+      width: 66
+      height: 69
+    x: 4.77
+    y: -14.4
+    foot: -14.83
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: den-top-rail-11-0
+    rect:
+      serializedVersion: 2
+      x: 3429
+      y: 171
+      width: 60
+      height: 78
+    x: 5.82
+    y: -15.09
+    foot: -15.47
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: den-low-post-0
+    rect:
+      serializedVersion: 2
+      x: 1830
+      y: 276
+      width: 48
+      height: 129
+    x: -7.59
+    y: -16.59
+    foot: -16.6
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: den-low-post-1
+    rect:
+      serializedVersion: 2
+      x: 3069
+      y: 495
+      width: 45
+      height: 153
+    x: -6.78
+    y: -17.34
+    foot: -17.35
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: den-low-post-2
+    rect:
+      serializedVersion: 2
+      x: 582
+      y: 141
+      width: 48
+      height: 108
+    x: -6.09
+    y: -17.58
+    foot: -17.6
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: den-low-post-3
+    rect:
+      serializedVersion: 2
+      x: 3297
+      y: 294
+      width: 45
+      height: 111
+    x: -4.44
+    y: -18.03
+    foot: -18.05
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: den-low-post-4
+    rect:
+      serializedVersion: 2
+      x: 1833
+      y: 147
+      width: 45
+      height: 102
+    x: -1.89
+    y: -18.03
+    foot: -18.05
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: den-low-post-5
+    rect:
+      serializedVersion: 2
+      x: 642
+      y: 141
+      width: 48
+      height: 108
+    x: 0.87
+    y: -18
+    foot: -18.02
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: den-low-post-6
+    rect:
+      serializedVersion: 2
+      x: 1890
+      y: 150
+      width: 48
+      height: 99
+    x: 3.33
+    y: -18.03
+    foot: -18.05
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: den-low-post-7
+    rect:
+      serializedVersion: 2
+      x: 702
+      y: 141
+      width: 48
+      height: 108
+    x: 5.4
+    y: -17.82
+    foot: -17.82
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: den-low-post-8
+    rect:
+      serializedVersion: 2
+      x: 2940
+      y: 291
+      width: 48
+      height: 114
+    x: 6.66
+    y: -17.31
+    foot: -17.32
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: den-low-rail-0-0
+    rect:
+      serializedVersion: 2
+      x: 2145
+      y: 81
+      width: 21
+      height: 48
+    x: -7.14
+    y: -16.14
+    foot: -16.89
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: den-low-rail-0-1
+    rect:
+      serializedVersion: 2
+      x: 2178
+      y: 81
+      width: 24
+      height: 48
+    x: -6.96
+    y: -16.35
+    foot: -17.06
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: den-low-rail-1-0
+    rect:
+      serializedVersion: 2
+      x: 2214
+      y: 81
+      width: 30
+      height: 48
+    x: -6.33
+    y: -16.86
+    foot: -17.48
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: den-low-rail-2-0
+    rect:
+      serializedVersion: 2
+      x: 930
+      y: 66
+      width: 126
+      height: 63
+    x: -5.64
+    y: -17.49
+    foot: -17.82
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: den-low-rail-3-0
+    rect:
+      serializedVersion: 2
+      x: 3375
+      y: 93
+      width: 216
+      height: 36
+    x: -3.99
+    y: -17.58
+    foot: -18.05
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: den-low-rail-4-0
+    rect:
+      serializedVersion: 2
+      x: 2907
+      y: 90
+      width: 237
+      height: 39
+    x: -1.44
+    y: -17.58
+    foot: -18.04
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: den-low-rail-5-0
+    rect:
+      serializedVersion: 2
+      x: 3156
+      y: 90
+      width: 207
+      height: 39
+    x: 1.32
+    y: -17.58
+    foot: -18.04
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: den-low-rail-6-0
+    rect:
+      serializedVersion: 2
+      x: 2256
+      y: 81
+      width: 168
+      height: 48
+    x: 3.78
+    y: -17.58
+    foot: -17.94
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: den-low-rail-7-0
+    rect:
+      serializedVersion: 2
+      x: 279
+      y: 60
+      width: 87
+      height: 69
+    x: 5.85
+    y: -17.22
+    foot: -17.57
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: ornithopter
+    rect:
+      serializedVersion: 2
+      x: 1389
+      y: 1410
+      width: 981
+      height: 603
+    x: 22.98
+    y: -2.9
+    foot: -2.9
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: flame-sheet
+    rect:
+      serializedVersion: 2
+      x: 978
+      y: 714
+      width: 2034
+      height: 264
+    x: 25.62
+    y: -7.95
+    foot: -8.6
+    frames: 6
+    over: 1
+    fps: 9
+    when: 
+    see: 0
+  - name: torch-sheet
+    rect:
+      serializedVersion: 2
+      x: 2697
+      y: 165
+      width: 630
+      height: 84
+    x: 22.92
+    y: -16.05
+    foot: -19.75
+    frames: 6
+    over: 1
+    fps: 9
+    when: 
+    see: 0
+  - name: torch-sheet
+    rect:
+      serializedVersion: 2
+      x: 2697
+      y: 165
+      width: 630
+      height: 84
+    x: 29.64
+    y: -16.05
+    foot: -19.75
+    frames: 6
+    over: 1
+    fps: 9
+    when: 
+    see: 0
+  - name: gate-closed
+    rect:
+      serializedVersion: 2
+      x: 2361
+      y: 1011
+      width: 591
+      height: 351
+    x: 23.88
+    y: -19.75
+    foot: -19.75
+    frames: 1
+    over: 0
+    fps: 0
+    when: closed
+    see: 0
+  - name: wood-gate-closed
+    rect:
+      serializedVersion: 2
+      x: 1899
+      y: 1008
+      width: 450
+      height: 354
+    x: 54.6
+    y: -18.4
+    foot: -18.4
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: gate-open-left
+    rect:
+      serializedVersion: 2
+      x: 2964
+      y: 1011
+      width: 72
+      height: 351
+    x: 23.88
+    y: -19.75
+    foot: -19.75
+    frames: 1
+    over: 0
+    fps: 0
+    when: open
+    see: 0
+  - name: gate-open-right
+    rect:
+      serializedVersion: 2
+      x: 3048
+      y: 1011
+      width: 72
+      height: 351
+    x: 29.1
+    y: -19.75
+    foot: -19.75
+    frames: 1
+    over: 0
+    fps: 0
+    when: open
+    see: 0
+  - name: target-mid
+    rect:
+      serializedVersion: 2
+      x: 1890
+      y: 276
+      width: 114
+      height: 129
+    x: 57.63
+    y: -5.45
+    foot: -5.45
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: target-big
+    rect:
+      serializedVersion: 2
+      x: 2913
+      y: 492
+      width: 144
+      height: 156
+    x: 60.39
+    y: -5.45
+    foot: -5.45
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: target-small
+    rect:
+      serializedVersion: 2
+      x: 1950
+      y: 150
+      width: 84
+      height: 99
+    x: 63.57
+    y: -5.45
+    foot: -5.45
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: rifle-rest
+    rect:
+      serializedVersion: 2
+      x: 3501
+      y: 171
+      width: 228
+      height: 78
+    x: 60
+    y: -8.05
+    foot: -8.85
+    frames: 1
+    over: 1
+    fps: 0
+    when: 
+    see: 0
+  - name: crate
+    rect:
+      serializedVersion: 2
+      x: 762
+      y: 141
+      width: 117
+      height: 108
+    x: 3.81
+    y: -3.2
+    foot: -3.2
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: barrel
+    rect:
+      serializedVersion: 2
+      x: 891
+      y: 141
+      width: 96
+      height: 108
+    x: 3.03
+    y: -3.4
+    foot: -3.4
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: crate-small
+    rect:
+      serializedVersion: 2
+      x: 3741
+      y: 171
+      width: 78
+      height: 78
+    x: 18.42
+    y: -6.9
+    foot: -6.9
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: barrel-low
+    rect:
+      serializedVersion: 2
+      x: 3831
+      y: 177
+      width: 105
+      height: 72
+    x: 2.28
+    y: -7.2
+    foot: -7.2
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: basket
+    rect:
+      serializedVersion: 2
+      x: 3948
+      y: 177
+      width: 90
+      height: 72
+    x: 8.85
+    y: -8.6
+    foot: -8.6
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: sack
+    rect:
+      serializedVersion: 2
+      x: 3339
+      y: 165
+      width: 78
+      height: 84
+    x: 10.11
+    y: -8.55
+    foot: -8.55
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: crate
+    rect:
+      serializedVersion: 2
+      x: 762
+      y: 141
+      width: 117
+      height: 108
+    x: 36.3
+    y: -3.8
+    foot: -3.8
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: barrel
+    rect:
+      serializedVersion: 2
+      x: 891
+      y: 141
+      width: 96
+      height: 108
+    x: 31.41
+    y: -15.2
+    foot: -15.2
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: drying-rack
+    rect:
+      serializedVersion: 2
+      x: 1047
+      y: 270
+      width: 204
+      height: 135
+    x: 37.29
+    y: -13.2
+    foot: -13.2
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: toy-horse
+    rect:
+      serializedVersion: 2
+      x: 12
+      y: 57
+      width: 81
+      height: 72
+    x: -2.4
+    y: -16.4
+    foot: -16.4
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: ball
+    rect:
+      serializedVersion: 2
+      x: 2640
+      y: 84
+      width: 45
+      height: 45
+    x: 0.27
+    y: -16.1
+    foot: -16.1
+    frames: 1
+    over: 0
+    fps: 0
+    when: 
+    see: 0
+  - name: dummy-1
+    rect:
+      serializedVersion: 2
+      x: 2448
+      y: 471
+      width: 60
+      height: 177
+    x: 39.09
+    y: -6.6
+    foot: -6.6
+    frames: 1
+    over: 0
+    fps: 0
+    when: lan
+    see: 0
+  - name: dummy-2
+    rect:
+      serializedVersion: 2
+      x: 2187
+      y: 468
+      width: 117
+      height: 180
+    x: 41.1
+    y: -6.6
+    foot: -6.6
+    frames: 1
+    over: 0
+    fps: 0
+    when: lan
+    see: 0
+  - name: dummy-3
+    rect:
+      serializedVersion: 2
+      x: 1995
+      y: 462
+      width: 84
+      height: 186
+    x: 43.59
+    y: -6.6
+    foot: -6.6
+    frames: 1
+    over: 0
+    fps: 0
+    when: lan
+    see: 0
+  - name: dummy-4
+    rect:
+      serializedVersion: 2
+      x: 2091
+      y: 465
+      width: 84
+      height: 183
+    x: 45.87
+    y: -6.6
+    foot: -6.6
+    frames: 1
+    over: 0
+    fps: 0
+    when: lan
+    see: 0
+  water: {fileID: 2800000, guid: 744c6ffff61374b3e99f155765ef48fb, type: 3}
+  waterAt: {x: 50.4, y: -13.6}
+  walkWidth: 768
+  walkHeight: 256
+  walk: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000feff3f000000000000000000000000ffffffffff010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000ffffff3f000000000000000000000000ffffffffff0100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080ffffffff3f000000000000000000000000ffffffffff01000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000c0000000000000000000000000000000080ffffffff3f000000000000000000000000ffffffffff0100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000f0ffff030000000000000000000000000000000080ffffffff3f000000000000000000000000ffffffffff01000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000ffffff7f0000000000000000000000000000000000c0ffffffff3f000000000000000000000000ffffffffff0100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000f0ffffffff1f0000000000000000000000000000000000c0ffffffff3f000000000000000000000000ffffffffff010000000000000000000000000000000000000000000000000000000000000000000000000000000000fcffffffffffffffffffffff03000000000000000000000000000000000000c0ffffffff3f000000000000000000000000ffffffffff01000000000000000000000000000000000000000000000000000000000000000000000000000000000080ffffffffffffffffff7f0000000000000000000000000000000000000000c0ffffffff3f000000000000000000000000ffffffffff01000000000000000000000000000000000000000000000000000000000000000000000000000000000000f8ffffffffffffffff000000000000000000000000000000000000000000c0ffffffff3f000000000000000000000000ffffffffff0100000000000000000000000000000000000000000000000000000000000000000000000000000000000000c0ffffffffffff00000000000000000000000000000000000000000000e0ffffffff3f000000000000000000000000ffffffffff03000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000ffffffff0100000000000000000000000000000000000000000000e0ffffffff3f000000000000000000000000ffffffffff0300000000000000000000100000000000000000000000000000000000000000000000000000000000000000000000ffff1f0000000000000000000000000000000000000000000000e0ffffffff3f000000000000000000000000ffffffffff03000000000000000000ff1f000000000000000000000000000000000000000000000000000000000000000000000080ff7f0000000000000000000000000000000000000000000000e0ffffffff3f000000000000000000000000ffffffffff0300000000000000f8ffff1f000000000000000000000000000000000000000000000000000000000000000000000000fcff0000000000000000000000000000000000000000000000f0ffffffff3f000000000000000000000000ffffffffff0300000000000000f8ffff1f000000000000000000000000000000000000000000000000000000000000000000000000e0ff0300000000000000000000000000000000000000000000f0ffffffff3f000000000000000000000000ffffffffff0300000000000000f8ffff1f00000000000000000000000000000000000000000000000000000000000000000000000080ff0700000000000000000000000000000000000000000000f0ffffffff3f000000000000000000000000ffffffffff0300000000000000f8ffff1f00000000000000100000000000000000000000000000000000000000000000000000000000fe1f00000000000000000000000000000000000000000000f0ffffffff3f000000000000000000000000ffffffffff0300000000000000f8ffff1f00000000000000300000000000000000000000000000000000000000000000000000000000f8ff00000000000000000000000000000000000000000000f0ffffffff3f000000000000000000000000ffffffffff0300000000000000f8ffff1f00000000000000780000000000000000000000000000000000000000000000000000000000e0ff0f000000000000000000000000000000000000000000f8ffffffff3f000000000000000000000000ffffffffffff1f000000000000f8ffff1f00000000000000f8000000000000000000000000000000000000000000000000000000000000fe7f000000000000000000000000000004000000000000f8ffffffff3f000000000000000000000000ffffffffffffffff0100000000f8ffff3f00000000000000fc010000000000000000000000000000000000000000000000000000000000e0ffff00000000000000000000c0ffff07000000000000f8ffffffff3f000000000000000000000000ffffffffffffffff0100000000f8ffff3f00000000000000fc01000000000000000000000000000000000000000000000000000000000000feff0300000000000000feffffffff07000000e0ffffffffffffffffffffffffffffffffffffffffffffffffffffffff0100000000fcffff3f00000000000000fe01000000000000000000000000000000000000000000000000000000000000e0ff0f0000000000f0ffffffffffff07000000e0ffffffffffffffffffffffffffffffffffffffffffffffffffffffff0100000000fcffff3f00000000000000fe0100000000000000000000000000000000000000000000000000000000000000ff1f00000080ffffffffffffffff07000000e0ffffffffffffffffffffffffffffffffffffffffffffffffffffffff0100000000fcffff3f00000000000000ff0100000000000000000000000000000000000000000000000000000000000000f01f0000fcffffffffffffffffff07000000e0ffffffffffffffc0ffffffffffffffffffffffff81ffffff0300ffff0100000000fcffff3f00000000000000ff0000000000000000000000000000000000000000000000000000000000000000e01f00c0ffffffffffffffffffff07000000e0ffffffffffffffc0ffffffffffffffffffffffff81ffffff0300ffff0100000000fcffff3f00000000000080ff0000000000000000000000000000000000000000000000000000000000000000c0ff1ffeffffffffffffffffffff07000000e0ffffffffffffffc0ffffffffffffffffffffffff81ffffff0300ffff0100000000fcffffffffffffffffffffff000000000000000000000000000000000000000000000000000000000000000080ffffffffffffffffffffffffff07000000e0ffffffffffffffc0ffffffffffffffffffffffff81ffffff0300ffff0100000000fcffffffffffffffffffffff000000000000000000000000000000000000000000000000000000000000000000ffffffffffffffffffffffffff07000000f0ffffffffffffffffffffffffffffffffffffffffffffffff0300ffff0100000000fcffffffffffffffffffffff000000000000000000000000000000000000000000000000000000000000000000feffffffffffffffffffffffff07000000f0ffffffffffffffffffffffffffffffffffffffffffffffff0300ffffffffffffffffffffffffffffffffffffff000000000000000000000000000000000000000000000000000000000000000000feffffffffffffffffffffffff07000000f0ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff3f000000000000000000000000000000000000000000000000000000000000000000fcffffffffffffffffffffffff07000000f0ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff1f000000000000000000000000000000000000000000000000000000000000000000fcffffffffffffffffffffffff07000000f0ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff07000000000000000000f0ffff3f0000000000000000000000000000000000000000f8ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff010000000000000000e0ffffffff0100000000000000000000000000000000000000feffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f000000000000000080ffffffffff1f00000000000000000000000000000000000080ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff3f0000000000000000ffffffffffffff000000000000000000000000000000000000e0ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0f00000000000000c0ffffffffffffff070000000000000000000000000000000000f8ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0f00000000000000f8ffffffffffffff7f0000000000000000000000000000000000fcffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0700000000000000feffffffffffffffff0300000000000000000000000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff07000000000000c0ffffffffffffffffff07000000000000000000000000000000c0ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff07000000000000f000f0ff0700f8ff07e00f00000000000000000000000000e0ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff07000000000000fe00f0ff0700f8ff07e01f00000000000000000000000000f8ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff03000000000080ff00f0ff0700f8ff07e03f00000000000000000000000000fcffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0f000000000000000000f8ffff03000000000080ff00f0ff0700f8ff07e07f00000000000000000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff1f000000000000000000000000e0ffff030000000000c0ff00f0ff0700f8ff07e0ff00000000000000000000000080ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff07000000000000000000000000c0ffff030000000000c0ff00f0ff0700f8ff07e0ff010000000000000000000000e0ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0100000000000000000000000000ffff010000000000c0ffffffffffffffffffffff030000000000000000000000f8ffffffffffffffffffffffffffffffffffffffffffffffffffffff0300000080ffffffffffff03000000c0ffffffffff7f0000000000000000000000000000feff010000000000e0ffffffffffffffffffffff070000000000000000000000ff1f00e0ffffffff03000000f0ffff0f000000f0ffffffffffffffff0300000080ffffffffffff03000000c0ffffffffff0f00ffffffffffffffffffffffff00f8ff010000000000e0ffffffffffffffffffffff0f00000000000000000000e0ff0700e0ffffffff03000000f0ffff0f000000f0ffffffffffffffff0300000080ffffffffffff03000000c0ffffffffff03c0ffffffffffffffffffffffff01f0ff000000000000e0ffffffffffffffffffffff1f00000000000000000000fcff0300e0ffffffff03000000f0ffff0f000000f0ffffffffffffffff0300000080ffffffffffff03000000c0ffffffff7f00f0ffffffffffffffffffffffff07c0ff000000000000f0ffffffffffffffffffffff1f00000000000000000000ffff0000c0ffffffff03000000f0ffff0f000000f0ffffffffffffffff0300000080ffffffffffff03000000c0ffffffff3f00feffffffffffffffffffffffff0fc0ff000000000000f0ffffffffffffffffffffff3f000000000000000000e0ff7f0000c0ffffffff03000000f0ffff0f000000f0ffffffffffffffff0300000080ffffffffffff03000000c0ffffffff1f80ffffffffffffffffffffffffff3fc0ff000000000000f0ffffffffffffffffffffff3f000000000000000000fcff3f000080ffffffff03000000f0ffff0f000000f0ffffffffffffffff0300000080ffffffffffff03000000c0ffffffff1fe0ffffffffffffffffffffffffff7f807f000000000000f8ffffffffffffffffffffff3f000000000000000000ffff07000080ffffffff03000000f0ffff0f000000f0ffffffffffffffffffffffffffffffffffffffffffffffffffffffff0ff0ffffffffffffffffffffffffffff817f000000000000f8ffffffffffffffffffffff7f0000000000000000f0ffff00000000ffffffff03000000f03fe00f000000f0ffffffff7f00feffffffffffffffffffffffffffffffffffffffffff07f8ffffffffffffffffffffffffffff037f000000000000fcffffffffffffffffffffff7f0000000000000000fcff1f00000000ffffffff03000000f03fe00f00000070000000007e00feffffffffffffffffffffffffffffffffffffffffff03fcffffffffffffffffffffffffffff037f000000000000fcffffffffffffffffffffff7f0000000000000000feff0300000000ffffffff03000000f03fe00f00000070000000007e00feffffffffffffff0f0000c0ffffffffffffffffffff03fcffffffffffffffffffffffffffff073e000000000000feffffffffffffffffffffffff0000000000000080ffff00000000003f00fcff03000000f03fe00f00000070000000007e00feffffffffffff030000000000ffffffffffffffffff01feffffffffffffffffffffffffffff073e000000000000ffffffffffffffffffffffffff00000000000000c0ff1f00000000003f00fcff03000000f03fe00f00000070000000007e00feffffffffff3f000000000000f0ffffffffffffffff00ffffffffffffffffffffffffffffff0f3c000000000080ffffffffffffffffffffffffff00000000000000f0ff0700000000003f00fcff03000000f0ffff0f00000070000000007e00feffffffffff0300000000000000ffffffffffffffff80ffffffffffffffffffffffffffffff0f3c000000000080ffffffffffffffffffffffffff01000000000000e0ff0100000000003f00fcffffffffffffffffffffffff7f00000000feffffffffffffff0100000000000000feffffffffffffff80ffffffffffffffffffffffffffffff1ffcffffffffffffffffffffffffffffffffffffff01000000000000f07f0000000000003f00fcffffffffffffffffffffffff7f00000000feffffffffffff7f0000000000000000f8ffffffffffffffc1ffffffffffffffffffffffffffffff1ffcffffffffffffffffffffffffffffffffffffff01000000000000f03f0000000000003f00fcffffffffffffffffffffffff7f00000000feffffffffffff1f0000000000000000e0ffffffffffffffe3ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff03000000000000e01f000000000000ffffffffffffffffffffffffffffff7f00000000feffffffffffff07000000000000000080ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff03000000000000f07f000000000000ffffffffffffffffffffffffffffff7f00000000feffffffffffff07000000000000000080ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff03000000000000e0ff030000000000ffffffffffffffffffffffffffffff7f00000000feffffffffffff07000000000000000080ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0700000000000080ff1f0000000080ffffffffffffffffffffffffffffff7f00000000feffffffffffff07000000000000000080ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0700000000000000ffff0000000080ffffffffffffffffffffffffffffffffffffffffffffffffffffff07000000000000000080ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0700000000000000fcff1f00000080ffffffffffffffffffffffffffffffffffffffffffffffffffffff07000000000000000080ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0700000000000000f8ffff07000080ffffffffffffffffffffffffffffffffffffffffffffffffffffff0f0000000000000000c0ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0f00000000000000f0ffff7f000080ffffffffffffffffffff0fc0ffffffffffffffffffffffffffffff1f0000000000000000e0ffffffffffffffffffffffffffffffffffffffffffffffff0f000000000080ffffff1f0000000000fcffffff0f0000000000000080ffffff0f0080ffffffffffffffff7f0008c0ffffffffffffffffffffffffffffff7f0000000000000000f8ffffffffffffffffffffffffffffffffffffffffffffffff0f000000000000ffffff1f0000000000fcffffff0f0000000000000000fcffff3f0080ffffffffffffffff7f0008c0ffffffffffffffffffffffffffffffff0300000000000000ffffffffffffffffffffffffffffffffffffffffffffffffff07000000000000feffff1f0000000000fcffffff1f0000000000000000e0ffffff0080ffffffffffffffff7f0008c0ffffffffffffffffffffffffffffffff3f000000000000f0ffffffffffffffffffffffffffffffffffffffffffffffffff07000000000000feff071c00000000003ce0ffff1f000000000000000000f8ffff0780ffffffffffffffff7f0008c0ffffffffffffffffffffffffffffffffff030000000000ffffffffffffffffffffffffffffffffffffffffffffffffffff07000000000000fcff071c00000000003ce0ffff0700000000000000000000ffff1f80ffffff00000000f07f0008c0ff01000000c0ffffffffffffffffffffff7f00000000f8ffffffffffffffffffffffffffffffffffffffffffffffffffffff3f0000000000f8ff071c00000000003ce0ffff0100000000000000000000e0ff3f00ffffff00000000f07f00f8ffff01000000c0ffffffffffffffffffffffffff0300ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff3f0000000000f0ff071c00000000003ce0ff7f000000000000000000000000fe7f00feffff00000000f0ffffffffff01000000c0ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff3f0000000000c0ffff1f0000000000fcffff1f000000000000000000000000f8ff00fcffff00000000f0ffffffffff01000000c0ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f000000000080ffffffffffffffffffff1f00000000000000000000000000c0ff00f8ffff00000000f0ffffffffff01000000c0ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f000000000000fe1f00ffffffffffff3f000000000000000000000000000000ff01f8ffff00000000f0ffffffffff01000000c0fffffffffffffffffffffffffffffffffffffffffffffffffffff1ffffffffffffffffffffffffffffffffff7f000000000000fc0700ffffffffffff03000000000000000000000000000000fc03f0ffff00000000f0ffffffffff01000000c0ffffffffffffffffffffffffffffffffffffffffffffffffffffc1ffffffffffffffffffffffffffffffffff7f000000000000f00000feffffffff3f00000000000000000000000000000000f807e0ffff00000000f0ffffffffff01000000c0ffffffffffffffffffffffffffffffffffffffffffffffffffff01ffffffffffffffffffffffffffffffffff7f000000000000200000feff7f00000200000000000000000000000000000000f807c0ffff00000000f003000000c001000000c0ffffffffffff0000000080ffffffffffff0300000000fcffffff01f8ffffffff0f000000060000f8ffff1fffff000000000000000000feff0f00000000000000000000000000000000000000f007e0ffff00000000f003000000c001000000c0ffffffffffff0000000080ffffffffffff0300000000fcffffff01e0ffffffff0f000000060000f8ffff0ffeff000000000000000000fcff0300000000000000000000000000000000000000f00fe0ffff00000000f003000000c001000000c0ffffffffffff0000000080ffffffffffff0300000000fcffffff0780ffffffff0f000000060000f8ffff07fcff000000000000000000fc7f0000000000000000000000000000000000000000f00ff0ffff00000000f003000000c001000000c0ffffffffffff0000000080ffffffffffff0300000000fcffffff1f00feffffff0f000000060000f8ffff01fc7f00000000000000000000000000000000000000000000000000000000000000e00ff8ffff00000000f003000000c001000000c0ffffffffffff0000000080ffffffffffff0300000000fcffffffff00f0ffffff0f000000feffffffffff00fc3f00000000000000000000000000000000000000000000000000000000000000e00ffcffffffffffffffffffffffffffffffffffffffffffffff0000000080ffffffffffff0300000000fcffffffff03c0ffffffffffffffffffffffff7f00fe1f00000000000000000000000000000000000000000000000000000000000000e00ffcffffffffffffffffffffffffffffffffffffffffffffff0000000080ffffffffffff0300000000fcffffffff0f00ffffffffffffffffffffffff3f00ff0700000000000000000000000000000000000000000000000000000000000000e00ffeffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff3f00c0ffffffffffffffffffffff1fc0ff0300000000000000000000000000000000000000000000000000000000000000e08fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0100f8ffffffffffffffffffff07e0ff0100000000000000000000000000000000000000000000000000000000000000e0efffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff070000feffffffffffffffffff03f0ff0000000000000000000000000000000000000000000000000000000000000000e0ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff1f00000000000000000000000000f87f0000000000000000000000000000000000000000000000000000000000000000e0ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff01000000feffffffffffffffffffffffff07000000000000000000000000fc3f0000000000000000000000000000000000000000000000000000000000000000e0ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff01000000feffffffffffffffffffffffffff010000000000000000000000ff1f0000000000000000000000000000000000000000000000000000000000000000f0ffffffffff0700000000000000000000000000000000f8ffffffffffffffff01000000feffffffffffffffffffffffffff3f0000000000000000000080ff0f00000000000000000000000000000000000000000000000000000000000000fcffffffffffff0000000000000000000000000000000000f8ffffffffffffffff01000000feffffffffffffffffffffffffffff0f000000000000000000c0ff07000000000000000000000000000000000000000000000000000000000000ffffffffffffff3f0000000000000000000000000000000000f8ffffffffffffffff01000000feffffffffffffffffffffffffffffffffffffffffffffffffffff0300000000000000000000000000000000000000000000000000000000c0ffffffffffffffff070000000000000000000000000000000000f8ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff010000000000000000000000000000000000000000000000000000f8ffffffffffffffffffff010000000000000000000000000000000000f8ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff030000000000000000000000000000000000000000000000000000f8ffffffffffffffffff7f000000000000000000000000000000000000f8ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff030000000000000000000000000000000000000000000000000000fcffffffffffffffffff0f000000000000000000000000000000000000f8ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff070000000000000000000000000000000000000000000000000000fcffffffffffffffffff03000000000000000000000000000000000000f8ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff070000000000000000000000000000000000000000000000000000feffffffffffffffffff03000000000000000000000000000000000000f8ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0f0000000000000000000000000000000000000000000000000000feffffffffffffffffff03000000000000000000000000000000000000f8ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff1f0000000000000000000000000000000000000000000000000000feffffffffffffffffff03000000000000000000000000000000000000f8ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff1f0000000000000000000000000000000000000000000000000000ffffffffffffffffffff03000000000000000000000000000000000000f8ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff3f0000000000000000000000000000000000000000000000000000ffffffffffffffffffff03000000000000000000000000000000000000f8ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff3f0000000000000000000000000000000000000000000000000000ffffffffffffffffffff01000000000000000000000000000000000000f8ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f0000000000000000000000000000000000000000000000000080ffffffffffffffffffff01000000000000000000000000000000000000f8ffffffffff01fcffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0000000000000000000000000000000000000000000000000080ffffffffffffffffffff01000000000000000000000000000000000000f8ffffffff7f00f0ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00000000000000000000000000000000000000000000000000c0ffffffffffffffffffff01000000000000000000000000000000000000f8ffffffff7f00f0ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff01000000000000000000000000000000000000000000000000c0ffffffffffffffffffff01000000000000000000000000000000000000f8ffffffff7f00e0ffffffffffff7f000000000000000080ffffffffffffffffffffffffffffffffff01000000000000000000000000000000000000000000000000c0ffffff1fffffffffffff01000000000000000000000000000000000000f8ffffffff7f00e0ffffffffffff7f000000000000000080ffffffffffffffffffffffffffffffffff03000000000000000000000000000000000000000000000000e0ff1f00000000c0ffffff07000000000000000000000000000000000000f8ffffffff7f00e0ffffffffffff7f000000000000000080ffffffffffffffffffffffffffffffffff07000000000000000000000000000000000000000000000000e0ff010000000000fcffff1f000000000000000000000000000000000000f8ffffffff7f00f0ffffffffffff7f000000000000000080ffffffffffffffffffffffffffffffffff07000000000000000000000000000000000000000000000000f00f00000000000080ffff7f000000000000000000000000000000000000f8ffffffffff01fcffffffffffff7f0000000000000000000000fcffffffffffffffffffffffffffff0f000000000000000000000000000000000000000000000000f00300000000000000f8ffff010000000000000000000000000000000000f8ffffffffffffffffffffffffff7f0000000000000000000000fcffffffffffffffffffffffffffff0f000000000000000000000000000000000000000000000000000000000000000000e0ffff070000000000000000000000000000000000f8ffffffffffffffffffffffffff7f0000000000000000000000fcffffffffffffffffffffffffffff1f00000000000000000000000000000000000000000000000000000000e0ffff7f0000ffff1f0000000000000000000000000000000000f8ffffffffffffffffffffffffff7f0000000000000000000000fcffffffffffffffffffffffffffff070000000000000000000000000000000000000000000000000080ffffffffffff0f00fcff7f0000000000000000000000000000000000f8ffffffffffffffffffffffffff7f0000000000000000000000fcffffffffffffffffffffffffffff0300000000000000000000000000000000000000000000000000e01f0000000000f800e0ffff0100000000000000000000000000000000f8ffffffffffffffffffffffffff7f0000000000000000000000fcffffffffffffffffffffffffffff0000000000000000000000000000000000000000000000000000f81f0000000000f80780ffff0700400000000000000000000000000000f8ffffffffffffffffffffffffff7f000000000000000080ffffffffffffffffffffffffffffffff7f0000000000000000000000000000000000000000000000000000ff1f0000000000f81f00feff1fc0ffff01000000000000000000000000f8ffffff0780ffffffffffffffff7f000000000000000080ffffffffffffffffffffffffffffffff1f00000000000000000000000000000000000000000000000000c0ff1f0000000000f8ff00f8ffffffffff01000000000000000000000000f8ffffff0300ffffffffffffffff7f000000000000000080ffffffffffffffffffffffffffffffff1f00000000000000000000000000000000000000000000000000f0ff1f0000000000f8ff03e0ffffffffff01000000000000000000000000f8ffffff0100ffffffffffffffff7f000000000000000080ffffffffffffffffffffffffffffffff0f00000000000000000000000000000000000000000000000000f8ff1f0000000000f8ff0f80ffffffffff01000000000000000000000000f8ffffff0100ffffffffffffffff7f000000000000000080ffffffffffffffffffffffffffffffff0f00000000000000000000000000000000000000000000000000feff1f0000000000f8ff3f00feffffffff01000000000000000000000000f8ffffff0100ffffffffffffffff7f000000000000000080ffffffffffffffffffffffffffffffff0700000000000000000000000000000000000000000000000000ffffffffffffffffffffff00f8ffffffff01000000000000000000000000f8ffffff0100ffffffffffffffff7f000000000000000080ffffffffffffffffffffffffffffffff07000000000000000000000000000000000000000000000000c0ffffffffffffffffffffff03e0ffffffff01000000000000000000000000f8ffffff0300ffffffffffffffff7f000000000000000080ffffffffffffffffffffffffffffffff03000000000000000000000000000000000000000000000000e0ffffffffffffffffffffff0f80ffffffff01000000000000000000000000f8ffffff0780ffffffffffffffff7f000000000000000080ffffffffffffffffffffffffffffffff03000000000000000000000000000000000000000000000000f8ffffffffffffffffffffff3f00feffffff01000000000000000000000000f8ffffff7ffcffffffffffffffff7f000000000000000080ffffffffffffffffffffffffffffffff03000000000000000000000000000000000000000000000000fcffffffffffffffffffffffff00f8ffffff01000000000000000000000000f8ffffffffffffffffffffffffff7f000000000000000080ffffffffffffffffffffffffffffffff01000000000000000000000000000000000000000000000000ffffffffffffffffffffffffff03f0ffffff01000000000000000000000000f8ffffffffffffffffffffffffffffffffffffffffffffffffffff0000e0ffffffffffffffffffff010000000000000000000000000000000000000000000000e0ffffffffffffffffffffffffff0fc0ffffff01000000000000000000000000f8ffffffffffffffffffffffffffffffffffffffffffffffffffff0000e0ffffffffffffffffffff000000000000000000000000000000000000000000000000f0ffffffffffffffffffffffffff3f00ffffff01000000000000000000000000f8ffffffffffffffffffffffffffffffffffffffffffffffffffff0000e0ffffffffffffffffffff0000000000000000000000000000000000000000000000007c0000000000fcffffffffffffffff00f8ffff01000000000000000000000000f8ffffffffffffffffffffffffffffff01e0ffffffffffffffffff0000e01f0080ffffffffffff1f0000000000000000000000000000000000000000000000007f0000000000fcffffffffffffffff03f0ffff01000000000000000000000000f8ffffffffffffffffffffffffffffff01e0ffffffffffffffffff0000e01f0080ffffffffffff070000000000000000000000000000000000000000000000007f0000000000fcffffffffffffffff07c0ffff01000000000000000000000000f8ffffffffffffffffffffffffffffff01e0ffffffffff3f0080ff0000e01f0080ffffffffffff000000000000000000000000000000000000000000000000007f0000000000fcffffffffffffffff1f80ffff01000000000000000000000000f8ffffffffffffffffffffffffffffff01e0ffffffffff3f0080ffffffff1f0080ffffffffff3f000000000000000000000000000000000000000000000000007f0000000000fcffffffffffffffff3f00feff01000000000000000000000000f8ffffffffffffffffffffffffffffff01e0ffffffffff3f0080ffffffff1f0080ffffffffff3f000000000000000000000000000000000000000000000000007f0000000000fcffffffffffffffff7f00fcff01000000000000000000000000f8ffffffffffffffffffffffffffffff01e0ffffffffff3f0080ffffffff1f0080ffffffffff1f000000000000000000000000000000000000000000000000007f0000000000fcffffffffffffffffff01f0ff01000000000000000000000000f8ffffffffffffffffffffffffffffffffffffffffffff3f0080ffffffff1f0080ffffffffff1f00000000000000000000000000000000000000000000000000ffffffffffffffffffffffffffffffff03e0ff01000000000000000000000000f8ffffffffffffffffffffffffffffffffffffffffffff3f0080ffffffffffffffffffffffff1f00000000000000000000000000000000000000000000000000feffffffffffffffffffffffffffffff0fe0ff01000000000000000000000000f8ffffffffffffffffffffffffffffffffffffffffffff3f0080ffffffffffffffffffffffff1f00000000000000000000000000000000000000000000000000feffffffffffffffffffff070000000000e0ff01000000000000000000000000f8ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0f00000000000000000000000000000000000000000000000000feffffffffffffffffffff070000000060f0ff01000000000000000000000000f8ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0f00000000000000000000000000000000000000000000000000feffffffffffffffffffff0700000000e0f8ff01000000000000000000000000f8ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0f00000000000000000000000000000000000000000000000000feffffffff7f00feffffff0700000000e0ff0000000000000000000000000000f8ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0f00000000000000000000000000000000000000000000000000feffffffff7f00feffffff0700000000e0ff0000000000000000000000000000f8ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0700000000000000000000000000000000000000000000000000feffffffff7f00feffffff0700000000e0ff0000000000000000000000000000f8ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0700000000000000000000000000000000000000000000000000feffffffff7f00feffffff0700000000e0ff0000000000000000000000000000e0ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0700000000000000000000000000000000000000000000000000fcffffffff7f00feffffffffffffffffffff000000000000000000000000000000ffffffffffffffffffffffffffffffffffffffff3f00e0ffffffffffffffffff0300ffffff0300000000000000000000000000000000000000000000000000f8ffffffff7f00feffffffffffffffffffff000000000000000000000000000000fcffffffffffffffffffffffffffffffffffffff3f00e0ffffffffffffffffff0300ffffff0100000000000000000000000000000000000000000000000000f0ffffffffffffffffffffffffffffffffff000000000000000000000000000000f0ffff030000ffffffffffffff01f8ffffffffff3f00e0ffffffffffffffffff0300ffffff0000000000000000000000000000000000000000000000000000c0ffffffffffffffffffffffffffffffffff070000000000000000000000000000c0ffff010000ffffffffffffff01e0ffffffffff3f00e0ffffffffffffffffff0300ffff7f000000000000000000000000000000000000000000000000000080ffffffffffffffffffffffffffffffffff03000000000000000000000000000000feff000000ffffffffffffff01c0ffffffffff3f00e0ffffffffffffffffff0300ffff3f000000000000000000000000000000000000000000000000000000ffffffffffffffffffffffffffffffffff03000000000000000000000000000000f87f000000ffffffffffffff0100ffffffffff3f00e0ffffffffffffffffff0300ffff0f000000000000000000000000000000000000000000000000000000feffffffffffffffffffffffffffffff8f03000000000000000000000000000000f07f000000ffffffffffffff0100feffffffff3f00e0ffffffffffffffffff0300ffff07000000000000000000000000000000000000000000000000000000fcffffffffffffffffffffffffffffff0102000000000000000000000000000000f03f000000ffffffffffffff0100f8ffffffffffffffffffffffffffffffffffffffff03000000000000000000000000000000000000000000000000000000e0ffffffffffffffffffffffffffff7f0000000000000000000000000000000000e01f000000ffffffffffffff0000f0ffffffffffff0300e0ffffffffff0100e0ffffff0100000000000000000000000000000000000000000000000000000080ffffffffffffffffffffffffffff0f0000000000000000000000000000000000e00f000000ffffffffffffff0000c0ffffffffffff0300e0ffffffffff0100e0ffffff0000000000000000000000000000000000000000000000000000000000f8ffffffffffffffffffffffffff0300000000000000000000000000000000000004000000ffffffffffffff000080ffffffffffff0300e0ffffffffff0100e0ffff7f000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000ffffffffffffff0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000ffffffffffffff0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000ffffffffffffff0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000ffffffffffffff0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000feffffffffffff0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000feffffffffffff0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000feffffffffffff0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000feffffffffffff0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000feffffffffffff0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000feffffffffffff0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000feffffffffffff0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000feffffffffff7f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000feffffffffff7f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000feffffffffff7f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000feffffffffff7f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000feffffffffff7f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000feffffffffff7f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000feffffffffff7f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000feffffffffff7f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+  outdoor: 1
+  backdrop:
+  - sprite: {fileID: 21300000, guid: 56bd14c4161ee42a79a6b9af7cf4ca94, type: 3}
+    x: -9.6
+    y: -20.22
     depth: 0
     parallax: 1
+    anchor: 
+  - sprite: {fileID: 21300000, guid: b82f0caece17247b09d86febe9cf2914, type: 3}
+    x: 28.8
+    y: -20.22
+    depth: 0
+    parallax: 1
+    anchor: 
   perspectiveFloor: {fileID: 0}
   floorTile: {fileID: 0}
   floorTilePhase: 0
-  overlays:
-  - sprite: {fileID: 21300000, guid: 48e3ffdd24db5624b135f85c7fc783df, type: 3}
-    x: 2.4
-    y: -5.4
-    depth: 0
-    parallax: 1
-  - sprite: {fileID: 21300000, guid: f43e6fb3618f56f18e6546bd7de6097c, type: 3}
-    x: 26.4
-    y: -5.4
-    depth: 0
-    parallax: 1
+  overlays: []
   props: []
   foreground: []
-  doorLamp: {x: 34.75, y: 0.42}
-  floorPeriod: 5
+  foregroundFill: 1
+  floorColor: {r: 0.199, g: 0.222, b: 0.174, a: 1}
+  doorLamp: {x: 0, y: 0}
+  floorPeriod: 25
   lights:
-  - pos: {x: -4.56, y: 1.27}
-    radius: 2.6
-    intensity: 1.1
-    color: {r: 1, g: 0.78, b: 0.45, a: 1}
-    spillEnd: {x: -4.05, y: -5.15}
-    spillWidths: {x: 0.32, y: 3.25}
-    spillGain: 0.85
-    blocker: {x: -3.4, y: -2.95, z: -1.45}
-    mode: flicker
-  - pos: {x: 34.75, y: 0.07}
-    radius: 1.6
-    intensity: 0.9
-    color: {r: 1, g: 0.8, b: 0.5, a: 1}
+  - pos: {x: 27.3, y: -7.6}
+    radius: 8.5
+    intensity: 3.6
+    color: {r: 1, g: 0.55, b: 0.22, a: 1}
     spillEnd: {x: 0, y: 0}
     spillWidths: {x: 0, y: 0}
     spillGain: 0
     blocker: {x: 0, y: 0, z: 0}
-    mode: flicker
+    mode: fire
+    follow: 0
+  - pos: {x: 23.46, y: -16.1}
+    radius: 4.2
+    intensity: 2.6
+    color: {r: 1, g: 0.55, b: 0.22, a: 1}
+    spillEnd: {x: 0, y: 0}
+    spillWidths: {x: 0, y: 0}
+    spillGain: 0
+    blocker: {x: 0, y: 0, z: 0}
+    mode: fire
+    follow: 0
+  - pos: {x: 30.18, y: -16.1}
+    radius: 4.2
+    intensity: 2.6
+    color: {r: 1, g: 0.55, b: 0.22, a: 1}
+    spillEnd: {x: 0, y: 0}
+    spillWidths: {x: 0, y: 0}
+    spillGain: 0
+    blocker: {x: 0, y: 0, z: 0}
+    mode: fire
+    follow: 0
+  - pos: {x: 22.75, y: -3.18}
+    radius: 3.2
+    intensity: 1.7
+    color: {r: 1, g: 0.72, b: 0.38, a: 1}
+    spillEnd: {x: 0, y: 0}
+    spillWidths: {x: 0, y: 0}
+    spillGain: 0
+    blocker: {x: 0, y: 0, z: 0}
+    mode: still
+    follow: 0
+  - pos: {x: 33.27, y: -3.19}
+    radius: 3.2
+    intensity: 1.7
+    color: {r: 1, g: 0.72, b: 0.38, a: 1}
+    spillEnd: {x: 0, y: 0}
+    spillWidths: {x: 0, y: 0}
+    spillGain: 0
+    blocker: {x: 0, y: 0, z: 0}
+    mode: still
+    follow: 0
+  - pos: {x: 9.65, y: -1.2}
+    radius: 3.2
+    intensity: 1.7
+    color: {r: 1, g: 0.72, b: 0.38, a: 1}
+    spillEnd: {x: 0, y: 0}
+    spillWidths: {x: 0, y: 0}
+    spillGain: 0
+    blocker: {x: 0, y: 0, z: 0}
+    mode: still
+    follow: 0
+  - pos: {x: 14.38, y: -2.99}
+    radius: 3.2
+    intensity: 1.7
+    color: {r: 1, g: 0.72, b: 0.38, a: 1}
+    spillEnd: {x: 0, y: 0}
+    spillWidths: {x: 0, y: 0}
+    spillGain: 0
+    blocker: {x: 0, y: 0, z: 0}
+    mode: still
+    follow: 0
+  - pos: {x: -1.94, y: 2.44}
+    radius: 3.2
+    intensity: 1.7
+    color: {r: 1, g: 0.72, b: 0.38, a: 1}
+    spillEnd: {x: 0, y: 0}
+    spillWidths: {x: 0, y: 0}
+    spillGain: 0
+    blocker: {x: 0, y: 0, z: 0}
+    mode: still
+    follow: 0
+  - pos: {x: 5.24, y: -5.78}
+    radius: 3.2
+    intensity: 1.7
+    color: {r: 1, g: 0.72, b: 0.38, a: 1}
+    spillEnd: {x: 0, y: 0}
+    spillWidths: {x: 0, y: 0}
+    spillGain: 0
+    blocker: {x: 0, y: 0, z: 0}
+    mode: still
+    follow: 0
+  - pos: {x: 8.18, y: -5.76}
+    radius: 3.2
+    intensity: 1.7
+    color: {r: 1, g: 0.72, b: 0.38, a: 1}
+    spillEnd: {x: 0, y: 0}
+    spillWidths: {x: 0, y: 0}
+    spillGain: 0
+    blocker: {x: 0, y: 0, z: 0}
+    mode: still
+    follow: 0
+  - pos: {x: 9.02, y: -5.44}
+    radius: 3.2
+    intensity: 1.7
+    color: {r: 1, g: 0.72, b: 0.38, a: 1}
+    spillEnd: {x: 0, y: 0}
+    spillWidths: {x: 0, y: 0}
+    spillGain: 0
+    blocker: {x: 0, y: 0, z: 0}
+    mode: still
+    follow: 0
+  - pos: {x: 10.49, y: -5.44}
+    radius: 3.2
+    intensity: 1.7
+    color: {r: 1, g: 0.72, b: 0.38, a: 1}
+    spillEnd: {x: 0, y: 0}
+    spillWidths: {x: 0, y: 0}
+    spillGain: 0
+    blocker: {x: 0, y: 0, z: 0}
+    mode: still
+    follow: 0
+  - pos: {x: 11.11, y: -5.79}
+    radius: 3.2
+    intensity: 1.7
+    color: {r: 1, g: 0.72, b: 0.38, a: 1}
+    spillEnd: {x: 0, y: 0}
+    spillWidths: {x: 0, y: 0}
+    spillGain: 0
+    blocker: {x: 0, y: 0, z: 0}
+    mode: still
+    follow: 0
+  - pos: {x: 13.74, y: -5.79}
+    radius: 3.2
+    intensity: 1.7
+    color: {r: 1, g: 0.72, b: 0.38, a: 1}
+    spillEnd: {x: 0, y: 0}
+    spillWidths: {x: 0, y: 0}
+    spillGain: 0
+    blocker: {x: 0, y: 0, z: 0}
+    mode: still
+    follow: 0
+  - pos: {x: 14.63, y: -6.54}
+    radius: 3.2
+    intensity: 1.7
+    color: {r: 1, g: 0.72, b: 0.38, a: 1}
+    spillEnd: {x: 0, y: 0}
+    spillWidths: {x: 0, y: 0}
+    spillGain: 0
+    blocker: {x: 0, y: 0, z: 0}
+    mode: still
+    follow: 0
+  - pos: {x: 17.45, y: -6.53}
+    radius: 3.2
+    intensity: 1.7
+    color: {r: 1, g: 0.72, b: 0.38, a: 1}
+    spillEnd: {x: 0, y: 0}
+    spillWidths: {x: 0, y: 0}
+    spillGain: 0
+    blocker: {x: 0, y: 0, z: 0}
+    mode: still
+    follow: 0
+  - pos: {x: 4.28, y: -8.55}
+    radius: 3.2
+    intensity: 1.7
+    color: {r: 1, g: 0.72, b: 0.38, a: 1}
+    spillEnd: {x: 0, y: 0}
+    spillWidths: {x: 0, y: 0}
+    spillGain: 0
+    blocker: {x: 0, y: 0, z: 0}
+    mode: still
+    follow: 0
+  - pos: {x: 7.36, y: -8.56}
+    radius: 3.2
+    intensity: 1.7
+    color: {r: 1, g: 0.72, b: 0.38, a: 1}
+    spillEnd: {x: 0, y: 0}
+    spillWidths: {x: 0, y: 0}
+    spillGain: 0
+    blocker: {x: 0, y: 0, z: 0}
+    mode: still
+    follow: 0
+  - pos: {x: 12.4, y: -8.57}
+    radius: 3.2
+    intensity: 1.7
+    color: {r: 1, g: 0.72, b: 0.38, a: 1}
+    spillEnd: {x: 0, y: 0}
+    spillWidths: {x: 0, y: 0}
+    spillGain: 0
+    blocker: {x: 0, y: 0, z: 0}
+    mode: still
+    follow: 0
+  - pos: {x: 15.53, y: -8.56}
+    radius: 3.2
+    intensity: 1.7
+    color: {r: 1, g: 0.72, b: 0.38, a: 1}
+    spillEnd: {x: 0, y: 0}
+    spillWidths: {x: 0, y: 0}
+    spillGain: 0
+    blocker: {x: 0, y: 0, z: 0}
+    mode: still
+    follow: 0
+  - pos: {x: 58.25, y: -8.19}
+    radius: 3.2
+    intensity: 1.7
+    color: {r: 1, g: 0.72, b: 0.38, a: 1}
+    spillEnd: {x: 0, y: 0}
+    spillWidths: {x: 0, y: 0}
+    spillGain: 0
+    blocker: {x: 0, y: 0, z: 0}
+    mode: still
+    follow: 0
+  - pos: {x: 64.19, y: -8.18}
+    radius: 3.2
+    intensity: 1.7
+    color: {r: 1, g: 0.72, b: 0.38, a: 1}
+    spillEnd: {x: 0, y: 0}
+    spillWidths: {x: 0, y: 0}
+    spillGain: 0
+    blocker: {x: 0, y: 0, z: 0}
+    mode: still
+    follow: 0
+  - pos: {x: 9.32, y: -13.71}
+    radius: 3.2
+    intensity: 1.7
+    color: {r: 1, g: 0.72, b: 0.38, a: 1}
+    spillEnd: {x: 0, y: 0}
+    spillWidths: {x: 0, y: 0}
+    spillGain: 0
+    blocker: {x: 0, y: 0, z: 0}
+    mode: still
+    follow: 0
+  - pos: {x: 17.46, y: -13.28}
+    radius: 3.2
+    intensity: 1.7
+    color: {r: 1, g: 0.72, b: 0.38, a: 1}
+    spillEnd: {x: 0, y: 0}
+    spillWidths: {x: 0, y: 0}
+    spillGain: 0
+    blocker: {x: 0, y: 0, z: 0}
+    mode: still
+    follow: 0
+  - pos: {x: 33.73, y: -13.02}
+    radius: 3.2
+    intensity: 1.7
+    color: {r: 1, g: 0.72, b: 0.38, a: 1}
+    spillEnd: {x: 0, y: 0}
+    spillWidths: {x: 0, y: 0}
+    spillGain: 0
+    blocker: {x: 0, y: 0, z: 0}
+    mode: still
+    follow: 0
+  - pos: {x: 54.18, y: -15.55}
+    radius: 3.2
+    intensity: 1.7
+    color: {r: 1, g: 0.72, b: 0.38, a: 1}
+    spillEnd: {x: 0, y: 0}
+    spillWidths: {x: 0, y: 0}
+    spillGain: 0
+    blocker: {x: 0, y: 0, z: 0}
+    mode: still
+    follow: 0
+  - pos: {x: 59.48, y: -15.53}
+    radius: 3.2
+    intensity: 1.7
+    color: {r: 1, g: 0.72, b: 0.38, a: 1}
+    spillEnd: {x: 0, y: 0}
+    spillWidths: {x: 0, y: 0}
+    spillGain: 0
+    blocker: {x: 0, y: 0, z: 0}
+    mode: still
+    follow: 0
+  - pos: {x: 48.9, y: -2.6}
+    radius: 3
+    intensity: 0.8
+    color: {r: 0.35, g: 0.9, b: 0.85, a: 1}
+    spillEnd: {x: 0, y: 0}
+    spillWidths: {x: 0, y: 0}
+    spillGain: 0
+    blocker: {x: 0, y: 0, z: 0}
+    mode: still
+    follow: 0
+  - pos: {x: 61, y: 0.7}
+    radius: 4
+    intensity: 0.8
+    color: {r: 0.35, g: 0.9, b: 0.85, a: 1}
+    spillEnd: {x: 0, y: 0}
+    spillWidths: {x: 0, y: 0}
+    spillGain: 0
+    blocker: {x: 0, y: 0, z: 0}
+    mode: still
+    follow: 0
   emitters:
   - kind: dust
     pos: {x: 0, y: 0}
     size: {x: 1, y: 1}
     order: 0
-  - kind: dust
-    pos: {x: 2.4, y: -0.2}
-    size: {x: 6, y: 1.2}
-    order: -29
-  - kind: dust
-    pos: {x: 25.4, y: -0.2}
-    size: {x: 6, y: 1.2}
-    order: -29
+  dressing: []
+  critters: []

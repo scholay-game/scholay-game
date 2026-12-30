@@ -23,13 +23,13 @@ MonoBehaviour:
   - {fileID: 5420522285882385243, guid: 81ee7671a2710714cba8f0abf0575dee, type: 3}
   over: []
   frameSeconds:
-  - 0.045
-  - 0.045
-  - 0.045
-  - 0.045
-  - 0.045
-  - 0.045
-  - 0.045
+  - 0.055
+  - 0.055
+  - 0.055
+  - 0.055
+  - 0.055
+  - 0.055
+  - 0.055
   near:
     present: 0
     grip: []
@@ -49,5 +49,8 @@ MonoBehaviour:
   castReleaseFrame: 0
   projectileReleaseFrame: -1
   chargeHoldFrame: -1
-  impactFrame: 3
+  impactFrame: 4
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
   weaponVariant: []

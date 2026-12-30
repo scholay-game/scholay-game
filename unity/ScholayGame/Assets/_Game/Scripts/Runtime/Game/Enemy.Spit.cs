@@ -68,12 +68,13 @@ namespace ScholayGame
             spitToX = Mathf.Clamp(target.X, minX, maxX);
             spitToD = Mathf.Clamp(target.Depth, DepthBody.MinDepth, DepthBody.MaxDepth);
             if (Mathf.Abs(spitToX - body.x) > .05f) facing = Mathf.Sign(spitToX - body.x);
-            State = EnemyState.Windup; timer = windupTotal = spit.windup;
+            State = EnemyState.Windup; timer = windupTotal = GearWarn(spit.windup, "吐酸", isElite);
             hitHeroes.Clear(); hitSummons.Clear(); vx = 0f;
-            spitCircle = Hazard.Circle(this, spitToX, spitToD, spit.radius, spit.depthHalf, spit.windup + spit.flight, attackDamage, false, TeleRed);
+            spitCircle = Hazard.Circle(this, spitToX, spitToD, spit.radius, spit.depthHalf, windupTotal + spit.flight, attackDamage, false, TeleRed);
+            spitCircle.Liquid = true;   // 白大褂 halves it
             spitCircle.Blast = "acid-splash"; spitCircle.BlastLift = 0f;   // the puddle stands on the floor
-            spitCircle.LandCue = GameAudio.Cue.EelHitA;
-            GameAudio.Action(GameAudio.Cue.BossWarn, body.x, 1.45f);
+            spitCircle.LandCue = GameAudio.Cue.AcidSplash;
+            BeginWindup(GameAudio.Cue.WindupSpit, false);
         }
 
         /// The wind-up is over: the glob is on its way and the circle no longer depends on the ball (Hazard.Launched).
@@ -85,7 +86,7 @@ namespace ScholayGame
             float k = visualScale * DepthBody.Scale(body.depth);
             var mouth = new Vector3(body.x + facing * spit.mouth.x * k, DepthBody.ScreenY(body.depth) + body.height + spit.mouth.y * k, 0f);
             var landing = new Vector3(spitToX, DepthBody.ScreenY(spitToD), 0f);
-            int order = 1000 - Mathf.RoundToInt(Mathf.Min(body.depth, spitToD) * 100f) + 6;
+            int order = DepthBody.Order(Mathf.Min(body.depth, spitToD)) + 6;
             EnemyLob.Throw(transform.parent, mouth, landing, spit.flight, spit.apex, order);
             GameAudio.Action(GameAudio.Cue.EelThrowA, body.x, 1.3f);
         }

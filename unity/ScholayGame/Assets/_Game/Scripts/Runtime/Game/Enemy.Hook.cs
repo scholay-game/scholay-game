@@ -26,6 +26,8 @@ namespace ScholayGame
         {
             // 第 1 章小怪拖索机：刺猬坐在履带车里，车顶卷盘牵着一枚重钩
             ["tether"] = new HookSpec { tip = new Vector2(.97f, 1.09f) },
+            // 主创 12-21 整局难度 D：第 1 章精英双索机也钩人
+            ["twintether"] = new HookSpec { tip = new Vector2(1f, 1.15f) },
         };
 
         /// Seconds between one enemy's hooks (tuning key enemy.hookCooldown; each wait is ±25 %). 0: nobody hooks.
@@ -74,11 +76,11 @@ namespace ScholayGame
             if (hook == null) return;
             hooking = true; hookLanded = false;
             hookCd = NextHookWait();
-            State = EnemyState.Windup; timer = windupTotal = hook.windup;
+            State = EnemyState.Windup; timer = windupTotal = GearWarn(hook.windup, "钩人", isElite);
             hitHeroes.Clear(); hitSummons.Clear(); vx = 0f;
             float from = HookFrom, to = Mathf.Clamp(from + facing * hook.range, minX, maxX);
             ShowTele(AttackFootprint.Forward(from, to, facing, EnemyShot.HalfWidth, body.depth, EnemyShot.HalfDepth, minX, maxX), TeleRed);
-            GameAudio.Action(GameAudio.Cue.BossWarn, body.x, 1.2f);
+            BeginWindup(GameAudio.Cue.WindupHook, false);
         }
 
         /// The wind-up is over: the hook flies down the line and the cable lashes out after it (as far as the hero stood).

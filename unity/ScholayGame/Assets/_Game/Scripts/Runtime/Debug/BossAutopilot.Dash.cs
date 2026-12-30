@@ -145,7 +145,7 @@ namespace ScholayGame
             yield return Settled(d, p);
             Enemy.AttackSlots = 1;
             p.Teleport(8f, 1.5f, 1f);
-            var grunt = Campaign.Chapters[0].mobs[0];
+            var grunt = Campaign.Chapters[0].mobs.First(m => !Enemy.Dashes.ContainsKey(m.prefix));   // 持盾机甲 charges since 12-21
             var swinger = d.SpawnCampaignEnemy(grunt, 9.2f, 1.5f);
             Ready(swinger, true);
             yield return null;

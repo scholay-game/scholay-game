@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: bugpupa-roll
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: bugpupa-roll
+  body:
+  - {fileID: 9018859842651428218, guid: 196d96b0eb9da4ccbb053d528d3051fd, type: 3}
+  - {fileID: -4216661715470456422, guid: 196d96b0eb9da4ccbb053d528d3051fd, type: 3}
+  - {fileID: -3354076588289348261, guid: 196d96b0eb9da4ccbb053d528d3051fd, type: 3}
+  - {fileID: 2590572016255431461, guid: 196d96b0eb9da4ccbb053d528d3051fd, type: 3}
+  - {fileID: -5568940562503150127, guid: 196d96b0eb9da4ccbb053d528d3051fd, type: 3}
+  - {fileID: -1805404639949524148, guid: 196d96b0eb9da4ccbb053d528d3051fd, type: 3}
+  - {fileID: -206005725016918704, guid: 196d96b0eb9da4ccbb053d528d3051fd, type: 3}
+  - {fileID: 1778521416877139474, guid: 196d96b0eb9da4ccbb053d528d3051fd, type: 3}
+  - {fileID: -719752026952849407, guid: 196d96b0eb9da4ccbb053d528d3051fd, type: 3}
+  - {fileID: 308059932461315381, guid: 196d96b0eb9da4ccbb053d528d3051fd, type: 3}
+  - {fileID: 3867180481410553815, guid: 196d96b0eb9da4ccbb053d528d3051fd, type: 3}
+  over: []
+  frameSeconds:
+  - 0.09
+  - 0.14
+  - 0.055
+  - 0.055
+  - 0.055
+  - 0.055
+  - 0.055
+  - 0.055
+  - 0.055
+  - 0.055
+  - 0.055
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: 2
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

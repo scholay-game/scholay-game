@@ -39,6 +39,8 @@ namespace ScholayGame
             ["predictor"] = new BlinkSpec { kind = BlinkKind.Predict },
             // 第 6 章小怪自主守门者：钥匙杖开门，门开在英雄身后
             ["doorkeeper"] = new BlinkSpec { kind = BlinkKind.Behind, strike = .4f },
+            // 主创 12-21 整局难度 D：第 3 章盲鱼群在水泡里一闪，落到英雄要到的地方
+            ["blindfish"] = new BlinkSpec { kind = BlinkKind.Predict },
         };
 
         /// Seconds between one enemy's blinks (tuning key enemy.blinkCooldown; each wait is ±25 %). 0: nobody blinks.
@@ -54,8 +56,9 @@ namespace ScholayGame
         Vector2 blinkAim, heroSeen, heroVelocity;
         FxParticle door;
 
+        internal bool PastEnds => kit is { PastEnds: true };
         /// Blinked out: it cannot be hit or targeted (Alive), the room still counts it (Living).
-        internal bool Vanished => blinking && blinkPhase == BlinkPhase.Gone;
+        internal bool Vanished => blinking && blinkPhase == BlinkPhase.Gone || kit is { OffStage: true };
         /// Blinking from its first fade to its strike (the test bot reads its warning as any other: markedArea and timer).
         internal bool Blinking => blinking && (State == EnemyState.Windup || State == EnemyState.Strike);
         /// Back where its warning locked, winding up its strike.
@@ -94,7 +97,17 @@ namespace ScholayGame
             blinkAim = new Vector2(body.x, body.depth);
             FxClip.Play("blink-out", body.GroundPoint, body.SortingOrder + 6, width: BlinkFlashWidth, share: true);
             GameAudio.Action(GameAudio.Cue.EnemySpawn, body.x, 1.35f);
+            BeginWindup(null, true);   // its sound comes with the rift
+            rifted = false;
         }
+
+        /// The rift opens where it will come out this long before it does, and the spot is fixed from then on.
+        internal const float RiftLead = .3f;
+        bool rifted;
+        /// For checks: where the rift opened (the spot it came out at).
+        internal Vector2 RiftAt { get; private set; }
+        /// The rift is open: the spot it comes out at is fixed.
+        internal bool Rifted => blinking && rifted;
 
         /// The wind-up: fade out, gone (the warning follows the hero), back (the warning locked).
         void BlinkWindup(float dt)
@@ -112,7 +125,18 @@ namespace ScholayGame
                     ShowTele(BlinkArea(), TeleViolet);
                     return;
                 case BlinkPhase.Gone:
-                    Aim();
+                    if (blinkClock > RiftLead) Aim();
+                    else if (!rifted)
+                    {   // 0.3 s before it comes out: a rift opens on the spot, which follows the hero no more
+                        rifted = true; RiftAt = blinkAim;
+                        var spot = new Vector3(blinkAim.x, DepthBody.ScreenY(blinkAim.y), 0f);
+                        if (blink.kind == BlinkKind.Behind)   // the doorkeeper's door opens now and stays through its swing
+                            door = FxClip.Play("void-rift", spot + Vector3.up * bodyHeight * visualScale * .5f, body.SortingOrder - 1,
+                                width: Mathf.Max(1f, halfWidth * 2.2f), loop: true, duration: blinkClock + blink.strike + .3f, fade: .2f, share: true);
+                        else FxClip.Play("void-rift", spot + Vector3.up * .4f, body.SortingOrder - 1, width: blink.radius * 1.6f,
+                            loop: true, duration: blinkClock + .15f, fade: .15f, share: true);
+                        BeginWindupSound(GameAudio.Cue.WindupBlink);
+                    }
                     markedArea = BlinkArea();
                     markedArea.Draw(tele, warningColor, 1f - Mathf.Clamp01(blinkClock / blink.track));
                     if (blinkClock > 0f) return;
@@ -121,10 +145,6 @@ namespace ScholayGame
                     facing = blink.kind == BlinkKind.Behind ? blinkDir : target && Mathf.Abs(target.X - body.x) > .05f ? Mathf.Sign(target.X - body.x) : facing;
                     ShowTele(BlinkArea(), TeleRed);
                     FxClip.Play("blink-out", body.GroundPoint, body.SortingOrder + 6, width: BlinkFlashWidth, share: true);
-                    if (blink.kind == BlinkKind.Behind)
-                        door = FxClip.Play("void-rift", Center, body.SortingOrder - 1, width: Mathf.Max(1f, halfWidth * 2.2f), loop: true,
-                            duration: blink.strike + .3f, fade: .2f, share: true);
-                    GameAudio.Action(GameAudio.Cue.BossWarn, body.x, 1.45f);
                     return;
                 default:
                     anim.Hold(attack, WindupFrame(attack, 1f - Mathf.Clamp01(blinkClock / blink.strike)));

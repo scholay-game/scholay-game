@@ -1,0 +1,84 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: rhino-schoolbag-fish-land
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: rhino-schoolbag-fish-land
+  body:
+  - {fileID: 7506730548560738035, guid: cee0256f767684a5594767d129be81ff, type: 3}
+  - {fileID: 2720428822222604058, guid: cee0256f767684a5594767d129be81ff, type: 3}
+  - {fileID: -5824013395485697864, guid: cee0256f767684a5594767d129be81ff, type: 3}
+  - {fileID: 13387883223934151, guid: cee0256f767684a5594767d129be81ff, type: 3}
+  - {fileID: -1476550581234102509, guid: cee0256f767684a5594767d129be81ff, type: 3}
+  - {fileID: -8544430996136483885, guid: cee0256f767684a5594767d129be81ff, type: 3}
+  - {fileID: -5268187788965298530, guid: cee0256f767684a5594767d129be81ff, type: 3}
+  - {fileID: -6149164028534171916, guid: cee0256f767684a5594767d129be81ff, type: 3}
+  - {fileID: 3950816007942310117, guid: cee0256f767684a5594767d129be81ff, type: 3}
+  - {fileID: -8823038758382863167, guid: cee0256f767684a5594767d129be81ff, type: 3}
+  - {fileID: -8471752154229158311, guid: cee0256f767684a5594767d129be81ff, type: 3}
+  - {fileID: 2594324844761276801, guid: cee0256f767684a5594767d129be81ff, type: 3}
+  - {fileID: 2417277554526724171, guid: cee0256f767684a5594767d129be81ff, type: 3}
+  - {fileID: 30964605118213282, guid: cee0256f767684a5594767d129be81ff, type: 3}
+  over: []
+  frameSeconds:
+  - 0.08
+  - 0.09
+  - 0.11
+  - 0.07
+  - 0.06
+  - 0.055
+  - 0.05
+  - 0.09
+  - 0.16
+  - 0.16
+  - 0.08
+  - 0.07
+  - 0.08
+  - 0.1
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle:
+  - {x: 1.39, y: 1.38}
+  - {x: 1.43, y: 1.26}
+  - {x: 1.38, y: 1.14}
+  - {x: 1.35, y: 0.86}
+  - {x: 1.1, y: 1.51}
+  - {x: -0.16, y: 2.67}
+  - {x: -1.03, y: 2.47}
+  - {x: 0, y: -0.4}
+  - {x: 0.02, y: -0.45}
+  - {x: 0.02, y: -0.45}
+  - {x: -0.21, y: 0.09}
+  - {x: -0.41, y: 1.09}
+  - {x: 0.95, y: 2.13}
+  - {x: 1.12, y: 1.7}
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

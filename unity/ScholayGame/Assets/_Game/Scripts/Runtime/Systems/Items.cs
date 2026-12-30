@@ -93,6 +93,21 @@ namespace ScholayGame
         public static RunData Ensure() => Current ??= new RunData();
         public static void NewRun() { Current = new RunData(); }
 
+        /// The run's purse and items as a save kept them (CampaignState.wallet).
+        internal static void Load(RunWallet saved)
+        {
+            var data = new RunData();
+            if (saved != null)
+            {
+                data.Currency = saved.currency; data.Deaths = saved.deaths; data.LostTotal = saved.lostTotal; data.LastLost = saved.lastLost;
+                data.SelectedReagent = Mathf.Clamp(saved.selected, 0, RunState.ReagentSlots - 1);
+                foreach (var id in saved.treasures) if (ItemCatalog.Find(id) is { } item) data.Treasures.Add(item);
+                for (int i = 0; i < data.Reagents.Length && i < saved.reagents.Length && i < saved.counts.Length; i++)
+                    if (saved.counts[i] > 0 && ItemCatalog.Find(saved.reagents[i]) is { } item) data.Reagents[i] = (item, saved.counts[i]);
+            }
+            Current = data;
+        }
+
         // with "enter play mode without domain reload" statics survive between editor play sessions: start clean each time
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ResetOnPlay() { Current = null; }
@@ -157,6 +172,7 @@ namespace ScholayGame
         {
             if (n == 0) return;
             Data.Currency = Mathf.Max(0, Data.Currency + n);
+            PlayRecorder.Funds(this, n);
             Changed?.Invoke();
         }
 
@@ -164,6 +180,7 @@ namespace ScholayGame
         {
             if (n > Data.Currency) return false;
             Data.Currency -= n;
+            PlayRecorder.Funds(this, -n);
             Changed?.Invoke();
             return true;
         }

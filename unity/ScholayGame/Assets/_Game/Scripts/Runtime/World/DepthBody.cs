@@ -18,16 +18,28 @@ namespace ScholayGame
         /// standing on y -5.4). PaintedRoom repeats the floor's last tile rows in front of that edge to make it MaxDepth deep.
         public const float ArtDepth = 3f, ArtFloorY = -4.3f;
         public const float DepthToScreen = 0.8f;  // average screen units per depth unit (the floor's total height / MaxDepth)
-        public const float MinDepth = 0f, MaxDepth = 6f;
+        public const float MinDepth = 0f, StandardDepth = 6f;
+        /// The floor of the room being played (RoomSpace): StandardDepth deep in every room but the camp.
+        public static float MaxDepth { get; private set; } = StandardDepth;
         /// How much floor PaintedRoom adds in front of the painted one, in world units.
-        public const float ExtraFloor = (MaxDepth - ArtDepth) * DepthToScreen;
-        public const float FloorY = ArtFloorY - ExtraFloor;   // world y of depth 0 (the front edge of the floor)
+        public const float ExtraFloor = (StandardDepth - ArtDepth) * DepthToScreen;
+        public const float StandardFloorY = ArtFloorY - ExtraFloor;
+        public static float FloorY { get; private set; } = StandardFloorY;   // world y of depth 0 (the front edge of the floor)
 
         /// Size of anything at the back wall relative to the front edge. Kept mild for a brawler: the back stays readable.
         public const float FarScale = 0.82f;
-        const float Shrink = (1f - FarScale) / MaxDepth;   // scale lost per depth unit
+        static float Shrink = (1f - FarScale) / StandardDepth;   // scale lost per depth unit
         /// Screen units per depth unit at the front edge; chosen so the whole floor keeps its height (MaxDepth * DepthToScreen).
-        static readonly float FrontStep = MaxDepth * DepthToScreen / (MaxDepth - 0.5f * Shrink * MaxDepth * MaxDepth);
+        static float FrontStep = DepthToScreen / (1f - 0.5f * (1f - FarScale));
+
+        internal static void UseFloor(float floorY, float maxDepth)
+        {
+            FloorY = floorY; MaxDepth = maxDepth;
+            Shrink = (1f - FarScale) / maxDepth;   // FrontStep is the same for every depth
+        }
+
+        /// Draw order of something standing at a depth: nearer = higher, 1000 at the front edge, 400 at the back wall.
+        public static int Order(float depth) => 1000 - Mathf.RoundToInt(depth * (600f / MaxDepth));
 
         /// Drawing size at a depth: 1 at the front edge, FarScale at the back wall.
         public static float Scale(float depth) => 1f - Shrink * Mathf.Clamp(depth, MinDepth, MaxDepth);
@@ -43,14 +55,16 @@ namespace ScholayGame
         }
 
         /// A spot laid out for the old 3-deep floor (spawns, NPC marks, training targets), spread over the deeper one.
-        public static float Stretch(float depth) => depth * (MaxDepth / ArtDepth);
+        public static float Stretch(float depth) => depth * (StandardDepth / ArtDepth);
 
         public static readonly List<DepthBody> All = new List<DepthBody>();
 
         public float x;
-        [Range(MinDepth, MaxDepth)] public float depth = 1f;
+        [Min(MinDepth)] public float depth = 1f;
         [Min(0)] public float height;
         [System.NonSerialized] internal float seatLift;
+        /// Standing on something that moves about over the floor (牛犀犀的公交车): how high it is. The shadow falls on it.
+        [System.NonSerialized] internal float deckLift;
         [Tooltip("Shadow child that stays on the floor while jumping (optional).")]
         public Transform shadow;
         [Tooltip("Draw smaller toward the back (DepthScaleDriver). Off for things that size themselves.")]
@@ -60,8 +74,10 @@ namespace ScholayGame
         [System.NonSerialized] internal bool scaled;
 
         /// Sorting order for this body: nearer = higher. Leaves room for layered sprites (+-5).
-        public int SortingOrder => 1000 - Mathf.RoundToInt(depth * 100f);
+        public int SortingOrder => Order(depth);
         public Vector3 GroundPoint => new Vector3(x, ScreenY(depth), 0);
+        /// What he stands on as drawn: the floor, or the deck over it. Dust and the like go here.
+        internal Vector3 FeetPoint => GroundPoint + Vector3.up * deckLift;
 
         void OnEnable() { All.Add(this); DepthScaleDriver.Ensure(); }
         void OnDisable() { DepthScaleDriver.Restore(this); All.Remove(this); }
@@ -72,7 +88,7 @@ namespace ScholayGame
         {
             depth = Mathf.Clamp(depth, MinDepth, MaxDepth);
             transform.position = GroundPoint + Vector3.up * (height + seatLift);
-            if (shadow) shadow.position = GroundPoint + Vector3.up * 0.02f;
+            if (shadow) shadow.position = GroundPoint + Vector3.up * (0.02f + deckLift);
         }
 
         /// Pull x/depth from the current transform (used when placing objects in the editor).

@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: rhino-xiliu-wan-3-end
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: rhino-xiliu-wan-3-end
+  body:
+  - {fileID: -4635166591312304930, guid: ca2f526a6fdc6431da39d8077bca074e, type: 3}
+  - {fileID: 7606607590965554056, guid: ca2f526a6fdc6431da39d8077bca074e, type: 3}
+  - {fileID: -2108545629012000322, guid: ca2f526a6fdc6431da39d8077bca074e, type: 3}
+  - {fileID: -179447978201435701, guid: ca2f526a6fdc6431da39d8077bca074e, type: 3}
+  over: []
+  frameSeconds:
+  - 0.065
+  - 0.065
+  - 0.065
+  - 0.065
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  bakedMuzzleLower: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

@@ -71,7 +71,7 @@ namespace ScholayGame
             var camp = FindAnyObjectByType<LevelDirector>();
             var state = CampaignState.Current;
             Require(state.restingAtCamp, "existing checkpoint retained on lobby entry");
-            camp.Player.Teleport(LevelDirector.ExitX, 1.2f, 1f);
+            LevelDirector.StandAtExit(camp.Player, 1.2f);
             yield return PlaytestReadiness.Room(expected, camp);
             var room = FindAnyObjectByType<LevelDirector>();
             Require(state.RewardStep == receipt, $"reward key {state.RewardStep}, expected {receipt}");

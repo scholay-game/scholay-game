@@ -44,6 +44,7 @@ namespace ScholayGame.EditorTools
             var body=go.AddComponent<DepthBody>(); body.x=seat+2; body.depth=1;
             var player=go.AddComponent<PlayerController>();
             typeof(PlayerController).GetField("body",BindingFlags.Instance|BindingFlags.NonPublic).SetValue(player,body);
+            player.Heal();   // a real hero starts each room full (Init); the HP the room carries in is applied by Bind
             LanProgress.Bind(seat,player);
         }
         static Enemy NativeEnemy(int ordinal)
@@ -72,6 +73,123 @@ namespace ScholayGame.EditorTools
             Actors(); // Each scene load replaces every live PlayerController instance.
         }
         static void TickPickups() => typeof(LanProgress).GetMethod("Tick",Hidden).Invoke(null,null);
+
+        // ---- the maze (§九 阶段 2 「联机进迷宫」): co-op walks the same maze as single-player, door by door
+        const uint Seed = 20261217;   // a fixed run seed, so every pass walks the same chapter-one maze
+        static CampaignState Maze => LanProgress.Campaign;
+        /// The party is in a room of the maze: down from camp into the entry, or, with a run under way, in the room a reopened
+        /// save goes on from (续玩, 主创 12-20: no camp in between).
+        static void Depart(string label)
+        {
+            Assert((Maze.HasRun || LanProgress.Advance()) && Maze.UsesMaze && !Maze.restingAtCamp && Maze.CurrentNode().kind != NodeKind.Hub, label);
+            Actors();
+        }
+        /// Put the host's run at a chapter's entry (a fixture checkpoint), reopen it and come down into the entry.
+        /// The challenge-room passes use chapter 2: before #93 it was the only chapter whose challenge rooms the deal put on
+        /// cells the entry reaches.
+        /// A fixture changed the voyage by hand: what it has now is what a reopened save comes back to.
+        static void NoRoomStart() => typeof(LanProgress).GetField("roomStart",Hidden).SetValue(null,null);
+        static void Checkpoint(string slot,string hostId,int chapter,uint seed)
+        {
+            Maze.chapter=chapter; Maze.mazeSeed=seed; Maze.mazeCell=""; Maze.mazeCleared.Clear(); Maze.mazeEnteredBy=-1;
+            Maze.mazeInterlude=false; Maze.restingAtCamp=false; Maze.step=0; Maze.bossPick="";
+            NoRoomStart();
+            Assert(LanProgress.LockRoster(),"write a chapter " + chapter + " checkpoint");
+            Host(slot,hostId);
+            Depart("come down into chapter " + chapter + "'s entry room");
+            Assert(Maze.chapter==chapter && Maze.MazeCell==Maze.MazeEntry,"the party is at chapter " + chapter + "'s entry");
+        }
+
+        /// The party's door vote passed: through that door of the cleared room into the neighbour.
+        static void MoveThrough(CampaignState.MazeSide side,string label)
+        {
+            string from=Maze.MazeCell;
+            Assert(LanProgress.MazeMove(side) && Maze.MazeCell!=from && Maze.MazeIsCleared(from) &&
+                Maze.mazeEnteredBy==(int)CampaignState.Opposite(side),label);
+            Actors();
+        }
+        /// Ordinary rooms only on the way, so no challenge or boss reward is collected in passing.
+        static bool Passable(string code) => code!="挑" && code!="王";
+        /// The doors from here to the nearest room with this desk code (入 固 王 挑 趣 商 宝 剧 战).
+        static List<CampaignState.MazeSide> Way(string code)
+        {
+            string start=Maze.MazeCell;
+            var prev=new Dictionary<string,(string from,CampaignState.MazeSide side)> {[start]=(null,default)};
+            var queue=new Queue<string>(); queue.Enqueue(start);
+            while (queue.Count>0)
+            {
+                string cell=queue.Dequeue();
+                if (cell!=start && Maze.MazeCode(cell)==code)
+                {
+                    var way=new List<CampaignState.MazeSide>();
+                    for (string k=cell; prev[k].from!=null; k=prev[k].from) way.Insert(0,prev[k].side);
+                    return way;
+                }
+                if (cell!=start && !Passable(Maze.MazeCode(cell))) continue;
+                foreach (var d in Maze.MazeDoors(cell))
+                    if (!prev.ContainsKey(d.to)) { prev[d.to]=(cell,d.side); queue.Enqueue(d.to); }
+            }
+            return null;
+        }
+        /// Clear each room on the way and walk on, to the nearest room with this code.
+        static void WalkTo(string code,NodeKind kind,string label)
+        {
+            var way=Way(code);
+            Assert(way!=null && way.Count>0,label+": the maze has a way to a "+code+" room (from "+Maze.MazeCell+" in "+Rooms()+")");
+            foreach (var side in way) { LanProgress.RoomCleared(); Assert(LanProgress.MazeMove(side),label+": through the door "+side); Actors(); }
+            Assert(Maze.MazeCode(Maze.MazeCell)==code && Maze.CurrentNode().kind==kind,label);
+        }
+        /// A door of this room into an ordinary room.
+        static CampaignState.MazeSide OrdinaryDoor()
+        {
+            foreach (var d in Maze.MazeDoors(Maze.MazeCell)) if (Passable(Maze.MazeCode(d.to))) return d.side;
+            throw new Exception("no ordinary room next to " + Maze.MazeCell);
+        }
+        /// Every room of the chapter's maze with its code, as this machine deals it.
+        static string Rooms()
+        {
+            var seen=new SortedSet<string>(StringComparer.Ordinal); var queue=new Queue<string>();
+            queue.Enqueue(Maze.MazeEntry); seen.Add(Maze.MazeEntry);
+            while (queue.Count>0) foreach (var d in Maze.MazeDoors(queue.Dequeue())) if (seen.Add(d.to)) queue.Enqueue(d.to);
+            var rooms=new List<string>(); foreach (var c in seen) rooms.Add(c+Maze.MazeCode(c));
+            return string.Join(" ",rooms);
+        }
+
+        /// The door vote (MazeVote): 5 s alone, 4.5 s for two, then 1.5 s less for each more voter, never under 2; each door reads on its own,
+        /// so at 2:2 the first to finish wins; stepping out cancels.
+        static void Votes()
+        {
+            Assert(MazeVote.Seconds(1)==5f && MazeVote.Seconds(2)==4.5f && MazeVote.Seconds(3)==3f && MazeVote.Seconds(4)==2f &&
+                float.IsPositiveInfinity(MazeVote.Seconds(0)),"door vote: 5 s alone, 4.5 s for two, 3 s for three, 2 s for four");
+            const float dt=.05f;
+            int Frames(MazeVote v,Func<int,int[]> voters)
+            {
+                for (int f=1;f<=400;f++) if (v.Tick(voters(f),dt)>=0) return f;
+                return -1;
+            }
+            var vote=new MazeVote();
+            int frames=Frames(vote,f=>{ var c=new int[4]; c[1]=2; if (f>10) c[3]=2; return c; });
+            int right=vote.SlotOf("1"), left=vote.SlotOf("3");
+            Assert(right>=0 && left>=0 && vote.Progress[right]>=1f && Mathf.Abs(frames*dt-4.5f)<dt*1.5f && vote.Progress[left]<1f,
+                "door vote 2:2: two on the right from the start, two on the left half a second later: the right reads 4.5 s and wins");
+            vote.Clear();
+            for (int f=0;f<60;f++) vote.Tick(new[]{0,1,0,0},dt);   // three of the five seconds
+            vote.Tick(new int[4],dt);
+            Assert(!vote.Any && vote.SlotOf("1")<0,"door vote: stepping out of the door cancels its reading");
+            frames=Frames(vote,f=>new[]{0,1,0,0});
+            Assert(Mathf.Abs(frames*dt-5f)<dt*1.5f,"door vote: stepping back in reads the whole 5 s again");
+            vote.Clear();
+            frames=Frames(vote,f=>new[]{0,f<=40 ? 1 : 3,0,0});   // 2 s alone (two fifths), then 3 s for three: 1.8 more seconds
+            Assert(Mathf.Abs(frames*dt-3.8f)<dt*1.5f,"door vote: a door that gains voters keeps what it has read and goes on faster");
+            // split up: two voters for one room through doors of two different rooms read as two; the first one's door is taken
+            vote.Clear();
+            var split=new List<MazeVote.Ballot>{ new("2,2",(int)CampaignState.MazeSide.Down,"1,2"), new("2,2",(int)CampaignState.MazeSide.Left,"2,3") };
+            int at=-1, step=0;
+            for (; step<400 && at<0; step++) at=vote.Tick(split,dt);
+            Assert(at>=0 && vote.Target[at]=="2,2" && vote.Voters[at]==2 && vote.From[at]=="1,2" && vote.Side[at]==(int)CampaignState.MazeSide.Down &&
+                Mathf.Abs(step*dt-4.5f)<dt*1.5f,
+                "door vote across rooms: two players at doors of different rooms into the same room count together (4.5 s), by the first one's door");
+        }
         [Serializable] sealed class GrowthRequest { public int epoch, character, action, value, route, other, expect; }
         const int Study = 0, Drop = 1, Sell = 2, Buy = 3, Arrange = 4;
         // Study: `value` is a stage of the seat's main route. Arrange: number keys `value` and `other` trade moves.
@@ -91,6 +209,10 @@ namespace ScholayGame.EditorTools
             .GetMethod("OpenRoute",BindingFlags.Static|BindingFlags.NonPublic).Invoke(null,new object[]{CharacterDef.Roster[m.character].id});
         /// The main route's own resource.
         static int Route(LanProgress.Member m) => MainRoute(m) / 2;
+        /// 学招改占用 (清单第 24 条): in a maze run a seat learns from its gear, and nothing drops or trades 文献 / 数据 / 样本.
+        static bool Occupies => (bool)typeof(LanProgress).GetProperty("Occupies",Hidden).GetValue(null);
+        /// The host lends the seat what its next core level needs: attributes on its bag in a maze run, resources otherwise.
+        static bool TopUp(int seat) => (bool)typeof(LanProgress).GetMethod("TestTopUpCore",Hidden).Invoke(null,new object[]{seat});
         static void Give(LanProgress.Member m,int resource,int n) =>
             ((int[])typeof(RunSkillGrowth).GetField("resources").GetValue(m.growth))[resource] += n;
         static List<ResourceDrop> Drops => (List<ResourceDrop>)typeof(LanProgress).Assembly.GetType("ScholayGame.LanProgress+Voyage")
@@ -110,9 +232,12 @@ namespace ScholayGame.EditorTools
                     Assert(!Request(member.seat,Arrange,0,first,2),"seat " + member.seat + " repeating the same drag changes nothing");
                     Assert(Request(member.seat,Arrange,0,member.growth.keys[0],2) && member.growth.keys[0]==first,"seat " + member.seat + " drags it back");
                 }
-                Give(member,Route(member),Level(member,0) >= 3 ? 3 : 2);   // Lv2-3 cost 2, Lv4-5 cost 3
+                Assert(TopUp(member.seat),"seat " + member.seat + " is lent what its next core level needs" + (Occupies ? " (attributes)" : ""));
                 int level = Level(member,0);
-                Assert(Request(member.seat,Study,0,level) && Level(member,0)==level+1,"seat " + member.seat + " studies its core from the backpack");
+                Assert(Request(member.seat,Study,0,level) && Level(member,0)==level+1,"seat " + member.seat + " studies its core" +
+                    (Occupies ? " from its gear's attributes" : " from the backpack"));
+                if (Occupies) Assert(member.growth.order.Count == member.growth.levels[MainRoute(member) * 4] - 1,
+                    "seat " + member.seat + " keeps its learning order (" + member.growth.order.Count + " levels)");
                 Assert(!Request(member.seat,Study,0,level),"seat " + member.seat + " repeating the same request changes nothing");
             }
         }
@@ -126,16 +251,6 @@ namespace ScholayGame.EditorTools
             t.GetField("Role",BindingFlags.Instance|BindingFlags.NonPublic).SetValue(npc,Enum.Parse(t.Assembly.GetType("ScholayGame.Resident"),"Merchant"));
             var residents=(System.Collections.IList)t.GetField("Residents",BindingFlags.Static|BindingFlags.NonPublic).GetValue(null);
             residents.Add(npc);
-        }
-        static void DrawSchoolRoom(int seed,NodeKind expected)
-        {
-            var random = UnityEngine.Random.state;
-            try
-            {
-                UnityEngine.Random.InitState(seed);
-                AdvanceTo(expected,"the school exit draws " + expected);
-            }
-            finally { UnityEngine.Random.state = random; }
         }
         // The last seat drops while a fight is under way. The host must still pay the others, finish the room,
         // move on and save; the absent seat keeps its place, hero and backpack and simply earns nothing meanwhile.
@@ -158,12 +273,61 @@ namespace ScholayGame.EditorTools
             Assert(!Request(gone.seat,Study,0,Level(gone,0)),"the host ignores growth requests from a seat that is offline");
             LanProgress.RoomCleared(); ClaimGrowth();
             Assert(LanProgress.CanAdvance,"the host can leave a cleared room with a seat offline");
-            AdvanceTo(NodeKind.Normal,"the host moves on to the next room without the dropped seat");
+            string left=Maze.MazeCell;
+            MoveThrough(OrdinaryDoor(),"the host moves on to the next room without the dropped seat");
+            string reached=Maze.MazeCell;
             Host("Drop","host-drop"); p=LanProgress.Roster; gone=p[party-1];
             Assert(p.Length==party && CharacterDef.Roster[gone.character].id==hero && Held(gone,1)==heldBefore &&
-                LanProgress.Campaign.step==1 && Array.TrueForAll(p,m=>m==gone || Level(m,0)==2) && Level(gone,0)==1,
+                Maze.MazeCell==reached && Maze.MazeIsCleared(left) && Array.TrueForAll(p,m=>m==gone || Level(m,0)==2) && Level(gone,0)==1,
                 "the checkpoint keeps the absent seat's place, hero and backpack; the room it missed gave it nothing");
-            AdvanceTo(NodeKind.Normal,"the rejoined seat leaves camp with the party");
+            Depart("the rejoined seat goes on with the party");
+            Assert(Maze.MazeCell==reached,"the party goes on in the room it had reached");
+        }
+
+        /// 中途退出和续玩 (主创 12-20): a guest leaves by its own choice in the middle of a room, the host closes the room and
+        /// opens the save again (as it is, and as a save from before the room's start was kept), then 重新开始.
+        static void LeaveAndResume()
+        {
+            const string slot="Leave", host="host-leave";
+            Host(slot,host);
+            Maze.mazeSeed=Seed;
+            Depart("leave: into chapter 1");
+            LanProgress.RoomCleared(); LanProgress.RoomCleared();
+            MoveThrough(OrdinaryDoor(),"leave: on to a room");
+            string room=Maze.MazeCell; int gone=party-1;
+            foreach (var m in LanProgress.Roster) m.run.AddCurrency(40);
+            NoRoomStart();
+            typeof(LanProgress).GetField("roomStart",Hidden).SetValue(null,typeof(LanProgress).GetMethod("TakeRoomStart",Hidden).Invoke(null,null));
+            foreach (var m in LanProgress.Roster) m.run.AddCurrency(7);   // picked up in the room
+            string id=LanProgress.Roster[gone].playerId;
+            Assert(!LanProgress.HasLeft(id),"leave: nobody has left yet");
+            LanProgress.Roster[gone].receipts.Add("1/9/1/elite");
+            Seats[gone].online=false; LanProgress.SeatLeft(gone);
+            var p=LanProgress.Roster;
+            Assert(LanProgress.HasLeft(id) && LanProgress.HasLeft(gone) && p[gone].currency==0 && p[gone].gear.pack.Count==0 && p[gone].gear.worn.Count==0 &&
+                p[gone].receipts.Contains("1/9/1/elite") && p[0].run.Currency==47,
+                "a guest that leaves loses its run (经费, gear) and keeps its receipts; the others lose nothing");
+            Assert(LanProgress.UnfinishedRun(slot)!=null,"the save has an unfinished run: "+LanProgress.UnfinishedRun(slot));
+            Host(slot,host); p=LanProgress.Roster;
+            Assert(Maze.MazeCell==room && Maze.CurrentNode().kind!=NodeKind.Hub && !Maze.roomWon && p[0].run.Currency==40,
+                "the host opens the save again: the room's start, with what the party carried in");
+            Assert(LanProgress.HasLeft(id) && p[gone].currency==0 && p[gone].receipts.Contains("1/9/1/elite"),
+                "whoever left before has still left, with its receipts kept");
+            string file=Path.Combine(root,host,"coop",slot+".json"), saved=File.ReadAllText(file);
+            LanProgress.Leave();
+            // a save from before: no room start in the file, and its room's prizes already paid
+            saved=System.Text.RegularExpressions.Regex.Replace(saved,"\"roomStart\":\\s*\"(\\\\.|[^\"\\\\])*\"","\"was\":\"\"");
+            saved=System.Text.RegularExpressions.Regex.Replace(saved,"\"rewardFinalized\":\\s*false","\"rewardFinalized\":true");
+            File.WriteAllText(file,saved);
+            Host(slot,host);
+            Assert(Maze.MazeCell==room && Maze.roomWon && LanProgress.CanAdvance,"an older save of a cleared room opens there with the room won and nothing paid twice");
+            LanProgress.Leave();
+            typeof(LanSession).GetProperty("Active").GetSetMethod(true).Invoke(null,new object[]{false});
+            Assert(LanProgress.GiveUpRun(slot) && LanProgress.UnfinishedRun(slot)==null,"重新开始: the run in the save is over");
+            Host(slot,host); p=LanProgress.Roster;
+            Assert(Maze.CurrentNode().kind==NodeKind.Hub && Maze.chapter==0 && Maze.nextChapter==1 && Array.TrueForAll(p,m=>m.run.Currency==0 && !m.left) &&
+                p[gone].receipts.Contains("1/9/1/elite") && !LanProgress.HasLeft(id),
+                "重新开始: camp, chapter 1 next, nobody carries anything, receipts kept, and whoever left may join again");
         }
 
         // Co-op scaling (CoopScaling, 主创 2026-12-06): a party's wave fields more mobs than the one-player wave, and
@@ -220,9 +384,9 @@ namespace ScholayGame.EditorTools
                     "co-op scaling: " + count + " mobs in place of " + solo + (others>0 ? " beside " + others + " elite(s)" : "") +
                     " carry the " + pays*bounty + " 经费 of " + pays + " mobs between them");
                 for (int k=0;k<p.Length;k++)
-                    Assert(p[k].run.Currency==paid[k]+pays*bounty && Mathf.Abs(Earned(p[k])-earned[k]-pays*worth)<1e-3f,
+                    Assert(p[k].run.Currency==paid[k]+pays*bounty && Mathf.Abs(Earned(p[k])-earned[k]-(Occupies ? 0f : pays*worth))<1e-3f,
                         "co-op scaling: seat " + p[k].seat + " earns the one-player wave's " + pays*bounty + " 经费 and " + (pays*worth).ToString("0.0") +
-                        " of a drop from " + count + " mobs");
+                        " of a drop from " + count + " mobs" + (Occupies ? " (a maze run: no drops)" : ""));
             }
             var lone=NativeEnemy(ordinal++); lone.bounty=bounty; lone.studyWorth=worth;
             CoopScaling.Share(lone,5,5,2);
@@ -266,8 +430,9 @@ namespace ScholayGame.EditorTools
                 guestId=guestIds[1];
                 Directory.CreateDirectory(Path.Combine(root,"host-A"));
                 File.WriteAllText(Path.Combine(root,"host-A","campaign.json"),"{\"chapter\":6}");
+                Votes();
                 Host("A","host-A");
-                LanProgress.Campaign.chapter=1;
+                Maze.chapter=1; Maze.mazeSeed=Seed;
                 Assert(LanProgress.LockRoster(),"write room-entry checkpoint");
                 var p=LanProgress.Roster;
                 var heroes=new HashSet<int>(Array.ConvertAll(p,m=>m.character));
@@ -277,81 +442,141 @@ namespace ScholayGame.EditorTools
                 File.WriteAllText(Path.Combine(root,"host-A","coop","A.json.tmp"),"interrupted next checkpoint");
                 Host("A","host-A");
                 p=LanProgress.Roster;
-                Assert(p[0].run.Currency==0 && LanProgress.Campaign.chapter==1 && LanProgress.Campaign.CurrentNode().kind==NodeKind.Hub,
-                    "interrupted write restores committed inventory and opens camp with the combat checkpoint");
-                AdvanceTo(NodeKind.Normal,"depart camp for the saved first room");
+                Assert(p[0].run.Currency==0 && Maze.chapter==1 && Maze.CurrentNode().kind==NodeKind.Normal,
+                    "interrupted write restores committed inventory and opens in the room the run stands in");
+                Depart("the saved first room");
+                Assert(Maze.MazeCell==Maze.MazeEntry && Maze.CurrentNode().kind==NodeKind.Normal && Maze.mazeSeed==Seed,
+                    "co-op walks the maze: the party comes down into chapter one's entry room, the run's seed kept");
                 for(int i=0;i<7;i++)
                 {
                     var enemy=NativeEnemy(i);
                     var hit = new HitEvent {target=enemy,owner=p[0].run.Player,killed=true,source=i%2==0 ? DamageSource.Status : DamageSource.Summon};
                     CombatEvents.RaiseHit(hit); CombatEvents.RaiseHit(hit);
                 }
-                Assert(Drops.Count==3*party && Array.TrueForAll(p,m=>Drops.FindAll(d=>d.owner==m.seat).Count==3) &&
-                    Drops.TrueForAll(d=>d.resource==1 && d.x==13),
-                    "seven machine kills at .5 each leave three 数据 per player where they fell, each pile owned by one seat");
-                for (int seat=1;seat<party;seat++) p[seat].run.Player.Body.x=13;   // only the guests walk over
-                TickPickups();
-                Assert(Array.TrueForAll(p,m=>m.seat==0 || Held(m,1)==3) && Held(p[0],1)==0 && Drops.Count==3 && Drops.TrueForAll(d=>d.owner==0),
-                    "a player picks up only their own drops");
-                p[0].run.Player.Body.x=13;
-                TickPickups();
-                Assert(Array.TrueForAll(p,m=>m.run.Currency==84 && m.run.ReagentTotal==0) && Held(p[0],1)==3 && Drops.Count==0,
+                // 学招改占用 (清单第 24 条): a maze run learns from the gear, so kills leave no 数据 and nothing fills the meters
+                Assert(Occupies && Drops.Count==0 && Array.TrueForAll(p,m=>m.growth.meters[1]==0f),
+                    "seven machine kills in a maze run leave no 数据 on the floor and fill no meter");
+                Assert(Array.TrueForAll(p,m=>m.run.Currency==84 && m.run.ReagentTotal==0),
                        "seven native kills pay each player exactly once, including status and summon kills; enemies drop no items");
-                p[0].run.Player.Body.x=2;
-                for (int seat=2;seat<party;seat++) p[seat].run.Player.Body.x=4+seat;   // later guests step aside
-                Assert(Request(1,Drop,1,3) && Held(p[1],1)==2 && Drops.Count==1 && Drops[0].owner==-1,"the guest drops one 数据 for anyone");
-                TickPickups();
-                Assert(Drops.Count==1,"the dropper does not take it straight back");
-                p[1].run.Player.Body.x=5; TickPickups();
-                p[0].run.Player.Body.x=13; TickPickups();
-                Assert(Drops.Count==0 && Held(p[0],1)==4,"a teammate picks up the dropped 数据");
-                Assert(!Request(0,Buy,1,4) && p[0].run.Currency==84,"no trade without a merchant in reach");
+                Give(p[1],1,3);   // resources an older save still carries
+                Assert(!Request(1,Drop,1,3) && Held(p[1],1)==3 && Drops.Count==0,"a maze run drops no 数据 from the backpack");
+                Assert(!Request(0,Buy,1,0) && p[0].run.Currency==84,"no trade without a merchant in reach");
                 p[0].run.Player.Body.x=2; p[1].run.Player.Body.x=3;
                 Assert(LanProgress.TeamWipe(),"commit team wipe");
-                Assert(LanProgress.Campaign.CurrentNode().kind==NodeKind.Hub && LanProgress.Campaign.step==0,
-                    "team wipe routes directly to camp and retains the combat room");
+                Assert(Maze.CurrentNode().kind==NodeKind.Hub && Maze.chapter==0 && Maze.nextChapter==1 && !Maze.restingAtCamp &&
+                    Maze.mazeSeed==0 && Maze.mazeCleared.Count==0,
+                    "a team wipe ends the run: the claw takes the party to camp, and the next departure starts chapter 1 with a new maze");
                 Host("A","host-A"); p=LanProgress.Roster;
-                Assert(Array.TrueForAll(p,m=>m.run.Currency==0 && Held(m,1)==(m.seat==0 ? 4 : m.seat==1 ? 2 : 3)) && p[0].run.Dropped==null,
+                Assert(Array.TrueForAll(p,m=>m.run.Currency==0 && Held(m,1)==(m.seat==1 ? 3 : 0)) && p[0].run.Dropped==null,
                     "a full wipe clears everyone's 经费 and keeps the resources; nothing waits on the floor");
-                AdvanceTo(NodeKind.Normal,"leaving camp after defeat resumes the same room");
+                Maze.mazeSeed=Seed;   // the new run's seed, fixed for the test
+                Depart("leaving camp after defeat starts chapter 1 again");
+                Assert(Maze.chapter==1 && Maze.MazeCell==Maze.MazeEntry && Maze.mazeSeed==Seed,"the new run comes down into chapter 1's entry room");
                 LanProgress.RoomCleared(); ClaimGrowth();
-                AdvanceTo(NodeKind.Normal,"the first fight advances to school practice");
+                string entry=Maze.MazeCell;
+                MoveThrough(OrdinaryDoor(),"the vote's door takes the whole party into the neighbouring room");
+                string second=Maze.MazeCell;
                 Host("A","host-A"); p=LanProgress.Roster;
-                Assert(LanProgress.Campaign.step==1 && LanProgress.Campaign.CurrentNode().kind==NodeKind.Hub &&
-                    Array.TrueForAll(p,m=>Level(m,0)==2),"post-commit restart keeps the practice checkpoint and each seat's levels");
-                AdvanceTo(NodeKind.Normal,"departing camp resumes the second fight");
-                Assert(LanProgress.Campaign.CurrentNode().room=="c1field" && LanProgress.Campaign.schoolPath==CampaignState.SchoolPath.Undecided,
-                    "school practice has not drawn its next room");
-                LanProgress.RoomCleared(); ClaimGrowth();
-                DrawSchoolRoom(0,NodeKind.Elite);
+                Assert(Maze.MazeCell==second && Maze.MazeIsCleared(entry) && Maze.CurrentNode().kind!=NodeKind.Hub &&
+                    Array.TrueForAll(p,m=>Level(m,0)==2),"post-commit restart keeps the maze room, the cleared rooms and each seat's levels");
+                Depart("a reopened save goes on in the same maze room");
+                Assert(Maze.MazeCell==second,"the party comes back down into the room it had reached");
+                // room-graph sync: no maze message, the seed travels in the voyage and each machine deals the same rooms
+                string hostRooms=Rooms(), synced=LanProgress.MakeSnapshot();
+                LanProgress.Leave(); Session(false,1,"receipt-guest"); LanProgress.ApplySnapshot(synced);
+                Assert(Maze.UsesMaze && Maze.MazeCell==second && Rooms()==hostRooms && Maze.MazeIsCleared(entry),
+                    "a guest deals the host's maze from the voyage's seed: the same rooms, the same room, the same cleared rooms");
+                // 分头行动: after the move the party room (second) is open and so is the entry behind it; the rooms beyond are not
+                Assert(Maze.MazeCanWalkInto(second) && Maze.MazeCanWalkInto(entry) &&
+                    Maze.MazeDoors(second).TrueForAll(d=>Maze.MazeCanWalkInto(d.to)==Maze.MazeIsCleared(d.to)),
+                    "split up: a player may walk alone into the party's room and rooms already cleared, not into any other");
+                // 示波器投票 (主创 「不在这间房的人用示波器投」): the scope offers every unopened room behind a door of the party's
+                // room or of a cleared room, and nothing else; the vote goes through the voter's own room's door when it has one
+                var offered=Maze.MazeVoteTargets();
+                bool Behind(string room,string t) => Maze.MazeDoors(room).Exists(d=>d.to==t);
+                Assert(offered.Count>0 && offered.TrueForAll(t=>!Maze.MazeCanWalkInto(t) && (Behind(second,t) || Behind(entry,t))) &&
+                    Maze.MazeDoors(second).TrueForAll(d=>Maze.MazeCanWalkInto(d.to) || offered.Contains(d.to)) &&
+                    Maze.MazeDoors(entry).TrueForAll(d=>Maze.MazeCanWalkInto(d.to) || offered.Contains(d.to)),
+                    "scope vote: the rooms on offer are the unopened rooms behind the party room's and the cleared rooms' doors ("+string.Join(" ",offered)+")");
+                foreach (var t in offered)
+                {
+                    Assert(Maze.MazeVoteDoor(t,entry,out var side,out var through) &&
+                        (Behind(entry,t) ? through==entry && Maze.MazeDoors(entry).Find(d=>d.to==t).side==side
+                                         : through==null && Maze.MazeDoors(second).Find(d=>d.to==t).side==side),
+                        "scope vote for "+t+" from the entry: by the entry's own door if it has one, else by the party room's");
+                    Assert(Maze.MazeVoteDoor(t,null,out var side0,out var through0) &&
+                        (Behind(second,t) ? through0==null && Maze.MazeDoors(second).Find(d=>d.to==t).side==side0 : through0==entry),
+                        "scope vote for "+t+" from no room in particular: by the party room's door first");
+                }
+                Assert(!Maze.MazeVoteDoor(second,entry,out _,out _) && !Maze.MazeVoteDoor(entry,second,out _,out _) &&
+                    !Maze.MazeVoteDoor("",entry,out _,out _),"scope vote: an open room is walked into, not voted for");
+                {   // a door voter in the party room and a scope voter for the same room count together, by the first one's door
+                    var t=offered.Find(x=>Behind(second,x));
+                    if (t!=null && Maze.MazeVoteDoor(t,entry,out var side,out var through))
+                    {
+                        var mixed=new MazeVote();
+                        var door=Maze.MazeDoors(second).Find(d=>d.to==t);
+                        var ballots=new List<MazeVote.Ballot>{ new(t,(int)door.side,null), new(t,(int)side,through) };
+                        int won=-1, frames=0;
+                        for (; frames<400 && won<0; frames++) won=mixed.Tick(ballots,.05f);
+                        Assert(won>=0 && mixed.Voters[won]==2 && mixed.From[won]==null && mixed.Side[won]==(int)door.side &&
+                            Mathf.Abs(frames*.05f-4.5f)<.08f,
+                            "scope vote: a door voter and a scope voter for the same room read as two (4.5 s), by the door voter's door");
+                    }
+                }
                 Host("A","host-A"); p=LanProgress.Roster;
-                Assert(LanProgress.Campaign.step==2 && LanProgress.Campaign.schoolPath==CampaignState.SchoolPath.Elite,
-                    "the committed elite draw survives a host restart");
-                AdvanceTo(NodeKind.Elite,"leaving camp after restart resumes the drawn elite room");
+                Depart("the host's party is back in its room");
+                // a voter who walked back into the entry votes for one of its other doors: the party goes there by that door
                 LanProgress.RoomCleared();
-                Assert(Drops.FindAll(d=>d.resource==0).Count==party,"an elite clear leaves each player a 文献");
+                var beyond=Maze.MazeDoors(entry).Find(d=>d.to!=second && !Maze.MazeCanWalkInto(d.to) && Passable(Maze.MazeCode(d.to)));
+                var hurt=LanProgress.Roster[0].run.Player; hurt.CarryHealth(hurt.maxHp/3); int carried=hurt.Hp;
+                if (beyond.to!=null)
+                {
+                    Assert(Maze.MazeVoteDoor(beyond.to,entry,out var scopeSide,out var scopeThrough) && scopeSide==beyond.side &&
+                        scopeThrough==entry,"split up: a scope vote from the entry for the room behind its door takes that door");
+                    Assert(LanProgress.MazeMove(beyond.side,entry) && Maze.MazeCell==beyond.to && Maze.MazeIsCleared(second) &&
+                        Maze.mazeEnteredBy==(int)CampaignState.Opposite(beyond.side),
+                        "split up: a vote cast from another cleared room moves the whole party there, by that room's door, the party room left cleared");
+                    Actors();
+                    var next=LanProgress.Roster[0].run.Player;
+                    Assert(next!=hurt && next.Hp==carried && LanProgress.Roster[1].run.Player.Hp==LanProgress.Roster[1].run.Player.maxHp,
+                        "HP carries from maze room to maze room, each player's own (the hurt host keeps a third, the guest stays full)");
+                }
+                else Debug.Log("[LAN progress test] note: the entry has no other unopened ordinary door for this seed");
+                Host("A","host-A"); p=LanProgress.Roster;
+                Depart("a reopened save");
+                Assert(beyond.to==null || LanProgress.Roster[0].run.Player.Hp==carried,"a reopened save keeps each player's HP as it was at the room's door");
+                LeaveAndResume();
+                Host("A","host-A"); p=LanProgress.Roster;
+                Checkpoint("A","host-A",2,Seed);
+                LanProgress.RoomCleared(); ClaimGrowth();
+                WalkTo("挑",NodeKind.Elite,"the party walks the maze to a challenge room");
+                LanProgress.RoomCleared();
+                Assert(Occupies && Drops.Count==0,"a maze run's elite clear leaves no 文献: the seats learn from their gear");
                 ClaimGrowth();
                 p=LanProgress.Roster; p[0].run.AddCurrency(25);
                 Merchant(p[0].run.Player.Body.x+.5f);
                 int texts=Held(p[0],0);
-                Assert(Request(0,Buy,0,texts) && Held(p[0],0)==texts+1 && p[0].run.Currency==5,"buy one 文献 from the merchant for 20 经费");
-                Assert(!Request(0,Buy,0,texts+1),"cannot buy with 5 经费");
-                Assert(Request(0,Sell,0,texts+1) && Held(p[0],0)==texts && p[0].run.Currency==15,"sell it back for 10 经费");
+                Give(p[0],0,1); texts=Held(p[0],0);
+                Assert(!Request(0,Buy,0,texts) && !Request(0,Sell,0,texts) && !Request(0,Drop,0,texts) && Held(p[0],0)==texts &&
+                    p[0].run.Currency==25,"a maze run trades no 文献 with the merchant and drops none from the backpack");
                 Assert(LanProgress.SkillPoints==1,"the elite gives a durable +1 receipt");
                 Host("A","host-A"); p=LanProgress.Roster;
-                Assert(LanProgress.Campaign.CurrentNode().kind==NodeKind.Hub && LanProgress.CanAdvance &&
+                Assert(Maze.CurrentNode().kind==NodeKind.Elite && Maze.roomWon && p[0].run.Currency==0 &&
                     p[0].run.Treasures.Count==0 && p[1].run.Treasures.Count==0,
-                    "an elite clear hands out no treasure, and camp is open after restart");
-                AdvanceTo(NodeKind.Elite,"departing camp resumes the cleared elite");
+                    "an elite clear hands out no treasure; reopened, the room is won and its prizes are due again, what was picked up after is gone");
+                Depart("a reopened save resumes the cleared elite");
+                Assert(Maze.CurrentNode().kind==NodeKind.Elite,"the party is back in the challenge room");
                 LanProgress.RoomCleared();
                 Assert(LanProgress.CanAdvance && LanProgress.SkillPoints==1,"clearing the resumed elite cannot duplicate the receipt");
                 string elite=LanProgress.MakeSnapshot();
-                AdvanceTo(NodeKind.Boss,"the drawn elite rejoins the chapter boss");
+                WalkTo("王",NodeKind.Boss,"the way out of the challenge room leads on to the chapter boss");
                 LanProgress.Leave(); Session(false,1,"receipt-guest"); LanProgress.ApplySnapshot(elite); LanProgress.ApplySnapshot(elite);
                 Assert(LanProgress.SkillPoints==1,"repeated delivery gives one permanent skill point");
-                // A pre-migration checkpoint already on the elite uses the old linear route and the same reward identity.
-                Host("B","host-B"); LanProgress.Campaign.chapter=1; LanProgress.Campaign.step=1;
-                Assert(LanProgress.Campaign.CurrentNode().kind==NodeKind.Elite,"legacy checkpoint resumes at the elite");
+                // Another host's run of the same chapter: its challenge room has the same reward identity.
+                Host("B","host-B");
+                Checkpoint("B","host-B",2,Seed+1);
+                WalkTo("挑",NodeKind.Elite,"another host's party reaches a challenge room");
                 LanProgress.RoomCleared(); ClaimGrowth();
                 Seats[1].online=false;
                 string otherElite=LanProgress.MakeSnapshot();
@@ -364,27 +589,14 @@ namespace ScholayGame.EditorTools
                     "changing hosts keeps a purchased unlock and the spent point");
                 Host("B","host-B");
                 Seats[1].online=false;
-                AdvanceTo(NodeKind.Elite,"depart camp with an offline peer");
-                AdvanceTo(NodeKind.Fun,"advance from the elite with an offline peer");
-                AdvanceTo(NodeKind.Boss,"advance past chapter fun room");
+                Depart("go on with an offline peer");
+                Assert(Maze.CurrentNode().kind==NodeKind.Elite,"an offline peer's party resumes the challenge room");
+                WalkTo("王",NodeKind.Boss,"walk on to the chapter boss with an offline peer");
                 LanProgress.RoomCleared();
                 Assert(LanProgress.SkillPoints==3 && LanProgress.Roster[1].receipts.Count==1,"chapter boss pays two and offline character receives no new award");
                 LanProgress.RoomCleared();
                 Assert(LanProgress.SkillPoints==3,"repeated clear cannot grant bonus twice");
                 Assert(File.ReadAllText(Path.Combine(root,"host-A","campaign.json"))=="{\"chapter\":6}","single-player save untouched");
-                Host("Lab","host-lab");
-                AdvanceTo(NodeKind.Normal,"the laboratory run enters the first school fight");
-                LanProgress.RoomCleared(); ClaimGrowth();
-                AdvanceTo(NodeKind.Normal,"the laboratory run reaches school practice");
-                LanProgress.RoomCleared(); ClaimGrowth();
-                DrawSchoolRoom(2,NodeKind.Fun);
-                Host("Lab","host-lab");
-                Assert(LanProgress.Campaign.step==2 && LanProgress.Campaign.schoolPath==CampaignState.SchoolPath.Laboratory,
-                    "the committed laboratory draw survives a host restart");
-                AdvanceTo(NodeKind.Fun,"departing camp resumes the drawn laboratory");
-                LanProgress.RoomCleared();
-                Assert(LanProgress.CanAdvance && LanProgress.SkillPoints==0,"the laboratory grants no skill award");
-                AdvanceTo(NodeKind.Boss,"the laboratory rejoins the chapter boss");
                 DropOutMidRoom();
                 CoopWaves();
                 Debug.Log("[LAN progress test] PASS " + party + " seats; fixture " + root);

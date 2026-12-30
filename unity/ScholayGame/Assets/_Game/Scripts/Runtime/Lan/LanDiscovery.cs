@@ -22,6 +22,12 @@ namespace ScholayGame
         public string id;
         /// Round trip to `address` in milliseconds as this machine measured it; -1 until the first answer. Not sent.
         [NonSerialized] public int ping = -1;
+        /// Every address the host listens on, best first; its player (a short fingerprint) and its game, so that a room can be
+        /// found again and one of another version is told apart before joining. Empty from hosts before 0.3.9.
+        public string[] addresses;
+        public string host, version;
+
+        internal bool Answers(string ip) => address == ip || (addresses != null && Array.IndexOf(addresses, ip) >= 0);
     }
 
     // Discovery is optional. The gameplay transport can always connect to an IPv4 address directly.
@@ -61,23 +67,36 @@ namespace ScholayGame
 
         public LanRoom[] Rooms => rooms.Values.Select(Pick).OrderBy(r => r.name).ThenBy(r => r.address).ToArray();
 
-        /// This machine's address to show players who type it in: a physical card with a gateway first, wired before Wi-Fi,
-        /// VPNs and virtual switches last.
-        public static string LocalAddress()
+        /// The room of this host player, or the one that answers on this address; null when neither was heard lately.
+        internal LanRoom Find(string host, string ip) =>
+            Rooms.FirstOrDefault(r => !string.IsNullOrEmpty(host) && r.host == host) ?? Rooms.FirstOrDefault(r => ip != null && r.Answers(ip));
+
+        /// Where to try this room: the address picked for it, the others it was heard from, the rest it says it has.
+        internal IEnumerable<string> Ways(LanRoom room)
+        {
+            var seen = rooms.Values.FirstOrDefault(s => s.room == room);
+            var heard = seen == null ? Enumerable.Empty<string>()
+                : seen.paths.OrderBy(p => p.Value.rtt < 0 ? double.MaxValue : p.Value.rtt).Select(p => p.Key);
+            return new[] { room.address }.Concat(heard).Concat(room.addresses ?? Array.Empty<string>())
+                .Where(a => !string.IsNullOrEmpty(a) && !a.StartsWith("198.18.", StringComparison.Ordinal)).Distinct();   // 198.18.x: a proxy program's own network on this machine
+        }
+
+        /// This machine's addresses, best first: a physical card with a gateway, wired before Wi-Fi; VPNs and virtual
+        /// switches last, or not at all with `real`.
+        public static string[] LocalAddresses(bool real = false)
         {
             try
             {
-                var best = NetworkInterface.GetAllNetworkInterfaces()
+                return NetworkInterface.GetAllNetworkInterfaces()
                     .Where(n => n.OperationalStatus == OperationalStatus.Up && n.NetworkInterfaceType != NetworkInterfaceType.Loopback)
                     .SelectMany(n => n.GetIPProperties().UnicastAddresses
                         .Where(ip => ip.Address.AddressFamily == AddressFamily.InterNetwork && ip.Address.GetAddressBytes()[0] != 169)
                         .Select(ip => (n, ip.Address)))
+                    .Where(a => !real || AdapterRank(a.n) >= 4)
                     .OrderByDescending(a => AdapterRank(a.n))
-                    .FirstOrDefault();
-                if (best.Address != null) return best.Address.ToString();
+                    .Select(a => a.Address.ToString()).Distinct().ToArray();
             }
-            catch (NetworkInformationException) { }
-            return "127.0.0.1";
+            catch (NetworkInformationException) { return Array.Empty<string>(); }
         }
 
         static readonly string[] VirtualNames =
@@ -122,6 +141,9 @@ namespace ScholayGame
         public void Poll(LanRoom advertisement)
         {
             float now = Time.realtimeSinceStartup;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            if (HostSockets.TestUnplugged) advertisement = null;   // the checks' pulled cable
+#endif
             if (advertisement != null) Advertise(advertisement, now);
             else if (sender != null) { sender.Close(); sender = null; }
             if (receiver != null) Listen(now);
@@ -190,6 +212,7 @@ namespace ScholayGame
                     catch (ArgumentException) { continue; }
                     if (room == null || room.port == 0 || string.IsNullOrEmpty(room.name) || room.name.Length > 40) continue;
                     if (room.id != null && room.id.Length > 32) continue;
+                    if (room.addresses != null) room.addresses = room.addresses.Where(a => IPAddress.TryParse(a, out var ip) && ip.AddressFamily == AddressFamily.InterNetwork).Take(4).ToArray();
                     string address = origin.Address.ToString();
                     string key = (string.IsNullOrEmpty(room.id) ? address : room.id) + ":" + room.port;
                     if (!rooms.TryGetValue(key, out var seen)) rooms[key] = seen = new Seen();

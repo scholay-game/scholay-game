@@ -61,7 +61,47 @@ namespace ScholayGame
             return route >= 0 && route < Routes.Length && Guide.TryGetValue(Route(hero, route), out var entry) ? entry : null;
         }
 
-        internal static string BranchName(string hero, int route) => RouteEntry(hero, route)?.title ?? "";
+        /// The routes as players see them (主创 12-21, 「丁」): codes, the same for every hero. The routes' own names (驾乘召唤,
+        /// 近战技 …) are for development; the field guide alone says which is which (GuideTitle).
+        internal static readonly string[] Codes = { "Fa", "Fb", "Ua", "Ub", "Ta", "Tb" };
+        internal static string BranchName(string hero, int route) => route >= 0 && route < Codes.Length ? Codes[route] : "";
+
+        static readonly Dictionary<string, int> RouteOfPath = new();
+
+        /// The route (0-5, Codes) a skill id belongs to, or -1: the id itself or the part before its last dot.
+        internal static int RouteOfSkill(string id)
+        {
+            if (string.IsNullOrEmpty(id)) return -1;
+            LoadRoutes();
+            if (RouteOfPath.TryGetValue(id, out int r)) return r;
+            int dot = id.LastIndexOf('.');
+            return dot > 0 && RouteOfPath.TryGetValue(id.Substring(0, dot), out r) ? r : -1;
+        }
+
+        static void LoadRoutes()
+        {
+            if (RouteOfPath.Count > 0) return;
+            foreach (var hero in new[] { "rhino", "gorilla", "giraffe", "zebra" })
+                for (int r = 0; r < Routes.Length; r++) RouteOfPath[Route(hero, r)] = r;
+        }
+
+        /// A field guide entry's title: a route's is its code and its name (「Ua · 速射」), the one place the names show.
+        internal static string GuideTitle(FieldGuideEntry e)
+        {
+            LoadRoutes();
+            return e != null && RouteOfPath.TryGetValue(e.id, out int r) ? Codes[r] + " · " + e.title : e?.title ?? "";
+        }
+
+        /// A field guide entry's body with its 「所属路线」 given as the code.
+        internal static string GuideBody(FieldGuideEntry e)
+        {
+            if (e == null || string.IsNullOrEmpty(e.body) || !e.body.StartsWith("所属路线")) return e?.body ?? "";
+            int dot = e.id.LastIndexOf('.');
+            LoadRoutes();
+            if (dot < 0 || !RouteOfPath.TryGetValue(e.id.Substring(0, dot), out int r)) return e.body;
+            int end = e.body.IndexOf('\n');
+            return "所属路线　" + Codes[r] + (end < 0 ? "" : e.body.Substring(end));
+        }
 
         internal static string Name(string id)
         {
@@ -102,8 +142,7 @@ namespace ScholayGame
                     string rules = Detail(id);
                     if (!string.IsNullOrEmpty(rules) && (string.IsNullOrEmpty(detail) || !detail.Contains(rules)))
                         detail = string.IsNullOrEmpty(detail) ? rules : rules + "\n" + detail;
-                    string origin=RhinoSpecialization.Branches[route / 2] +
-                        (route % 2 == 0 ? " I" : " II") + " · " + RhinoSpecialization.Stages[stage];
+                    string origin=Codes[route] + " · " + RhinoSpecialization.Stages[stage];
                     authored[route * Stages.Length + stage] = new Card {
                         id = id, runtimeId=runtimeId, guideName=name, guideDescription=rules, guideIcon=icon,
                         name = skill?.name ?? name, skill = skill, icon = icon,
@@ -122,7 +161,7 @@ namespace ScholayGame
         {
             var growth = Limited && kit.UsesRunSkills ? kit.RunGrowth : null;
             if (!SkillLoadout.Locate(hero, slot, MainRoute, growth, out int route, out int stage)) return null;
-            if (growth != null && !SkillLoadout.Playable(hero, route, stage)) return null;
+            if (growth != null && !SkillLoadout.Learnable(hero, route, stage)) return null;
             return authored[route * Stages.Length + stage];
         }
 
@@ -163,7 +202,7 @@ namespace ScholayGame
             return true;
         }
 
-        /// Only skills on the row can be cast (direction commands included).
+        /// The row's skills (keys and 搓招); a learned move off the row is CharacterKit.OffRowSkill (搓招 only).
         internal Skill ResolveKnown(string id)
         {
             for (int slot = 0; slot < Slots; slot++)

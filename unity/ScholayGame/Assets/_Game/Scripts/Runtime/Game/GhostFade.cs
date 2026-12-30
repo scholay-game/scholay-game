@@ -16,13 +16,13 @@ namespace ScholayGame
         internal struct Pose
         {
             public int epoch, frame, order;
-            public string clip, weapon;
+            public string clip, weapon, changed;   // changed: the picture in place of the hero's own, by its name
             public Vector3 position, scale;
             public float angle, kickNear, kickFar, weaponPop;
             public bool armed;
         }
 
-        internal static void CancelAfterimage(LayeredCharacterView view)
+        internal static void CancelAfterimage(LayeredCharacterView view, Sprite changed)
         {
             if (!view.clip || view.clip.FrameCount == 0) return;
             var tr = view.transform;
@@ -30,13 +30,13 @@ namespace ScholayGame
                 epoch = LanSession.RoomEpoch, clip = view.clip.id, frame = view.frame,
                 order = view.sortingOrder - 4, position = tr.position, scale = tr.lossyScale, angle = tr.eulerAngles.z,
                 weapon = view.weapon ? view.weapon.id : null, armed = view.showWeapon, weaponPop = view.weaponPop,
-                kickNear = view.kickNear, kickFar = view.kickFar
+                kickNear = view.kickNear, kickFar = view.kickFar, changed = changed ? LanVisual.Key(changed) : null
             };
-            SpawnPose(pose, view.clip, view.weapon, view.holds);
+            SpawnPose(pose, view.clip, view.weapon, view.holds, changed);
             if (LanWorld.HostWorld) LanSession.Broadcast("world.cancelghost", JsonUtility.ToJson(pose));
         }
 
-        internal static void SpawnPose(Pose pose, LayeredClip clip, WeaponData weapon, HoldTable holds)
+        internal static void SpawnPose(Pose pose, LayeredClip clip, WeaponData weapon, HoldTable holds, Sprite changed)
         {
             if (!clip || pose.frame < 0 || pose.frame >= clip.FrameCount) return;
             var go = new GameObject("Backhop cancel afterimage");
@@ -48,6 +48,12 @@ namespace ScholayGame
             view.kickNear = pose.kickNear; view.kickFar = pose.kickFar; view.weaponPop = pose.weaponPop;
             view.Apply();
             view.enabled = false;
+            var body = view.transform.Find("Body").GetComponent<SpriteRenderer>();
+            if (changed)
+            {
+                foreach (var layer in go.GetComponentsInChildren<SpriteRenderer>()) if (layer != body) layer.sprite = null;
+                body.sprite = changed; body.transform.localPosition = Vector3.zero;
+            }
             var fade = go.AddComponent<GhostFade>();
             fade.poseLayers = go.GetComponentsInChildren<SpriteRenderer>();
             fade.life = CancelLife;
@@ -60,7 +66,6 @@ namespace ScholayGame
             fade.cancelRing = new GameObject("Cancel flash").AddComponent<SpriteRenderer>();
             fade.cancelRing.transform.SetParent(go.transform, false);
             fade.cancelRing.sprite = SpriteFactory.Get(SpriteFactory.Kind.Square);
-            var body = view.transform.Find("Body").GetComponent<SpriteRenderer>();
             fade.cancelRing.transform.position = body.bounds.center - Vector3.up * (body.bounds.size.y * .10f);
             fade.ringScale = Mathf.Clamp(body.sprite.bounds.size.y * .75f, 1.15f, 2.1f)
                 / fade.cancelRing.sprite.bounds.size.y;

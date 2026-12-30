@@ -1,0 +1,436 @@
+fileFormatVersion: 2
+guid: a859f1d6a6de24c18b5d83541f0cceb4
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2952988087193097935
+    second: summon-rhino-frog-engine-attack-body_0
+  - first:
+      213: -8907731101555301835
+    second: summon-rhino-frog-engine-attack-body_1
+  - first:
+      213: 8047170633457166018
+    second: summon-rhino-frog-engine-attack-body_2
+  - first:
+      213: -6539593348853389384
+    second: summon-rhino-frog-engine-attack-body_3
+  - first:
+      213: 375107843471560529
+    second: summon-rhino-frog-engine-attack-body_4
+  - first:
+      213: 4527011922426957808
+    second: summon-rhino-frog-engine-attack-body_5
+  - first:
+      213: -6898569926615303684
+    second: summon-rhino-frog-engine-attack-body_6
+  - first:
+      213: -3705162293723237310
+    second: summon-rhino-frog-engine-attack-body_7
+  - first:
+      213: -121114615384347378
+    second: summon-rhino-frog-engine-attack-body_8
+  - first:
+      213: -6162031717882526137
+    second: summon-rhino-frog-engine-attack-body_9
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: summon-rhino-frog-engine-attack-body_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 192
+        height: 188
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.026595745}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13925e4faf0e407d0800000000000000
+      internalID: -2952988087193097935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: summon-rhino-frog-engine-attack-body_1
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 192
+        height: 188
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.026595745}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 532e81122c1616480800000000000000
+      internalID: -8907731101555301835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: summon-rhino-frog-engine-attack-body_2
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 192
+        height: 188
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.026595745}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c66b2e2e0b4daf60800000000000000
+      internalID: 8047170633457166018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: summon-rhino-frog-engine-attack-body_3
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 0
+        width: 192
+        height: 188
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.026595745}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b7261a5f72be35a0800000000000000
+      internalID: -6539593348853389384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: summon-rhino-frog-engine-attack-body_4
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 192
+        height: 188
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.026595745}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15fc592a896a43500800000000000000
+      internalID: 375107843471560529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: summon-rhino-frog-engine-attack-body_5
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 0
+        width: 192
+        height: 188
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.026595745}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ff873abb5d23de30800000000000000
+      internalID: 4527011922426957808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: summon-rhino-frog-engine-attack-body_6
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 0
+        width: 192
+        height: 188
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.026595745}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 82df7fc3e0a444c4abb32cdef7401854
+      internalID: 1219205915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: summon-rhino-frog-engine-attack-body_7
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 0
+        width: 192
+        height: 188
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.026595745}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9745f5ec4db484140bc87d822a177a94
+      internalID: -620209141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: summon-rhino-frog-engine-attack-body_8
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 192
+        height: 188
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.026595745}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2237eea507bae4c2b8394c947ef7bf78
+      internalID: 1704756818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: summon-rhino-frog-engine-attack-body_9
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 0
+        width: 192
+        height: 188
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.026595745}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc8994ea9a1c84493b87f00a23b49d39
+      internalID: -216178328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: summon-rhino-frog-engine-attack-body_10
+      rect:
+        serializedVersion: 2
+        x: 1920
+        y: 0
+        width: 192
+        height: 188
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.026595745}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b79020f9917094356a3e1e1b4bddd039
+      internalID: 574986652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: summon-rhino-frog-engine-attack-body_11
+      rect:
+        serializedVersion: 2
+        x: 2112
+        y: 0
+        width: 192
+        height: 188
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.026595745}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 23ace7916f20a45e8bd3831376d186b7
+      internalID: -420502781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: e3fa34fbe227a48d48a9479eaa5956f1
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      summon-rhino-frog-engine-attack-body_0: -2952988087193097935
+      summon-rhino-frog-engine-attack-body_1: -8907731101555301835
+      summon-rhino-frog-engine-attack-body_10: 574986652
+      summon-rhino-frog-engine-attack-body_11: -420502781
+      summon-rhino-frog-engine-attack-body_2: 8047170633457166018
+      summon-rhino-frog-engine-attack-body_3: -6539593348853389384
+      summon-rhino-frog-engine-attack-body_4: 375107843471560529
+      summon-rhino-frog-engine-attack-body_5: 4527011922426957808
+      summon-rhino-frog-engine-attack-body_6: 1219205915
+      summon-rhino-frog-engine-attack-body_7: -620209141
+      summon-rhino-frog-engine-attack-body_8: 1704756818
+      summon-rhino-frog-engine-attack-body_9: -216178328
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

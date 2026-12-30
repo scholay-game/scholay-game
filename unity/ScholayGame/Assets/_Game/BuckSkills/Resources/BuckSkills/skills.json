@@ -24,7 +24,7 @@
       "actor": "armor-knight",
       "effect": "fx-ape-knight",
       "icon": "Sprites/skill-buck-ape-knight",
-      "description": "穿中世纪重铠，双手挥重剑。",
+      "description": "披上蒙面重铠，不限时。重铠有自己的一条血，挨打先扣它，扣空才脱落，这时才开始冷却。近战照旧全套能用，用不了枪：J 换成突进直刺，J+L 退一步拔剑斩。",
       "rules": {}
     },
     {
@@ -36,7 +36,7 @@
       "actor": "armor-king",
       "effect": "fx-cudgel-king",
       "icon": "Sprites/skill-buck-cudgel-king",
-      "description": "大圣重铠挥伸缩棍。",
+      "description": "化作蒙面大圣，不限时。重铠有自己的一条血，挨打先扣它，扣空才脱落，这时才开始冷却。近战照旧全套能用，用不了枪：J 换成伸棍远戳，J+L 退一步抡棍横扫。",
       "rules": {}
     },
     {
@@ -48,7 +48,7 @@
       "actor": "armor-rig",
       "effect": "fx-ape-rig",
       "icon": "Sprites/skill-buck-ape-rig",
-      "description": "穿戴式机甲同步巴克的动作。地面和空中按下 J 立即发射大型霰弹枪，按住可连续开火，弹尽后装填；K 在地面挥拳、空中横拳。",
+      "description": "穿戴式机甲同步巴克的动作。不限时，机甲有自己的一条血，挨打先扣它，扣空才散架，这时才开始冷却。地面和空中按下 J 立即发射大型霰弹枪，按住可连续开火，弹尽后装填；K 在地面挥拳、空中横拳。",
       "rules": {}
     },
     {
@@ -56,8 +56,8 @@
       "routeName": "猿猴召唤",
       "stage": "初始核心",
       "id": "browning",
-      "name": "勃朗宁小猴",
-      "actor": "summon-buck-harmonica-monkey-idle",
+      "name": "拆件猴",
+      "actor": "summon-buck-stripper-monkey-idle",
       "effect": "",
       "icon": "SkillIcons/gorilla.fumbo.summon.core",
       "description": "被动。打倒小怪时有机会在它倒下的地方留下一只自带勃朗宁的小猴，跟着巴克独立行动、开火，最多 3 只。",
@@ -75,7 +75,7 @@
       "actor": "move-recorder",
       "effect": "fx-recorder",
       "icon": "SkillIcons/gorilla.fumbo.summon.a",
-      "description": "小倭黑猩猩携带第二把双管霰弹枪。巴克打空时，它递来有弹的枪，接过空枪逐壳装填。两把各装两壳，连续快射会等弹。",
+      "description": "小倭黑猩猩携带第二把双管霰弹枪。巴克打空时，两人换枪，在空中就把有弹的抛上来；它接过空枪逐壳装填。两把各装两壳，连续快射会等弹。",
       "rules": {
         "companions": 1,
         "role": "relay-loader",
@@ -133,9 +133,9 @@
       "actor": "move-origin-12",
       "effect": "fx-origin-12",
       "icon": "Sprites/skill-buck-origin-12",
-      "description": "快速打空 30 发，硬直 3 秒，可后跳取消。",
+      "description": "快速打空 10 发，硬直 3 秒，可后跳取消。",
       "rules": {
-        "shots": 30,
+        "shots": 10,
         "recoverySeconds": 3,
         "backhopCancel": true
       }
@@ -149,9 +149,9 @@
       "actor": "move-ts-12",
       "effect": "fx-ts-12",
       "icon": "Sprites/skill-buck-ts-12",
-      "description": "轻声射击，10 秒内最多 20 次，可移动、跳跃射击。",
+      "description": "轻声射击，10 秒内最多 10 次，可移动、跳跃射击。",
       "rules": {
-        "maxShots": 20,
+        "maxShots": 10,
         "windowSeconds": 10,
         "movable": true,
         "jumpable": true
@@ -199,9 +199,12 @@
       "actor": "move-science-cannon",
       "effect": "fx-science-cannon",
       "icon": "Sprites/skill-buck-science-cannon",
-      "description": "肩扛发射一枚榴弹。",
+      "description": "扛起四联火箭筒约 0.5 秒，四颗火箭弹沿面向直线飞出，碰到第一个敌人或飞到头（约 8 格）就大爆炸，炸到一圈（半径约 2.5）里的所有敌人。",
       "rules": {
-        "grenades": 1
+        "grenades": 1,
+        "setupSeconds": 0.48,
+        "range": 8,
+        "blastRadius": 2.5
       }
     },
     {
@@ -213,9 +216,9 @@
       "actor": "move-rail-cannon",
       "effect": "fx-rail-cannon",
       "icon": "Sprites/skill-buck-rail-cannon",
-      "description": "蓄力 2 秒，向前打出巨大的直线激光。",
+      "description": "不蓄力：架起双钢轨电磁炮 0.5 秒，向面前打出一道贯穿整屏的粗电，一条直线上的敌人都挨打并挂感电。",
       "rules": {
-        "chargeSeconds": 2
+        "setupSeconds": 0.5
       }
     },
     {
@@ -227,10 +230,11 @@
       "actor": "move-flamethrower",
       "effect": "fx-flamethrower",
       "icon": "Sprites/skill-buck-flamethrower",
-      "description": "长按持续喷射，最长 15 秒，可移动。",
+      "description": "架起鳄鱼头喷火器 0.5 秒后，站定朝面前一口气喷 3 秒大火（不用按住），前方一大片扇形（长约 5 格），挂灼烧；地上留下的火再烧 2 秒。后跳可提前收火。",
       "rules": {
-        "maxChannelSeconds": 15,
-        "movable": true
+        "setupSeconds": 0.5,
+        "burstSeconds": 3,
+        "reach": 5
       }
     },
     {
@@ -254,7 +258,7 @@
       "actor": "gorilla-ground-hammer",
       "effect": "rock-impact",
       "icon": "SkillIcons/gorilla.tajriba.technique.a",
-      "description": "跳起来双拳合握举过头顶，落地时砸向地面，砸出一圈冲击，把身边一圈的敌人震倒。",
+      "description": "抬手蓄势，跳起双拳砸地，砸出一圈冲击，把身边一圈的敌人全部震倒。",
       "rules": {}
     },
     {
@@ -266,7 +270,7 @@
       "actor": "gorilla-siege-punch",
       "effect": "sonic-boom",
       "icon": "SkillIcons/gorilla.tajriba.technique.b",
-      "description": "沉肩上步一记重直拳，把正前方的敌人打飞；拳风顺着这条线推开后面的敌人。",
+      "description": "沉肩上步一记重直拳，正前方的敌人吃满这一拳被打飞；拳风顺着这条线推开后面的敌人。",
       "rules": {}
     },
     {
@@ -278,7 +282,7 @@
       "actor": "gorilla-sky-breaker-strike",
       "effect": "wind-impact-heavy",
       "icon": "SkillIcons/gorilla.tajriba.technique.ult",
-      "description": "抬手约 1 秒，蓄满一拳：伤害极高，破盾（首领的韧性一下打空），把敌人远远打飞；打完自己明显僵直。抬手时挨打会被打断。适合算好时间，打在敌人起身的那一刻。",
+      "description": "抬手约 1 秒蓄满一拳（抬手时挨打会被打断），打中前方一片敌人，破盾，把他们远远打飞；打完自己明显僵直。",
       "rules": {}
     },
     {
@@ -302,7 +306,7 @@
       "actor": "move-thomas-flare",
       "effect": "fx-thomas-flare",
       "icon": "Sprites/skill-buck-thomas-flare",
-      "description": "交替撑地，髋低位，双腿水平分扫。",
+      "description": "施放后得 4 段，15 秒内每点一下 K 原地托马斯转一圈，扫打身边一圈的敌人，最后一段把人扫倒；空挥也算一段。",
       "rules": {}
     },
     {
@@ -314,7 +318,7 @@
       "actor": "move-giant-circle",
       "effect": "fx-giant-circle",
       "icon": "Sprites/skill-buck-giant-circle",
-      "description": "抬髋越头，在倒立与换手之间完成高位回环。",
+      "description": "施放后得 4 段，15 秒内每点一下 K 往前大回环一段，段与段之间可以转向，打中的敌人被一路往前带，最后一段把人挑飞；空挥也算一段。",
       "rules": {}
     },
     {
@@ -326,7 +330,7 @@
       "actor": "move-inch-punch",
       "effect": "fx-inch-punch",
       "icon": "Sprites/skill-buck-inch-punch",
-      "description": "近身以极短行程发劲。",
+      "description": "施放后得 3 段，15 秒内每点一下 K 打一段：前两段贴身寸劲短打，第三段停一下蓄劲，破盾并把敌人远远打飞；空挥也算一段。",
       "rules": {}
     }
   ]

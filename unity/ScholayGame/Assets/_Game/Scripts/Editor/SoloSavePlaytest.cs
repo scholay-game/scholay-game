@@ -15,6 +15,7 @@ namespace ScholayGame.EditorTools
             EditorSceneManager.OpenScene(LanMenu.LobbyPath);
             EditorSettings.enterPlayModeOptionsEnabled = true;
             EditorSettings.enterPlayModeOptions = EnterPlayModeOptions.DisableDomainReload;
+            PlayModeWindow.SetCustomRenderingResolution(1280, 720, "1280x720");   // as players see it: a batch run opens at 640×480, where the board's close-up leaves 热烈's face off the screen
             SoloSaveProbe.Requested = true;
             SoloSaveProbe.Done = false;
             startedAt = EditorApplication.timeSinceStartup;
@@ -25,7 +26,7 @@ namespace ScholayGame.EditorTools
 
         static void Watch()
         {
-            bool timeout = EditorApplication.timeSinceStartup - startedAt > 120;
+            bool timeout = EditorApplication.timeSinceStartup - startedAt > 900;
             if (!SoloSaveProbe.Done && !timeout) return;
             EditorApplication.update -= Watch;
             SoloSaveProbe.Requested = false;

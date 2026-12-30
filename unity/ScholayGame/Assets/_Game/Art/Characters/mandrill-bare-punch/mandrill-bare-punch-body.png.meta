@@ -1,0 +1,364 @@
+fileFormatVersion: 2
+guid: 0e720271d62744659ab19295be9e1c6e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1729978036086840351
+    second: mandrill-bare-punch-body_0
+  - first:
+      213: 7626498284274192043
+    second: mandrill-bare-punch-body_1
+  - first:
+      213: 46145282347745
+    second: mandrill-bare-punch-body_2
+  - first:
+      213: -8678412289710222874
+    second: mandrill-bare-punch-body_3
+  - first:
+      213: 2742299539073980513
+    second: mandrill-bare-punch-body_4
+  - first:
+      213: -5123047831413448667
+    second: mandrill-bare-punch-body_5
+  - first:
+      213: 3007152070071771613
+    second: mandrill-bare-punch-body_6
+  - first:
+      213: -5189994068036196340
+    second: mandrill-bare-punch-body_7
+  - first:
+      213: 869175158525889163
+    second: mandrill-bare-punch-body_8
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: mandrill-bare-punch-body_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 453
+        height: 453
+      alignment: 9
+      pivot: {x: 0.49823397, y: 0.030905077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e3e0d95422edf7e0800000000000000
+      internalID: -1729978036086840351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mandrill-bare-punch-body_1
+      rect:
+        serializedVersion: 2
+        x: 453
+        y: 0
+        width: 453
+        height: 453
+      alignment: 9
+      pivot: {x: 0.49823397, y: 0.030905077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bae0a4a58c3c6d960800000000000000
+      internalID: 7626498284274192043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mandrill-bare-punch-body_2
+      rect:
+        serializedVersion: 2
+        x: 906
+        y: 0
+        width: 453
+        height: 453
+      alignment: 9
+      pivot: {x: 0.49823397, y: 0.030905077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e2992908f9200000800000000000000
+      internalID: 46145282347745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mandrill-bare-punch-body_3
+      rect:
+        serializedVersion: 2
+        x: 1359
+        y: 0
+        width: 453
+        height: 453
+      alignment: 9
+      pivot: {x: 0.49823397, y: 0.030905077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e11071b006109780800000000000000
+      internalID: -8678412289710222874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mandrill-bare-punch-body_4
+      rect:
+        serializedVersion: 2
+        x: 1812
+        y: 0
+        width: 453
+        height: 453
+      alignment: 9
+      pivot: {x: 0.49823397, y: 0.030905077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 168d836c6ea9e0620800000000000000
+      internalID: 2742299539073980513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mandrill-bare-punch-body_5
+      rect:
+        serializedVersion: 2
+        x: 2265
+        y: 0
+        width: 453
+        height: 453
+      alignment: 9
+      pivot: {x: 0.49823397, y: 0.030905077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5202441f32747e8b0800000000000000
+      internalID: -5123047831413448667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mandrill-bare-punch-body_6
+      rect:
+        serializedVersion: 2
+        x: 2718
+        y: 0
+        width: 453
+        height: 453
+      alignment: 9
+      pivot: {x: 0.49823397, y: 0.030905077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd1653a00ec8bb920800000000000000
+      internalID: 3007152070071771613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mandrill-bare-punch-body_7
+      rect:
+        serializedVersion: 2
+        x: 3171
+        y: 0
+        width: 453
+        height: 453
+      alignment: 9
+      pivot: {x: 0.49823397, y: 0.030905077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c08615494ef69f7b0800000000000000
+      internalID: -5189994068036196340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mandrill-bare-punch-body_8
+      rect:
+        serializedVersion: 2
+        x: 3624
+        y: 0
+        width: 453
+        height: 453
+      alignment: 9
+      pivot: {x: 0.49823397, y: 0.030905077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8a878b933eef0c00800000000000000
+      internalID: 869175158525889163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 4a083b0b33e964f6a84e0e670770811a
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      mandrill-bare-punch-body_0: -1729978036086840351
+      mandrill-bare-punch-body_1: 7626498284274192043
+      mandrill-bare-punch-body_2: 46145282347745
+      mandrill-bare-punch-body_3: -8678412289710222874
+      mandrill-bare-punch-body_4: 2742299539073980513
+      mandrill-bare-punch-body_5: -5123047831413448667
+      mandrill-bare-punch-body_6: 3007152070071771613
+      mandrill-bare-punch-body_7: -5189994068036196340
+      mandrill-bare-punch-body_8: 869175158525889163
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

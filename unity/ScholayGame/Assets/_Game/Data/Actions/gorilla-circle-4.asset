@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: gorilla-circle-4
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: gorilla-circle-4
+  body:
+  - {fileID: -830065563474304121, guid: 9e3761a3a2ec04ee0b37f2629b1a4c58, type: 3}
+  - {fileID: 5300381330976640543, guid: 9e3761a3a2ec04ee0b37f2629b1a4c58, type: 3}
+  - {fileID: -1867878750710653417, guid: 9e3761a3a2ec04ee0b37f2629b1a4c58, type: 3}
+  - {fileID: -665241364916966731, guid: 9e3761a3a2ec04ee0b37f2629b1a4c58, type: 3}
+  - {fileID: -4390055065658620677, guid: 9e3761a3a2ec04ee0b37f2629b1a4c58, type: 3}
+  - {fileID: -8219019443577537082, guid: 9e3761a3a2ec04ee0b37f2629b1a4c58, type: 3}
+  - {fileID: -3342407778477314565, guid: 9e3761a3a2ec04ee0b37f2629b1a4c58, type: 3}
+  - {fileID: 6249301294961485769, guid: 9e3761a3a2ec04ee0b37f2629b1a4c58, type: 3}
+  - {fileID: 1218563605985497716, guid: 9e3761a3a2ec04ee0b37f2629b1a4c58, type: 3}
+  - {fileID: -3456960106731788872, guid: 9e3761a3a2ec04ee0b37f2629b1a4c58, type: 3}
+  - {fileID: -8195186998461663658, guid: 9e3761a3a2ec04ee0b37f2629b1a4c58, type: 3}
+  - {fileID: 2202177675253704081, guid: 9e3761a3a2ec04ee0b37f2629b1a4c58, type: 3}
+  - {fileID: 6269400715296195202, guid: 9e3761a3a2ec04ee0b37f2629b1a4c58, type: 3}
+  over: []
+  frameSeconds:
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: 3
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

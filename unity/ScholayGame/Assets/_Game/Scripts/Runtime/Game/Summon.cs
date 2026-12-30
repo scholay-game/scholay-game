@@ -39,7 +39,7 @@ namespace ScholayGame
         S state;
         Enemy target;
         int hp;
-        float facing = 1f, atkCd, timer, think, auraClock, bob, fade = 1f, flash;
+        float facing = 1f, atkCd, timer, think, auraClock, bob, fade = 1f;
         bool struck, fallbackArt;
 
         public StatBlock Stats { get; } = new StatBlock();
@@ -100,8 +100,6 @@ namespace ScholayGame
         {
             if (!Alive) return false;
             hp -= damage;
-            flash = 0.08f;
-            DamageNumbers.Show(Center + Vector3.up * 0.4f, damage, false);
             if (hp <= 0) { state = S.Dead; timer = 0; anim.Hold(hurt, 0); return true; }
             if (!info.tick) { state = S.Hurt; timer = 0.25f; anim.Hold(hurt, 0); }
             return true;
@@ -131,7 +129,6 @@ namespace ScholayGame
         void Update()
         {
             float dt = Time.deltaTime;
-            flash -= Time.unscaledDeltaTime;
             if (dt <= 0 || !LanWorld.Available(owner)) { Refresh(); return; }
             bob += dt;
             atkCd -= dt;
@@ -214,14 +211,32 @@ namespace ScholayGame
             if (!target || !target.Alive) return;
             if (Mathf.Abs(target.X - body.x) > 1.3f || Mathf.Abs(target.Depth - body.depth) > 0.4f) return;
             float mul = owner.Stats.Get(Stat.Damage);   // summons inherit their master's damage buffs
+            var round = Round;
+            var aff = round != null ? round.Main : AmmoAffix.Pierce;
+            int min = Mathf.RoundToInt(style.dmgMin * mul), max = Mathf.RoundToInt(style.dmgMax * mul);
             DamageSystem.Deal(new DamagePacket
             {
-                attacker = this, owner = owner, source = DamageSource.Summon,
-                min = Mathf.RoundToInt(style.dmgMin * mul), max = Mathf.RoundToInt(style.dmgMax * mul),
+                attacker = this, owner = owner, source = DamageSource.Summon, min = min, max = max,
                 procCoef = CombatEvents.SummonProcCoef,
+                element = round != null ? round.Element : Element.None,
+                status = round != null ? AmmoAffixes.StatusOf(aff) : null, statusStacks = round != null ? round.Level(aff) : 0,
                 reaction = new HitInfo { type = style.hit, dirX = facing, knock = style.knock, shake = 0.04f, point = target.Center },
             }, target);
+            if (round != null && aff == AmmoAffix.Explode && target)
+                AmmoMelee.Blast(owner, target.Center, target, round.Level(aff), (min + max) / 2);
             Hits++;
+        }
+
+        /// 3b: each of 雅美's owls carries one affix of hers for good, handed out in turn by slot (猫头鹰每只固定一种属性).
+        /// First version: the element and 爆炸 act on its strike, the rest only colour it. Null without affixes.
+        internal AmmoRound Round
+        {
+            get
+            {
+                if (!owner) return null;
+                var a = owner.Rounds.Active();
+                return a.Count == 0 ? null : new AmmoRound(a[slot % a.Count]);
+            }
         }
 
         void Aura()
@@ -235,9 +250,10 @@ namespace ScholayGame
         {
             var s = transform.localScale; s.x = Mathf.Abs(s.x) * (facing >= 0 ? 1 : -1); transform.localScale = s;
             body.Sync();
-            view.sortingOrder = body.SortingOrder;
-            view.flash = flash > 0 ? 1f : 0f;
+            view.sortingOrder = CagedPupilRoom.OrderOf(body);
             var t = style.tint;
+            var r = Round;
+            if (r != null) t = Color.Lerp(t, r.Color, .35f);
             view.tint = new Color(t.r, t.g, t.b, (fallbackArt ? 0.8f : 1f) * fade);
             view.Apply();
         }

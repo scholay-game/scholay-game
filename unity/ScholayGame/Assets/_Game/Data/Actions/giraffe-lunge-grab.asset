@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: giraffe-lunge-grab
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: giraffe-lunge-grab
+  body:
+  - {fileID: -1237245870937939801, guid: f9c88ba55273d4cb29727b8f33e9a17d, type: 3}
+  - {fileID: -1893520055390817633, guid: f9c88ba55273d4cb29727b8f33e9a17d, type: 3}
+  - {fileID: -7201855375991614365, guid: f9c88ba55273d4cb29727b8f33e9a17d, type: 3}
+  - {fileID: -9137805628347835837, guid: f9c88ba55273d4cb29727b8f33e9a17d, type: 3}
+  - {fileID: -5165753083046455420, guid: f9c88ba55273d4cb29727b8f33e9a17d, type: 3}
+  - {fileID: 7744793008144249338, guid: f9c88ba55273d4cb29727b8f33e9a17d, type: 3}
+  - {fileID: 8967117372775326621, guid: f9c88ba55273d4cb29727b8f33e9a17d, type: 3}
+  - {fileID: -2007466173892115850, guid: f9c88ba55273d4cb29727b8f33e9a17d, type: 3}
+  over: []
+  frameSeconds:
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: 3
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

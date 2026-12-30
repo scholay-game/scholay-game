@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: tapir-biscuit
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: tapir-biscuit
+  body:
+  - {fileID: 6739260752743333917, guid: 3df78bc49dc13486ba84378c95e99300, type: 3}
+  - {fileID: 8925409090175527784, guid: 3df78bc49dc13486ba84378c95e99300, type: 3}
+  - {fileID: -5287878508205645871, guid: 3df78bc49dc13486ba84378c95e99300, type: 3}
+  - {fileID: 8552702192451751355, guid: 3df78bc49dc13486ba84378c95e99300, type: 3}
+  - {fileID: -7926021078561039218, guid: 3df78bc49dc13486ba84378c95e99300, type: 3}
+  - {fileID: 6197567692257112529, guid: 3df78bc49dc13486ba84378c95e99300, type: 3}
+  - {fileID: 4284914108386480189, guid: 3df78bc49dc13486ba84378c95e99300, type: 3}
+  - {fileID: -5661649617947831102, guid: 3df78bc49dc13486ba84378c95e99300, type: 3}
+  - {fileID: 6250977975873411228, guid: 3df78bc49dc13486ba84378c95e99300, type: 3}
+  over: []
+  frameSeconds:
+  - 0.12
+  - 0.13
+  - 0.13
+  - 0.16
+  - 0.14
+  - 0.12
+  - 0.12
+  - 0.16
+  - 0.9
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  bakedMuzzleLower: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

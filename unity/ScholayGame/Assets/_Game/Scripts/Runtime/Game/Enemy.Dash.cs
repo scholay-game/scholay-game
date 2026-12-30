@@ -25,6 +25,10 @@ namespace ScholayGame
             ["rusher"] = new DashSpec { windup = .6f, distance = 6.5f, speed = 11f, recover = .8f },
             // 第 5 章精英封控机甲：推着挡板冲，短一点、慢一点
             ["lockdown"] = new DashSpec { windup = .7f, distance = 4.5f, speed = 8f, recover = .9f },
+            // 主创 12-21 整局难度 D：只会挥击的小怪各加一招（复用招块）。第 1 章持盾机甲：顶着盾短冲
+            ["shieldmech"] = new DashSpec { windup = .7f, distance = 4f, speed = 8f, recover = .9f },
+            // 第 6 章牧羊人：冲刺
+            ["shepherd"] = new DashSpec { windup = .6f, distance = 5.5f, speed = 10f, recover = .8f },
         };
 
         /// Seconds between one enemy's charges (tuning key enemy.dashCooldown; each wait is ±25 %). 0: nobody charges.
@@ -37,6 +41,9 @@ namespace ScholayGame
         DashSpec dash;
         bool dashing, dashCaught;
         float dashCd;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        internal void DashSoon() => dashCd = 0f;
+#endif
 
         /// Winding up or running a charge (the test bot times its dodge from this, DashSpeed and DashReach).
         internal bool Dashing => dashing && (State == EnemyState.Windup || State == EnemyState.Strike);
@@ -70,10 +77,10 @@ namespace ScholayGame
             if (dash == null) return;
             dashing = true; dashCaught = false;
             dashCd = NextDashWait();
-            State = EnemyState.Windup; timer = windupTotal = dash.windup;
+            State = EnemyState.Windup; timer = windupTotal = GearWarn(dash.windup, "突进", isElite);
             hitHeroes.Clear(); hitSummons.Clear(); vx = 0f;
             WarnForward(dash.distance, dash.distance / dash.speed, .9f * visualScale, .42f, TeleRed);
-            GameAudio.Action(GameAudio.Cue.BossWarn, body.x, 1.3f);
+            BeginWindup(GameAudio.Cue.WindupDash, true);
         }
 
         /// One frame of the run: the front hits what it reaches; a precise catch ends it, a wall stops it.
@@ -96,7 +103,7 @@ namespace ScholayGame
                 FxClip.Play("dash-dust", body.GroundPoint + new Vector3(-facing * .5f, 0f, 0), body.SortingOrder - 1,
                     width: 1.3f, flip: facing > 0f, share: true);
             }
-            if (Mathf.Approximately(body.x, travelEnd) && (body.x <= minX || body.x >= maxX)) { timer = 0f; GameFeel.Shake(.12f, .1f); }
+            if (Mathf.Approximately(body.x, travelEnd) && (body.x <= minX || body.x >= maxX)) { timer = 0f; GameFeel.Shake(.12f, .1f); GameAudio.Action(GameAudio.Cue.WallCrash, body.x); }
         }
     }
 }

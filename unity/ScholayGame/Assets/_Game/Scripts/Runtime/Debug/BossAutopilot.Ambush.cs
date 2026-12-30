@@ -24,7 +24,10 @@ namespace ScholayGame
         static bool ShadowShows(Enemy e)
         {
             var sr = e.Body.shadow ? e.Body.shadow.GetComponentInChildren<SpriteRenderer>() : null;
-            return sr && sr.enabled && sr.gameObject.activeInHierarchy && sr.color.a > .05f;
+            if (!sr || !sr.enabled || !sr.gameObject.activeInHierarchy) return false;
+            // 影子 · 动作剪影: the shape itself as dark as in the open (the round patch at its feet is out, issue 440)
+            if (FloorShadow.Kind == 2) return e.Body.shadow.TryGetComponent<ContactShadow>(out var cast) && cast.ShapeDark > FloorShadow.Dark * .8f;
+            return sr.color.a > .05f;
         }
 
         /// One ambush as it went: seconds in each part, how it looked while cloaked, how wide it passed the hero, where it
@@ -32,7 +35,7 @@ namespace ScholayGame
         sealed class Ambush
         {
             public float fade, circle, windup, rest, faintest = 1f, wide = -1f;
-            public bool shadow = true, crackled = true, cameOut, marked, knocked, back;
+            public bool drawn, shadow = true, crackled = true, cameOut, marked, knocked, back;
             public Vector2 at;
             public float lunge;
             public int lost;
@@ -64,6 +67,7 @@ namespace ScholayGame
                 {
                     a.faintest = Mathf.Min(a.faintest, Tint(e));
                     a.shadow &= ShadowShows(e);
+                    if (picture != null && !a.drawn && a.circle > .6f) { a.drawn = true; picture("ambush-cloaked-shadow" + FloorShadow.Kind); }
                     a.crackled &= EnemyCrackle.GetValue(e) is FxParticle c && c;
                     float now = Mathf.Sign(e.X - p.X);
                     if (now != side && now != 0f) { a.wide = Mathf.Max(a.wide, Mathf.Abs(e.Depth - p.Depth)); side = now; }
@@ -108,6 +112,8 @@ namespace ScholayGame
 
             // ---- each ambusher on a hero standing still, facing it: fades, walks round them cloaked and wide of them,
             // comes out at their back and lunges into it
+            // the two sharp shadows (设置 · 画面 · 影子) take turns: both must stay under a cloaked one
+            int shadows = FloorShadow.Kind;
             var backs = new Dictionary<string, int>();
             foreach (var (id, spec) in Enemy.Ambushes.Select(r => (r.Key, r.Value)))
             {
@@ -117,7 +123,9 @@ namespace ScholayGame
                 var e = d.SpawnCampaignEnemy(def, 13f, 1.5f);
                 AmbushNow(e);
                 var a = new Ambush();
-                yield return FollowAmbush(d, e, p, a, picture: backs.Count == 0 ? Capture : null);
+                FloorShadow.Kind = backs.Count % 2 == 0 ? 2 : 1;
+                yield return FollowAmbush(d, e, p, a, picture: backs.Count < 2 ? Capture : null);
+                int lay = FloorShadow.Kind; FloorShadow.Kind = shadows;
                 backs[id] = a.lost;
                 float spot = 8f - spec.behind;
                 bool timed = Mathf.Abs(a.fade - spec.cloak) < .03f && a.circle < spec.circle - .05f &&   // in place in time
@@ -125,7 +133,7 @@ namespace ScholayGame
                 bool hidden = a.faintest < .25f && a.shadow && a.crackled;
                 bool placed = Mathf.Abs(a.at.x - spot) < .3f && Mathf.Abs(a.at.y - 1.5f) < .17f && a.lunge > 0f;
                 Check(e.CanAmbush && timed && hidden && a.wide >= .7f && placed && a.marked && a.back && a.knocked && a.lost > e.attackDamage,
-                    $"{id}: fades {a.fade:0.00} s, cloaked {a.circle:0.00} s (tint down to {a.faintest:0.00}, shadow shown {a.shadow}, " +
+                    $"{id}: fades {a.fade:0.00} s, cloaked {a.circle:0.00} s (tint down to {a.faintest:0.00}, shadow {lay} shown {a.shadow}, " +
                     $"crackling {a.crackled}), passes the hero {a.wide:0.0} off their line, comes out at ({a.at.x:0.0}, {a.at.y:0.0}) behind " +
                     $"the hero (8, 1.5) facing right, lunges {(a.lunge > 0f ? "right" : "left")} with the hero in its warning ({a.marked}) " +
                     $"{a.windup:0.00} s later into their back ({a.back}): knocked down ({a.knocked}), -{a.lost} for its {e.attackDamage}, " +

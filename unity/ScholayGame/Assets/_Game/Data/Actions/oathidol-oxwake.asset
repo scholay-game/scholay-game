@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: oathidol-oxwake
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: oathidol-oxwake
+  body:
+  - {fileID: -7568206388752739473, guid: 00516546bcf8d44a3a66e1cb31e8af62, type: 3}
+  - {fileID: 3442004669101870603, guid: 00516546bcf8d44a3a66e1cb31e8af62, type: 3}
+  - {fileID: 2683154144542219074, guid: 00516546bcf8d44a3a66e1cb31e8af62, type: 3}
+  - {fileID: -1183522569446976932, guid: 00516546bcf8d44a3a66e1cb31e8af62, type: 3}
+  - {fileID: -8388368892625679399, guid: 00516546bcf8d44a3a66e1cb31e8af62, type: 3}
+  - {fileID: 3098847523075554031, guid: 00516546bcf8d44a3a66e1cb31e8af62, type: 3}
+  - {fileID: 8685096399467650187, guid: 00516546bcf8d44a3a66e1cb31e8af62, type: 3}
+  - {fileID: 901175973294532521, guid: 00516546bcf8d44a3a66e1cb31e8af62, type: 3}
+  - {fileID: 5844090384915360200, guid: 00516546bcf8d44a3a66e1cb31e8af62, type: 3}
+  over: []
+  frameSeconds:
+  - 0.09
+  - 0.09
+  - 0.1
+  - 0.12
+  - 0.12
+  - 0.11
+  - 0.11
+  - 0.11
+  - 0.11
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: 3
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

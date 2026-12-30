@@ -40,7 +40,7 @@ namespace ScholayGame
             // bands together. Put the feet halfway across their seam for the visual comparison.
             yield return new WaitForSeconds(2.2f);
             p.Teleport(8f, 1f, 1f); eel.hp = eel.maxHp / 3;
-            eel.BeginBossMove(Move(eel, BossMoveKind.Lanes));
+            eel.BeginBossMove(BossCatalog.TwoLanes);
             p.Teleport(8f, 4f, 1f); d.SnapCamera();
             yield return new WaitForSeconds(1.9f);
             Capture("eel-band-warning");
@@ -52,7 +52,7 @@ namespace ScholayGame
                 eel.Teleport(12f, 3f); eel.hp = eel.maxHp / 3;
                 p.Teleport(8f, seam, 1f); d.SnapCamera();
                 int before = p.HitsTaken, fires = Hazard.Fired;
-                eel.BeginBossMove(Move(eel, BossMoveKind.Lanes));
+                eel.BeginBossMove(BossCatalog.TwoLanes);
                 var bands = Areas(eel);
                 Check(bands.Length == 4 && VisibleAreas(eel) == 2, $"eel D={seam}: only the first two bands appear");
                 bool open = true;
@@ -126,13 +126,13 @@ namespace ScholayGame
                 yield return new WaitForSeconds(.47f);
                 Check(p.HitsTaken - hits == (inside ? 1 : 0), $"slam diagonal {offset}: damage agrees with the visible ellipse");
             }
-            eel.Teleport(12f, 3f); eel.BeginBossMove(Move(eel, BossMoveKind.Lanes));
+            eel.Teleport(12f, 3f); eel.BeginBossMove(BossCatalog.TwoLanes);
             int fired = Hazard.Fired;
-            eel.TakeHit(new HitInfo { damage = eel.Poise + 1, point = eel.Center, type = HitType.Light });
+            eel.BreakBossPoise(1f);   // blows alone no longer do it (12-21); a short circuit or a knight off his horse does
             yield return new WaitForSeconds(1.4f);
             Check(Areas(eel).Length == 0 && Hazard.Fired == fired && !eel.Telegraphing, "breaking poise cancels queued and visible waves");
             d.ClearEnemies(); yield return null;
-            var bull = d.SpawnBoss(12f, 3f, "baizhou");
+            var bull = d.SpawnBoss(12f, 3f, null);   // the plain charge; the bosses with kits have theirs in their own checks
             foreach (float facing in new[] { -1f, 1f })
             {
                 foreach (bool inside in new[] { false, true })
@@ -197,12 +197,20 @@ namespace ScholayGame
             string name = def == BossCatalog.Legacy ? "legacy" : def.prefix;
             foreach (var m in def.moves)
             {
+                if (def.prefix is "prince" or "cursepupa" or "bugpupa") break;   // moves of their own: PrinceCheck, PupaCheck, BugCheck
+                if (m.kind == BossMoveKind.Own) continue;   // each kit has a check of its own (*Check.cs)
                 foreach (bool rage in new[] { false, true })
                 {
                     if (m.enragedOnly && !rage) continue;
                     boss.Teleport(12f, 3f); boss.hp = rage ? boss.maxHp / 3 : boss.maxHp;
                     p.Teleport(7f, 3f, 1f);
+                    int flashes = boss.WindupFlashes;
                     boss.BeginBossMove(m);
+                    // 起手 (12-19): Bite and Charge are undrawn, with a sound and a flash of their own; the rest stay drawn
+                    bool bodyMove = m.kind == BossMoveKind.Bite || m.kind == BossMoveKind.Charge;
+                    bool drawn = !boss.Telegraph || !boss.Telegraph.enabled || boss.Telegraph.forceRenderingOff == bodyMove;
+                    var cue = boss.WindupCue;
+                    bool sounded = !bodyMove || cue == (m.kind == BossMoveKind.Bite ? GameAudio.Cue.WindupHeavy : GameAudio.Cue.WindupCharge);
                     bool placed;
                     switch (m.kind)
                     {
@@ -231,10 +239,85 @@ namespace ScholayGame
                         if (m.kind == BossMoveKind.Spin) timed = Painted(boss.Telegraph, boss.X, boss.Depth);
                         if (m.kind == BossMoveKind.Charge) timed = boss.Facing == locked && Painted(boss.Telegraph, boss.X + locked, boss.Depth);
                     }
-                    Check(placed && timed, $"{name} / {m.name} / {(rage ? "enraged" : "normal")}: correct footprint and attack phase");
+                    if (bodyMove && m.kind != BossMoveKind.Charge) yield return Until(() => boss.State != EnemyState.Windup, 5f);
+                    bool flashed = !bodyMove || (boss.WindupFlashes == flashes + 1 && boss.WindupFlashRed == (m.kind == BossMoveKind.Charge));
+                    Check(placed && timed && drawn && sounded && flashed,
+                        $"{name} / {m.name} / {(rage ? "enraged" : "normal")}: correct footprint and attack phase" +
+                        (bodyMove ? $", undrawn ({drawn}), sound {cue}, flashes {boss.WindupFlashes - flashes} {(boss.WindupFlashRed ? "red" : "white")}" : $", drawn ({drawn})"));
                 }
             }
             d.ClearEnemies(); yield return null;
+        }
+
+        /// 主创 12-20: being struck does not turn anyone white, and an elite struck all through its wind-up still flashes.
+        IEnumerator StruckColours(LevelDirector d, PlayerController p)
+        {
+            static HitInfo Blow(Enemy e, bool crit) => new() { damage = 1, type = HitType.Light, dirX = 1f, point = e.Center, big = crit, critical = crit };
+            // the bright flash of a plain blow of the fist: how wide, and drawn in front of what
+            static (float width, int order) Spark()
+            {
+                float width = 0f; int order = 0;
+                foreach (var sr in FindObjectsByType<SpriteRenderer>(FindObjectsSortMode.None))
+                    if (sr.enabled && sr.sprite && sr.sprite.name.Contains("punch-flash") && sr.bounds.size.x > width) { width = sr.bounds.size.x; order = sr.sortingOrder; }
+                return (width, order);
+            }
+            float gruntSpark = 0f;
+            Enemy.AiPaused = true;
+            foreach (bool asBoss in new[] { false, true })
+            {
+                d.ClearEnemies(); yield return null;
+                var e = asBoss ? d.SpawnBoss(10f, 3f, "prince") : d.SpawnMinion(10f, 3f);
+                e.maxHp = e.hp = 100000;
+                yield return new WaitForSeconds(.5f);
+                var view = e.GetComponent<LayeredCharacterView>();
+                float most = 0f; int before = e.hp;
+                for (int n = 0; n < 12; n++)
+                {
+                    var blow = Blow(e, n % 4 == 1);
+                    if (n % 4 == 2) blow.meleeStyle = MeleeStyle.Fist;
+                    if (n % 4 == 3) blow.tick = true;
+                    e.ApplyDamage(1, blow, null);
+                    yield return null; most = Mathf.Max(most, view.flash);
+                    yield return null; most = Mathf.Max(most, view.flash);
+                }
+                Check(most == 0f && before - e.hp == 12, $"a struck {(asBoss ? "boss" : "grunt")} keeps its own colours (flash {most:0.00}, {before - e.hp} of 12 blows)");
+                yield return new WaitForSeconds(1f);
+                var fist = Blow(e, false); fist.meleeStyle = MeleeStyle.Fist;
+                e.ApplyDamage(1, fist, null);
+                var (width, order) = Spark();
+                if (!asBoss) gruntSpark = width;
+                else Check(gruntSpark > 0f && width > gruntSpark * 1.6f && order > p.Body.SortingOrder + 100,
+                    $"the sparks on a struck boss are bigger than on a grunt and in front of the hero (width {width:0.00} against {gruntSpark:0.00}, order {order}, hero {p.Body.SortingOrder})");
+            }
+            d.ClearEnemies(); yield return null;
+            p.Teleport(9f, 3f, 1f);
+            Enemy.AiPaused = false;
+            var elite = d.SpawnCampaignEnemy(Campaign.AllEnemies().First(x => x.prefix == "twintether"), 10f, 3f);
+            elite.maxHp = elite.hp = 100000;
+            var look = elite.GetComponent<LayeredCharacterView>();
+            yield return Until(() => elite.State == EnemyState.Windup, 5f);
+            int white = 0, red = 0, struck = 0; float strongest = 0f;
+            while (elite.State == EnemyState.Windup)
+            {
+                elite.ApplyDamage(1, Blow(elite, false), null); struck++;
+                yield return null;
+                strongest = Mathf.Max(strongest, look.flash);
+                if (look.flash > 0f) { if (look.flashColor.g < .5f) red++; else white++; }
+            }
+            Check(elite.WindupFlashes == 1 && red > 0 && white == 0, $"an elite struck {struck} times through its wind-up still shows its red flash (frames red {red}, white {white})");
+            Check(strongest > .2f && strongest <= .45f, $"the wind-up flash leaves the body to be seen (strongest {strongest:0.00})");
+            // a boss is big and dark: less of the flash, or its pose is gone in it (12-24)
+            d.ClearEnemies(); yield return null;
+            Enemy.AiPaused = true;
+            var big = d.SpawnBoss(11f, 3f, "mandrill"); big.maxHp = big.hp = 100000;
+            yield return new WaitForSeconds(.3f);
+            Enemy.AiPaused = false;
+            big.BeginBossMove(System.Array.Find(big.bossDef.moves, m => m.id == "fists"));
+            look = big.GetComponent<LayeredCharacterView>(); strongest = 0f;
+            for (float t = 0f; t < 3f && big.State == EnemyState.Windup; t += Time.deltaTime) { yield return null; strongest = Mathf.Max(strongest, look.flash); }
+            Check(big.WindupFlashes > 0 && strongest > .05f && strongest <= Enemy.BossFlashPeak + .001f, $"a boss's wind-up flash is weaker still (strongest {strongest:0.00})");
+            d.ClearEnemies();   // the AI stays on: the boss fights come next
+            yield return new WaitForSeconds(1.4f);
         }
 
         IEnumerator MeleeIndicator(LevelDirector d, PlayerController p, EnemyDef def)
@@ -245,9 +328,20 @@ namespace ScholayGame
             yield return Until(() => mob.State == EnemyState.Windup, 5f);
             bool windup = Painted(mob.Telegraph, p.X, p.Depth) && !Painted(mob.Telegraph, mob.X + 1f, mob.Depth) &&
                 !Painted(mob.Telegraph, p.X, p.Depth + .46f);
-            int hits = p.HitsTaken;
+            // 起手 (12-19): the area is there but not drawn; the wind-up sounds as it begins and flashes the body just before
+            bool unseen = mob.Telegraph && mob.Telegraph.forceRenderingOff;
+            var cue = mob.WindupCue;
+            bool aiming = mob.Aiming;   // a shooter's first wind-up may be its shot (传讯机甲): the shot's sound
+            var wantCue = aiming ? GameAudio.Cue.WindupShot : mob.isElite ? GameAudio.Cue.WindupHeavy : GameAudio.Cue.WindupMelee;
+            int flashes = mob.WindupFlashes, hits = p.HitsTaken;
             yield return Until(() => mob.State == EnemyState.Recover, 5f);
-            Check(windup && !mob.Telegraphing && p.HitsTaken == hits + 1, $"{(def == null ? "summoned grunt" : def.name)}: warns in front, hits once, clears in recovery");
+            if (aiming) yield return Until(() => p.HitsTaken > hits, 1.5f);   // its shot is still on the way
+            bool flashed = mob.WindupFlashes == flashes + 1 && mob.WindupFlashCameAt <= Enemy.WindupFlashLead + .02f &&
+                           (aiming || mob.WindupFlashRed == mob.isElite);
+            Check(windup && unseen && cue == wantCue && flashed && !mob.Telegraphing && p.HitsTaken == hits + 1,
+                $"{(def == null ? "summoned grunt" : def.name)}: its area lies in front, undrawn ({unseen}); wind-up sound {cue} (want {wantCue}), " +
+                $"a {(mob.WindupFlashRed ? "red" : "white")} flash {mob.WindupFlashCameAt:0.00} s before the strike ({mob.WindupFlashes - flashes}); " +
+                $"warned in front {windup}, hits {p.HitsTaken - hits} (want 1), clears in recovery {!mob.Telegraphing}");
             d.ClearEnemies(); Enemy.AiPaused = true;
             yield return new WaitForSeconds(1.4f);
         }

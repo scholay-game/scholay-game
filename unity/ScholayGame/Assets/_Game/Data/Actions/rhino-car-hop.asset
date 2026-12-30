@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: rhino-car-hop
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: rhino-car-hop
+  body:
+  - {fileID: -3799661155173848816, guid: 3d56be3cc5d194855aa412a78d39bcc2, type: 3}
+  - {fileID: -3026885961484683338, guid: 3d56be3cc5d194855aa412a78d39bcc2, type: 3}
+  - {fileID: -474442480724608765, guid: 3d56be3cc5d194855aa412a78d39bcc2, type: 3}
+  - {fileID: 1223752933152717405, guid: 3d56be3cc5d194855aa412a78d39bcc2, type: 3}
+  - {fileID: -2377484995590798857, guid: 3d56be3cc5d194855aa412a78d39bcc2, type: 3}
+  - {fileID: 52096994503705855, guid: 3d56be3cc5d194855aa412a78d39bcc2, type: 3}
+  over: []
+  frameSeconds:
+  - 0.042
+  - 0.042
+  - 0.042
+  - 0.042
+  - 0.042
+  - 0.042
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  bakedMuzzleLower: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

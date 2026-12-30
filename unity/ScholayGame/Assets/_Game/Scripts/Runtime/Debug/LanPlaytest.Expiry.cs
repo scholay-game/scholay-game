@@ -5,18 +5,26 @@ using UnityEngine;
 
 namespace ScholayGame
 {
-    // `--scenario expiry` (0.2.0 M3 step 4; 主创 12-06: no bar over a car or the partner, they flash by themselves): every
-    // guest sees the rhino's 老爷车 flash orange in its last 2 s and his mechanical partner in its last 3, never before.
+    // `--scenario expiry` (0.2.0 M3 step 4; 主创 12-06: no bar over a car or the partner, the car flashes by itself): every
+    // guest sees the rhino's 老爷车 flash orange in its last 2 s, never before, and his partner never: it jumps out of the picture at its time.
     // The host is the rhino (seat 0): he calls the 老爷车 and the partner, steps into the car (F) and holds J. Each guest
     // must also draw his charge bar where the host has it, the cockpit's lift counted. (He is the rider because a
     // passenger standing in the 老爷车 only taps J: PlayerController.KeepToVehicle.)
+    // Once the car is gone the host calls 巴克's 装弹手 (seat 1), and 巴克's own machine taps J: every guest must see him hold
+    // out a gun and then load the next one, head down.
     public sealed partial class LanPlaytest
     {
         int expiryRider = -1;
         float expiryGoAt = -1f, expiryHeadY, expiryHeadAt = -1f, expirySampleAt, expiryLastGap = float.NaN;
         float carSeenAt = -1f, partnerSeenAt = -1f;
-        int carEarly, carFlash, carPlain, partnerEarly, partnerFlash, partnerPlain;
-        bool carDone, partnerDone, headDone;
+        int carEarly, carFlash, carPlain, partnerFlash, partnerPlain;
+        bool carDone, partnerDone, partnerLeftEarly, partnerLeft, headDone, loaderDone, loaderCalled;
+        const float LoaderAt = 7f;   // after the go, in seconds; the car lives 5
+        float loaderTapAt;
+        readonly System.Collections.Generic.HashSet<string> loaderHands = new(), loaderLoads = new(),
+            loaderThrows = new(), gunsUp = new(), buckSwaps = new();
+        bool HandedOver => loaderHands.Count >= 4 && loaderLoads.Count >= 5 && buckSwaps.Count >= 4;   // on the ground; then he jumps
+        float loaderDoneAt = -1f;
 
         static bool Flashing(Color c) => c.b < .6f && c.r > .8f;   // RhinoMachines' WarningColor, against white
 
@@ -38,17 +46,30 @@ namespace ScholayGame
         void ExpiryTick(float now)
         {
             if (ordinal == 0) { ExpiryHost(now); return; }
+            if (LanSession.LocalSeat == 1 && expiryGoAt > 0f)
+            {
+                // a little on after his own machine has seen it all: the others may be a gun behind
+                bool on = (!loaderDone || now - loaderDoneAt < 4f) && now - expiryGoAt > LoaderAt + 1.5f, tap = on && now >= loaderTapAt;
+                if (tap) loaderTapAt = now + .12f;
+                LanWorld.TestInput(Vector2.zero, fireTap: tap, jump: on && HandedOver && Mathf.Repeat(now, 1.1f) < .1f);
+            }
             if (sentProof || now < expirySampleAt) return;
             expirySampleAt = now + .03f;
 
-            bool carSeen = false, carOn = false, partnerSeen = false, partnerOn = false;
+            bool carSeen = false, carOn = false, partnerSeen = false, partnerOn = false, leaving = false;
             foreach (var r in FindObjectsByType<SpriteRenderer>())
             {
                 if (!r.enabled || !r.sprite || r.forceRenderingOff) continue;
                 string name = r.sprite.name;
                 if (name.StartsWith("rhino-ride-roadster", System.StringComparison.Ordinal)) { carSeen = true; carOn |= Flashing(r.color); }
-                // the partner is the PixelLab 电子牛 (RhinoRideArt.Cow)
-                else if (name.StartsWith("rhino-ride-cow", System.StringComparison.Ordinal)) { partnerSeen = true; partnerOn |= Flashing(r.color); }
+                // the partner is 电子寄居蟹 (RhinoMachines.Crab)
+                else if (name.StartsWith("summon-rhino-hermit-crab", System.StringComparison.Ordinal)) 
+                { partnerSeen = true; partnerOn |= Flashing(r.color); leaving |= name.Contains("-leave"); }
+                else if (name.StartsWith("summon-buck-loader-attack", System.StringComparison.Ordinal) || name.StartsWith("summon-buck-loader-run-give", System.StringComparison.Ordinal)) loaderHands.Add(name);
+                else if (name.StartsWith("summon-buck-loader-toss", System.StringComparison.Ordinal)) loaderThrows.Add(name);
+                else if (name.StartsWith("buck-gun-flying", System.StringComparison.Ordinal)) gunsUp.Add(name);
+                else if (name.StartsWith("gorilla-shotgun-basic-swap", System.StringComparison.Ordinal)) buckSwaps.Add(name);
+                else if ((name.StartsWith("summon-buck-loader-load", System.StringComparison.Ordinal) || name.StartsWith("summon-buck-loader-run-load", System.StringComparison.Ordinal)) && loaderHands.Count > 0) loaderLoads.Add(name);
             }
             if (carSeen && carSeenAt < 0f) carSeenAt = now;
             if (partnerSeen && partnerSeenAt < 0f) partnerSeenAt = now;
@@ -68,20 +89,33 @@ namespace ScholayGame
                     LanSession.SendHost("qa/expiry-car", seen);
                 }
             }
-            // the partner lives 30 s and flashes in its last 3
+            // the partner lives RhinoMachines.SummonLifetime (15 s, 主创 12-21) , then plays its way out
             if (partnerSeenAt > 0f && !partnerDone)
             {
-                float s = now - partnerSeenAt;
-                if (s < 26.7f) { if (partnerOn) partnerEarly++; }
-                else if (s > 27.2f && s < 29.8f) { if (partnerOn) partnerFlash++; else partnerPlain++; }
-                else if (s > 30.6f)
+                float s = now - partnerSeenAt, life = RhinoMachines.SummonLifetime;
+                if (partnerSeen) { if (partnerOn) partnerFlash++; else partnerPlain++; }
+                if (leaving) { if (s < life - .5f) partnerLeftEarly = true; else partnerLeft = true; }
+                if (s > life + 1.2f)
                 {
                     partnerDone = true;
-                    string seen = $"frames flashing before {partnerEarly}; in the last 3 s {partnerFlash} flashing, {partnerPlain} plain";
-                    if (partnerEarly > 0 || partnerFlash == 0 || partnerPlain == 0) { Fail("the partner does not flash only in its last 3 s here: " + seen); return; }
-                    Debug.Log("[LanTest] the partner flashes orange only in its last 3 s: " + seen);
+                    string seen = $"{partnerFlash} frames flashing, {partnerPlain} plain; its way out {(partnerLeft ? "seen" : "not seen")}{(partnerLeftEarly ? ", too early" : "")}";
+                    if (partnerFlash > 0 || partnerPlain == 0 || partnerLeftEarly || !partnerLeft) { Fail("the partner should never flash and jump away at its time: " + seen); return; }
+                    Debug.Log("[LanTest] the partner never flashes and jumps away at its time: " + seen);
                     LanSession.SendHost("qa/expiry-partner", seen);
                 }
+            }
+            if (expiryGoAt > 0f && !loaderDone)
+            {
+                string seen = $"{loaderHands.Count} pictures of him handing a gun over, then {loaderLoads.Count} of him loading the next; {loaderThrows.Count} of him throwing, {gunsUp.Count(n => Gun(n) < 8)} of the full gun in the air and {gunsUp.Count(n => Gun(n) >= 8)} of the empty one, {buckSwaps.Count} of 巴克 changing guns ({buckSwaps.Count(n => n.Contains("-air"))} in the air)";
+                static int Gun(string n) => int.Parse(n.Substring(n.LastIndexOf('_') + 1));
+                if (HandedOver && loaderThrows.Count >= 3 && gunsUp.Count(n => Gun(n) < 8) >= 3 && gunsUp.Count(n => Gun(n) >= 8) >= 3 && buckSwaps.Count(n => n.Contains("-air")) >= 3)
+                {
+                    loaderDone = true;
+                    loaderDoneAt = now;
+                    Debug.Log("[LanTest] 巴克's 装弹手 hands a gun over and loads the next here: " + seen);
+                    LanSession.SendHost("qa/expiry-loader", seen);
+                }
+                else if (now - expiryGoAt > LoaderAt + 25f) { Fail("巴克's 装弹手 is not seen handing and loading here: " + seen); return; }
             }
             // the rider's charge bar stands where the host has it: over its feet, lifted with them in the cockpit
             if (expiryHeadAt > 0f && !headDone)
@@ -100,7 +134,7 @@ namespace ScholayGame
                 if (!headDone && now - expiryHeadAt > 3f)
                 { Fail($"seat {expiryRider}'s charge bar is not where the host has it (last gap {expiryLastGap:0.00}, host y {expiryHeadY:0.00})"); return; }
             }
-            if (carDone && partnerDone && headDone)
+            if (carDone && partnerDone && headDone && loaderDone)
             {
                 sentProof = true;
                 LanSession.SendHost("qa/proof", "");
@@ -144,6 +178,14 @@ namespace ScholayGame
                 LanSession.Broadcast("qa/expiry-head", $"0|{y.ToString("0.0000", CultureInfo.InvariantCulture)}");
                 Debug.Log($"[LanTest] his charge bar stands at y {y:0.00} here, feet lifted {rhino.Body.seatLift:0.00}");
                 stage++;
+            }
+            else if (stage == 2 && !loaderCalled && now - expiryGoAt > LoaderAt)
+            {
+                loaderCalled = true;
+                var buck = LanWorld.ForSeat(1);
+                if (!buck || buck.Def.id != "gorilla") { Fail("seat 1 is not 巴克: " + (buck ? buck.Def.id : "nobody")); return; }
+                buck.Teleport(-2f, 2.4f, 1f);
+                if (!CastForm(buck, "gorilla.fumbo.summon.a")) Fail($"巴克 could not call his 装弹手 (state {buck.State})");
             }
             else if (stage == 2 && proofs.Count == count - 1 && now >= nextAdvance)
             {

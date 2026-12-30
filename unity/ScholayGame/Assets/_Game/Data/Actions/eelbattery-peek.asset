@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: eelbattery-peek
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: eelbattery-peek
+  body:
+  - {fileID: 6292281271843615567, guid: 523aee5acab0644d48fdad2ef5c8969e, type: 3}
+  - {fileID: -8993601486989463089, guid: 523aee5acab0644d48fdad2ef5c8969e, type: 3}
+  - {fileID: -1077113269259292747, guid: 523aee5acab0644d48fdad2ef5c8969e, type: 3}
+  - {fileID: 6730762483619872132, guid: 523aee5acab0644d48fdad2ef5c8969e, type: 3}
+  - {fileID: -3912931588445415720, guid: 523aee5acab0644d48fdad2ef5c8969e, type: 3}
+  - {fileID: -7969807057733004320, guid: 523aee5acab0644d48fdad2ef5c8969e, type: 3}
+  - {fileID: 1009715543576825928, guid: 523aee5acab0644d48fdad2ef5c8969e, type: 3}
+  - {fileID: 3802683928238123268, guid: 523aee5acab0644d48fdad2ef5c8969e, type: 3}
+  - {fileID: -6398758915061080877, guid: 523aee5acab0644d48fdad2ef5c8969e, type: 3}
+  over: []
+  frameSeconds:
+  - 0.09
+  - 0.11
+  - 0.14
+  - 0.07
+  - 0.09
+  - 0.09
+  - 0.08
+  - 0.09
+  - 0.1
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: 3
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

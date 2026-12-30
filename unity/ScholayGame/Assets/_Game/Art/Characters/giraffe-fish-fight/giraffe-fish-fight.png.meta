@@ -1,0 +1,546 @@
+fileFormatVersion: 2
+guid: d7d8965adbb4e459e8876719c1aa992c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -942192281504005714
+    second: giraffe-fish-fight_0
+  - first:
+      213: 5015228061831449020
+    second: giraffe-fish-fight_1
+  - first:
+      213: 6923767296199096850
+    second: giraffe-fish-fight_2
+  - first:
+      213: -6045040265937915293
+    second: giraffe-fish-fight_3
+  - first:
+      213: 2360856699920402764
+    second: giraffe-fish-fight_4
+  - first:
+      213: -8562816907459817773
+    second: giraffe-fish-fight_5
+  - first:
+      213: -1027600053874948903
+    second: giraffe-fish-fight_6
+  - first:
+      213: 2148625878277350424
+    second: giraffe-fish-fight_7
+  - first:
+      213: 7323232165599922141
+    second: giraffe-fish-fight_8
+  - first:
+      213: -6572605141407025602
+    second: giraffe-fish-fight_9
+  - first:
+      213: 7194434919295044653
+    second: giraffe-fish-fight_10
+  - first:
+      213: -492185582867628958
+    second: giraffe-fish-fight_11
+  - first:
+      213: 4603591766908009355
+    second: giraffe-fish-fight_12
+  - first:
+      213: -8059258853332336739
+    second: giraffe-fish-fight_13
+  - first:
+      213: 6408377544973740204
+    second: giraffe-fish-fight_14
+  - first:
+      213: 9218879212846571933
+    second: giraffe-fish-fight_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: giraffe-fish-fight_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 296
+        height: 256
+      alignment: 9
+      pivot: {x: 0.30405405, y: 0.1796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea1c6d6ac19ace2f0800000000000000
+      internalID: -942192281504005714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-fish-fight_1
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 0
+        width: 296
+        height: 256
+      alignment: 9
+      pivot: {x: 0.30405405, y: 0.1796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb9c805b95ba99540800000000000000
+      internalID: 5015228061831449020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-fish-fight_2
+      rect:
+        serializedVersion: 2
+        x: 592
+        y: 0
+        width: 296
+        height: 256
+      alignment: 9
+      pivot: {x: 0.30405405, y: 0.1796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21af9651ca9261060800000000000000
+      internalID: 6923767296199096850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-fish-fight_3
+      rect:
+        serializedVersion: 2
+        x: 888
+        y: 0
+        width: 296
+        height: 256
+      alignment: 9
+      pivot: {x: 0.30405405, y: 0.1796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36276d7f7e3bb1ca0800000000000000
+      internalID: -6045040265937915293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-fish-fight_4
+      rect:
+        serializedVersion: 2
+        x: 1184
+        y: 0
+        width: 296
+        height: 256
+      alignment: 9
+      pivot: {x: 0.30405405, y: 0.1796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c494b5409a273c020800000000000000
+      internalID: 2360856699920402764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-fish-fight_5
+      rect:
+        serializedVersion: 2
+        x: 1480
+        y: 0
+        width: 296
+        height: 256
+      alignment: 9
+      pivot: {x: 0.30405405, y: 0.1796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3de0622f363ca2980800000000000000
+      internalID: -8562816907459817773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-fish-fight_6
+      rect:
+        serializedVersion: 2
+        x: 1776
+        y: 0
+        width: 296
+        height: 256
+      alignment: 9
+      pivot: {x: 0.30405405, y: 0.1796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d48c99023b3db1f0800000000000000
+      internalID: -1027600053874948903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-fish-fight_7
+      rect:
+        serializedVersion: 2
+        x: 2072
+        y: 0
+        width: 296
+        height: 256
+      alignment: 9
+      pivot: {x: 0.30405405, y: 0.1796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 814eee53ad371dd10800000000000000
+      internalID: 2148625878277350424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-fish-fight_8
+      rect:
+        serializedVersion: 2
+        x: 2368
+        y: 0
+        width: 296
+        height: 256
+      alignment: 9
+      pivot: {x: 0.30405405, y: 0.1796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd74c4ebad851a560800000000000000
+      internalID: 7323232165599922141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-fish-fight_9
+      rect:
+        serializedVersion: 2
+        x: 2664
+        y: 0
+        width: 296
+        height: 256
+      alignment: 9
+      pivot: {x: 0.30405405, y: 0.1796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e363781727a69c4a0800000000000000
+      internalID: -6572605141407025602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-fish-fight_10
+      rect:
+        serializedVersion: 2
+        x: 2960
+        y: 0
+        width: 296
+        height: 256
+      alignment: 9
+      pivot: {x: 0.30405405, y: 0.1796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2c4f3cf074c7d360800000000000000
+      internalID: 7194434919295044653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-fish-fight_11
+      rect:
+        serializedVersion: 2
+        x: 3256
+        y: 0
+        width: 296
+        height: 256
+      alignment: 9
+      pivot: {x: 0.30405405, y: 0.1796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26c3b91f1d76b29f0800000000000000
+      internalID: -492185582867628958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-fish-fight_12
+      rect:
+        serializedVersion: 2
+        x: 3552
+        y: 0
+        width: 296
+        height: 256
+      alignment: 9
+      pivot: {x: 0.30405405, y: 0.1796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8bf675325e33ef30800000000000000
+      internalID: 4603591766908009355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-fish-fight_13
+      rect:
+        serializedVersion: 2
+        x: 3848
+        y: 0
+        width: 296
+        height: 256
+      alignment: 9
+      pivot: {x: 0.30405405, y: 0.1796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9f343ec5c2c72090800000000000000
+      internalID: -8059258853332336739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-fish-fight_14
+      rect:
+        serializedVersion: 2
+        x: 4144
+        y: 0
+        width: 296
+        height: 256
+      alignment: 9
+      pivot: {x: 0.30405405, y: 0.1796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca8efb29c612fe850800000000000000
+      internalID: 6408377544973740204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-fish-fight_15
+      rect:
+        serializedVersion: 2
+        x: 4440
+        y: 0
+        width: 296
+        height: 256
+      alignment: 9
+      pivot: {x: 0.30405405, y: 0.1796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d91e3f4ecc900ff70800000000000000
+      internalID: 9218879212846571933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: c6e6f0de8c10c4c9997b6bd76464d243
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      giraffe-fish-fight_0: -942192281504005714
+      giraffe-fish-fight_1: 5015228061831449020
+      giraffe-fish-fight_10: 7194434919295044653
+      giraffe-fish-fight_11: -492185582867628958
+      giraffe-fish-fight_12: 4603591766908009355
+      giraffe-fish-fight_13: -8059258853332336739
+      giraffe-fish-fight_14: 6408377544973740204
+      giraffe-fish-fight_15: 9218879212846571933
+      giraffe-fish-fight_2: 6923767296199096850
+      giraffe-fish-fight_3: -6045040265937915293
+      giraffe-fish-fight_4: 2360856699920402764
+      giraffe-fish-fight_5: -8562816907459817773
+      giraffe-fish-fight_6: -1027600053874948903
+      giraffe-fish-fight_7: 2148625878277350424
+      giraffe-fish-fight_8: 7323232165599922141
+      giraffe-fish-fight_9: -6572605141407025602
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

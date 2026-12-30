@@ -151,7 +151,7 @@ namespace ScholayGame
             if (B(state["flags"], "weaponmounts"))
                 GUILayout.Label("青框是手，橙点是握把，黄点是实际发射位置。\n" + S(state, "weaponMountText"), note);
             GUILayout.BeginHorizontal(); Flag("无敌", "god"); Flag("无限弹药", "ammo"); Flag("无冷却", "nocd"); Flag("冻结敌人", "freeze"); GUILayout.EndHorizontal();
-            GUILayout.BeginHorizontal(); Button("回满生命", "heal"); Button("装满弹药", "refill"); Button("填满怒气", "rage"); Flag("锁定怒气", "ragelock"); Button("进入金刚", "vajra"); GUILayout.EndHorizontal();
+            GUILayout.BeginHorizontal(); Button("回满生命", "heal"); Button("装满弹药", "refill"); Button("填满怒气", "rage"); Flag("锁定怒气", "ragelock"); GUILayout.EndHorizontal();
             Title("场上敌人");
             GUILayout.BeginHorizontal(); Button("刷一只", "spawn1"); Button("刷三只", "spawn3"); Button("刷精英", "tough"); Button("刷 Boss", "boss"); Flag("无尽刷怪", "endless"); Button("清场", "killall"); GUILayout.EndHorizontal();
             foreach (var row in Movers)

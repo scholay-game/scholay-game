@@ -25,6 +25,9 @@ namespace ScholayGame.EditorTools
         [MenuItem("Scholay/Build Windows (Release)")]
         public static void WindowsRelease() { Build(false, BuildTarget.StandaloneWindows64); }
 
+        /// Not shipped: what Unity CI builds on the office servers for the co-op whole run (party-N in .github/scripts/unity-ci.sh).
+        public static void LinuxDevelopment() { Build(true, BuildTarget.StandaloneLinux64); }
+
         /// The platforms the game ships on. Unity CI on GitHub's Linux image passes -releaseTargets StandaloneLinux64 instead.
         static readonly BuildTarget[] ReleaseTargets = { BuildTarget.StandaloneOSX, BuildTarget.StandaloneWindows64 };
 
@@ -113,7 +116,8 @@ namespace ScholayGame.EditorTools
         {
             string repo = Path.GetFullPath(Path.Combine(Application.dataPath, "../../.."));
             bool mac = target == BuildTarget.StandaloneOSX;
-            string folder = (mac ? "mac" : "windows") + (development ? "-dev" : "-release");
+            bool linux = target == BuildTarget.StandaloneLinux64;
+            string folder = (mac ? "mac" : linux ? "linux" : "windows") + (development ? "-dev" : "-release");
             string dir = System.Environment.GetEnvironmentVariable("SCHOLAY_BUILD_OUTPUT");
             if (string.IsNullOrEmpty(dir)) dir = Path.Combine(repo, "builds", folder);
             Directory.CreateDirectory(dir);
@@ -127,31 +131,50 @@ namespace ScholayGame.EditorTools
             var options = new BuildPlayerOptions
             {
                 scenes = Scenes,
-                locationPathName = Path.Combine(dir, mac ? "ScholayGame.app" : "ScholayGame.exe"),
+                locationPathName = Path.Combine(dir, mac ? "ScholayGame.app" : linux ? "ScholayGame.x86_64" : "ScholayGame.exe"),
                 target = target,
                 targetGroup = BuildTargetGroup.Standalone,
-                options = development ? BuildOptions.Development : BuildOptions.None,
+                // The release is packed with LZ4HC: the pictures are stored uncompressed (pixel art, kept exact) and pack to a
+                // fraction of their size; reading them back is a block decompression, far cheaper than the disk time it saves.
+                // The development build stays unpacked (it is rebuilt all day); SCHOLAY_BUILD_LZ4HC=1 packs it too, to measure.
+                options = development
+                    ? BuildOptions.Development | (System.Environment.GetEnvironmentVariable("SCHOLAY_BUILD_LZ4HC") == "1" ? BuildOptions.CompressWithLz4HC : BuildOptions.None)
+                    : BuildOptions.CompressWithLz4HC,
             };
-            string version = System.Environment.GetEnvironmentVariable("SCHOLAY_BUILD_VERSION");
-            string previousVersion = PlayerSettings.bundleVersion;
-            bool overrideVersion = !string.IsNullOrEmpty(version) && version != previousVersion;
+            // How a player that has never run opens; after that GraphicsSettings puts a release's window as the player left it.
+            var previousMode = PlayerSettings.fullScreenMode;
             BuildReport report;
             try
             {
-                if (overrideVersion) PlayerSettings.bundleVersion = version;
-                WriteStamp(repo);
-                report = BuildPipeline.BuildPlayer(options);
+                PlayerSettings.fullScreenMode = development ? FullScreenMode.Windowed : FullScreenMode.FullScreenWindow;
+                report = Stamped(options);
             }
-            finally
-            {
-                if (overrideVersion) PlayerSettings.bundleVersion = previousVersion;
-                AssetDatabase.DeleteAsset(BuildInfo.StampAsset);
-            }
+            finally { PlayerSettings.fullScreenMode = previousMode; }
             var s = report.summary;
             Debug.Log($"[BuildGame] {(development ? "development" : "release")} -> {options.locationPathName}: {s.result}, " +
                       $"{s.totalErrors} errors, {s.totalWarnings} warnings, {s.totalSize / (1024f * 1024f):0.0} MB, {s.totalTime.TotalSeconds:0} s");
             if (Application.isBatchMode)
                 EditorApplication.Exit(s.result == BuildResult.Succeeded && s.totalErrors == 0 ? 0 : 1);
+        }
+
+        /// Builds a player with SCHOLAY_BUILD_VERSION as its version (unset: the project's) and the lobby's stamp. Every platform goes
+        /// through here: co-op refuses a player of another version (LanSession.Compatibility).
+        internal static BuildReport Stamped(BuildPlayerOptions options)
+        {
+            string repo = Path.GetFullPath(Path.Combine(Application.dataPath, "../../.."));
+            string version = System.Environment.GetEnvironmentVariable("SCHOLAY_BUILD_VERSION");
+            string previousVersion = PlayerSettings.bundleVersion;
+            try
+            {
+                if (!string.IsNullOrEmpty(version)) PlayerSettings.bundleVersion = version;
+                WriteStamp(repo);
+                return BuildPipeline.BuildPlayer(options);
+            }
+            finally
+            {
+                PlayerSettings.bundleVersion = previousVersion;
+                AssetDatabase.DeleteAsset(BuildInfo.StampAsset);
+            }
         }
 
         /// The lobby's version line (BuildInfo): CI run number or "local", the build day in China time, the commit.
@@ -160,23 +183,25 @@ namespace ScholayGame.EditorTools
             string number = System.Environment.GetEnvironmentVariable("SCHOLAY_BUILD_NUMBER");
             if (string.IsNullOrEmpty(number)) number = "local";
             string commit = System.Environment.GetEnvironmentVariable("SCHOLAY_BUILD_COMMIT");
-            if (string.IsNullOrEmpty(commit)) commit = GitHead(repo);
+            if (string.IsNullOrEmpty(commit)) commit = Git(repo, "rev-parse HEAD");
+            string order = System.Environment.GetEnvironmentVariable("SCHOLAY_BUILD_ORDER");   // a container may not be let into the repository
+            if (string.IsNullOrEmpty(order)) order = Git(repo, "show -s --format=%ct " + commit);
             if (commit.Length > 8) commit = commit.Substring(0, 8);
             string day = System.DateTimeOffset.UtcNow.ToOffset(System.TimeSpan.FromHours(8)).ToString("MM-dd");
-            File.WriteAllText(Path.Combine(repo, "unity/ScholayGame", BuildInfo.StampAsset), $"{number}\n{day}\n{commit}\n");
+            File.WriteAllText(Path.Combine(repo, "unity/ScholayGame", BuildInfo.StampAsset), $"{number}\n{day}\n{commit}\n{order}\n");
             AssetDatabase.ImportAsset(BuildInfo.StampAsset, ImportAssetOptions.ForceSynchronousImport);
-            Debug.Log($"[BuildGame] stamp: build {number}, {day}, {commit}");
+            Debug.Log($"[BuildGame] stamp: build {number}, {day}, {commit}, {order}");
         }
 
-        static string GitHead(string repo)
+        static string Git(string repo, string ask)
         {
             try
             {
-                var git = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("git", "rev-parse HEAD")
+                var git = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("git", ask)
                     { WorkingDirectory = repo, RedirectStandardOutput = true, UseShellExecute = false });
-                string head = git.StandardOutput.ReadToEnd().Trim();
+                string answer = git.StandardOutput.ReadToEnd().Trim();
                 git.WaitForExit();
-                return git.ExitCode == 0 ? head : "";
+                return git.ExitCode == 0 ? answer : "";
             }
             catch (System.Exception) { return ""; }
         }

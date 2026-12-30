@@ -49,6 +49,10 @@ namespace ScholayGame
             ["courier"] = new ShotSpec { range = 8f, speed = 7f, keep = 5f, retreat = true,
                 muzzle = new Vector2(.31f, .52f), fly = "shot-lance", burst = "shot-lance-hit", flyWidth = 1.3f, burstWidth = 1.3f,
                 cue = GameAudio.Cue.SkillMagic, pitch = 1.1f },
+            // 主创 12-21 整局难度 D：第 5 章联网护目镜守卫，护目镜的天线放一道光（借传讯机甲的弹道）
+            ["netguard"] = new ShotSpec { range = 7f, speed = 8f, keep = 4f,
+                muzzle = new Vector2(.45f, .95f), fly = "shot-lance", burst = "shot-lance-hit", flyWidth = 1.1f, burstWidth = 1.2f,
+                cue = GameAudio.Cue.SkillMagic, pitch = .95f },
             // 第 6 章精英双印守卫：红、蓝两个印章圈，和它的印一起落下
             ["twinseal"] = new ShotSpec { kind = ShotKind.Seals, windup = .9f, recover = .8f, range = 7f, keep = 4f, heavy = true },
         };
@@ -116,12 +120,12 @@ namespace ScholayGame
             shooting = true; glinted = false;
             shotCd = NextShotWait();
             aimDir = facing;
-            State = EnemyState.Windup; timer = windupTotal = shot.windup;
+            State = EnemyState.Windup; timer = windupTotal = GearWarn(shot.windup, shot.kind == ShotKind.Seals ? "双印" : "射击", isElite);
             hitHeroes.Clear(); hitSummons.Clear(); vx = 0f;
-            GameAudio.Action(GameAudio.Cue.BossWarn, body.x, 1.45f);
+            BeginWindup(shot.kind == ShotKind.Seals ? GameAudio.Cue.WindupSeals : GameAudio.Cue.WindupShot, shot.heavy || shot.kind == ShotKind.Seals);
             if (shot.kind == ShotKind.Seals)
             {   // the red seal under the hero now; the blue one follows (RangedTick)
-                if (target) Hazard.Circle(this, target.X, target.Depth, SealRadius, SealDepth, shot.windup, attackDamage, shot.heavy, TeleRed);
+                if (target) Hazard.Circle(this, target.X, target.Depth, SealRadius, SealDepth, windupTotal, attackDamage, shot.heavy, TeleRed);
                 sealLeft = SealSecond;
                 return;
             }

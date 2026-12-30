@@ -32,24 +32,27 @@ namespace ScholayGame
         TriggerSet growthTriggers;
         string growthApplied;
 
-        internal float GrowthCooldownScale => GrowthBonuses.CooldownScale(RunGrowth);
+        internal float GrowthCooldownScale => GrowthBonuses.CooldownScale(RunGrowth) * GearCooldownScale;
 
         // Re-applied whenever the build changes. Crossed disciplines reuse the 器械 status triggers (灼烧 / 冰寒 / 感电).
         void ApplyGrowthBonuses()
         {
             var g = RunGrowth;
-            string key = g == null ? "" : $"{g.Tier(0)}{g.Tier(1)}{g.Tier(2)}{g.Crossed(0, 1)}{g.Crossed(1, 2)}{g.Crossed(0, 2)}";
+            ApplyGearStats();
+            if (g != null) g.bag = LearnBag;
+            TrimLearned(g);
+            string key = (g == null ? "" : $"{g.Tier(0)}{g.Tier(1)}{g.Tier(2)}{g.Crossed(0, 1)}{g.Crossed(1, 2)}{g.Crossed(0, 2)}") + "|" + GearHealthScale;
             if (key == growthApplied) return;
             growthApplied = key;
             Stats.RemoveSource(growthToken);
             growthTriggers?.RemoveSource(growthToken);
-            int health = BaseMaxHp;
+            int health = Mathf.RoundToInt(BaseMaxHp * GearHealthScale);
             if (g != null)
             {
                 int data = g.Tier(StudyResource.Data);
                 if (data > 0)
                     Stats.Add(new[] { StatMod.Pct(Stat.Damage, GrowthBonuses.DamageUp[data]), StatMod.Flat(Stat.CritChance, GrowthBonuses.CritUp[data]) }, growthToken);
-                health = Mathf.RoundToInt(BaseMaxHp * (1f + GrowthBonuses.HealthUp[g.Tier(StudyResource.Samples)]));
+                health = Mathf.RoundToInt(BaseMaxHp * (1f + GrowthBonuses.HealthUp[g.Tier(StudyResource.Samples)]) * GearHealthScale);
                 foreach (var c in StudyResource.Crossings)
                 {
                     if (!g.Crossed(c.a, c.b)) continue;
@@ -64,6 +67,43 @@ namespace ScholayGame
                 maxHp = health;
                 Hp = full ? maxHp : Mathf.Min(Hp, maxHp);
             }
+        }
+
+        /// The gear whose attributes this hero's learning takes: the solo run's (the leader's, which companions share);
+        /// in co-op, on the host, its seat's (LanProgress.Occupies; guests learn through the host); null in the camp trial.
+        internal GearBag LearnBag => LanSession.Active ? (LanProgress.Occupies ? Gear : null)
+            : LanMenu.CampPractice != null || !Level || !Level.SoloCampaign || DeveloperSkillAccess.Enabled ? null : CampaignState.Current.RunGear;
+
+        /// 学招改占用: the gear changed and took back attributes; the last learned levels come off until the rest fit.
+        void TrimLearned(RunSkillGrowth g)
+        {
+            if (g == null || !g.Occupies || Def == null) return;
+            var lost = g.Trim();
+            if (lost.Count == 0) return;
+            Kit?.RefreshRunSkills();
+            var names = new System.Collections.Generic.List<string>();
+            var said = new System.Collections.Generic.HashSet<(int, int)>();
+            for (int i = lost.Count - 1; i >= 0; i--)
+            {   // one line a move, at the level it ends on
+                var (route, stage, level) = lost[i];
+                if (!said.Add((route, stage))) continue;
+                var slots = PracticeSkillBook.RouteEntry(Def.id, route)?.slotNames;
+                string name = slots != null && stage < slots.Length && !string.IsNullOrEmpty(slots[stage]) ? slots[stage] :
+                    PracticeSkillBook.Name(PracticeSkillBook.GuideId(Def.id, route, stage));
+                names.Insert(0, level > 0 ? $"{name} Lv{level}" : name);
+            }
+            // kept, short (an attribute line, the lead 12-18): the row greys the slots that went
+            if (Level && Level.Player == this || LanSession.Active) Say("属性不够：" + string.Join("、", names) + "收回");
+            if (LanSession.Active) LanProgress.GrowthTrimmed();
+            else CampaignState.Current?.Save();
+        }
+
+        /// A move whose effect is still on (an armour worn, a spirit, a summon out) cannot be forgotten under it.
+        internal bool MoveStillOn(int route, int stage)
+        {
+            string id = PracticeSkillBook.GuideId(Def.id, route, stage);
+            if (Skills != null) foreach (var s in Skills) if (s != null && s.WaitingForEnd && SkillCastTimings.GuideId(Def.id, s) == id) return true;
+            return false;
         }
 
         void DisposeGrowthTriggers() { growthTriggers?.Dispose(); growthTriggers = null; }

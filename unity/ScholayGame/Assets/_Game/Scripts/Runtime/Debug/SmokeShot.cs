@@ -131,7 +131,7 @@ namespace ScholayGame
                 yield return ContinueSave(why => failure = why);
                 if (failure != null)
                 {
-                    Debug.LogError("[ReleaseSmoke] 继续冒险: " + failure);
+                    Debug.LogError("[ReleaseSmoke] 继续游戏: " + failure);
                     Application.Quit(1);
                     yield break;
                 }
@@ -156,7 +156,7 @@ namespace ScholayGame
                 CampaignState.JumpTo(0, cycle);
                 Debug.Log($"[ReleaseSmoke] starting playthrough {cycle} at camp");
             }
-            StoryCard.AutoAdvanceSeconds = .05f;
+            StoryStage.AutoAdvanceSeconds = .05f;
             LanMenu.StartSolo(0);
             float deadline = Time.realtimeSinceStartup + 60f;
             LevelDirector level = null;
@@ -182,7 +182,7 @@ namespace ScholayGame
                 if (level && level != camp && level.Player && level.Node.kind != NodeKind.Hub && level.EnemiesAlive > 0) break;
                 // Walk the hero to the open door whenever no story page holds them back.
                 if (level && level == camp && level.Cleared && level.Player && level.Player.IsAlive && !(level.Story && level.Story.Showing))
-                    level.Player.Teleport(LevelDirector.ExitX, level.Player.Body.depth, 1f);
+                    LevelDirector.StandAtExit(level.Player, level.Player.Body.depth);
                 yield return null;
             }
             var campaign = CampaignState.Current;
@@ -219,8 +219,8 @@ namespace ScholayGame
             return button;
         }
 
-        /// 单人游戏 › 继续冒险 › 出发 through the lobby's buttons, on the solo save in the data folder; then out of camp into
-        /// the room the save stands at. Nothing of the save may be lost on the way: playthrough, chapter, step, hero, and
+        /// 单人游戏 › 继续游戏 through the lobby's buttons, on the solo save in the data folder, straight into the room the save
+        /// stands at (a save at camp: 单人游戏 › 出发, then out of camp into chapter 1). Nothing of the save may be lost on the way: playthrough, chapter, step, hero, and
         /// the hero's study record (a 0.1.0 save's four levels land on the hero's main route).
         IEnumerator ContinueSave(Action<string> fail)
         {
@@ -244,13 +244,12 @@ namespace ScholayGame
             if (!Click("单人游戏")) { fail("the lobby has no 单人游戏 button"); yield break; }
             yield return null;
             yield return null;
-            if (!Array.Exists(FindObjectsByType<Text>(), t => t.isActiveAndEnabled && t.text == summary))
+            bool underWay = saved.HasRun;
+            if (underWay && !Array.Exists(FindObjectsByType<Text>(), t => t.isActiveAndEnabled && t.text == summary))
             { fail($"the save page does not show \"{summary}\""); yield break; }
-            if (!Click("继续冒险")) { fail("the save page has no 继续冒险 button"); yield break; }
-            yield return null;
-            yield return null;
-            StoryCard.AutoAdvanceSeconds = .05f;
-            if (!Click("出发")) { fail("no 出发 button after 继续冒险"); yield break; }
+            StoryStage.AutoAdvanceSeconds = .05f;
+            string go = underWay ? "继续游戏" : "出发";
+            if (!Click(go)) { fail($"no {go} button after 单人游戏"); yield break; }
 
             float deadline = Time.realtimeSinceStartup + 60f;
             LevelDirector camp = null;
@@ -305,30 +304,31 @@ namespace ScholayGame
             }
             Debug.Log($"[ReleaseSmoke] continued: {now.Summary()}, hero {heroId}; {record}");
 
-            // out of the camp's door into the room the save stands at
+            // a run under way is in its room already; from camp, out of the door into chapter 1
             deadline = Time.realtimeSinceStartup + 90f;
             LevelDirector room = null;
             while (Time.realtimeSinceStartup < deadline)
             {
                 var level = FindAnyObjectByType<LevelDirector>();
+                if (underWay && level && level.Player && level.Node.kind != NodeKind.Hub) { room = level; break; }
                 if (level && level != camp && level.Player && level.Node.kind != NodeKind.Hub &&
                     (level.EnemiesAlive > 0 || level.Node.kind == NodeKind.Interlude)) { room = level; break; }
                 if (level && level == camp && level.Cleared && level.Player && level.Player.IsAlive && !(level.Story && level.Story.Showing))
-                    level.Player.Teleport(LevelDirector.ExitX, level.Player.Body.depth, 1f);
+                    LevelDirector.StandAtExit(level.Player, level.Player.Body.depth);
                 yield return null;
             }
             now = CampaignState.Current;
             int wantChapter = Mathf.Max(chapter, 1);
             if (!room || !room.Player.IsAlive || now.playthrough != playthrough || now.chapter != wantChapter || (chapter > 0 && now.step != step))
             {
-                fail($"leaving camp did not reach chapter {wantChapter} step {step} (playthrough {now.playthrough}, chapter {now.chapter}, " +
+                fail($"the save did not lead to chapter {wantChapter} step {step} (playthrough {now.playthrough}, chapter {now.chapter}, " +
                      $"step {now.step}, room {(room ? room.CurrentRoom : "none")})");
                 yield break;
             }
             string boss = "";
             foreach (var e in Enemy.All)
                 if (e && e.Alive && e.isBoss) boss = $", boss {e.clipPrefix} hp {e.maxHp}";
-            Debug.Log($"[ReleaseSmoke] left camp into: playthrough {now.playthrough} chapter {now.chapter} step {now.step}, " +
+            Debug.Log($"[ReleaseSmoke] the save's room: playthrough {now.playthrough} chapter {now.chapter} step {now.step}, " +
                       $"{room.Node.kind} {room.CurrentRoom}, {room.EnemiesAlive} enemies{boss}");
         }
 
@@ -434,8 +434,7 @@ namespace ScholayGame
                     if (next && next != previous && next.Player) { room = next; break; }
                     if (previous && previous.Cleared && !previous.Completed && previous.Player && previous.Player.IsAlive &&
                         !(previous.Story && previous.Story.Showing))
-                        previous.Player.Teleport(LevelDirector.ExitX,
-                            CampaignState.Current.FirstChapterPracticeRoom ? DepthBody.MaxDepth - .2f : previous.Player.Body.depth, 1f);
+                        LevelDirector.StandAtExit(previous.Player, CampaignState.Current.FirstChapterPracticeRoom ? DepthBody.MaxDepth - .2f : previous.Player.Body.depth);
                     yield return null;
                 }
                 if (!room) { fail($"no room after {where}"); yield break; }

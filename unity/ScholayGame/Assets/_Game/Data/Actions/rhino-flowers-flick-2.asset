@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: rhino-flowers-flick-2
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: rhino-flowers-flick-2
+  body:
+  - {fileID: 3144778770217872334, guid: 7afc670edcfc74bf1bb01e12b8b4b002, type: 3}
+  - {fileID: 3179396312205748466, guid: 7afc670edcfc74bf1bb01e12b8b4b002, type: 3}
+  - {fileID: 4802218937169990501, guid: 7afc670edcfc74bf1bb01e12b8b4b002, type: 3}
+  - {fileID: 9143708813518096355, guid: 7afc670edcfc74bf1bb01e12b8b4b002, type: 3}
+  - {fileID: 4949214096439195811, guid: 7afc670edcfc74bf1bb01e12b8b4b002, type: 3}
+  - {fileID: 3565682657419395463, guid: 7afc670edcfc74bf1bb01e12b8b4b002, type: 3}
+  - {fileID: -2547323689285727218, guid: 7afc670edcfc74bf1bb01e12b8b4b002, type: 3}
+  - {fileID: -170115068237047497, guid: 7afc670edcfc74bf1bb01e12b8b4b002, type: 3}
+  - {fileID: 5718796409474901707, guid: 7afc670edcfc74bf1bb01e12b8b4b002, type: 3}
+  over: []
+  frameSeconds:
+  - 0.04
+  - 0.04
+  - 0.04
+  - 0.04
+  - 0.04
+  - 0.04
+  - 0.04
+  - 0.04
+  - 0.04
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: 2
+  chargeHoldFrame: -1
+  impactFrame: -1
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

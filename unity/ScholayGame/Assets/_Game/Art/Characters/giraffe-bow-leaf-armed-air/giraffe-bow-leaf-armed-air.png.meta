@@ -127,7 +127,7 @@ TextureImporter:
         width: 256
         height: 256
       alignment: 9
-      pivot: {x: 0.41015625, y: 0.12890625}
+      pivot: {x: 0.5, y: 0.12890625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -149,7 +149,7 @@ TextureImporter:
         width: 256
         height: 256
       alignment: 9
-      pivot: {x: 0.41015625, y: 0.12890625}
+      pivot: {x: 0.5, y: 0.12890625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -171,7 +171,7 @@ TextureImporter:
         width: 256
         height: 256
       alignment: 9
-      pivot: {x: 0.41015625, y: 0.12890625}
+      pivot: {x: 0.5, y: 0.12890625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -180,6 +180,94 @@ TextureImporter:
       bones: []
       spriteID: 5fdb75ce0c195d7d0800000000000000
       internalID: -2894246927730754059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-bow-leaf-armed-air_3
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12890625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4e313a69adb4d4e3dab8bdd19ab78baa
+      internalID: 999643830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-bow-leaf-armed-air_4
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12890625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ed46908be11ed4d54b26ff634e087df7
+      internalID: -137464904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-bow-leaf-armed-air_5
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12890625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d3e26df14491542d2a6751792d100c86
+      internalID: -4096243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-bow-leaf-armed-air_6
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12890625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d786158f0da864d24a2fc12c089e1967
+      internalID: -1153539555
       vertices: []
       indices: 
       edges: []
@@ -201,6 +289,10 @@ TextureImporter:
       giraffe-bow-leaf-armed-air_0: -7484446677669681615
       giraffe-bow-leaf-armed-air_1: 4559104908447861549
       giraffe-bow-leaf-armed-air_2: -2894246927730754059
+      giraffe-bow-leaf-armed-air_3: 999643830
+      giraffe-bow-leaf-armed-air_4: -137464904
+      giraffe-bow-leaf-armed-air_5: -4096243
+      giraffe-bow-leaf-armed-air_6: -1153539555
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

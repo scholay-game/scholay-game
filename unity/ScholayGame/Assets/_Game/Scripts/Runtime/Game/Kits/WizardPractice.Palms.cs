@@ -14,10 +14,13 @@ namespace ScholayGame
     internal sealed partial class WizardPractice
     {
         internal const string PalmsId = "zebra.tajriba.combo.core";
-        internal const string YangPalmClip = "zebra-wand-rainbow-yang-palm";
+        internal const string YangPalmClip = "zebra-sword-peach-yang-palm";
         internal const int YinLayers = 8, YangBase = 40, YangPerLayer = 24;
         // the step forward, how far in front the palm reaches, and the gap she keeps to whoever stands in the way
         internal const float YangSlide = .9f, YangReach = 1.5f, YangGap = .45f;
+        /// 主创 12-22「两仪掌法不需要单独起手……施法动作做到很快」: the palm lands this soon after the press (the clip's
+        /// frames up to its impact play squeezed into it); the follow-through after the hit plays at its own pace.
+        internal const float YangWindup = .08f;
         bool palming;
 
         /// For tests: the share of the last normal K that its 阴 left, and the enemies the last 阳掌 struck with the 阴 it
@@ -50,11 +53,13 @@ namespace ScholayGame
             palming = true;
             hero.CancelRangedInput();
             float face = hero.Facing, end = clip.FrameStart(clip.FrameCount);
-            // game-assets/zebra-wand-rainbow-yang-palm.json: the palm lands on pose 4; she slides from pose 1 up to it
+            // game-assets/zebra-sword-peach-yang-palm.json: the palm lands on its impact_frame; she slides from pose 1 up to it
             float strike = clip.FrameStart(Mathf.Clamp(clip.impactFrame > 0 ? clip.impactFrame : 4, 1, clip.FrameCount - 1));
             float slideFrom = clip.FrameStart(1), slid = 0f;
             bool struck = false;
-            for (float t = 0f; t < end; t += Time.deltaTime)
+            // the clip's time t runs fast up to the strike (YangWindup in game time), then at its own pace
+            float fast = strike > YangWindup ? strike / YangWindup : 1f;
+            for (float t = 0f; t < end; t += Time.deltaTime * (t < strike ? fast : 1f))
             {
                 if (!Active || hero.State is PlayerState.Hurt or PlayerState.Down) { palming = false; yield break; }
                 float want = YangSlide * Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(slideFrom, strike, t)) - slid;
@@ -71,7 +76,7 @@ namespace ScholayGame
         {
             foreach (var e in Enemy.AttackTargets)
             {
-                if (!e || !e.Alive || e.Height > 1.6f || Mathf.Abs(e.Depth - hero.Depth) > .45f) continue;
+                if (!e || !e.Alive || e.LetsPast || e.Height > 1.6f || Mathf.Abs(e.Depth - hero.Depth) > .45f) continue;
                 float ahead = (e.X - hero.X) * face;
                 if (ahead >= 0f) distance = Mathf.Min(distance, Mathf.Max(0f, ahead - e.halfWidth - YangGap));
             }

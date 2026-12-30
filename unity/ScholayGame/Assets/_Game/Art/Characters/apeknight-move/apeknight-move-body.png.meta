@@ -127,10 +127,10 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 509
-        height: 509
+        width: 424
+        height: 366
       alignment: 9
-      pivot: {x: 0.4984283, y: 0.029469548}
+      pivot: {x: 0.47382075, y: 0.040983606}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -147,12 +147,12 @@ TextureImporter:
       name: apeknight-move-body_1
       rect:
         serializedVersion: 2
-        x: 509
+        x: 424
         y: 0
-        width: 509
-        height: 509
+        width: 424
+        height: 366
       alignment: 9
-      pivot: {x: 0.4984283, y: 0.029469548}
+      pivot: {x: 0.47382075, y: 0.040983606}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -169,12 +169,12 @@ TextureImporter:
       name: apeknight-move-body_2
       rect:
         serializedVersion: 2
-        x: 1018
+        x: 848
         y: 0
-        width: 509
-        height: 509
+        width: 424
+        height: 366
       alignment: 9
-      pivot: {x: 0.4984283, y: 0.029469548}
+      pivot: {x: 0.47382075, y: 0.040983606}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -191,12 +191,12 @@ TextureImporter:
       name: apeknight-move-body_3
       rect:
         serializedVersion: 2
-        x: 1527
+        x: 1272
         y: 0
-        width: 509
-        height: 509
+        width: 424
+        height: 366
       alignment: 9
-      pivot: {x: 0.4984283, y: 0.029469548}
+      pivot: {x: 0.47382075, y: 0.040983606}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -213,12 +213,12 @@ TextureImporter:
       name: apeknight-move-body_4
       rect:
         serializedVersion: 2
-        x: 2036
+        x: 1696
         y: 0
-        width: 509
-        height: 509
+        width: 424
+        height: 366
       alignment: 9
-      pivot: {x: 0.4984283, y: 0.029469548}
+      pivot: {x: 0.47382075, y: 0.040983606}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -235,12 +235,12 @@ TextureImporter:
       name: apeknight-move-body_5
       rect:
         serializedVersion: 2
-        x: 2545
+        x: 2120
         y: 0
-        width: 509
-        height: 509
+        width: 424
+        height: 366
       alignment: 9
-      pivot: {x: 0.4984283, y: 0.029469548}
+      pivot: {x: 0.47382075, y: 0.040983606}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -257,12 +257,12 @@ TextureImporter:
       name: apeknight-move-body_6
       rect:
         serializedVersion: 2
-        x: 3054
+        x: 2544
         y: 0
-        width: 509
-        height: 509
+        width: 424
+        height: 366
       alignment: 9
-      pivot: {x: 0.4984283, y: 0.029469548}
+      pivot: {x: 0.47382075, y: 0.040983606}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -271,50 +271,6 @@ TextureImporter:
       bones: []
       spriteID: 25d4a275e598f4119b33f7eaef5f5446
       internalID: 988148423
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: apeknight-move-body_7
-      rect:
-        serializedVersion: 2
-        x: 3563
-        y: 0
-        width: 509
-        height: 509
-      alignment: 9
-      pivot: {x: 0.4984283, y: 0.029469548}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a37e7950b3253460391afecd6634bcbd
-      internalID: 714444168
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: apeknight-move-body_8
-      rect:
-        serializedVersion: 2
-        x: 4072
-        y: 0
-        width: 509
-        height: 509
-      alignment: 9
-      pivot: {x: 0.4984283, y: 0.029469548}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a9d8b4e4e4a60417da94bb8496f06c89
-      internalID: 936576164
       vertices: []
       indices: 
       edges: []
@@ -340,8 +296,6 @@ TextureImporter:
       apeknight-move-body_4: -1795324911
       apeknight-move-body_5: -1130777043
       apeknight-move-body_6: 988148423
-      apeknight-move-body_7: 714444168
-      apeknight-move-body_8: 936576164
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

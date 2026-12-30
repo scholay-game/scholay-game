@@ -1,0 +1,544 @@
+fileFormatVersion: 2
+guid: 8323d792d06351bf814e76638f042d8b
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: giraffe-swing_00
+      rect:
+        serializedVersion: 2
+        x: 643
+        y: 1061
+        width: 389
+        height: 420
+      alignment: 9
+      pivot: {x: 0.41388175, y: 0.0047619048}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8154841d2e8750879dd5325c70642d79
+      internalID: 2149679769743273337
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-swing_01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 641
+        width: 410
+        height: 403
+      alignment: 9
+      pivot: {x: 0.47804878, y: 0.0074441687}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c7b4731e6d5a5d02bb0d72d33d4f1dd7
+      internalID: 4255183474527247831
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-swing_02
+      rect:
+        serializedVersion: 2
+        x: 518
+        y: 309
+        width: 542
+        height: 332
+      alignment: 9
+      pivot: {x: 0.47416974, y: 0.0090361446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 56b011196d385042894a07c3500c833a
+      internalID: 669356030060954426
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-swing_03
+      rect:
+        serializedVersion: 2
+        x: 937
+        y: 686
+        width: 532
+        height: 358
+      alignment: 9
+      pivot: {x: 0.4906015, y: 0.0083798883}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 10942283006c5508a82d513906c24c13
+      internalID: 2895059440837479443
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-swing_04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 295
+        width: 518
+        height: 346
+      alignment: 9
+      pivot: {x: 0.45559846, y: 0.0086705202}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad45405c5e195fbfa94c586ef0ec6dcd
+      internalID: 2975850687296728525
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-swing_05
+      rect:
+        serializedVersion: 2
+        x: 1060
+        y: 326
+        width: 538
+        height: 315
+      alignment: 9
+      pivot: {x: 0.4330855, y: 0.0095238095}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 56315adc144e55a6993d572bab066281
+      internalID: 1818705669592081025
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-swing_06
+      rect:
+        serializedVersion: 2
+        x: 410
+        y: 685
+        width: 527
+        height: 359
+      alignment: 9
+      pivot: {x: 0.48956357, y: 0.008356546}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c846fa465d9e5d1d834b2f29fd080c53
+      internalID: 237335262752410707
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-swing_07
+      rect:
+        serializedVersion: 2
+        x: 311
+        y: 1482
+        width: 341
+        height: 466
+      alignment: 9
+      pivot: {x: 0.49266862, y: 0.0042918455}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da2f5ff11d7a55e3be708816758bd581
+      internalID: 4499245657785881985
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-swing_08
+      rect:
+        serializedVersion: 2
+        x: 1027
+        y: 1507
+        width: 317
+        height: 441
+      alignment: 9
+      pivot: {x: 0.57097792, y: 0.0045351474}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c751647ef755e1bb97b364407f0c0bd
+      internalID: 4141963948116197565
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-swing_09
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 1054
+        width: 309
+        height: 427
+      alignment: 9
+      pivot: {x: 0.62783172, y: 0.0046838407}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd12fdaa558d58fbb8f85c3e6b0d4966
+      internalID: 4105132483501967718
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-swing_10
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 1509
+        width: 321
+        height: 439
+      alignment: 9
+      pivot: {x: 0.63862928, y: 0.0045558087}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 27dbe4a7fcf154d4849864a8dfca5bfd
+      internalID: 331125249083595773
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-swing_11
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1044
+        width: 334
+        height: 437
+      alignment: 9
+      pivot: {x: 0.65269461, y: 0.004576659}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5302baf3405558de93de3fbee627d1e3
+      internalID: 1431651820688101859
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-swing_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1481
+        width: 311
+        height: 467
+      alignment: 9
+      pivot: {x: 0.60128617, y: 0.0064239829}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f5d35a0dd09532b8bb510c2e9df7403
+      internalID: 843598934535271427
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-swing_13
+      rect:
+        serializedVersion: 2
+        x: 652
+        y: 1489
+        width: 375
+        height: 459
+      alignment: 9
+      pivot: {x: 0.54666667, y: 0.0065359477}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 291d630e7983569a97ca27100b63d581
+      internalID: 1714225558031947137
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-swing_14
+      rect:
+        serializedVersion: 2
+        x: 1032
+        y: 1065
+        width: 467
+        height: 416
+      alignment: 9
+      pivot: {x: 0.47109208, y: 0.0072115385}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84e3fc08c28e550699215120fe814084
+      internalID: 1810817727330336900
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-swing_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 597
+        height: 295
+      alignment: 9
+      pivot: {x: 0.42881072, y: 0.010169492}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f935c15bb4255174851f8479a22a46ec
+      internalID: 369159352414258924
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-swing_16
+      rect:
+        serializedVersion: 2
+        x: 597
+        y: 1
+        width: 609
+        height: 294
+      alignment: 9
+      pivot: {x: 0.47783251, y: 0.010204082}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ca760b3bfd3564583f4afadbb34132f
+      internalID: 285045837136139055
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-swing_17
+      rect:
+        serializedVersion: 2
+        x: 1206
+        y: 7
+        width: 594
+        height: 288
+      alignment: 9
+      pivot: {x: 0.44107744, y: 0.010416667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: db4c8195ee745a78b7a6bfeb13f1185d
+      internalID: 4010103534592792669
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 7ab6b8b4072d47d4af8af54bb94e297e
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      giraffe-swing_00: 2149679769743273337
+      giraffe-swing_01: 4255183474527247831
+      giraffe-swing_02: 669356030060954426
+      giraffe-swing_03: 2895059440837479443
+      giraffe-swing_04: 2975850687296728525
+      giraffe-swing_05: 1818705669592081025
+      giraffe-swing_06: 237335262752410707
+      giraffe-swing_07: 4499245657785881985
+      giraffe-swing_08: 4141963948116197565
+      giraffe-swing_09: 4105132483501967718
+      giraffe-swing_10: 331125249083595773
+      giraffe-swing_11: 1431651820688101859
+      giraffe-swing_12: 843598934535271427
+      giraffe-swing_13: 1714225558031947137
+      giraffe-swing_14: 1810817727330336900
+      giraffe-swing_15: 369159352414258924
+      giraffe-swing_16: 285045837136139055
+      giraffe-swing_17: 4010103534592792669
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

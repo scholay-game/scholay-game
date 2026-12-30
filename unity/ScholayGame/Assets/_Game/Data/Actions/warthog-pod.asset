@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: warthog-pod
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: warthog-pod
+  body:
+  - {fileID: -3558178174195450387, guid: bd6fd48f5c177427499a4c59c2f41e64, type: 3}
+  - {fileID: -379033606606561824, guid: bd6fd48f5c177427499a4c59c2f41e64, type: 3}
+  - {fileID: -8590494689679729651, guid: bd6fd48f5c177427499a4c59c2f41e64, type: 3}
+  - {fileID: -8774533194709595953, guid: bd6fd48f5c177427499a4c59c2f41e64, type: 3}
+  - {fileID: 2230929743297751088, guid: bd6fd48f5c177427499a4c59c2f41e64, type: 3}
+  - {fileID: -4975308465065151403, guid: bd6fd48f5c177427499a4c59c2f41e64, type: 3}
+  - {fileID: 5993604275982537716, guid: bd6fd48f5c177427499a4c59c2f41e64, type: 3}
+  - {fileID: 5460506765845846195, guid: bd6fd48f5c177427499a4c59c2f41e64, type: 3}
+  over: []
+  frameSeconds:
+  - 0.28
+  - 0.28
+  - 0.28
+  - 0.28
+  - 0.28
+  - 0.28
+  - 0.28
+  - 0.28
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  bakedMuzzleLower: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

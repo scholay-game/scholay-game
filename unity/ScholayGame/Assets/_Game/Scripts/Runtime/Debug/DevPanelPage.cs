@@ -49,7 +49,7 @@ button.small{padding:3px 7px;font-size:12px}
 <section><h2>状态</h2><div class='kv' id='state'></div><div class='hint' id='kit'></div>
 <h2 style='margin-top:10px'>技能（游戏里 U 页 + 1-0）</h2><div id='skills'></div>
 <h2 style='margin-top:10px'>巴克 · 变身测试</h2>
-<div class='row'><button onclick='act(`rage`)'>怒气满</button><button data-flag='ragelock' onclick='act(`ragelock`)'>怒气锁满</button><button onclick='act(`vajra`)'>直接进金刚</button></div>
+<div class='row'><button onclick='act(`rage`)'>怒气满</button><button data-flag='ragelock' onclick='act(`ragelock`)'>怒气锁满</button></div>
 <div class='hint'>不在巴克时会先切到巴克。怒气锁满：普通状态下怒气一直是满的，可以反复按技能 1 变身。</div></section>
 <section><h2>开关</h2>
 <div class='row'>

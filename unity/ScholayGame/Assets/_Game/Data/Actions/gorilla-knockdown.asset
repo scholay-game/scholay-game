@@ -14,20 +14,24 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
   id: gorilla-knockdown
   body:
-  - {fileID: 2773890957561599781, guid: 9b69048265c384396934a21991d297ef, type: 3}
-  - {fileID: -3739567327072189273, guid: 9b69048265c384396934a21991d297ef, type: 3}
-  - {fileID: -6023256325286962240, guid: 9b69048265c384396934a21991d297ef, type: 3}
-  - {fileID: -3725026524182606050, guid: 9b69048265c384396934a21991d297ef, type: 3}
-  over:
-  - {fileID: -8500931237870907305, guid: 83aabb40a6ac744c784277374efb9c62, type: 3}
-  - {fileID: -1005635345, guid: 83aabb40a6ac744c784277374efb9c62, type: 3}
-  - {fileID: -325473562, guid: 83aabb40a6ac744c784277374efb9c62, type: 3}
-  - {fileID: -1248305751, guid: 83aabb40a6ac744c784277374efb9c62, type: 3}
+  - {fileID: -1516780749165832538, guid: c596ead5926b64e7daa70e64960d1b2e, type: 3}
+  - {fileID: -932651427068544065, guid: c596ead5926b64e7daa70e64960d1b2e, type: 3}
+  - {fileID: 638029185710597558, guid: c596ead5926b64e7daa70e64960d1b2e, type: 3}
+  - {fileID: -618800995342211477, guid: c596ead5926b64e7daa70e64960d1b2e, type: 3}
+  - {fileID: 6602125489011351054, guid: c596ead5926b64e7daa70e64960d1b2e, type: 3}
+  - {fileID: 6455058158589086490, guid: c596ead5926b64e7daa70e64960d1b2e, type: 3}
+  - {fileID: 1310289169641148011, guid: c596ead5926b64e7daa70e64960d1b2e, type: 3}
+  - {fileID: 2275097852672748801, guid: c596ead5926b64e7daa70e64960d1b2e, type: 3}
+  over: []
   frameSeconds:
-  - 0.16
-  - 0.16
-  - 0.16
-  - 0.16
+  - 0.08
+  - 0.08
+  - 0.08
+  - 0.08
+  - 0.08
+  - 0.08
+  - 0.08
+  - 0.08
   near:
     present: 0
     grip: []
@@ -41,6 +45,7 @@ MonoBehaviour:
     angle: []
     visible: 
   bakedMuzzle: []
+  bakedMuzzleLower: []
   firstShellPoses: 
   nextShellPoses: 
   settleShellPoses: 
@@ -48,4 +53,7 @@ MonoBehaviour:
   projectileReleaseFrame: -1
   chargeHoldFrame: -1
   impactFrame: -1
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
   weaponVariant: []

@@ -76,7 +76,13 @@ namespace ScholayGame
             maxStacks = 5, duration = 4f, tickInterval = 0.5f, tickPerStack = 2f,
         };
 
-        public static readonly StatusDef[] All = { Burn, Shock, Chill, Frozen, ArmorBreak, Brand, Mark, Regen, Fury, Spore };
+        public static readonly StatusDef Mash = new StatusDef
+        {   // 发酵炮's mash sticks to the legs (RhinoMachines.Crab): half its walk for a while, nothing else
+            id = "mash", name = "酒糟", color = new Color32(240, 200, 50, 255),
+            maxStacks = 1, duration = 2.5f, perStack = new[] { StatMod.Pct(Stat.MoveSpeed, -0.5f) }, tint = new Color(1f, 0.94f, 0.68f),
+        };
+
+        public static readonly StatusDef[] All = { Burn, Shock, Chill, Frozen, ArmorBreak, Brand, Mark, Regen, Fury, Spore, Mash };
     }
 
     /// Runs the statuses on one combatant: stacks, durations, ticks, stat modifiers, max-stack effects,
@@ -116,6 +122,9 @@ namespace ScholayGame
             if (d.element == Element.Ice && Has(StatusDef.Frozen) && d != StatusDef.Frozen) return;   // no re-freeze while frozen
             Inst inst = null;
             foreach (var i in list) if (i.def == d) inst = i;
+            // 主创 12-21 整局难度 C: a boss freezes at most Enemy.BossFreezeCap seconds, once in Enemy.BossControlGap
+            bool bossHold = d == StatusDef.Frozen && Enemy.BossBaseline && self is Enemy { isBoss: true };
+            if (bossHold && inst == null && !((Enemy)self).TakeControl()) return;
             if (inst == null)
             {
                 inst = new Inst { def = d, tick = d.tickInterval }; list.Add(inst);
@@ -124,7 +133,7 @@ namespace ScholayGame
                 else if (d == StatusDef.Shock) GameAudio.Action(GameAudio.Cue.StatusShock, self.X);
             }
             inst.stacks = Mathf.Min(d.maxStacks, inst.stacks + stacks);
-            inst.left = d.duration;
+            inst.left = bossHold ? Mathf.Min(d.duration, Enemy.BossFreezeCap) : d.duration;
             inst.source = source;
             Recompute(inst);
             if (inst.stacks >= d.maxStacks && d.onMax != MaxStackEffect.None) MaxOut(inst);
@@ -146,7 +155,8 @@ namespace ScholayGame
         public void Freeze(float seconds, ICombatant source)
         {
             Apply(StatusDef.Frozen, 1, source);
-            foreach (var i in list) if (i.def == StatusDef.Frozen) i.left = seconds;
+            bool boss = Enemy.BossBaseline && self is Enemy { isBoss: true };
+            foreach (var i in list) if (i.def == StatusDef.Frozen) i.left = boss ? Mathf.Min(seconds, Enemy.BossFreezeCap) : seconds;
             Freezes++;
         }
 

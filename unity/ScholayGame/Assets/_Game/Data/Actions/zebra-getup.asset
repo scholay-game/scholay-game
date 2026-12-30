@@ -39,19 +39,23 @@ MonoBehaviour:
     grip: []
     frontGrip: []
     angle: []
-    visible:
+    visible: 
   far:
     present: 0
     grip: []
     frontGrip: []
     angle: []
-    visible:
+    visible: 
   bakedMuzzle: []
-  firstShellPoses:
-  nextShellPoses:
-  settleShellPoses:
+  bakedMuzzleLower: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
   castReleaseFrame: 0
   projectileReleaseFrame: -1
   chargeHoldFrame: -1
   impactFrame: -1
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
   weaponVariant: []

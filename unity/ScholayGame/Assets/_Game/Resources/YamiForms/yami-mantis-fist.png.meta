@@ -1,0 +1,613 @@
+fileFormatVersion: 2
+guid: dc0ade9ce0a040349087dc23b6d0edb4
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 80
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: yami-mantis-fist_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 131
+        width: 107
+        height: 143
+      alignment: 9
+      pivot: {x: 0.57009346, y: 0.006993007}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f05a0d419631519faac6ad9424173c02
+      internalID: 3082341846753950722
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-mantis-fist_01
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 133
+        width: 151
+        height: 141
+      alignment: 9
+      pivot: {x: 0.32450331, y: 0.0070921986}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5fd75e856e5e51eebe49c0a3cbaaf363
+      internalID: 4488330313380590435
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-mantis-fist_02
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 133
+        width: 151
+        height: 141
+      alignment: 9
+      pivot: {x: 0.32450331, y: 0.0070921986}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b094e48fc6e15527a6e7ec56a17b2ad0
+      internalID: 2803469149881969360
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-mantis-fist_03
+      rect:
+        serializedVersion: 2
+        x: 961
+        y: 136
+        width: 143
+        height: 138
+      alignment: 9
+      pivot: {x: 0.37062937, y: 0.0072463768}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 52105b0ed4265832b4c780e4c70802ae
+      internalID: 3803150130417762990
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-mantis-fist_04
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 131
+        width: 109
+        height: 143
+      alignment: 9
+      pivot: {x: 0.57798165, y: 0.006993007}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d2b61b5b47265e548b245b177c0d8e8f
+      internalID: 802866790002429583
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-mantis-fist_05
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 131
+        width: 108
+        height: 143
+      alignment: 9
+      pivot: {x: 0.59259259, y: 0.006993007}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f95e04b282de55ddaf743a8d52baff66
+      internalID: 3419422395733835622
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-mantis-fist_06
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 131
+        width: 108
+        height: 143
+      alignment: 9
+      pivot: {x: 0.60185185, y: 0.006993007}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b7c77ec60575723ab9065e5ed413c15
+      internalID: 3139120978479627285
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-mantis-fist_07
+      rect:
+        serializedVersion: 2
+        x: 811
+        y: 133
+        width: 150
+        height: 141
+      alignment: 9
+      pivot: {x: 0.4, y: 0.0070921986}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ee06e609cfc55f8c9c6562299bd8e39c
+      internalID: 2046149536557622172
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-mantis-fist_08
+      rect:
+        serializedVersion: 2
+        x: 811
+        y: 133
+        width: 150
+        height: 141
+      alignment: 9
+      pivot: {x: 0.4, y: 0.0070921986}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cbdad932275659148061bcc7086f1d06
+      internalID: 27510635766947078
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-mantis-fist_09
+      rect:
+        serializedVersion: 2
+        x: 539
+        y: 132
+        width: 121
+        height: 142
+      alignment: 9
+      pivot: {x: 0.52892562, y: 0.0070422535}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a9218c8daefd5df39f196dc6901194e7
+      internalID: 2240942989181555943
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-mantis-fist_10
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 3
+        width: 115
+        height: 128
+      alignment: 9
+      pivot: {x: 0.74782609, y: 0.0078125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6fe77719445454a9858886517a695afb
+      internalID: 398716251526486779
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-mantis-fist_11
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 121
+        height: 131
+      alignment: 9
+      pivot: {x: 0.76033058, y: 0.015267176}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb90d5f0a39a52839ffdb50355004b9a
+      internalID: 2305197610199174042
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-mantis-fist_12
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 0
+        width: 123
+        height: 131
+      alignment: 9
+      pivot: {x: 0.76422764, y: 0.015267176}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 09f758bbf1565526823ce12ea3613315
+      internalID: 161251277104296725
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-mantis-fist_13
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 0
+        width: 123
+        height: 131
+      alignment: 9
+      pivot: {x: 0.76422764, y: 0.015267176}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ede43703d5bc58448cc0699f24446443
+      internalID: 918850456212759619
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-mantis-fist_14
+      rect:
+        serializedVersion: 2
+        x: 359
+        y: 12
+        width: 194
+        height: 119
+      alignment: 9
+      pivot: {x: 0.43298969, y: 0.0084033613}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b9fd51dfe525025821e7c1649763a9a
+      internalID: 152695872540785306
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-mantis-fist_15
+      rect:
+        serializedVersion: 2
+        x: 359
+        y: 12
+        width: 194
+        height: 119
+      alignment: 9
+      pivot: {x: 0.43298969, y: 0.0084033613}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 36c22c9d8c6155d09f142825b02bb002
+      internalID: 2239459057044533250
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-mantis-fist_16
+      rect:
+        serializedVersion: 2
+        x: 553
+        y: 12
+        width: 194
+        height: 119
+      alignment: 9
+      pivot: {x: 0.43298969, y: 0.0084033613}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b5a0ba1bf9f50d98edec09c600e7443
+      internalID: 1071505539219747907
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-mantis-fist_17
+      rect:
+        serializedVersion: 2
+        x: 747
+        y: 12
+        width: 194
+        height: 119
+      alignment: 9
+      pivot: {x: 0.43298969, y: 0.0084033613}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3020907de1635d198361ada4d274d433
+      internalID: 243666778271831091
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-mantis-fist_18
+      rect:
+        serializedVersion: 2
+        x: 941
+        y: 17
+        width: 182
+        height: 114
+      alignment: 9
+      pivot: {x: 0.44505495, y: 0.0087719298}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4ef313bc5b3557588df056c641e7bb9b
+      internalID: 1004398126412839835
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-mantis-fist_19
+      rect:
+        serializedVersion: 2
+        x: 1104
+        y: 140
+        width: 127
+        height: 134
+      alignment: 9
+      pivot: {x: 0.47244094, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 38721bda22405c7b909036e4c668f7ff
+      internalID: 1193514257462392831
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-mantis-fist_20
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 131
+        width: 107
+        height: 143
+      alignment: 9
+      pivot: {x: 0.57009346, y: 0.006993007}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47e9314e29d854c2ad185ebed678038e
+      internalID: 3249451304882799502
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 7ab6b8b4072d47d4af8af54bb94e297e
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      yami-mantis-fist_00: 3082341846753950722
+      yami-mantis-fist_01: 4488330313380590435
+      yami-mantis-fist_02: 2803469149881969360
+      yami-mantis-fist_03: 3803150130417762990
+      yami-mantis-fist_04: 802866790002429583
+      yami-mantis-fist_05: 3419422395733835622
+      yami-mantis-fist_06: 3139120978479627285
+      yami-mantis-fist_07: 2046149536557622172
+      yami-mantis-fist_08: 27510635766947078
+      yami-mantis-fist_09: 2240942989181555943
+      yami-mantis-fist_10: 398716251526486779
+      yami-mantis-fist_11: 2305197610199174042
+      yami-mantis-fist_12: 161251277104296725
+      yami-mantis-fist_13: 918850456212759619
+      yami-mantis-fist_14: 152695872540785306
+      yami-mantis-fist_15: 2239459057044533250
+      yami-mantis-fist_16: 1071505539219747907
+      yami-mantis-fist_17: 243666778271831091
+      yami-mantis-fist_18: 1004398126412839835
+      yami-mantis-fist_19: 1193514257462392831
+      yami-mantis-fist_20: 3249451304882799502
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

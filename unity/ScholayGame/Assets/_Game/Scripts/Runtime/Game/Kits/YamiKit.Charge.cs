@@ -57,12 +57,17 @@ namespace ScholayGame
             if (dir.x * P.Facing < 0f) dir.x = 0f; // A reticle inside the bow's reach must not turn the arrow backwards.
             dir = dir.sqrMagnitude > .01f ? dir.normalized : Vector2.right * P.Facing;
             var bullet = P.NextBullet();
+            // 主创 12-21: the charged arrow's damage grows with the move's level; Shot multiplies its damage by power, and the
+            // range below is measured with the same number, so only the damage changes
+            power *= RunSkillTuning.Power(P.RunSkillLevel(ChargeId));
             float drift = range * dir.y * (down ? Mathf.Cos(PlayerController.AirShotAngle * Mathf.Deg2Rad) : 1f);
             var arrow = Shot.Spawn(P.Def, muzzle.x, P.Depth, height, dir.x, drift, down, PlayerController.DepthTolerance, power,
                 owner: P, source: source, element: bullet.element, status: bullet.status, statusStacks: bullet.stacks,
                 extraPierce: bullet.extraPierce, tint: bullet.color ?? new Color32(160, 238, 255, 255),
-                procCoef: P.Def.PelletProcCoef, rangeMul: range / (P.Def.range * Shot.ReachMultiplier(power)));
+                procCoef: P.Def.PelletProcCoef, rangeMul: range / (P.Def.range * Shot.ReachMultiplier(power)), round: bullet.round);
+            if (!down) P.ComeDown(arrow);
             arrow.name = "雅美 · 蓄力贯穿箭";
+            if (Practice) Practice.DressShot(arrow);
         }
     }
 }

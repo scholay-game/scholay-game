@@ -91,11 +91,11 @@ namespace ScholayGame
             Spawn(rotary ? Bore : Palm, shot.transform.position, shot.transform.rotation, order, true);
         }
 
-        internal static void Hit(Vector3 point, float facing, int order, bool ground = false)
+        internal static void Hit(Vector3 point, float facing, int order, bool ground = false, float grow = 1f)
         {
             var fx = Spawn(Contact, point, Quaternion.identity, order, ground);
             fx.spriteRenderer.flipX = facing < 0f;
-            if (ground) fx.transform.localScale = new Vector3(.78f, .49f, 1f);
+            fx.transform.localScale = ground ? new Vector3(.78f, .49f, 1f) : new Vector3(grow, grow, 1f);
         }
 
         internal static RhinoEelFx StartRoll(PlayerController player)

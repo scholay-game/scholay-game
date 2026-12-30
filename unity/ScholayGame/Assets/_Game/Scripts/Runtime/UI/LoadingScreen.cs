@@ -5,8 +5,9 @@ using UnityEngine.UI;
 
 namespace ScholayGame
 {
-    /// Covers every scene load: the next room, a restart, the trip from the lobby and back. The screen goes dark while
-    /// the hero runs in the corner, the scene loads behind it, and it stays dark until frames come smoothly again, so the
+    /// Covers every scene load: the next room, a restart, the trip from the lobby and back. The screen shows
+    /// one full-screen card (a bestiary, story or background picture with a title and a line, kept in the design desk's
+    /// 加载卡) while the hero runs in the corner; the scene loads behind it, and it stays covered until frames come smoothly again, so the
     /// hitch of building a room never shows. Purely visual: nothing waits for it, and time and the AI run as usual.
     public sealed class LoadingScreen : MonoBehaviour
     {
@@ -17,19 +18,32 @@ namespace ScholayGame
 
         static LoadingScreen instance;
         static LayeredClip runner;
+        static readonly System.Random dice = new System.Random();   // its own: UnityEngine.Random drives the rooms' seeds
+
+        /// The card on screen, or the one fetched for the next load.
+        internal static LoadingCard Card => instance ? instance.card : null;
 
         State state = State.Hidden;
         Canvas canvas;
         CanvasGroup group;
         Image body, over;
-        Text label;
         Action pendingLoad;
         LayeredClip shown;
         float alpha, since, frameClock;
         int frame, quick;
 
+        LoadingCard card;
+        ResourceRequest fetching;
+        GameObject cardRoot;
+        Image picture;
+        AspectRatioFitter pictureFit;
+        Text title, line;
+
         /// From the moment a load is asked for until the new scene is uncovered.
         public static bool Showing => instance && instance.state != State.Hidden;
+
+        /// The screen still hides most of the room (云梯 waits for it, so that the way in is seen).
+        internal static bool Dark => instance && instance.state != State.Hidden && instance.alpha > .6f;
 
         /// The hero whose run cycle plays while loading: each level sets its own as it starts.
         public static void SetRunner(LayeredClip clip) { if (clip && clip.FrameCount > 0) runner = clip; }
@@ -40,7 +54,8 @@ namespace ScholayGame
         {
             var s = Ensure();
             s.pendingLoad = load;
-            if (s.state is State.Hidden or State.Revealing) s.Enter(State.Covering);
+            // Settling too: a key pressed in the lobby as soon as it is back must not be lost
+            if (s.state is State.Hidden or State.Revealing or State.Settling) s.Enter(State.Covering);
         }
 
         /// Cover the screen this very frame, for a caller that loads the scene itself right after (co-op room changes,
@@ -80,23 +95,14 @@ namespace ScholayGame
             Stretch(black.rectTransform);
             black.color = Color.black;   // raycast target on purpose
 
-            // bottom right: the hero running in place, "加载中" beside it
-            body = Corner("Runner", new Vector2(-70, 60), new Vector2(210, 210));
-            over = Corner("Runner over", new Vector2(-70, 60), new Vector2(210, 210));
-            var font = UiSkin.GameFont ? UiSkin.GameFont : Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            label = Child("Label", transform).gameObject.AddComponent<Text>();
-            label.font = font;
-            label.fontSize = 30;
-            label.color = UiSkin.InkDim;
-            label.alignment = TextAnchor.MiddleRight;
-            label.raycastTarget = false;
-            var rt = label.rectTransform;
-            rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(1, 0);
-            rt.anchoredPosition = new Vector2(-296, 140);
-            rt.sizeDelta = new Vector2(400, 50);
+            BuildCard();
+            // bottom right: the hero running in place
+            body = Corner("Runner", new Vector2(-60, 46), new Vector2(150, 150));
+            over = Corner("Runner over", new Vector2(-60, 46), new Vector2(150, 150));
 
             SceneManager.sceneLoaded += SceneLoaded;
-            Enter(State.Hidden);
+            state = State.Hidden;
+            canvas.enabled = false;
             Apply();
         }
 
@@ -122,7 +128,8 @@ namespace ScholayGame
             since = 0f;
             quick = 0;
             canvas.enabled = next != State.Hidden;
-            if (next == State.Covering || next == State.Loading) StartRunner();
+            if (next == State.Covering || next == State.Loading) { StartRunner(); CheckCard(); }
+            if (next == State.Hidden) NextCard();   // fetched now, so the next load finds its picture ready
         }
 
         void Update()
@@ -155,6 +162,7 @@ namespace ScholayGame
                     if (alpha <= 0f) Enter(State.Hidden);
                     break;
             }
+            ShowCard();
             Animate(dt);
             Apply();
         }
@@ -163,6 +171,109 @@ namespace ScholayGame
         {
             group.alpha = alpha;
             group.blocksRaycasts = state != State.Hidden;
+        }
+
+        // ------------------------------------------------------------ the card
+        void BuildCard()
+        {
+            cardRoot = Child("Card", transform).gameObject;
+            Stretch((RectTransform)cardRoot.transform);
+            cardRoot.AddComponent<RectMask2D>();
+            picture = Child("Picture", cardRoot.transform).gameObject.AddComponent<Image>();
+            picture.raycastTarget = false;
+            // fills the screen at any shape, cut at the edges; on a wide screen more off the bottom than off the heads
+            picture.rectTransform.pivot = new Vector2(.5f, .7f);
+            pictureFit = picture.gameObject.AddComponent<AspectRatioFitter>();
+            pictureFit.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
+            var shade = Child("Shade", cardRoot.transform).gameObject.AddComponent<Image>();
+            Stretch(shade.rectTransform);
+            shade.sprite = UiSkin.FadeSprite(UiSkin.Fade.FromBottom);
+            shade.color = new Color(0, 0, 0, .88f);
+            shade.raycastTarget = false;
+            title = Words("Title", 132, 64, 52, FontStyle.Bold, UiSkin.Accent);
+            line = Words("Line", 66, 56, 32, FontStyle.Normal, UiSkin.Ink);
+            cardRoot.SetActive(false);
+        }
+
+        Text Words(string name, float bottom, float height, int size, FontStyle style, Color color)
+        {
+            var text = Child(name, cardRoot.transform).gameObject.AddComponent<Text>();
+            UiSkin.Soft(text);
+            text.fontSize = size;
+            text.fontStyle = style;
+            text.color = color;
+            text.alignment = TextAnchor.LowerLeft;
+            text.horizontalOverflow = HorizontalWrapMode.Wrap;
+            text.verticalOverflow = VerticalWrapMode.Overflow;
+            text.raycastTarget = false;
+            var rt = text.rectTransform;
+            rt.anchorMin = Vector2.zero;
+            rt.anchorMax = new Vector2(1, 0);
+            rt.pivot = Vector2.zero;
+            rt.offsetMin = new Vector2(90, bottom);
+            rt.offsetMax = new Vector2(-320, bottom + height);   // clear of the runner
+            return text;
+        }
+
+        static (int run, int chapter) Reached()
+        {
+            var s = CampaignState.Current;
+            return s == null ? (1, 1) : (s.playthrough, s.FurthestChapter);
+        }
+
+        /// Draw a card the player may see, never the one just shown while there is another, and fetch its picture.
+        void NextCard()
+        {
+            var (run, chapter) = Reached();
+            Fetch(Draw(DesignData.Current.loading.cards, card?.id, run, chapter));
+        }
+
+        internal static LoadingCard Draw(LoadingCard[] cards, string last, int run, int chapter)
+        {
+            var open = Array.FindAll(cards, c => c.OpenAt(run, chapter));
+            if (open.Length > 1) open = Array.FindAll(open, c => c.id != last);
+            return open.Length > 0 ? open[dice.Next(open.Length)] : null;
+        }
+
+        void Fetch(LoadingCard next)
+        {
+            card = next;
+            cardRoot.SetActive(false);
+            fetching = card != null ? Resources.LoadAsync<Sprite>("Sprites/" + card.picture) : null;
+        }
+
+        /// Dev: one card up for a few seconds (the watchdog takes it down), with nothing loading behind it.
+        internal static bool Preview(string id)
+        {
+            var wanted = Array.Find(DesignData.Current.loading.cards, c => c.id == id);
+            if (wanted == null || Showing) return false;
+            var s = Ensure();
+            s.alpha = 1f;
+            s.Enter(State.Loading);
+            s.Fetch(wanted);
+            return true;
+        }
+
+        /// As a load begins: the card drawn after the last one still has to fit (a new game starts over at chapter 1).
+        void CheckCard()
+        {
+            var (run, chapter) = Reached();
+            if (card == null || !card.OpenAt(run, chapter)) NextCard();
+            ShowCard();
+        }
+
+        /// Puts the card up once its picture is in. Nothing waits for it: until then the screen is plain black.
+        void ShowCard()
+        {
+            if (fetching == null || !fetching.isDone || state == State.Hidden) return;
+            var sprite = fetching.asset as Sprite;
+            fetching = null;
+            if (!sprite) { Debug.LogWarning($"[Loading] card {card.id}: no picture Sprites/{card.picture}"); return; }
+            picture.sprite = sprite;
+            pictureFit.aspectRatio = sprite.rect.width / sprite.rect.height;
+            title.text = card.title;
+            line.text = card.text;
+            cardRoot.SetActive(true);
         }
 
         void StartRunner()
@@ -176,8 +287,6 @@ namespace ScholayGame
 
         void Animate(float dt)
         {
-            int dots = 1 + (int)(Time.unscaledTime * 3f) % 3;
-            label.text = "加载中" + new string('·', dots);
             if (!shown) return;
             frameClock += dt;
             float hold = frame < shown.frameSeconds.Length && shown.frameSeconds[frame] > 0 ? shown.frameSeconds[frame] : .08f;

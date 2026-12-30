@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: gorilla-fish-nibble
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: gorilla-fish-nibble
+  body:
+  - {fileID: -8840808008769215593, guid: a3706d82a4eb14d54bb66af66cd4bbf9, type: 3}
+  - {fileID: -4535569375049461136, guid: a3706d82a4eb14d54bb66af66cd4bbf9, type: 3}
+  - {fileID: -7620313012935265905, guid: a3706d82a4eb14d54bb66af66cd4bbf9, type: 3}
+  - {fileID: 970305002421916281, guid: a3706d82a4eb14d54bb66af66cd4bbf9, type: 3}
+  - {fileID: 1644730887492305224, guid: a3706d82a4eb14d54bb66af66cd4bbf9, type: 3}
+  - {fileID: 2994512478726884866, guid: a3706d82a4eb14d54bb66af66cd4bbf9, type: 3}
+  - {fileID: 3654371760980325754, guid: a3706d82a4eb14d54bb66af66cd4bbf9, type: 3}
+  over: []
+  frameSeconds:
+  - 0.06
+  - 0.08
+  - 0.09
+  - 0.09
+  - 0.09
+  - 0.09
+  - 0.1
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle:
+  - {x: 1.49, y: 1.77}
+  - {x: 1.51, y: 1.74}
+  - {x: 1.54, y: 1.71}
+  - {x: 1.55, y: 1.7}
+  - {x: 1.53, y: 1.72}
+  - {x: 1.51, y: 1.75}
+  - {x: 1.49, y: 1.77}
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

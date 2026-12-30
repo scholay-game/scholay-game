@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: zebra-talisman-gate
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: zebra-talisman-gate
+  body:
+  - {fileID: -7592727260705782636, guid: e8e479a15a0a543a598a6ca2d71f0c72, type: 3}
+  - {fileID: 43885914024799183, guid: e8e479a15a0a543a598a6ca2d71f0c72, type: 3}
+  - {fileID: 4430402891577536116, guid: e8e479a15a0a543a598a6ca2d71f0c72, type: 3}
+  - {fileID: 1687362688526303690, guid: e8e479a15a0a543a598a6ca2d71f0c72, type: 3}
+  - {fileID: -6073731416022083804, guid: e8e479a15a0a543a598a6ca2d71f0c72, type: 3}
+  - {fileID: 4236601554792455674, guid: e8e479a15a0a543a598a6ca2d71f0c72, type: 3}
+  - {fileID: 2033444895855847894, guid: e8e479a15a0a543a598a6ca2d71f0c72, type: 3}
+  - {fileID: -1584160040489113587, guid: e8e479a15a0a543a598a6ca2d71f0c72, type: 3}
+  - {fileID: -6292185973190415917, guid: e8e479a15a0a543a598a6ca2d71f0c72, type: 3}
+  over: []
+  frameSeconds:
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle:
+  - {x: 0.64, y: -0.1}
+  - {x: 0.71, y: -0.04}
+  - {x: 0.75, y: 0.01}
+  - {x: 0.72, y: 0.66}
+  - {x: 0.67, y: 0.64}
+  - {x: 0.67, y: 0.64}
+  - {x: 0.59, y: 0.63}
+  - {x: 0.56, y: -0.04}
+  - {x: 0.64, y: -0.1}
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: 3
+  chargeHoldFrame: -1
+  impactFrame: -1
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

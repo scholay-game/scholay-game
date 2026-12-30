@@ -29,7 +29,9 @@ namespace ScholayGame
         {
             public float vanish, gone, locked, rest;
             public bool clear = true, untouched = true, counted = true, marked, knocked;
-            public Vector2 aim, cameOut;
+            public Vector2 aim, cameOut, rift;
+            public float riftLead;   // how long before it came out the rift opened
+            public GameAudio.Cue? cue;
             public float swing;
             public int lost;
         }
@@ -38,6 +40,7 @@ namespace ScholayGame
         /// (to walk the hero); a frame counts for the part the blinker started it in.
         static IEnumerator FollowBlink(LevelDirector d, Enemy e, PlayerController p, Blink b, System.Action<float> move = null)
         {
+            float riftedAt = -1f;
             yield return GameTime(() => e.Blinking, 2f);
             if (!e.Blinking) yield break;
             int hp = p.Hp;
@@ -67,9 +70,11 @@ namespace ScholayGame
                         reaction = new HitInfo { type = HitType.Heavy, dirX = 1f } }, e);
                     b.untouched &= ev.damage == 0 && e.hp == left;
                 }
+                if (e.Rifted && riftedAt < 0f) { riftedAt = clock; b.cue = e.WindupCue; }
                 if (e.BlinkLocked && !wasLocked)
                 {
                     wasLocked = true;
+                    b.rift = e.RiftAt; b.riftLead = riftedAt < 0f ? -1f : clock - riftedAt;
                     b.aim = e.BlinkAim; b.cameOut = new Vector2(e.X, e.Depth);
                     b.marked = ((AttackFootprint)EnemyMarked.GetValue(e)).Contains(p.X, p.Depth) && Tint(e) > .99f;
                     b.swing = e.Facing;
@@ -117,6 +122,11 @@ namespace ScholayGame
                 bool placed = spec.kind == Enemy.BlinkKind.Predict
                     ? Vector2.Distance(b.cameOut, new Vector2(8f, 1.5f)) < .05f
                     : Mathf.Abs(b.cameOut.x - (8f - spec.behind)) < .05f && Mathf.Abs(b.cameOut.y - 1.5f) < .05f && b.swing > 0f;
+                // 起手 (12-19): a rift opens on the spot 0.3 s before it comes out there, with the blink's wind-up sound
+                bool rift = Vector2.Distance(b.rift, b.cameOut) < .05f && Mathf.Abs(b.riftLead - Enemy.RiftLead) < .04f &&
+                            b.cue == GameAudio.Cue.WindupBlink;
+                Check(rift, $"{id}: a rift opens where it comes out {b.riftLead:0.00} s before it does (table {Enemy.RiftLead:0.0#}), " +
+                    $"at ({b.rift.x:0.0}, {b.rift.y:0.0}), coming out at ({b.cameOut.x:0.0}, {b.cameOut.y:0.0}), sound {b.cue}");
                 Check(e.CanBlink && timed && b.clear && b.untouched && b.counted && placed && b.marked && b.knocked && b.lost > 0,
                     $"{id}: fades {b.vanish:0.00} s, gone {b.gone:0.00} s (clear {b.clear}, no hit lands {b.untouched}, still counted {b.counted}), " +
                     $"back at ({b.cameOut.x:0.0}, {b.cameOut.y:0.0}) with the hero (8, 1.5) in its warning ({b.marked}" +
@@ -129,7 +139,8 @@ namespace ScholayGame
             var doorkeeper = defs["doorkeeper"];
             var ps = Enemy.Blinks["predictor"];
 
-            // ---- the predictor leads a running hero: its circle locks where the hero will be `lead` seconds on
+            // ---- the predictor leads a running hero: its circle fixes where the hero will be `lead` seconds on, as the rift
+            // opens (起手, 12-19: the spot follows the hero no more from then on)
             yield return Settled(d, p);
             p.Teleport(4f, 1.5f, 1f); d.SnapCamera();
             var lead = d.SpawnCampaignEnemy(predictor, 11f, 1.5f);
@@ -140,13 +151,13 @@ namespace ScholayGame
             var lb = new Blink();
             yield return FollowBlink(d, lead, p, lb, clock =>
             {
-                if (!lead.BlinkLocked && lead.State == EnemyState.Windup) { p.Teleport(4f + run * clock, 1.5f, 1f); heroAtLock = p.X; }
-                else p.Teleport(heroAtLock + 3f, 1.5f, 1f);   // once it locks: away, out of the circle
+                if (!lead.Rifted && lead.State == EnemyState.Windup) { p.Teleport(4f + run * clock, 1.5f, 1f); heroAtLock = p.X; }
+                else p.Teleport(heroAtLock + 3f, 1.5f, 1f);   // once the rift opens: away, out of the circle
             });
             float ahead = lb.aim.x - heroAtLock;
             Check(Mathf.Abs(ahead - run * ps.lead) < .25f && lb.lost == 0,
-                $"predictor: a hero running {run:0} a second gets its circle {ahead:0.00} ahead when it locks (table: {run * ps.lead:0.00}); " +
-                $"stepping out after the lock takes nothing (-{lb.lost})");
+                $"predictor: a hero running {run:0} a second gets its circle {ahead:0.00} ahead when the rift opens (table: {run * ps.lead:0.00}); " +
+                $"stepping out then takes nothing (-{lb.lost})");
 
             // ---- a hit as the doorkeeper comes out stops it: no strike, back in sight, the warning gone
             yield return Settled(d, p);

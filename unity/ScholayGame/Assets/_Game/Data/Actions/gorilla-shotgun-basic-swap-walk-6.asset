@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: gorilla-shotgun-basic-swap-walk-6
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: gorilla-shotgun-basic-swap-walk-6
+  body:
+  - {fileID: -3811675080972312199, guid: 14d98388d56234f9cbd73c22f467ec17, type: 3}
+  - {fileID: 5539698413511013110, guid: 14d98388d56234f9cbd73c22f467ec17, type: 3}
+  - {fileID: -8225913803422391280, guid: 14d98388d56234f9cbd73c22f467ec17, type: 3}
+  - {fileID: 5311106754425724116, guid: 14d98388d56234f9cbd73c22f467ec17, type: 3}
+  - {fileID: -9199628266329086621, guid: 14d98388d56234f9cbd73c22f467ec17, type: 3}
+  - {fileID: -8493991074527597605, guid: 14d98388d56234f9cbd73c22f467ec17, type: 3}
+  - {fileID: 5151013448194309517, guid: 14d98388d56234f9cbd73c22f467ec17, type: 3}
+  - {fileID: 4861556783449275522, guid: 14d98388d56234f9cbd73c22f467ec17, type: 3}
+  over: []
+  frameSeconds:
+  - 0.11
+  - 0.11
+  - 0.11
+  - 0.11
+  - 0.11
+  - 0.11
+  - 0.11
+  - 0.11
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

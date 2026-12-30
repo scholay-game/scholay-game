@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: dbdemon-talk
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: dbdemon-talk
+  body:
+  - {fileID: -3181137783802207136, guid: f3516f523d4414a5080ddcbccfce5456, type: 3}
+  - {fileID: 7727488641392912723, guid: f3516f523d4414a5080ddcbccfce5456, type: 3}
+  - {fileID: -9099605332477986315, guid: f3516f523d4414a5080ddcbccfce5456, type: 3}
+  - {fileID: 5234997098137930166, guid: f3516f523d4414a5080ddcbccfce5456, type: 3}
+  - {fileID: 1270662994179146493, guid: f3516f523d4414a5080ddcbccfce5456, type: 3}
+  - {fileID: -7155854532394328132, guid: f3516f523d4414a5080ddcbccfce5456, type: 3}
+  - {fileID: 8266873864168847827, guid: f3516f523d4414a5080ddcbccfce5456, type: 3}
+  - {fileID: -5149431801974684892, guid: f3516f523d4414a5080ddcbccfce5456, type: 3}
+  over: []
+  frameSeconds:
+  - 0.09
+  - 0.09
+  - 0.09
+  - 0.09
+  - 0.09
+  - 0.09
+  - 0.09
+  - 0.09
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

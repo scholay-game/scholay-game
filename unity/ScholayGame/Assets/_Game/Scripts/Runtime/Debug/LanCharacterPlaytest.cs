@@ -151,7 +151,7 @@ namespace ScholayGame
         {
             yield return Wait(() => !LanWorld.StoryVisible, "hub story");
             Debug.Log("[LanCharacter] hub ready");
-            foreach (var s in LanSession.Slots) LanWorld.ForSeat(s.seat).Body.x = LevelDirector.ExitX;
+            foreach (var s in LanSession.Slots) LevelDirector.StandAtExit(LanWorld.ForSeat(s.seat));
             yield return Wait(() => LanWorld.Ready && LanWorld.RoomId == "c1a", "first combat room");
             Debug.Log("[LanCharacter] combat ready");
             Enemy.AiPaused = true;

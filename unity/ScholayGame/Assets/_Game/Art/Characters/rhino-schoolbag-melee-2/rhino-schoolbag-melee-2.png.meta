@@ -284,6 +284,28 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: rhino-schoolbag-melee-2_7
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.46875, y: 0.1796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dafcdeec33cc84825895d583b488623e
+      internalID: -1594393472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -305,6 +327,7 @@ TextureImporter:
       rhino-schoolbag-melee-2_4: 7479999807395903162
       rhino-schoolbag-melee-2_5: -933464847141223978
       rhino-schoolbag-melee-2_6: -1343794537795353678
+      rhino-schoolbag-melee-2_7: -1594393472
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

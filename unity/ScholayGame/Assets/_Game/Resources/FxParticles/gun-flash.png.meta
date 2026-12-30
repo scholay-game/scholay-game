@@ -1,0 +1,702 @@
+fileFormatVersion: 2
+guid: 567ed6cf3b85b481ab646cf63f0c6c37
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8821460261046745460
+    second: gun-flash_0
+  - first:
+      213: -1749905388991905930
+    second: gun-flash_1
+  - first:
+      213: -2578312217094275473
+    second: gun-flash_2
+  - first:
+      213: -2873645101406147164
+    second: gun-flash_3
+  - first:
+      213: 8139726450049296225
+    second: gun-flash_4
+  - first:
+      213: -3384727091376773021
+    second: gun-flash_5
+  - first:
+      213: -3228639391681460666
+    second: gun-flash_6
+  - first:
+      213: 7528533038147089508
+    second: gun-flash_7
+  - first:
+      213: 617182736752252336
+    second: gun-flash_8
+  - first:
+      213: -5620607114339356005
+    second: gun-flash_9
+  - first:
+      213: -522984403556615280
+    second: gun-flash_10
+  - first:
+      213: 5477038157478846884
+    second: gun-flash_11
+  - first:
+      213: -4067948891581265851
+    second: gun-flash_12
+  - first:
+      213: -5176823548782843836
+    second: gun-flash_13
+  - first:
+      213: 6062873612196834103
+    second: gun-flash_14
+  - first:
+      213: 754303548287835230
+    second: gun-flash_15
+  - first:
+      213: 5208747472543722144
+    second: gun-flash_16
+  - first:
+      213: 5883302532040380001
+    second: gun-flash_17
+  - first:
+      213: 1740180669272439967
+    second: gun-flash_18
+  - first:
+      213: -3436901527257529372
+    second: gun-flash_19
+  - first:
+      213: 3491916981580101079
+    second: gun-flash_20
+  - first:
+      213: -1845885522597548408
+    second: gun-flash_21
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: gun-flash_0
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 493
+        width: 33
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4797aeb8e5f1c6a70800000000000000
+      internalID: 8821460261046745460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gun-flash_1
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 492
+        width: 33
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67f7892f15617b7e0800000000000000
+      internalID: -1749905388991905930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gun-flash_2
+      rect:
+        serializedVersion: 2
+        x: 282
+        y: 495
+        width: 30
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6ebb04f2bef73cd0800000000000000
+      internalID: -2578312217094275473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gun-flash_3
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 492
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ad25286103ce18d0800000000000000
+      internalID: -2873645101406147164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gun-flash_4
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 492
+        width: 30
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1672a08841e16f070800000000000000
+      internalID: 8139726450049296225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gun-flash_5
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 381
+        width: 33
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 368a8d8b4a80701d0800000000000000
+      internalID: -3384727091376773021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gun-flash_6
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 380
+        width: 33
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6464efe44919133d0800000000000000
+      internalID: -3228639391681460666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gun-flash_7
+      rect:
+        serializedVersion: 2
+        x: 282
+        y: 380
+        width: 30
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 464bc8a09e8ba7860800000000000000
+      internalID: 7528533038147089508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gun-flash_8
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 380
+        width: 30
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b51f99dd6ca09800800000000000000
+      internalID: 617182736752252336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gun-flash_9
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 275
+        width: 33
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b92f4c7db979ff1b0800000000000000
+      internalID: -5620607114339356005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gun-flash_10
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 275
+        width: 33
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09b30f2b47cfdb8f0800000000000000
+      internalID: -522984403556615280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gun-flash_11
+      rect:
+        serializedVersion: 2
+        x: 282
+        y: 274
+        width: 30
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a169c58f29520c40800000000000000
+      internalID: 5477038157478846884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gun-flash_12
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 274
+        width: 30
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 548cad8390ebb87c0800000000000000
+      internalID: -4067948891581265851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gun-flash_13
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 158
+        width: 33
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 448ebed096a3828b0800000000000000
+      internalID: -5176823548782843836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gun-flash_14
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 158
+        width: 32
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73be4158d67a32450800000000000000
+      internalID: 6062873612196834103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gun-flash_15
+      rect:
+        serializedVersion: 2
+        x: 282
+        y: 157
+        width: 26
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5c5388a413d77a00800000000000000
+      internalID: 754303548287835230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gun-flash_16
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 158
+        width: 30
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0aaaea9aa30394840800000000000000
+      internalID: 5208747472543722144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gun-flash_17
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 44
+        width: 33
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16e4c685b70b5a150800000000000000
+      internalID: 5883302532040380001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gun-flash_18
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 45
+        width: 33
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9c3cfc491d562810800000000000000
+      internalID: 1740180669272439967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gun-flash_19
+      rect:
+        serializedVersion: 2
+        x: 282
+        y: 44
+        width: 30
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e341db354cad40d0800000000000000
+      internalID: -3436901527257529372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gun-flash_20
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 45
+        width: 30
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d57c386ef7c57030800000000000000
+      internalID: 3491916981580101079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gun-flash_21
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 55
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88e6989a5e81266e0800000000000000
+      internalID: -1845885522597548408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      gun-flash_0: 8821460261046745460
+      gun-flash_1: -1749905388991905930
+      gun-flash_10: -522984403556615280
+      gun-flash_11: 5477038157478846884
+      gun-flash_12: -4067948891581265851
+      gun-flash_13: -5176823548782843836
+      gun-flash_14: 6062873612196834103
+      gun-flash_15: 754303548287835230
+      gun-flash_16: 5208747472543722144
+      gun-flash_17: 5883302532040380001
+      gun-flash_18: 1740180669272439967
+      gun-flash_19: -3436901527257529372
+      gun-flash_2: -2578312217094275473
+      gun-flash_20: 3491916981580101079
+      gun-flash_21: -1845885522597548408
+      gun-flash_3: -2873645101406147164
+      gun-flash_4: 8139726450049296225
+      gun-flash_5: -3384727091376773021
+      gun-flash_6: -3228639391681460666
+      gun-flash_7: 7528533038147089508
+      gun-flash_8: 617182736752252336
+      gun-flash_9: -5620607114339356005
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

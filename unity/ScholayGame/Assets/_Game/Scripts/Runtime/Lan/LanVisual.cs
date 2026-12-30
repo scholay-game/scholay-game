@@ -14,17 +14,20 @@ namespace ScholayGame
         {
             if (!LanWorld.HostWorld) return;
             var marker = component.gameObject.AddComponent<LanVisual>();
-            marker.Sprites = component.GetComponentsInChildren<SpriteRenderer>(true);
+            marker.Sprites = Pictures(component);
         }
+        /// All of it but its shadow, which every machine lays by itself (FloorShade).
+        static SpriteRenderer[] Pictures(Component component) => Array.FindAll(component.GetComponentsInChildren<SpriteRenderer>(true),
+            sr => !sr.TryGetComponent<FloorShade>(out _) && sr.name != "Shade" && !sr.GetComponentInParent<Silhouette>(true));
         void OnEnable() => Active.Add(this);
         void OnDisable() => Active.Remove(this);
-        internal static string Key(Sprite sprite) => SkillFx.KeyOf(sprite) ?? BuckRecorderArt.SpriteKey(sprite);
+        internal static string Key(Sprite sprite) => SkillFx.KeyOf(sprite) ?? sprite.name;
 
         /// Picks up renderers added under a tracked effect after it was tracked (arrows falling in a rain).
         internal static void Refresh(Component component)
         {
             if (component && component.TryGetComponent(out LanVisual marker))
-                marker.Sprites = component.GetComponentsInChildren<SpriteRenderer>(true);
+                marker.Sprites = Pictures(component);
         }
         /// The effect is gone, or out of sight from now on: guests drop their copy at once. Without this it stays until
         /// no frame of it has arrived for a moment, which is too long for a form that ends and gives the hero back.
@@ -46,9 +49,10 @@ namespace ScholayGame
                 ? SpriteFactory.Get(k)
                 : name.StartsWith(FxClip.Prefix, StringComparison.Ordinal) ? FxClip.Resolve(name)
                 : name.StartsWith(SkillFx.KeyPrefix, StringComparison.Ordinal) ? SkillFx.Resolve(name) : GameSprites.Get(name);
+            if (!s) s = ItemLook.Resolve(name) ?? SceneAmbience.Resolve(name);
             if (!s) s = BuckSkillCombat.ResolveSkillSprite(name);
             if (!s) s = RhinoEelFx.Resolve(name);
-            if (!s) s = RhinoRideArt.Resolve(name);
+            if (!s) s = RhinoRideArt.Resolve(name) ?? RhinoRigArt.Resolve(name);
             if (!s) s = RhinoFieldFx.Resolve(name);
             if (!s) s = YamiPracticeCombat.ResolveSprite(name);
             if (!s) s = WizardPractice.ResolveSprite(name);

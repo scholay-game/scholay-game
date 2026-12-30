@@ -47,8 +47,6 @@ namespace ScholayGame
             dashTo = clip.FrameStart(precise ? 8 : 5);
             dashLength = precise ? HornPreciseDash : caught == CatchResult.Tanked ? HornTankedDash : HornDash;
             if (caught != CatchResult.Plain) player.Stats.AddFlags(ActorFlag.SuperArmor, this);
-            if (caught == CatchResult.Precise) player.Say("精准接招 · 犀角挑开");
-            else if (caught == CatchResult.Tanked) player.Say("攒劲 · 犀角顶");
             GameAudio.Action(GameAudio.Cue.SwingHeavy, player.X, .82f);
         }
 
@@ -66,8 +64,8 @@ namespace ScholayGame
             if (released || elapsed < clip.FrameStart(clip.projectileReleaseFrame >= 0 ? clip.projectileReleaseFrame : 4)) return;
             released = true;
             var bat = player.Body.GroundPoint + new Vector3(player.Facing * .78f, player.Body.height + .82f);
-            RhinoIronSparks.Spray(player, bat, Mathf.RoundToInt(SparkDamage * strikePower), HitType.Light, 1.4f);
-            GameAudio.Action(GameAudio.Cue.Shot, player.X, 1.1f);
+            RhinoIronSparks.Spray(player, bat, Mathf.RoundToInt(SparkDamage * strikePower), HitType.Light, 1.4f, xiliuId);
+            GameAudio.Action(GameAudio.Cue.IronCrack, player.X, 1.1f);
         }
 
         void TickHorn()
@@ -100,7 +98,7 @@ namespace ScholayGame
                 float knock = first ? 2.2f : caught == CatchResult.Precise ? 11f : caught == CatchResult.Tanked ? 8f : 5f;
                 int raw = first ? HornFlickDamage : HornRamDamage;
                 var packet = new DamagePacket {
-                    attacker = player, owner = player, source = DamageSource.Skill,
+                    attacker = player, owner = player, source = DamageSource.Skill, move = xiliuId,
                     min = Mathf.RoundToInt(raw * power), max = Mathf.RoundToInt((raw + 4) * power), procCoef = .5f,
                     reaction = new HitInfo { type = type, dirX = facing, knock = knock, point = enemy.Center,
                         meleeStyle = MeleeStyle.Horn, meleeFinisher = first || caught != CatchResult.Plain, shake = first ? .12f : .07f }

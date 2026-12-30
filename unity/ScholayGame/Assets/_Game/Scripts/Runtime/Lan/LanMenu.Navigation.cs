@@ -14,10 +14,10 @@ namespace ScholayGame
         Selectable[] controls = System.Array.Empty<Selectable>();
         RectTransform focusFrame;
 
-        bool IsPausePage(Page value) => value == Page.Pause || value == Page.RouteMap || value == Page.PracticeHeroes || value == Page.Study || value == Page.Merchant || (value == Page.Settings && settingsOrigin == Page.Pause)
+        bool IsPausePage(Page value) => value == Page.Pause || value == Page.RouteMap || value == Page.PracticeHeroes || value == Page.Study || value == Page.Merchant || value == Page.Gear || value == Page.Camp || (value is Page.Settings or Page.TouchKeys && settingsOrigin == Page.Pause)
             || (value == Page.FieldGuide && guideOrigin == Page.Pause)
             || (value == Page.RhinoSkills && skillsOrigin == Page.Pause);
-        void OpenSettings() { settingsOrigin = page; Show(Page.Settings); }
+        void OpenSettings() { settingsOrigin = page; settingsTab = 0; focused.Remove(Page.Settings); Show(Page.Settings); }
 
         Selectable CurrentControl()
         {
@@ -32,7 +32,10 @@ namespace ScholayGame
             get
             {
                 var control = CurrentControl();
-                if (!control || !focusFrame || focusFrame.parent != control.transform || !focusFrame.gameObject.activeInHierarchy) return null;
+                if (!control) return null;
+                if (control.TryGetComponent<LitBySelf>(out var own)) return own.Lit ? control.name : null;
+                if (focusArt) return (focusArt.isActiveAndEnabled && focusArt.sprite || GearCorners.Lit(control.transform)) && focusArt.transform.IsChildOf(control.transform) ? control.name : null;
+                if (!focusFrame || focusFrame.parent != control.transform || !focusFrame.gameObject.activeInHierarchy) return null;
                 var strips = focusFrame.GetComponentsInChildren<UnityEngine.UI.Image>(true);
                 return strips.Length == 4 && strips.All(strip => strip.isActiveAndEnabled) ? control.name : null;
             }
@@ -40,20 +43,25 @@ namespace ScholayGame
 
         void RememberFocus()
         {
+            if (asking) return;   // the box's own buttons are nobody's place to come back to
             var control = CurrentControl();
-            if (control) focused[page] = control.name;
+            if (!control) return;
+            focused[page] = control.name;
+            RememberGearPlace(control);
         }
 
         void RestoreFocus()
         {
+            if (chatOpen) { controls = panel.GetComponentsInChildren<Selectable>().Where(c => c.IsInteractable()).ToArray(); return; }   // somebody is typing: the page gets it back afterwards
             controls = panel.GetComponentsInChildren<Selectable>().Where(c => c.IsInteractable()).ToArray();
             if (controls.Length == 0 || !EventSystem.current) return;
             focused.TryGetValue(page, out var name);
-            var target = controls.FirstOrDefault(c => c.name == name);
+            var target = GearPadTarget();
+            if (!target) target = controls.FirstOrDefault(c => c.name == name);
             // A trade or a study that greys out its own slot keeps the focus there (confirm does nothing on it), so
             // mashing the key cannot spill over onto the next slot and spend on something else. The same for 更新内容's
             // page buttons at either end: one press too many must not land on 返回 and leave the page.
-            if (!target && name != null && (page == Page.Merchant || page == Page.Study || page == Page.Updates))
+            if (!target && name != null && (page == Page.Merchant || page == Page.Study || page == Page.Updates || (page == Page.Camp && campPage == CampPage.Chief)))
                 target = panel.GetComponentsInChildren<Selectable>().FirstOrDefault(c => c.name == name);
             // Selecting an editable field immediately opens its editor. Start discovery on a button.
             if (!target) target = controls.FirstOrDefault(c => c is Button) ?? controls[0];
@@ -73,12 +81,22 @@ namespace ScholayGame
 
         static bool KeyPressed(UnityEngine.InputSystem.Controls.ButtonControl key, KeyCode legacy)
         {
-            if (key?.wasPressedThisFrame == true) return true;
+            if (ChatHasKeys) return false;
+            if (key?.wasPressedThisFrame == true || legacy == KeyCode.Escape && TouchPad.Back) return true;
 #if ENABLE_LEGACY_INPUT_MANAGER
             return Input.GetKeyDown(legacy);
 #else
             return false;
 #endif
+        }
+
+        /// The player's own key for `key` (KeyBinds), or its gamepad button when `pad` is given; `legacy` as KeyPressed, while the key is the built-in one.
+        static bool Bound(GameKey key, KeyCode legacy, Gamepad pad)
+        {
+            if (pad != null && KeyBinds.Down(key, kb: false)) return true;
+            if (ChatHasKeys) return false;
+            if (KeyBinds.Down(key, pad: false)) return true;
+            return KeyBinds.AtDefault(key) && KeyPressed(null, legacy);
         }
 
         bool confirmHeld;
@@ -114,7 +132,7 @@ namespace ScholayGame
             confirmHeld = held;
             if (selected is InputField field && field.isFocused)
             {
-                if ((enter || enterPressed) && confirm) { field.DeactivateInputField(); CycleFocus(1); }
+                if ((enter || enterPressed || pad?.buttonSouth.wasPressedThisFrame == true) && confirm) { field.DeactivateInputField(); CycleFocus(1); }
                 return;
             }
             bool left = KeyPressed(kb?.leftArrowKey, KeyCode.LeftArrow) || KeyPressed(kb?.aKey, KeyCode.A) || pad?.dpad.left.wasPressedThisFrame == true || pad?.leftStick.left.wasPressedThisFrame == true;
@@ -141,17 +159,33 @@ namespace ScholayGame
 
         void LateUpdate()
         {
+            if (boardRoot && canvas && canvas.enabled) AnimateBoard();
+            if (page == Page.RhinoSkills) TrackStudyDetail();
             if (!canvas || !canvas.enabled || !panel || !EventSystem.current) return;
             var target = CurrentControl();
             if (!target)
             {
                 if (focusFrame) focusFrame.gameObject.SetActive(false);
+                if (focusArt) { focusArt.gameObject.SetActive(false); GearCorners.Off(focusArt.transform.parent); }
                 var kb = Keyboard.current;
                 if (kb != null && (kb.upArrowKey.wasPressedThisFrame || kb.downArrowKey.wasPressedThisFrame ||
                     kb.leftArrowKey.wasPressedThisFrame || kb.rightArrowKey.wasPressedThisFrame ||
                     kb.enterKey.wasPressedThisFrame)) RestoreFocus();
                 return;
             }
+            if (target.TryGetComponent<LitBySelf>(out _))
+            {
+                if (focusFrame) focusFrame.gameObject.SetActive(false);
+                if (focusArt) { GearCorners.Off(focusArt.transform.parent); Destroy(focusArt.gameObject); focusArt = null; }
+                return;
+            }
+            if (LightFocus(target))
+            {
+                focusArt.gameObject.SetActive(true);
+                if (focusFrame) focusFrame.gameObject.SetActive(false);
+                return;
+            }
+            if (focusArt) { GearCorners.Off(focusArt.transform.parent); Destroy(focusArt.gameObject); focusArt = null; }
             if (!focusFrame)
             {
                 focusFrame = Box(panel, "键盘焦点", 0,0,1,1);
@@ -167,7 +201,7 @@ namespace ScholayGame
 
         void Border(Vector2 min, Vector2 max, Vector2 size)
         {
-            var strip = Rule(focusFrame, 0,0,1,1, new Color32(255, 226, 141, 255));
+            var strip = Rule(focusFrame, 0,0,1,1, runePage ? new Color32(226, 162, 72, 255) : new Color32(255, 226, 141, 255));
             strip.anchorMin=min; strip.anchorMax=max; strip.pivot=new Vector2(.5f,.5f);
             strip.anchoredPosition=Vector2.zero; strip.sizeDelta=size;
         }
@@ -184,19 +218,6 @@ namespace ScholayGame
             var image = Box(parent, "Portrait", x,y,width,height).gameObject.AddComponent<UnityEngine.UI.Image>();
             image.sprite = GameSprites.Get("menu-"+id);
             image.preserveAspect = true; image.raycastTarget = false; image.enabled = image.sprite;
-        }
-
-        void ShowCharacter(RectTransform root, CharacterDef hero)
-        {
-            var card = Box(root, "角色立绘", 0,0,340,380);
-            card.anchorMin = card.anchorMax = new Vector2(.76f,.50f);
-            card.pivot = new Vector2(.5f,.5f); card.anchoredPosition = Vector2.zero;
-            var bg = card.gameObject.AddComponent<UnityEngine.UI.Image>();
-            bg.color = new Color32(24,38,40,225); bg.raycastTarget = false;
-            Portrait(card, hero.id, 38,20,264,234);
-            Rule(card,24,269,292,2,Gold);
-            Label(card,hero.displayName,35,Cream,25,276,288,51,true);
-            Label(card,hero.weaponName,20,Muted,26,324,288,35);
         }
     }
 }

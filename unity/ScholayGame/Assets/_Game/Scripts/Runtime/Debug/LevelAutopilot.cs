@@ -19,7 +19,7 @@ namespace ScholayGame
         public static string Report = "", Partial = "";
         /// Optional: run only these sections (comma separated, see Sections) instead of the whole scenario; empty = all.
         public static string Only = "";
-        public const string SectionNames = "throw,dev,systems,inputs,devices,kits,boss";
+        public const string SectionNames = "throw,dev,systems,inputs,devices,kits,combo,ammo,evade,boss,run";
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         static void Boot()
@@ -37,11 +37,12 @@ namespace ScholayGame
         readonly HashSet<int> ownMaterial = new HashSet<int>();
         LevelDirector d;
         PlayerController p;
-        float nextBotTap;
+        float nextBotTap; bool botBacksOff;
 
         IEnumerator Start()
         {
             DontDestroyOnLoad(gameObject);   // keeps testing across the room reload after a death
+            RhinoMachines.FuseOffForTests = true;   // the 老爷车 checks ride it 5 s without L; EvadeChecks tests the fuse
             Application.targetFrameRate = 60;
             QualitySettings.vSyncCount = 0;
             outDir = Path.GetFullPath(Path.Combine(Application.dataPath, "../../../outputs/unity-level"));
@@ -95,7 +96,11 @@ namespace ScholayGame
                     case "inputs": yield return UniversalInputChecks(); break;
                     case "devices": yield return DeviceInputChecks(); break;
                     case "kits": yield return KitChecks(); break;
+                    case "combo": yield return ComboChecks(); break;
+                    case "ammo": yield return AmmoChecks(); break;
+                    case "evade": yield return EvadeChecks(); break;
                     case "boss": yield return BossChecks(); break;
+                    case "run": yield return RealRun(); break;
                     default: Check(false, $"unknown section '{name}' (have {SectionNames})"); break;
                 }
             }
@@ -130,9 +135,12 @@ namespace ScholayGame
             Check(p.Body.x > x0 + 1.5f, $"moved right {p.Body.x - x0:0.00} units");
             Check(walkClip == "rhino-schoolbag-walk" && runClip == "rhino-schoolbag-run", $"schoolbag walk then run ({walkClip} -> {runClip})");
             Check(!p.WeaponVisible, "weapon stowed while moving");
-            bool outrun = true;
-            foreach (var cd in CharacterDef.Roster) outrun &= cd.runSpeed >= Enemy.TunedMoveSpeed * 3f && cd.walkSpeed >= Enemy.TunedMoveSpeed * 1.6f;
-            Check(outrun, $"every character outruns a grunt (grunt {Enemy.TunedMoveSpeed:0.0}, slowest run {CharacterDef.Roster.Min(x => x.runSpeed):0.0})");
+            // 2.6 and 1.4 times a grunt, not 3 and 1.6: 主创 12-21「整局难度 D」 made the grunts faster on purpose (76a903b82,
+            // 1.6 → 1.9) and left the heroes as they were
+            const float RunOver = 2.6f, WalkOver = 1.4f;
+            float slowRun = CharacterDef.Roster.Min(x => x.runSpeed), slowWalk = CharacterDef.Roster.Min(x => x.walkSpeed), grunt = Enemy.TunedMoveSpeed;
+            Check(slowRun >= grunt * RunOver && slowWalk >= grunt * WalkOver, $"every character outruns a grunt (grunt {grunt:0.0}, " +
+                $"slowest run {slowRun:0.0} = {slowRun / grunt:0.00}x of {RunOver:0.0}x, slowest walk {slowWalk:0.0} = {slowWalk / grunt:0.00}x of {WalkOver:0.0}x)");
             p.autoMove = new Vector2(0, 1);
             yield return Wait(0.5f);
             Check(p.Body.depth > d0 + 0.5f, $"walked into the screen: depth {d0:0.00} -> {p.Body.depth:0.00}");
@@ -170,27 +178,44 @@ namespace ScholayGame
             Check(p.View.clip && p.View.clip.id == "rhino-schoolbag-jump", "Rhino uses the schoolbag jump before the aerial attack");
             float? shotAngle = null;
             int fans0 = RhinoBatSpark.Fans;
-            float nextRightTap = Time.time, hoverHeld = 0f, stationary = 0f;
+            float nextRightTap = Time.time, hoverHeld = 0f, stationary = 0f, chained = 0f, hoverChain = 0f;
+            int shotsSeen = p.AirShotsThisJump;
             float tEnd = Time.unscaledTime + 3f;
-            while (p.State == PlayerState.Air && Time.unscaledTime < tEnd)
+            // every frame of this jump is 1/60 s: the picture taken in it (02_air_shot) stalls a slow machine for a third of a
+            // second, and that one frame was counted as the throw's hang (0.47 s on the T420s, 0.22 s without it)
+            float jumpCapture = Time.captureDeltaTime;
+            Time.captureDeltaTime = 1f / 60f;
+            try
             {
-                float height = p.Body.height;
-                TapWhenDue(ref nextRightTap);
-                yield return null;
-                if (!shotAngle.HasValue && RhinoBatSpark.Fans > fans0)
-                {   // 打铁花: the middle of the first fan of iron sparks, taken when it left the bat
-                    shotAngle = RhinoBatSpark.LastFanAngle;
-                    Capture("02_air_shot");
+                while (p.State == PlayerState.Air && Time.unscaledTime < tEnd)
+                {
+                    float height = p.Body.height;
+                    TapWhenDue(ref nextRightTap);
+                    yield return null;
+                    if (!shotAngle.HasValue && RhinoBatSpark.Fans > fans0)
+                    {   // 打铁花: the middle of the first fan of iron sparks, taken when it left the bat
+                        shotAngle = RhinoBatSpark.LastFanAngle;
+                        Capture("02_air_shot");
+                    }
+                    // each throw's own hang: a throw that comes while the last one still hangs starts its hang afresh, so
+                    // the jump may stand still for up to MaxAirShots hangs in a row (chained, reported, not judged)
+                    bool still = p.State == PlayerState.Air && height > 0f && Mathf.Abs(p.Body.height - height) < .001f;
+                    if (p.AirShotsThisJump != shotsSeen) { shotsSeen = p.AirShotsThisJump; stationary = 0f; }
+                    stationary = still ? stationary + Time.deltaTime : 0f;
+                    chained = still ? chained + Time.deltaTime : 0f;
+                    hoverHeld = Mathf.Max(hoverHeld, stationary);
+                    hoverChain = Mathf.Max(hoverChain, chained);
                 }
-                stationary = p.State == PlayerState.Air && height > 0f && Mathf.Abs(p.Body.height - height) < .001f
-                    ? stationary + Time.deltaTime : 0f;
-                hoverHeld = Mathf.Max(hoverHeld, stationary);
             }
+            finally { Time.captureDeltaTime = jumpCapture; }
             p.CancelRangedInput();
             Check(p.AirShotsThisJump == PlayerController.MaxAirShots, $"air shots this jump: {p.AirShotsThisJump} (limit {PlayerController.MaxAirShots})");
             Check(shotAngle.HasValue && Mathf.Abs(shotAngle.Value + PlayerController.AirShotAngle) < 3f,
                 $"rightward air shot angle {shotAngle?.ToString("0.0") ?? "not observed"} degrees");
-            Check(hoverHeld > 0.1f && hoverHeld < 0.3f, $"hover per air shot {hoverHeld:0.00} s (rule 0.15)");
+            Check(hoverHeld > 0.1f && hoverHeld < 0.3f, $"hover per air shot {hoverHeld:0.00} s (rule 0.15, Rhino's throw ×4/3), " +
+                $"{hoverChain:0.00} s standing still with the throws chained (at most {PlayerController.MaxAirShots} hangs)");
+            Check(hoverChain < PlayerController.MaxAirShots * PlayerController.AirHover * (4f / 3f) + .15f,
+                $"chained air hang {hoverChain:0.00} s within {PlayerController.MaxAirShots} hangs");
             yield return Until(() => p.State == PlayerState.Free, 2f);
             Check(Mathf.Abs(p.Body.depth - depthBefore) < 0.001f && p.Body.height == 0, "landed on the same depth line");
             yield return Wait(0.3f);
@@ -282,18 +307,18 @@ namespace ScholayGame
             string rclip = p.View.clip ? p.View.clip.id : "none";
             Check(p.Reloading && p.ReloadMoving && p.Body.x > rx + 0.4f && rclip.EndsWith("reload-walk"),
                   $"walked {p.Body.x - rx:0.00} units while reloading ({rclip})");
-            string loading = Lamps();   // Buck's two shells are two lamps: the one going in fills orange, a loaded one is gold
+            string loading = Lamps();   // Buck's two shells are two lamps: the one going in fills orange, a loaded one is white
             Capture("03b_reload_walk");
             p.autoMove = Vector2.zero;
-            // Loaded, the two lamps stay gold only ReloadSettleTime (0.14 s). The bar is drawn at the end of his Update,
+            // Loaded, the two lamps stay white only ReloadSettleTime (0.14 s). The bar is drawn at the end of his Update,
             // before this coroutine resumes, so read it in the frame the reload ends and take the screenshot after: on a
             // busy machine a screenshot alone can take longer than that, and the read used to wait behind one.
             yield return Until(() => !p.Reloading, 2f);
             string loaded = Lamps();
             Capture("03_reload");
             Check(p.Ammo == p.Def.ammo, "reloaded to " + p.Ammo);
-            Check(loading.Split(' ').Length == 2 && loading.Contains("Orange") && loaded == "Gold Gold",
-                $"meter: Buck's two shells are two lamps over his head, filling as they go in ({loading}) and gold once loaded ({loaded})");
+            Check(loading.Split(' ').Length == 2 && loading.Contains("Orange") && loaded == "White White",
+                $"meter: Buck's two shells are two lamps over his head, filling as they go in ({loading}) and white once loaded ({loaded})");
             Check(p.SwitchTo(0), "return to rhino for the horn combo");
 
             // ---- 6 dodge with invulnerability
@@ -320,7 +345,7 @@ namespace ScholayGame
                 d.SnapCamera();
                 int h7 = near.hitsTaken, m7 = p.MeleeCount;
                 Check(p.Melee(), "melee accepted");
-                // K mashed: two light hits chain into the third, the horn butt, which launches
+                // K mashed: two light bat swings chain into the third, the horn butt, which knocks down (the fourth, ComboChecks)
                 float tCombo = Time.unscaledTime + 2f;
                 bool launchedEarly = false;
                 while (Time.unscaledTime < tCombo && !near.Airborne)
@@ -330,7 +355,7 @@ namespace ScholayGame
                 }
                 launchedEarly = p.MeleeCount - m7 < 3;
                 Check(near.Airborne && !launchedEarly && near.hitsTaken - h7 >= 3,
-                      $"three-hit combo ends in the horn butt that launched the enemy ({p.MeleeCount - m7} swings, {near.hitsTaken - h7} hits)");
+                      $"two bat swings lead into the horn butt that knocks the enemy off its feet ({p.MeleeCount - m7} swings, {near.hitsTaken - h7} hits)");
                 Check(p.View.clip && p.View.clip.id == "rhino-schoolbag-horn-butt", $"third hit plays the horn butt ({(p.View.clip ? p.View.clip.id : "none")})");
                 int shotsBeforeJuggle = p.ShotsFired;
                 bool sawDown = false, sawGetUp = false; int jug = 0;
@@ -355,6 +380,9 @@ namespace ScholayGame
             yield return Wait(0.4f);
             int hp1 = p.Hp;
             Check(p.TakeHit(10, p.Body.x + 1, false) && p.State == PlayerState.Hurt && p.Hp == hp1 - 10, "light hit: hurt reaction, -10 HP");
+            float whitest = 0f, faintest = 1f;
+            for (int i = 0; i < 12; i++) { yield return null; whitest = Mathf.Max(whitest, p.View.flash); faintest = Mathf.Min(faintest, p.View.tint.a); }
+            Check(whitest == 0f && faintest < .6f, $"a struck hero keeps its colours and blinks in and out, not white (flash {whitest:0.00}, faintest {faintest:0.00})");
             Check(!p.TakeHit(10, p.Body.x + 1, false), "1 s of invulnerability after being hurt");
             yield return Wait(1.2f);
             Check(p.TakeHit(10, p.Body.x + 1, true) && p.State == PlayerState.Down, "heavy hit knocks the player down");
@@ -470,50 +498,15 @@ namespace ScholayGame
 
             // ---- 9d character kits: three starting skills each, used from the skills page (U + 1-0)
             yield return KitChecks();
+            yield return ComboChecks();
+            yield return AmmoChecks();
+            yield return EvadeChecks();
 
             // ---- 9e the tough grunt, the legacy boss and the endless spawner
             yield return BossChecks();
 
-            // ---- 10 real run: bot clears both waves, then walks through the exit
-            d.ClearEnemies();
-            yield return Until(() => p.State == PlayerState.Free, 2f);
-            yield return Wait(1.1f);
-            p.SwitchTo(0);
-            p.Heal();
-            p.Teleport(-6f, 1.2f, 1f);
-            d.SnapCamera();
-            Enemy.AiPaused = false;
-            d.AutoWaves = true;
-            d.SpawnWave(1);
-            float started = Time.unscaledTime, nextSwitch = started + 9f;
-            int heals = 0, shotIdx = 0; bool shot2 = false; float wave2At = -1f;
-            var used = new HashSet<string> { p.Def.id };
-            float[] shotTimes = { 3.5f };
-            while (!d.Cleared && Time.unscaledTime - started < 170f && p.IsAlive)
-            {
-                Bot();
-                float t = Time.unscaledTime - started;
-                if (shotIdx < shotTimes.Length && t > shotTimes[shotIdx]) { shotIdx++; Capture("20_fight_wave1"); }
-                if (d.Wave == 2 && wave2At < 0) wave2At = t;
-                if (wave2At > 0 && !shot2 && t > wave2At + 4f) { shot2 = true; Capture("21_fight_wave2"); }
-                if (Time.unscaledTime > nextSwitch && p.State == PlayerState.Free)
-                {
-                    if (p.SwitchTo((p.CharIndex + 1) % CharacterDef.Roster.Count)) { nextSwitch = Time.unscaledTime + 9f; used.Add(p.Def.id); }
-                }
-                if (p.Hp < 30) { p.Heal(); heals++; }
-                yield return null;
-            }
-            p.CancelRangedInput(); p.autoMove = Vector2.zero;
-            float clearTime = Time.unscaledTime - started;
-            Check(d.Cleared, $"bot cleared both waves in {clearTime:0} s (enemies left {d.EnemiesAlive}, characters used: {string.Join("/", used)}, hits taken {p.HitsTaken}, test heals {heals})");
-            yield return Wait(0.6f);
-            Capture("30_cleared_exit_open");
-            p.autoMove = new Vector2(1, 0);
-            yield return Until(() => d.Completed, 25f);
-            p.autoMove = Vector2.zero;
-            Check(d.Completed, "walked through the exit: level complete");
-            yield return Wait(0.5f);
-            Capture("31_level_complete");
+            // ---- 10 real run
+            yield return RealRun();
 
             // ---- 11 defeat (carrying currency and a treasure, for the soulslike checks below)
             yield return Until(() => !p.Invulnerable, 3f);
@@ -531,6 +524,83 @@ namespace ScholayGame
         }
 
         /// Line up at ordinary firing range, tap toward the target, and switch to melee when crowded.
+        /// Bot clears both waves, then walks through the exit.
+        IEnumerator RealRun()
+        {
+            d.ClearEnemies();
+            yield return Until(() => p.State == PlayerState.Free, 2f);
+            yield return Wait(1.1f);
+            p.SwitchTo(0);
+            p.Heal();
+            p.Teleport(-6f, 1.2f, 1f);
+            d.SnapCamera();
+            Enemy.AiPaused = false;
+            d.AutoWaves = true;
+            d.SpawnWave(1);
+            float started = Time.unscaledTime, nextSwitch = started + 9f;
+            int heals = 0, shotIdx = 0, nudges = 0, stalls = 0; bool shot2 = false; float wave2At = -1f, nextNudge = 0f;
+            var used = new HashSet<string> { p.Def.id };
+            float[] shotTimes = { 3.5f };
+            float hurtAt = started; int left = -1;   // when the enemies last lost health, and how much they had
+            while (!d.Cleared && Time.unscaledTime - started < 170f && p.IsAlive)
+            {
+                Bot();
+                float t = Time.unscaledTime - started;
+                if (shotIdx < shotTimes.Length && t > shotTimes[shotIdx]) { shotIdx++; Capture("20_fight_wave1"); }
+                if (d.Wave == 2 && wave2At < 0) wave2At = t;
+                if (wave2At > 0 && !shot2 && t > wave2At + 4f) { shot2 = true; Capture("21_fight_wave2"); }
+                if (Time.unscaledTime > nextSwitch && p.State == PlayerState.Free)
+                {
+                    if (p.SwitchTo((p.CharIndex + 1) % CharacterDef.Roster.Count)) { nextSwitch = Time.unscaledTime + 9f; used.Add(p.Def.id); }
+                }
+                if (p.Hp < 30) { p.Heal(); heals++; }
+                // the last one or two stragglers (stuck behind a prop, or kiting at the edge where the simple bot never
+                // reaches them) are what made this check flaky: late on, the bot is put next to the nearest every 6 s.
+                // The check is about waves, AI and the exit, not the bot's pathing.
+                if (t > StragglerAfter && d.EnemiesAlive is > 0 and <= 2 && Time.unscaledTime >= nextNudge && p.State == PlayerState.Free)
+                {
+                    nextNudge = Time.unscaledTime + 6f;
+                    Enemy closest = null;
+                    foreach (var e in Enemy.AttackTargets)
+                        if (e && e.Alive && (!closest || Mathf.Abs(e.X - p.X) < Mathf.Abs(closest.X - p.X))) closest = e;
+                    if (closest) { p.Teleport(closest.X - 1.4f * Mathf.Sign(closest.X - p.X + .01f), closest.Depth, Mathf.Sign(closest.X - p.X + .01f)); nudges++; }
+                }
+                // A fight that hurts nobody. The simple bot can lock itself into its own swings (it once shot at the wall with its
+                // back to the last grunt until the time ran out) and is then never Free above, neither to change heroes nor to
+                // be put elsewhere. After StallAfter seconds without a wound it is taken out of it, whoever is left.
+                int now = 0;
+                foreach (var e in Enemy.All) if (e && e.Alive) now += e.hp;
+                if (now != left) { left = now; hurtAt = Time.unscaledTime; }
+                else if (now > 0 && Time.unscaledTime - hurtAt > StallAfter) { hurtAt = Time.unscaledTime; stalls++; BreakStall(); }
+                yield return null;
+            }
+            p.CancelRangedInput(); p.autoMove = Vector2.zero;
+            float clearTime = Time.unscaledTime - started;
+            Check(d.Cleared, $"bot cleared both waves in {clearTime:0} s (enemies left {d.EnemiesAlive}, characters used: {string.Join("/", used)}, hits taken {p.HitsTaken}, test heals {heals}, put next to a straggler {nudges}×, out of a fight that hurt nobody {stalls}×)");
+            yield return Wait(0.6f);
+            Capture("30_cleared_exit_open");
+            p.autoMove = new Vector2(1, 0);
+            yield return Until(() => d.Completed, 25f);
+            p.autoMove = Vector2.zero;
+            Check(d.Completed, "walked through the exit: level complete");
+            yield return Wait(0.5f);
+            Capture("31_level_complete");
+        }
+
+        /// Out of the swing, at throwing distance from the nearest enemy on the side with more floor.
+        void BreakStall()
+        {
+            Enemy closest = null;
+            foreach (var e in Enemy.All)
+                if (e && e.Alive && (!closest || Mathf.Abs(e.X - p.X) < Mathf.Abs(closest.X - p.X))) closest = e;
+            if (!closest) return;
+            log.AppendLine($"     no wound for {StallAfter:0} s: {p.Def.id} {p.State} at {p.X:0.0},{p.Depth:0.0}, {closest.clipPrefix} {closest.State} at " +
+                $"{closest.X:0.0},{closest.Depth:0.0} with {closest.hp} of {closest.maxHp}, floor {LevelDirector.PlayerMinX:0.0} to {LevelDirector.PlayerMaxX:0.0}");
+            float side = closest.X < (LevelDirector.PlayerMinX + LevelDirector.PlayerMaxX) * .5f ? 1f : -1f;
+            p.CancelRangedInput();
+            p.Teleport(closest.X + 3f * side, closest.Depth, -side);
+        }
+
         void Bot()
         {
             p.autoMove = Vector2.zero;
@@ -552,9 +622,13 @@ namespace ScholayGame
             Vector2 m = Vector2.zero;
             if (Mathf.Abs(dd) > 0.2f) m.y = Mathf.Sign(dd);
             bool walled = p.Body.x < LevelDirector.PlayerMinX + 0.6f || p.Body.x > LevelDirector.PlayerMaxX - 0.6f;
-            if (Mathf.Abs(dx) < 1.8f && !walled) m.x = -Mathf.Sign(dx);
+            // Too close: back off, and well clear before it shoots again. With one limit for both it stood right on it: a press
+            // from one side of the limit went off after the step back had turned it round, and it shot at the wall for good.
+            if (walled || Mathf.Abs(dx) > 2.6f) botBacksOff = false;
+            else if (Mathf.Abs(dx) < 1.8f) botBacksOff = true;
+            if (botBacksOff) { m.x = -Mathf.Sign(dx); p.CancelRangedInput(); }
             else if (Mathf.Abs(dx) > 6.5f) m.x = Mathf.Sign(dx);
-            if (m == Vector2.zero || (Mathf.Abs(dd) <= 0.25f && Mathf.Abs(dx) >= 1.8f && Mathf.Abs(dx) <= 6.5f))
+            if (m == Vector2.zero || (!botBacksOff && Mathf.Abs(dd) <= 0.25f && Mathf.Abs(dx) >= 1.8f && Mathf.Abs(dx) <= 6.5f))
             {
                 if (p.State == PlayerState.Free) p.Face(dx);
                 if (Mathf.Sign(dx) == p.Facing) { TapWhenDue(ref nextBotTap); return; }
@@ -949,6 +1023,11 @@ namespace ScholayGame
             Check(p.BackHop() && p.Melee(), "sys: the next back-hop can open with melee");
             Check(!p.TryAttack() && !p.Melee(), "sys: melee spends this back-hop's attack opportunity");
             yield return Until(() => p.State == PlayerState.Free, 2f);
+            // two hops from x 10 end where the 老爷车 called above still stands since the hop got shorter (12-17), and on
+            // the car L and K do nothing: carry on from where the longer hops used to end
+            p.Teleport(3.66f, 1.2f, 1f);
+            yield return null;
+            Check(!RhinoMachines.StandsOnVehicle(p), "sys: off the 老爷车 for the melee and dodge checks");
             var dummy = d.SpawnEnemy(p.X + 0.8f, p.Depth, 9000);
             Check(p.Melee() && !p.BackHop(), "sys: back-hop cannot skip melee wind-up");
             int swings = p.MeleeCount;
@@ -956,31 +1035,34 @@ namespace ScholayGame
             yield return Until(() => dummy.hitsTaken > 0, 1f);
             p.autoBackHopPress = true;
             yield return null; yield return null;
-            Check(p.State == PlayerState.Air && p.MeleeCount == swings, "sys: back-hop cancels melee recovery before the buffered combo");
+            Check(p.State == PlayerState.Air && p.MeleeCount == swings, $"sys: back-hop cancels melee recovery before the buffered combo (state {p.State}, swings +{p.MeleeCount - swings})");
             yield return Until(() => p.State == PlayerState.Free, 2f);
             // direction + L: dodge (a roll), not the back-hop
             yield return Wait(0.2f);
             hops = p.BackHops;
             p.autoMove = new Vector2(1, 0); yield return null;
-            p.autoBackHopPress = true; yield return null; yield return null;
+            var stateBefore = p.State;
+            p.autoBackHopPress = true; yield return null;
+            var pressed = p.State;
+            yield return null;
             p.autoMove = Vector2.zero;
-            Check(p.State == PlayerState.Dodge && p.BackHops == hops, $"sys: direction + L dodges instead of back-hopping (state {p.State})");
+            Check(p.State == PlayerState.Dodge && p.BackHops == hops, $"sys: direction + L dodges instead of back-hopping (state {stateBefore} -> {pressed} -> {p.State}, hops +{p.BackHops - hops})");
             yield return Until(() => p.State == PlayerState.Free, 2f);
 
-            // ---- gauge -> forms (Buck-style rage: frenzy at 50, vajra at 100)
+            // ---- gauge -> forms (rage-style bar: frenzy at 50, a super-armor form at 100)
             var frenzy = new FormDef { id = "t-frenzy", name = "狂热", switchCooldown = 0f, switchStagger = 0f,
                                        mods = new[] { StatMod.Pct(Stat.AttackSpeed, 0.3f), StatMod.Pct(Stat.DamageTaken, 0.2f) } };
-            var vajra = new FormDef { id = "t-vajra", name = "金刚", switchCooldown = 0f, switchStagger = 0f, flags = ActorFlag.SuperArmor | ActorFlag.NoDodge,
+            var armored = new FormDef { id = "t-armored", name = "霸体", switchCooldown = 0f, switchStagger = 0f, flags = ActorFlag.SuperArmor | ActorFlag.NoDodge,
                                       mods = new[] { StatMod.Pct(Stat.DamageTaken, -0.4f), StatMod.Pct(Stat.MoveSpeed, -0.3f) } };
             var rage = p.AddGauge(new Gauge("rage", 100f, 50f, 100f) { decayPerSecond = 20f, decayDelay = 1f });
-            System.Action<Gauge, int, int> onLevel = (g, o, n) => p.Forms.TryEnter(n == 0 ? null : n == 1 ? frenzy : vajra, true);
+            System.Action<Gauge, int, int> onLevel = (g, o, n) => p.Forms.TryEnter(n == 0 ? null : n == 1 ? frenzy : armored, true);
             rage.LevelChanged += onLevel;
             yield return Wait(1.1f);   // let the hurt invulnerability from the reagent test end before building rage
             float fiBase = p.FireInterval;
             rage.Add(60f);
             Check(p.Forms.Current == frenzy && Near(p.FireInterval, fiBase / 1.3f), $"sys: rage 60 -> frenzy, fire interval {fiBase:0.###} -> {p.FireInterval:0.###}");
             rage.Add(50f);
-            Check(p.Forms.Current == vajra && p.Stats.Has(ActorFlag.SuperArmor) && !p.StartDodge(Vector2.left), "sys: rage 100 -> vajra: super armor, no dodge");
+            Check(p.Forms.Current == armored && p.Stats.Has(ActorFlag.SuperArmor) && !p.StartDodge(Vector2.left), "sys: rage 100 -> armored form: super armor, no dodge");
             int hpV = p.Hp;
             p.TakeHit(5, p.Body.x + 1f, false);
             Check(p.Hp < hpV && p.State == PlayerState.Free, $"sys: super armor: took damage ({hpV} -> {p.Hp}) without being interrupted (state {p.State})");
@@ -1052,6 +1134,11 @@ namespace ScholayGame
             run.AddCurrency(carried);
         }
 
+        /// The real-run check: after this many seconds the bot is put next to the last stragglers (see there).
+        const float StragglerAfter = 120f;
+        /// The real-run check: this long without a wound is a bot that is stuck (BreakStall).
+        const float StallAfter = 10f;
+
         void TapWhenDue(ref float nextTap)
         {
             if (Time.time < nextTap) return;
@@ -1091,11 +1178,11 @@ namespace ScholayGame
             yield return Until(() => p.State != PlayerState.Cast, 1.5f);
         }
 
-        IEnumerator ShieldCheck(string who, float hp)
+        IEnumerator ShieldCheck(string who, float hp, int slot = 2)
         {
             yield return Wait(1.1f);   // hurt invulnerability from earlier hits
             yield return Until(() => p.State == PlayerState.Free, 2f);
-            yield return UseSkillNow(2);
+            yield return UseSkillNow(slot);
             Check(skillUsed && Near(p.ShieldHp, hp), $"kit: {who}'s shield skill gives {p.ShieldHp:0} shield");
             int hp0 = p.Hp;
             p.TakeHit(20, p.X + 1f, false);
@@ -1134,10 +1221,11 @@ namespace ScholayGame
             Check(Enemy.Boss == boss && boss.hp == LevelDirector.BossHp && boss.Name == "王子", $"boss: {boss.Name} spawned with {boss.hp} HP");
             int hp0 = boss.hp;
             boss.TakeHit(new HitInfo { damage = 20, type = HitType.Launch, dirX = 1, knock = 6, point = boss.Center });
-            Check(boss.hp == hp0 - 20 && boss.State == EnemyState.Chase && boss.Poise == boss.poiseMax - 20,
-                  $"boss: a launching hit does not flinch it, poise {boss.Poise}/{boss.poiseMax}");
-            boss.TakeHit(new HitInfo { damage = boss.Poise + 5, type = HitType.Light, dirX = 1, knock = 2, point = boss.Center });
-            Check(boss.PoiseBreaks == 1 && boss.State == EnemyState.Down, $"boss: emptying the poise meter knocks it down ({boss.State})");
+            Check(boss.hp == hp0 - 20 && boss.State == EnemyState.Chase,
+                  $"boss: a launching hit does not flinch it ({boss.State}, -{hp0 - boss.hp})");
+            // 主创 12-21 (Enemy.BossBaseline.cs): no poise breaks; a boss drops only in its openings
+            boss.TakeHit(new HitInfo { damage = 200, type = HitType.Light, dirX = 1, knock = 2, point = boss.Center });
+            Check(boss.PoiseBreaks == 0 && boss.State != EnemyState.Down, $"boss: a heavy blow does not knock it down ({boss.State})");
             yield return Wait(0.3f);
             Capture("50_boss_down");
             yield return Until(() => boss.State == EnemyState.Chase, 4f);
@@ -1212,17 +1300,18 @@ namespace ScholayGame
             yield return Until(() => p.State == PlayerState.Free, 2f);
             p.Heal();
 
-            // ================= Buck: 变身 (full rage) -> frenzy -> vajra, 跳跃砸, 护盾
+            // ================= Buck: rage, 跳跃砸, 护盾
             p.SwitchTo(1);
             yield return Until(() => p.State == PlayerState.Free, 2f);
             p.Teleport(2f, 1.2f, 1f);
             d.SnapCamera();
             var buck = p.Kit as BuckKit;
-            Check(buck != null && p.GetGauge("rage") == buck?.Rage && p.Skills?.Count == 3, "kit: Buck has the rage gauge and 3 skills");
+            Check(buck != null && p.GetGauge("rage") == buck?.Rage && p.Skills?.Count == 2, "kit: Buck has the rage gauge and 2 skills");
             if (buck != null)
             {
                 var e = d.SpawnEnemy(p.X + 3f, p.Depth, 99999);
                 yield return null;
+                buck.Rage.Set(0f);   // the 12-21 Ta checks before this leave it nearly full
                 float r0 = buck.Rage.Value;
                 yield return FireUntil(() => e.hitsTaken >= 5, 3f);
                 Check(buck.Rage.Value > r0, $"kit: Buck's hits build rage ({r0:0} -> {buck.Rage.Value:0})");
@@ -1231,61 +1320,13 @@ namespace ScholayGame
                 p.TakeHit(10, p.X + 1f, false);
                 Check(buck.Rage.Value > r1 + 5f, $"kit: getting hit builds rage ({r1:0} -> {buck.Rage.Value:0})");
                 yield return Wait(1.1f);
-                buck.Rage.Set(50f);
-                yield return UseSkillNow(0);
-                Check(!skillUsed && buck.State == BuckKit.Phase.Normal, "kit: 变身 with half a bar is refused");
-                buck.Rage.Set(100f);
-                e.Teleport(p.X + 1.5f, p.Depth);
-                int h0 = e.hitsTaken;
-                yield return UseSkillNow(0);
-                Check(skillUsed && buck.State == BuckKit.Phase.Vajra && p.Forms.Current == BuckKit.Vajra && e.hitsTaken > h0,
-                      "kit: full bar + 变身: shock wave hit the enemy, straight into vajra");
-                Check(p.Stats.Has(ActorFlag.SuperArmor) && p.Stats.Has(ActorFlag.NoDodge) && p.Brawler,
-                      "kit: vajra: super armor, no dodge, bare fists");
-                yield return null; yield return null;
-                Check(p.Skin == BuckKit.VajraSkin && p.View.clip && p.View.clip.id.StartsWith("gorilla-vajra-"),
-                      $"kit: vajra swaps to its own look ({(p.View.clip ? p.View.clip.id : "none")})");
-                Capture("42c_buck_vajra");
-
-                // 金刚 fights with bare fists: J = three-punch combo, air J = diving smash, no gun, no ammo
-                float vsKeep = BuckKit.VajraSeconds;
-                BuckKit.VajraSeconds = 30f;   // room for the fist tests
-                Check(p.Brawler && !p.View.weapon, "kit: vajra puts the gun away (brawler mode)");
-                yield return Until(() => p.State == PlayerState.Free, 1f);
-                yield return Until(() => e.State != EnemyState.Down && e.State != EnemyState.GetUp && !e.Airborne, 3f);
-                e.Teleport(p.X + 1.0f, p.Depth);
-                yield return null;
-                int hp0 = e.hitsTaken, pu0 = p.Punches, am0 = p.Ammo;
-                yield return TapUntil(() => p.Punches >= pu0 + 3, 2f);
-                yield return Wait(0.1f);
-                Check(p.Punches >= pu0 + 3 && e.hitsTaken >= hp0 + 2 && p.Ammo == am0 && !p.Reloading,
-                      $"kit: tapping J in vajra throws the three-punch combo ({p.Punches - pu0} punches, {e.hitsTaken - hp0} hits, ammo {am0} -> {p.Ammo})");
-                Capture("42d_buck_vajra_punch");
-                yield return Until(() => p.State == PlayerState.Free, 1.5f);
-                yield return Until(() => e.State != EnemyState.Down && e.State != EnemyState.GetUp && !e.Airborne, 3f);
-                int sm0 = p.AirSmashes;
-                Check(p.Jump(), "kit: vajra can still jump");
-                yield return Until(() => p.Body.height > 1.2f, 1f);
-                p.autoFire = true; yield return null; yield return null; p.autoFire = false;
-                float tAir = Time.unscaledTime + 2f;
-                while (Time.unscaledTime < tAir && p.State == PlayerState.Air) { e.Teleport(p.X + 0.6f, p.Depth); yield return null; }
-                yield return null;
-                Check(p.AirSmashes == sm0 + 1 && p.LastAirSmashHits >= 1, $"kit: air J in vajra: diving smash landed and hit {p.LastAirSmashHits}");
-                yield return Until(() => p.State == PlayerState.Free, 1.5f);
-                BuckKit.VajraSeconds = vsKeep;
-                float vs = BuckKit.VajraSeconds;
-                BuckKit.VajraSeconds = 0.5f;
-                yield return Wait(0.8f);
-                BuckKit.VajraSeconds = vs;
-                Check(buck.State == BuckKit.Phase.Normal && p.Forms.Current == null && buck.Rage.Value == 0f && p.Skin == null, "kit: vajra ends back in normal with an empty bar and the normal look");
-
                 // 跳跃砸: leap forward, the landing knocks down whoever is under it
                 yield return Until(() => p.State == PlayerState.Free, 2f);
                 p.Teleport(0f, 1.2f, 1f);
                 d.SnapCamera();
                 e.Teleport(p.X + 2f, p.Depth);
-                int slams = buck.Slams; h0 = e.hitsTaken; float x0 = p.X;
-                yield return UseSkillNow(1);
+                int slams = buck.Slams, h0 = e.hitsTaken; float x0 = p.X;
+                yield return UseSkillNow(0);
                 Check(skillUsed && p.State == PlayerState.Air, $"kit: 跳跃砸 leaps (state {p.State})");
                 float te = Time.unscaledTime + 3f;
                 while (Time.unscaledTime < te && p.State == PlayerState.Air) { e.Teleport(p.X + 0.4f, p.Depth); yield return null; }
@@ -1297,7 +1338,7 @@ namespace ScholayGame
                 Capture("42b_buck_slam");
                 d.ClearEnemies();
                 yield return null;
-                yield return ShieldCheck("Buck", BuckKit.ShieldHp);
+                yield return ShieldCheck("Buck", BuckKit.ShieldHp, 1);
             }
 
             // ================= Rhino: 火冰电切换, 火力倾泻, 自爆小机器人
@@ -1404,6 +1445,9 @@ namespace ScholayGame
                 float rs = YamiKit.RespawnSeconds;
                 YamiKit.RespawnSeconds = 0.5f;
                 var victim = yk.Summons[0];
+                victim.ApplyDamage(1, new HitInfo(), e);
+                yield return null; yield return null;
+                Check(victim.Alive && victim.GetComponent<LayeredCharacterView>().flash == 0f, "kit: a struck owl keeps its colours");
                 victim.ApplyDamage(9999, new HitInfo(), e);
                 yield return Wait(0.2f);
                 Check(yk.AliveCount == 2, $"kit: a fallen owl leaves {yk.AliveCount}/3, Yami unharmed ({p.Hp} HP)");
@@ -1465,8 +1509,8 @@ namespace ScholayGame
             Check(Summon.All.Count == 0, "kit: switching away from Yami sends the owls away");
             var wk = p.Kit as WizardKit;
             Check(wk != null && p.Def.Unlimited && p.Skills != null && p.Skills.Select(skill => skill.id).SequenceEqual(
-                new[] { "zebra-homing", "zebra-sweep", "zebra-shield", "re-ustadi-rapid-core" }),
-                "kit: Zebra has unlimited staff orbs and the four starter skills");
+                new[] { "zebra-homing", "zebra-sweep", "zebra-shield" }),
+                "kit: Zebra has unlimited staff orbs and the three starter skills");
             if (wk != null)
             {
                 p.Teleport(2f, 1.2f, 1f);

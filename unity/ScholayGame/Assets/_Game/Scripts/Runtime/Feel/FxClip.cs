@@ -183,6 +183,13 @@ namespace ScholayGame
             sr.sprite = frames[0];
         }
 
+        /// Starts part of the way through the round (a share of it), so that several side by side do not move as one.
+        internal void Skip(float share)
+        {
+            age += share * frames.Length / fps;
+            sr.sprite = frames[(int)(age * fps) % frames.Length];
+        }
+
         void Update()
         {
             if (!sr || frames == null) return;

@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: rhino-xiliu-lift-2
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: rhino-xiliu-lift-2
+  body:
+  - {fileID: -8287771429009083112, guid: 4d44536a51fac4671bcf519e0cac096c, type: 3}
+  - {fileID: -5612276452131216770, guid: 4d44536a51fac4671bcf519e0cac096c, type: 3}
+  - {fileID: -726084396014724447, guid: 4d44536a51fac4671bcf519e0cac096c, type: 3}
+  - {fileID: 2290211681614992011, guid: 4d44536a51fac4671bcf519e0cac096c, type: 3}
+  - {fileID: -5025486257723739230, guid: 4d44536a51fac4671bcf519e0cac096c, type: 3}
+  - {fileID: -1789887193393360176, guid: 4d44536a51fac4671bcf519e0cac096c, type: 3}
+  - {fileID: -5118511453906625457, guid: 4d44536a51fac4671bcf519e0cac096c, type: 3}
+  - {fileID: -1779303508381490542, guid: 4d44536a51fac4671bcf519e0cac096c, type: 3}
+  - {fileID: -3924309783716367139, guid: 4d44536a51fac4671bcf519e0cac096c, type: 3}
+  - {fileID: -9181494327773819128, guid: 4d44536a51fac4671bcf519e0cac096c, type: 3}
+  - {fileID: 2279768670827174580, guid: 4d44536a51fac4671bcf519e0cac096c, type: 3}
+  - {fileID: 8306438913123546579, guid: 4d44536a51fac4671bcf519e0cac096c, type: 3}
+  - {fileID: 7744410878787872435, guid: 4d44536a51fac4671bcf519e0cac096c, type: 3}
+  - {fileID: 1271225291953847173, guid: 4d44536a51fac4671bcf519e0cac096c, type: 3}
+  over: []
+  frameSeconds:
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  bakedMuzzleLower: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: 11
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

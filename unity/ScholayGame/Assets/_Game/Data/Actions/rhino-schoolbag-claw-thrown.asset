@@ -1,0 +1,74 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: rhino-schoolbag-claw-thrown
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: rhino-schoolbag-claw-thrown
+  body:
+  - {fileID: 9169311412304469989, guid: ff0f5e32e9fb94501983013c281b5a77, type: 3}
+  - {fileID: -8191747266608965159, guid: ff0f5e32e9fb94501983013c281b5a77, type: 3}
+  - {fileID: -3393356462699866558, guid: ff0f5e32e9fb94501983013c281b5a77, type: 3}
+  - {fileID: -1557707032319251200, guid: ff0f5e32e9fb94501983013c281b5a77, type: 3}
+  - {fileID: -4418274054910642441, guid: ff0f5e32e9fb94501983013c281b5a77, type: 3}
+  - {fileID: -9066018303037768706, guid: ff0f5e32e9fb94501983013c281b5a77, type: 3}
+  - {fileID: -1883457969431385160, guid: ff0f5e32e9fb94501983013c281b5a77, type: 3}
+  - {fileID: 665705864852243436, guid: ff0f5e32e9fb94501983013c281b5a77, type: 3}
+  - {fileID: 1530216182582413419, guid: ff0f5e32e9fb94501983013c281b5a77, type: 3}
+  - {fileID: 678272100806569178, guid: ff0f5e32e9fb94501983013c281b5a77, type: 3}
+  - {fileID: -446723642346417919, guid: ff0f5e32e9fb94501983013c281b5a77, type: 3}
+  - {fileID: -6998807793530207933, guid: ff0f5e32e9fb94501983013c281b5a77, type: 3}
+  - {fileID: -6570974735937493069, guid: ff0f5e32e9fb94501983013c281b5a77, type: 3}
+  - {fileID: -2022425935954370998, guid: ff0f5e32e9fb94501983013c281b5a77, type: 3}
+  - {fileID: 7921753882616633648, guid: ff0f5e32e9fb94501983013c281b5a77, type: 3}
+  - {fileID: -8541382206771894402, guid: ff0f5e32e9fb94501983013c281b5a77, type: 3}
+  over: []
+  frameSeconds:
+  - 0.08
+  - 0.08
+  - 0.08
+  - 0.08
+  - 0.08
+  - 0.08
+  - 0.08
+  - 0.08
+  - 0.08
+  - 0.08
+  - 0.08
+  - 0.08
+  - 0.08
+  - 0.08
+  - 0.08
+  - 0.08
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

@@ -20,38 +20,29 @@ namespace ScholayGame
 
         void LateUpdate()
         {
+            TickNumbers();
             if (LanMenu.BlocksInput || LanWorld.StoryVisible)
                 for (int seat = -1; seat < 4; seat++) HideActionMeter(seat);
         }
 
-        /// Damage numbers stay hidden in fights: a critical hit shows itself with a flash of light instead (Fx.Impact).
-        /// The switch is kept for a settings option later.
-        public static bool ShowDamage = false;
-
-        /// A hit's damage, shown only while ShowDamage is on.
-        public static void Show(Vector3 world, int value, bool big, bool critical = false)
+        /// A short word that floats up like a number (a worn piece at work: 「Zz」 over a sleeper, a move's name, 「认输」).
+        public static void Word(Vector3 world, string word, Color color)
         {
-            if (ShowDamage) Number(world, value, big, critical);
-        }
-
-        /// A number that is always shown: the camp training dummy's damage readout, a boss's dice roll.
-        public static void Number(Vector3 world, int value, bool big, bool critical = false)
-        {
-            if (!inst) return;
-            var go = new GameObject("dmg", typeof(RectTransform));
+            if (!inst || string.IsNullOrEmpty(word)) return;
+            var go = new GameObject("word", typeof(RectTransform));
             go.transform.SetParent(inst.transform, false);
             var t = go.AddComponent<Text>();
             t.font = inst.font;
-            t.text = critical ? value + "!" : value.ToString();
-            t.fontSize = big ? 56 : 40;
+            t.text = word;
+            t.fontSize = 36;
             t.fontStyle = FontStyle.Bold;
             t.alignment = TextAnchor.MiddleCenter;
-            t.color = critical ? new Color32(255, 224, 74, 255) : big ? new Color32(255, 191, 114, 255) : new Color32(255, 244, 215, 255);
+            t.color = color;
             t.horizontalOverflow = HorizontalWrapMode.Overflow;
             var o = go.AddComponent<Outline>();
             o.effectColor = new Color32(33, 57, 44, 255);
             o.effectDistance = new Vector2(3, -3);
-            go.AddComponent<FloatingNumber>().Init(world + (Vector3)(Random.insideUnitCircle * 0.2f));
+            go.AddComponent<FloatingNumber>().Init(world);
         }
     }
 }

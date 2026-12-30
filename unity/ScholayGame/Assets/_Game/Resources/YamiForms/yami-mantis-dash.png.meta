@@ -1,0 +1,429 @@
+fileFormatVersion: 2
+guid: 19e7c5037d4849029286d5eb6bdbc961
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 80
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: yami-mantis-dash_00
+      rect:
+        serializedVersion: 2
+        x: 838
+        y: 4
+        width: 134
+        height: 110
+      alignment: 9
+      pivot: {x: 0.46268657, y: 0.0090909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 176df0a4f25a541996850f2d0cbdafd1
+      internalID: 1622719926898634705
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-mantis-dash_01
+      rect:
+        serializedVersion: 2
+        x: 972
+        y: 5
+        width: 131
+        height: 109
+      alignment: 9
+      pivot: {x: 0.49618321, y: 0.0091743119}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 01659d578a1a5221b051fd281c14b171
+      internalID: 3481842335645741425
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-mantis-dash_02
+      rect:
+        serializedVersion: 2
+        x: 1103
+        y: 15
+        width: 123
+        height: 99
+      alignment: 9
+      pivot: {x: 0.69105691, y: 0.01010101}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 87ff8587a7c55718b2c99c912fb90e26
+      internalID: 3659628319600086566
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-mantis-dash_03
+      rect:
+        serializedVersion: 2
+        x: 1226
+        y: 20
+        width: 156
+        height: 94
+      alignment: 9
+      pivot: {x: 0.48717949, y: -0.20212766}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bbe57d096c4e5b27ada0a770a7bddf58
+      internalID: 3287811830272876376
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-mantis-dash_04
+      rect:
+        serializedVersion: 2
+        x: 1382
+        y: 52
+        width: 172
+        height: 62
+      alignment: 9
+      pivot: {x: 0.29069767, y: -0.82258065}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef3321d3da4b5201ae8c56c17d30a1bf
+      internalID: 3354151211513192895
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-mantis-dash_05
+      rect:
+        serializedVersion: 2
+        x: 1382
+        y: 52
+        width: 172
+        height: 62
+      alignment: 9
+      pivot: {x: 0.29069767, y: -0.82258065}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e4cdb085f725d5b98f28af26d7e004c
+      internalID: 1797651975097942092
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-mantis-dash_06
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 165
+        height: 114
+      alignment: 9
+      pivot: {x: 0.21818182, y: -0.11403509}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f0a087b001c5e9b9886be6bc302e520
+      internalID: 1767309273832023328
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-mantis-dash_07
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 3
+        width: 173
+        height: 111
+      alignment: 9
+      pivot: {x: 0.44508671, y: 0.009009009}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 512fcf9d4cd55a43aab2d3389c042d52
+      internalID: 3076753735536618834
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-mantis-dash_08
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 3
+        width: 173
+        height: 111
+      alignment: 9
+      pivot: {x: 0.44508671, y: 0.009009009}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 10cccc1e1dc350f4be79cbdcfb7936ea
+      internalID: 4501853452505790186
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-mantis-dash_09
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 3
+        width: 173
+        height: 111
+      alignment: 9
+      pivot: {x: 0.44508671, y: 0.009009009}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1997847c38a35999a99055bc0beaf9d6
+      internalID: 2994988018343541206
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-mantis-dash_10
+      rect:
+        serializedVersion: 2
+        x: 338
+        y: 3
+        width: 170
+        height: 111
+      alignment: 9
+      pivot: {x: 0.47647059, y: 0.009009009}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd8a29a3e1ce58328a5bdc90b90898db
+      internalID: 746432677397698779
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-mantis-dash_11
+      rect:
+        serializedVersion: 2
+        x: 508
+        y: 3
+        width: 165
+        height: 111
+      alignment: 9
+      pivot: {x: 0.46060606, y: 0.009009009}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9a31d97604065d01a38778a914eda9c9
+      internalID: 2560147580779342281
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-mantis-dash_12
+      rect:
+        serializedVersion: 2
+        x: 673
+        y: 3
+        width: 165
+        height: 111
+      alignment: 9
+      pivot: {x: 0.46060606, y: 0.009009009}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b59f3b627f6f54ce88bd3d7bef9a9256
+      internalID: 629727125411893846
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 7ab6b8b4072d47d4af8af54bb94e297e
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      yami-mantis-dash_00: 1622719926898634705
+      yami-mantis-dash_01: 3481842335645741425
+      yami-mantis-dash_02: 3659628319600086566
+      yami-mantis-dash_03: 3287811830272876376
+      yami-mantis-dash_04: 3354151211513192895
+      yami-mantis-dash_05: 1797651975097942092
+      yami-mantis-dash_06: 1767309273832023328
+      yami-mantis-dash_07: 3076753735536618834
+      yami-mantis-dash_08: 4501853452505790186
+      yami-mantis-dash_09: 2994988018343541206
+      yami-mantis-dash_10: 746432677397698779
+      yami-mantis-dash_11: 2560147580779342281
+      yami-mantis-dash_12: 629727125411893846
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

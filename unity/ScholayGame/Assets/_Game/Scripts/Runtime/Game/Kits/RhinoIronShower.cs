@@ -20,7 +20,7 @@ namespace ScholayGame
     /// message plus one per hit, however many sparks it shows.
     internal sealed class RhinoIronShower : MonoBehaviour
     {
-        public const int Looks = 90, ChargedLooks = 45;
+        public const int Looks = 90, ChargedLooks = 45, JetLooks = 22, GatlingLooks = 8, ChainLooksCount = 34;
         const float SplitChance = .33f, BounceChance = .5f;
         static readonly Color Spark = new(1f, .66f, .29f);
 
@@ -28,14 +28,25 @@ namespace ScholayGame
         [Serializable] internal struct Fan
         {
             public int epoch, seed, swing, n, order;
-            public float x, batY, depth, h, facing, power, lift, airAngle;
+            public float x, feet, batY, depth, h, facing, power, lift, airAngle;
+            /// Batted from up on the 扑翼机 or the 公交车's deck (RhinoBatSpark.FromAbove): 1 at an enemy `ahead` of the bat whose
+            /// middle is `middle` over the floor, 2 at nobody, level; 0 from anywhere else. Until overTo its sparks are drawn over
+            /// the machine (order `over`): they fly out past its near side, not through it.
+            public int aimed, over;
+            public float ahead, middle, overTo;
+            /// Batted from a friend's back (12-25): how far the bat's head is from (x, batY), ahead and up. Only what is seen starts
+            /// there; the sparks that hurt fly from (x, h) as ever, and their pictures join them within JoinTime.
+            public float tipX, tipY;
         }
+        const float JoinTime = .22f;
+        /// Where a damage spark of `fan` is seen, `age` seconds after it left the bat.
+        internal static Vector3 Seen(in Fan fan, float x, float depth, float h, float age) =>
+            Floor.Point(x, depth, h) + new Vector3(fan.tipX, fan.tipY) * Mathf.Clamp01(1f - age / JoinTime);
 
         [Serializable] sealed class Strike
         {
             public int epoch, seed, index;
             public float x, depth, h;
-            public bool burst;
         }
 
         enum Kind { Look, Copy, Shard }
@@ -46,7 +57,8 @@ namespace ScholayGame
             public SpriteRenderer sr;
             public float x, depth, h, vx, vh, vdepth, sideways, drag, life, age, split = -1f;
             public int index, bounces;
-            public bool embers, burst;
+            public bool embers, charged;
+            public float landX, landDepth;
             public Vector3 shown;
         }
 
@@ -60,6 +72,10 @@ namespace ScholayGame
         static Transform poolRoot;
 
         readonly List<Particle> particles = new();
+        /// Pops still to go off (a charged swing's landed sparks), by this shower's own clock.
+        readonly List<(float at, float x, float depth, float h)> crackle = new();
+        /// For tests: where each charged spark came down on this machine.
+        internal static readonly Dictionary<(int seed, int index), Vector2> Band = new();
         System.Random rng;
         Fan fan;
         bool host;
@@ -89,12 +105,12 @@ namespace ScholayGame
         }
 
         /// A damage spark hit an enemy on the host: the guests' copy stops there.
-        internal static void Struck(int seed, int index, float x, float depth, float h, bool burst)
+        internal static void Struck(int seed, int index, float x, float depth, float h)
         {
             if (!LanWorld.HostWorld) return;
             Strikes++;
             LanSession.Broadcast("world.ironspark", JsonUtility.ToJson(new Strike
-                { epoch = LanSession.RoomEpoch, seed = seed, index = index, x = x, depth = depth, h = h, burst = burst }));
+                { epoch = LanSession.RoomEpoch, seed = seed, index = index, x = x, depth = depth, h = h }));
         }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
@@ -119,43 +135,52 @@ namespace ScholayGame
             {
                 var s = JsonUtility.FromJson<Strike>(json);
                 if (s.epoch != LanSession.RoomEpoch) return;
-                // the burst shows once: here, unless the copy already came down (and burst) by itself
-                bool live = Live.TryGetValue(s.seed, out var shower) && shower;
-                if (s.burst && (!live || shower.EndCopy(s.index))) BurstFx(s.x, s.depth);
-                else if (live) shower.EndCopy(s.index);
+                if (Live.TryGetValue(s.seed, out var shower) && shower && shower.EndCopy(s.index) &&
+                    (BatSwing)shower.fan.swing == BatSwing.Gatling) Ember(s.x, s.depth);   // the ember at the enemy's feet, as on the host
             }
         }
 
         void Begin()
         {
-            bool charged = fan.swing == (int)BatSwing.Charged;
-            var bat = new Vector3(fan.x, fan.batY, 0f);
-            // the bat meets the ball: a crack, a flare and a flash that lights the room
-            FxClip.Play("shot-fizzle", bat, fan.order, width: charged ? 1.5f : 1.15f, tint: Spark, seconds: .2f);
-            SkillFx.Flash(bat, Spark, charged ? 4.5f : 3.5f, charged ? 1.3f : 1f, .3f, peakAt: .1f);
-            GameAudio.At(GameAudio.Cue.IronCrack, fan.x, charged ? .85f : 1f);
+            var swing = (BatSwing)fan.swing;
+            bool charged = swing == BatSwing.Charged;
+            var bat = new Vector3(fan.x + fan.tipX, fan.batY + fan.tipY, 0f);
+            // the bat meets the ball: a crack, a flare and a flash that lights the room. The Ua moves fire many times a
+            // second, so theirs are smaller (the 铁花加特林's smallest); 火流星 has no bat, only the chain's hub.
+            float flare = charged ? 1.5f : swing == BatSwing.Gatling ? .7f : swing == BatSwing.Jet ? .9f : 1.15f;
+            if (swing != BatSwing.Chain) FxClip.Play("shot-fizzle", bat, fan.order, width: flare, tint: Spark, seconds: .2f);
+            float glow = swing switch { BatSwing.Charged => 4.5f, BatSwing.Gatling => 2.2f, BatSwing.Jet or BatSwing.Chain => 2.8f, _ => 3.5f };
+            SkillFx.Flash(bat, Spark, glow, charged ? 1.3f : swing == BatSwing.Gatling ? .6f : 1f, .3f, peakAt: .1f);
+            if (charged) GameAudio.At(GameAudio.Cue.BatHeavy, fan.x, Mathf.Lerp(1.05f, .92f, fan.power - 1f));   // 主创 12-22: one dull, heavy, loud blow
+            else GameAudio.At(GameAudio.Cue.IronCrack, fan.x, swing == BatSwing.Gatling ? 1.2f : swing == BatSwing.Jet ? 1.1f : 1f,
+                louder: swing == BatSwing.Gatling ? .6f : 1f);
 
             if (!host)
             {   // the damage sparks, flying the host's curves
                 var plan = RhinoBatSpark.Plan(fan);
                 int bounces = RhinoBatSpark.ShapeOf((BatSwing)fan.swing, fan.airAngle).bounces;
                 for (int i = 0; i < plan.Length; i++)
-                    Add(new Particle { kind = Kind.Copy, index = i, x = fan.x, depth = fan.depth, h = fan.h, vx = plan[i].vx,
+                    Add(new Particle { kind = Kind.Copy, index = i, x = fan.x + plan[i].ox, depth = fan.depth, h = fan.h + plan[i].oh, vx = plan[i].vx,
                         vh = plan[i].vh, sideways = plan[i].sideways, drag = RhinoBatSpark.Drag, life = RhinoBatSpark.MaxLife,
-                        bounces = bounces, embers = plan[i].embers, burst = charged }, true);
+                        bounces = bounces, embers = plan[i].embers, charged = charged,
+                        landX = plan[i].landX, landDepth = plan[i].landDepth }, true);
                 Copies += plan.Length;
                 CopiesMade += plan.Length;
             }
 
-            // the shower around them: wider and higher than the fan, around where the swing aims
-            var shape = RhinoBatSpark.ShapeOf((BatSwing)fan.swing, fan.airAngle);
-            float aim = (shape.pitchMin + shape.pitchMax) * .5f + 12f;
-            int looks = charged ? ChargedLooks : Looks;
+            if (swing == BatSwing.Chain) { ChainLooks(); return; }
+            // the shower around them: wider and higher than the fan, around where the swing aims (the Ua moves' narrower
+            // and thinner: many shots a second)
+            var shape = RhinoBatSpark.ShapeOf(swing, fan.airAngle);
+            float aim = (shape.pitchMin + shape.pitchMax) * .5f + (swing is BatSwing.Jet or BatSwing.Gatling ? 0f : 12f);
+            float cone = swing switch { BatSwing.Jet => 9f, BatSwing.Gatling => 28f, _ => 42f };
+            if (fan.aimed > 0) { aim = RhinoBatSpark.AimOf(fan); cone = 20f; }   // where the sparks that hurt go
+            int looks = charged ? ChargedLooks : swing == BatSwing.Jet ? JetLooks : swing == BatSwing.Gatling ? GatlingLooks : Looks;
             for (int i = 0; i < looks; i++)
             {
-                float pitch = (aim + R(-42f, 42f)) * Mathf.Deg2Rad;
-                float speed = R(7f, 21f) * (charged ? 1.15f : 1f);
-                Add(new Particle { kind = Kind.Look, x = fan.x, depth = fan.depth, h = fan.h,
+                float pitch = (aim + R(-cone, cone)) * Mathf.Deg2Rad;
+                float speed = (swing == BatSwing.Jet ? R(12f, 22f) : R(7f, 21f)) * (charged ? 1.15f : 1f);
+                Add(new Particle { kind = Kind.Look, x = fan.x + fan.tipX, depth = fan.depth, h = Mathf.Max(.05f, fan.h + fan.tipY),
                     vx = fan.facing * speed * Mathf.Cos(pitch), vh = speed * Mathf.Sin(pitch), vdepth = R(-1.8f, 1.8f),
                     drag = R(2.2f, 3.4f), life = R(.6f, 1.5f),
                     split = rng.NextDouble() < SplitChance ? R(.16f, .42f) : -1f,
@@ -163,15 +188,32 @@ namespace ScholayGame
             }
         }
 
+        /// 火流星's look: the chain's turn drawn as sparks flung off it all the way round its circle, each along it (the
+        /// top running forward), a ring of light that faces the camera while they fly apart.
+        void ChainLooks()
+        {
+            for (int i = 0; i < ChainLooksCount; i++)
+            {
+                float a = (i + R(0f, 1f)) / ChainLooksCount * Mathf.PI * 2f;
+                float ox = fan.facing * RhinoBatSpark.ChainRadius * Mathf.Cos(a), oh = RhinoBatSpark.ChainRadius * Mathf.Sin(a);
+                float speed = R(4f, 11f);
+                Add(new Particle { kind = Kind.Look, x = fan.x + ox, depth = fan.depth, h = Mathf.Max(.05f, fan.h + oh),
+                    vx = fan.facing * Mathf.Sin(a) * speed, vh = -Mathf.Cos(a) * speed, vdepth = R(-1.2f, 1.2f),
+                    drag = R(2.4f, 3.6f), life = R(.45f, 1.1f),
+                    split = rng.NextDouble() < SplitChance * .5f ? R(.16f, .4f) : -1f,
+                    bounces = rng.NextDouble() < BounceChance ? 1 : 0 }, false);
+            }
+        }
+
         void Add(Particle p, bool hot)
         {
             p.sr = Rent(hot, p.vx, p.vh);
-            p.shown = Floor.Point(p.x, p.depth, p.h);
+            p.shown = At(p);
             particles.Add(p);
             Draw(p, 0f);
         }
 
-        /// Stops the copy of damage spark `index`; false when it had already come down.
+        /// Stops the copy of damage spark `index`, unless it has already come down.
         bool EndCopy(int index)
         {
             foreach (var p in particles)
@@ -184,6 +226,8 @@ namespace ScholayGame
             float dt = Time.deltaTime;
             if (dt <= 0f) return;
             alive += dt;
+            for (int i = crackle.Count - 1; i >= 0; i--)
+                if (crackle[i].at <= alive) { var c = crackle[i]; crackle.RemoveAt(i); PopFx(c.x, c.depth, c.h, 1f); }
             int count = particles.Count;
             for (int i = 0; i < count; i++)
             {
@@ -219,7 +263,7 @@ namespace ScholayGame
                         else
                         {
                             p.life = 0f; Copies--;
-                            if (p.burst) BurstFx(p.x, p.depth); else Landed(fan.seed, p.x, p.depth, p.vx, p.embers);
+                            if (p.charged) Crackle(fan.seed, p.index, p.landX, p.landDepth); else Landed(fan.seed, p.x, p.depth, p.vx, p.embers);
                         }
                     }
                     else if (p.bounces-- > 0)
@@ -240,7 +284,7 @@ namespace ScholayGame
                 particles.RemoveAt(i);
             }
             // stays while the host's damage sparks can still land and shatter here (Landed)
-            if (particles.Count == 0 && alive > RhinoBatSpark.MaxLife) Destroy(gameObject);
+            if (particles.Count == 0 && crackle.Count == 0 && alive > RhinoBatSpark.MaxLife) Destroy(gameObject);
         }
 
         void Shards(float x, float depth, float vx, int n)
@@ -254,12 +298,14 @@ namespace ScholayGame
             }
         }
 
+        Vector3 At(Particle p) => p.kind == Kind.Copy ? Seen(fan, p.x, p.depth, p.h, p.age) : Floor.Point(p.x, p.depth, p.h);
+
         void Draw(Particle p, float dt)
         {
-            var at = Floor.Point(p.x, p.depth, p.h);
+            var at = At(p);
             float heat = p.kind == Kind.Copy ? 1f - p.life / RhinoBatSpark.MaxLife : p.age / Mathf.Max(.01f, p.age + p.life);
             Draw(p.sr, at, at - p.shown, dt, heat, p.kind == Kind.Copy, p.kind == Kind.Shard ? .5f : 1f);
-            p.sr.sortingOrder = Floor.Order(p.depth) + 6;
+            p.sr.sortingOrder = RhinoBatSpark.OrderOf(fan, p.x, p.depth);
             p.shown = at;
         }
 
@@ -314,9 +360,10 @@ namespace ScholayGame
             t.localScale = new Vector3(length / size.x, thick / size.y, 1f);
             t.position = at - t.right * (length * .4f);   // the head (right end of the comet) sits on the spark
             heat = Mathf.Clamp01(heat);
-            // the hot ones are added as light by SkillFxAdditive (x1.6), so they stay under white; the shower is painted
+            // the hot ones hurt, so they stand out of the painted shower: added as light by SkillFxAdditive (x1.6), an orange-red
+            // whose core alone goes past white, fading to a third as they fall
             Color c = hot
-                ? Color.Lerp(new Color(1f, .78f, .42f), new Color(1f, .48f, .14f), heat) * .55f
+                ? Color.Lerp(new Color(1f, .62f, .24f), new Color(1f, .34f, .08f), Mathf.Clamp01(heat * 2f)) * Mathf.Lerp(1f, .6f, heat)
                 : heat < .35f ? Color.Lerp(new Color(1f, .9f, .55f), new Color(1f, .55f, .12f), heat / .35f)
                 : Color.Lerp(new Color(1f, .55f, .12f), new Color(.75f, .16f, .04f), (heat - .35f) / .65f);
             c.a = hot ? 1f : Mathf.Clamp01((1f - heat) * 2.2f);
@@ -353,17 +400,51 @@ namespace ScholayGame
 
         // ---- landings, played on each side from its own sparks
 
-        /// A damage spark (or its guest copy) of the swing `seed` comes down: it shatters into shards, and one in four
-        /// leaves embers.
-        internal static void Landed(int seed, float x, float depth, float vx, bool embers)
+        /// For tests: embers of the Ua moves drawn on this machine.
+        internal static int EmbersDrawn;
+
+        /// The look of one ember on the floor.
+        internal static void Ember(float x, float depth)
         {
-            if (embers)
-                FxClip.Play("rising-embers", Floor.Point(x, depth), Floor.Order(depth) + 2, width: .7f, seconds: .5f, fade: .1f);
-            if (Live.TryGetValue(seed, out var shower) && shower) shower.Shards(x, depth, vx, 3);
+            EmbersDrawn++;
+            FxClip.Play("rising-embers", Floor.Point(x, depth), Floor.Order(depth) + 2, width: .7f, seconds: .5f, fade: .1f);
         }
 
-        /// Where a charged spark bursts.
-        internal static void BurstFx(float x, float depth) =>
-            FxClip.Play("lava-burst", Floor.Point(x, depth), Floor.Order(depth) + 4, width: 1.5f);
+        /// A damage spark (or its guest copy) of the swing `seed` comes down: it shatters into shards, and one in four
+        /// pops (主创 12-22: nothing burns on the floor); the Ua moves' leave embers.
+        internal static void Landed(int seed, float x, float depth, float vx, bool embers)
+        {
+            bool live = Live.TryGetValue(seed, out var shower) && shower;
+            if (embers && live && (BatSwing)shower.fan.swing < BatSwing.Chain) shower.PopFx(x, depth, .12f, .6f);
+            else if (embers) Ember(x, depth);
+            if (live) shower.Shards(x, depth, vx, 3);
+        }
+
+        /// A charged spark (or its guest copy) comes down: its pops go off here one after another (RhinoBatSpark.Pops).
+        internal static void Crackle(int seed, int index, float x, float depth)
+        {
+            if (Band.Count > 400) Band.Clear();
+            Band[(seed, index)] = new Vector2(x, depth);
+            if (!Live.TryGetValue(seed, out var shower) || !shower) return;
+            foreach (var pop in RhinoBatSpark.Pops(seed, index))
+                shower.crackle.Add((shower.alive + pop.at, x + pop.x, depth + pop.depth, pop.h));
+        }
+
+        /// One small pop: a spark star, a handful of streaks shot out all round it, a crack. No light, nothing left behind.
+        void PopFx(float x, float depth, float h, float size)
+        {
+            FxClip.Play("shot-fizzle", Floor.Point(x, depth, h), Floor.Order(depth) + 4, width: R(.85f, 1.15f) * size, angle: R(0f, 90f),
+                tint: Color.Lerp(Spark, Color.white, R(.3f, .8f)), seconds: .24f, first: 1);
+            GameAudio.At(GameAudio.Cue.IronCrackle, x, R(.85f, 1.25f), louder: 2.2f * size);
+            int rays = size < 1f ? 4 : 7;
+            float turn = R(0f, Mathf.PI * 2f);
+            for (int k = 0; k < rays; k++)
+            {
+                float a = turn + (k + R(-.3f, .3f)) / rays * Mathf.PI * 2f, v = R(3f, 5f) * size;
+                float vx = Mathf.Cos(a) * v, vh = Mathf.Sin(a) * v;
+                particles.Add(new Particle { kind = Kind.Shard, x = x, depth = depth, h = h, vx = vx, vh = vh, drag = 5f,
+                    life = R(.16f, .28f), sr = Rent(false, vx, vh), shown = Floor.Point(x, depth, h) });
+            }
+        }
     }
 }

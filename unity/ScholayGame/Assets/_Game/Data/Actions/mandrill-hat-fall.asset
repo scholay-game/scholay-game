@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: mandrill-hat-fall
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: mandrill-hat-fall
+  body:
+  - {fileID: 6421069538758559573, guid: fad500ecd12634933b53b9ca50c66c7c, type: 3}
+  - {fileID: 1958510856745179355, guid: fad500ecd12634933b53b9ca50c66c7c, type: 3}
+  - {fileID: 7513229980320442560, guid: fad500ecd12634933b53b9ca50c66c7c, type: 3}
+  - {fileID: -1103700749064671193, guid: fad500ecd12634933b53b9ca50c66c7c, type: 3}
+  - {fileID: -5693031980862393834, guid: fad500ecd12634933b53b9ca50c66c7c, type: 3}
+  - {fileID: 2089184719764739055, guid: fad500ecd12634933b53b9ca50c66c7c, type: 3}
+  - {fileID: 9098072329550745181, guid: fad500ecd12634933b53b9ca50c66c7c, type: 3}
+  - {fileID: 6380214154905706212, guid: fad500ecd12634933b53b9ca50c66c7c, type: 3}
+  - {fileID: -2044727532546218666, guid: fad500ecd12634933b53b9ca50c66c7c, type: 3}
+  - {fileID: 3819304854996183049, guid: fad500ecd12634933b53b9ca50c66c7c, type: 3}
+  - {fileID: -4931335755433588103, guid: fad500ecd12634933b53b9ca50c66c7c, type: 3}
+  - {fileID: -2741900373714753, guid: fad500ecd12634933b53b9ca50c66c7c, type: 3}
+  over: []
+  frameSeconds:
+  - 0.2
+  - 0.18
+  - 0.18
+  - 0.18
+  - 0.16
+  - 0.13
+  - 0.11
+  - 0.13
+  - 0.16
+  - 0.3
+  - 0.3
+  - 0.9
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  bakedMuzzleLower: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

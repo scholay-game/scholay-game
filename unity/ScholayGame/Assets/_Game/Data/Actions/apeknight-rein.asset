@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: apeknight-rein
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: apeknight-rein
+  body:
+  - {fileID: 3376133191213555602, guid: 40784f743c06a4b5b9e8fb86b8f888ee, type: 3}
+  - {fileID: 662526347373404926, guid: 40784f743c06a4b5b9e8fb86b8f888ee, type: 3}
+  - {fileID: 4905568044379704488, guid: 40784f743c06a4b5b9e8fb86b8f888ee, type: 3}
+  - {fileID: -4303060816475872044, guid: 40784f743c06a4b5b9e8fb86b8f888ee, type: 3}
+  - {fileID: -3518427702274185799, guid: 40784f743c06a4b5b9e8fb86b8f888ee, type: 3}
+  - {fileID: -7937124733641397911, guid: 40784f743c06a4b5b9e8fb86b8f888ee, type: 3}
+  - {fileID: 7265454773482033435, guid: 40784f743c06a4b5b9e8fb86b8f888ee, type: 3}
+  - {fileID: -6090902313971563641, guid: 40784f743c06a4b5b9e8fb86b8f888ee, type: 3}
+  - {fileID: 2939604697090573065, guid: 40784f743c06a4b5b9e8fb86b8f888ee, type: 3}
+  over: []
+  frameSeconds:
+  - 0.08
+  - 0.09
+  - 0.12
+  - 0.12
+  - 0.06
+  - 0.08
+  - 0.09
+  - 0.1
+  - 0.11
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: 5
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

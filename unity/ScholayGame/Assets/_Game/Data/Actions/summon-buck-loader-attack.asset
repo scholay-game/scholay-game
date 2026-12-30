@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: summon-buck-loader-attack
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: summon-buck-loader-attack
+  body:
+  - {fileID: 934520803882088911, guid: 1db09e9ff95cd4cfd86f38ef3a7268d7, type: 3}
+  - {fileID: 1531209946885714472, guid: 1db09e9ff95cd4cfd86f38ef3a7268d7, type: 3}
+  - {fileID: -6144496665344412750, guid: 1db09e9ff95cd4cfd86f38ef3a7268d7, type: 3}
+  - {fileID: 5216611457075893005, guid: 1db09e9ff95cd4cfd86f38ef3a7268d7, type: 3}
+  - {fileID: -8981545005626670045, guid: 1db09e9ff95cd4cfd86f38ef3a7268d7, type: 3}
+  - {fileID: 8462994811445704469, guid: 1db09e9ff95cd4cfd86f38ef3a7268d7, type: 3}
+  over: []
+  frameSeconds:
+  - 0.05
+  - 0.05
+  - 0.1
+  - 0.1
+  - 0.15
+  - 0.07
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: 3
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

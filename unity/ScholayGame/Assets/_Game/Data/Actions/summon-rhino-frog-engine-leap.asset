@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: summon-rhino-frog-engine-leap
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: summon-rhino-frog-engine-leap
+  body:
+  - {fileID: -4116330629603584281, guid: daf8bbc6902634aa9bf2fa0d551e2b48, type: 3}
+  - {fileID: -7094387953964698486, guid: daf8bbc6902634aa9bf2fa0d551e2b48, type: 3}
+  - {fileID: -4841877356324379310, guid: daf8bbc6902634aa9bf2fa0d551e2b48, type: 3}
+  - {fileID: 4110177661717154198, guid: daf8bbc6902634aa9bf2fa0d551e2b48, type: 3}
+  - {fileID: 1443870557805653716, guid: daf8bbc6902634aa9bf2fa0d551e2b48, type: 3}
+  - {fileID: 4752205277233291601, guid: daf8bbc6902634aa9bf2fa0d551e2b48, type: 3}
+  - {fileID: -8735050516371138690, guid: daf8bbc6902634aa9bf2fa0d551e2b48, type: 3}
+  - {fileID: 1441146895871590148, guid: daf8bbc6902634aa9bf2fa0d551e2b48, type: 3}
+  - {fileID: 6832393156851216318, guid: daf8bbc6902634aa9bf2fa0d551e2b48, type: 3}
+  - {fileID: 2071311677430655587, guid: daf8bbc6902634aa9bf2fa0d551e2b48, type: 3}
+  - {fileID: 354493951843776259, guid: daf8bbc6902634aa9bf2fa0d551e2b48, type: 3}
+  over: []
+  frameSeconds:
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: 1
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

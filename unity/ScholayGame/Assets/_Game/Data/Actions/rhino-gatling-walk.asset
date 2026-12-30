@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: rhino-gatling-walk
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: rhino-gatling-walk
+  body:
+  - {fileID: 4018372245485635559, guid: 38aa3b3895a9d44d09bb77b6d2c9b007, type: 3}
+  - {fileID: 1141402075829089579, guid: 38aa3b3895a9d44d09bb77b6d2c9b007, type: 3}
+  - {fileID: 6143884727222999095, guid: 38aa3b3895a9d44d09bb77b6d2c9b007, type: 3}
+  - {fileID: -407341137670355514, guid: 38aa3b3895a9d44d09bb77b6d2c9b007, type: 3}
+  - {fileID: 1003376703173404994, guid: 38aa3b3895a9d44d09bb77b6d2c9b007, type: 3}
+  - {fileID: -2317692070842857615, guid: 38aa3b3895a9d44d09bb77b6d2c9b007, type: 3}
+  - {fileID: -5730847552429999298, guid: 38aa3b3895a9d44d09bb77b6d2c9b007, type: 3}
+  - {fileID: -2085075304838364277, guid: 38aa3b3895a9d44d09bb77b6d2c9b007, type: 3}
+  over: []
+  frameSeconds:
+  - 0.09
+  - 0.09
+  - 0.09
+  - 0.09
+  - 0.09
+  - 0.09
+  - 0.09
+  - 0.09
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle:
+  - {x: 1.09, y: 0.71}
+  - {x: 1.07, y: 0.73}
+  - {x: 1, y: 0.75}
+  - {x: 0.94, y: 0.75}
+  - {x: 0.91, y: 0.71}
+  - {x: 0.92, y: 0.71}
+  - {x: 0.96, y: 0.75}
+  - {x: 1.05, y: 0.75}
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

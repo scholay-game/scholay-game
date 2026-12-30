@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: summon-buck-jailbreaker-attack
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: summon-buck-jailbreaker-attack
+  body:
+  - {fileID: -3736757924146268790, guid: 608fca31d07974770bb882cf44d57be9, type: 3}
+  - {fileID: 387856347505534223, guid: 608fca31d07974770bb882cf44d57be9, type: 3}
+  - {fileID: -8351621047507546035, guid: 608fca31d07974770bb882cf44d57be9, type: 3}
+  - {fileID: -3202534497975967763, guid: 608fca31d07974770bb882cf44d57be9, type: 3}
+  - {fileID: -3410573268766589369, guid: 608fca31d07974770bb882cf44d57be9, type: 3}
+  - {fileID: -839957189068469388, guid: 608fca31d07974770bb882cf44d57be9, type: 3}
+  over: []
+  frameSeconds:
+  - 0.09
+  - 0.16
+  - 0.08
+  - 0.09
+  - 0.08
+  - 0.09
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: 2
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

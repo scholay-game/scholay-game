@@ -6,7 +6,17 @@ namespace ScholayGame
     /// Small procedural sprites for placeholders and effects (no art needed yet).
     public static class SpriteFactory
     {
-        public enum Kind { Square, Circle, Ring, Star, Bullet, Blob, ShotTracer, FistWave, ThreatEllipse, ThreatBox, ThreatArrow, ThreatCurrent, FloorTarget, ThreatAim, ThreatCrescent }
+        public enum Kind { Square, Circle, Ring, Star, Bullet, Blob, ShotTracer, FistWave, ThreatEllipse, ThreatBox, ThreatArrow, ThreatCurrent, FloorTarget, ThreatAim, ThreatCrescent,
+            // friendly floor zones painted by the image model (FloorDecal): the lit door edge, pickup glow, the camp's firing line
+            DoorBack, PickupGlow, ChalkLine, ChalkTick, Puddle,
+            ThreatNet,    // 咒之蛹's 天罗地网: a cell of knotted cloth that pulls tight
+            ThreatWheel,  // 狄罚's 轮盘: six sectors, a pair of them safe
+            ThreatWater,  // 电鳗电池's 积水: a puddle, still until it goes live
+            ThreatWet,    // the damp floor round it, under every puddle
+            ThreatBeam,   // 讲解员机甲's beam where it falls on the floor
+            ThreatPlaster, // dust and plaster coming down where something is about to fall (议长's gavels, 誓约圣像's rocks)
+            ThreatHoly,   // 誓约圣像's light along a line, in flakes
+            ThreatDream } // 食梦貘's haze along a line
         static readonly Dictionary<Kind, Sprite> cache = new Dictionary<Kind, Sprite>();
 
         public static Sprite Get(Kind k)
@@ -23,7 +33,7 @@ namespace ScholayGame
             int w = 32, h = 32;
             if (k == Kind.Bullet) { w = 32; h = 8; }
             if (k == Kind.Blob) { w = 64; h = 56; }
-            if (k == Kind.ShotTracer) { w = (int)GameConst.PPU; h = 4; }
+            if (k == Kind.ShotTracer) { w = (int)(GameConst.PPU * Shot.PelletTail); h = 10; }
             if (k == Kind.FistWave) { w = 64; h = 48; }
             if (k >= Kind.ThreatEllipse) { w = 256; h = 128; }
             var tex = new Texture2D(w, h, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
@@ -54,6 +64,19 @@ namespace ScholayGame
                 case Kind.FloorTarget:
                 case Kind.ThreatAim:
                 case Kind.ThreatCrescent:
+                case Kind.ThreatNet:
+                case Kind.ThreatWheel:
+                case Kind.ThreatWater:
+                case Kind.ThreatWet:
+                case Kind.ThreatBeam:
+                case Kind.ThreatPlaster:
+                case Kind.ThreatHoly:
+                case Kind.ThreatDream:
+                case Kind.DoorBack:
+                case Kind.PickupGlow:
+                case Kind.ChalkLine:
+                case Kind.ChalkTick:
+                case Kind.Puddle:
                 {
                     float u = Mathf.Abs(dx / cx), v = Mathf.Abs(dy / cy);
                     float edge = k == Kind.ThreatEllipse ? u * u + v * v : Mathf.Max(u, v);
@@ -70,9 +93,15 @@ namespace ScholayGame
                 }
                 case Kind.ShotTracer:
                 {
-                    float t = x / w;
-                    if (t < 0.55f && Mathf.Abs(dy) > 1f) return clear;
-                    return new Color32(255, 255, 255, (byte)Mathf.Lerp(95f, 255f, Mathf.Min(1f, 1.5f * t)));
+                    // a lead pellet: a round grain at the tip, lit from above, and a faint thin tail behind it
+                    float px = x - (w - cy), pr = Mathf.Sqrt(px * px + dy * dy);
+                    if (pr <= cy)
+                    {
+                        byte lit = (byte)(pr > cy - 1f ? 120 : dy > .5f && px < 1f ? 255 : 205);
+                        return new Color32(lit, lit, lit, 255);
+                    }
+                    if (px > 0f || Mathf.Abs(dy) > 1f) return clear;
+                    return new Color32(255, 255, 255, (byte)Mathf.Lerp(0f, 80f, x / (w - cy)));
                 }
                 case Kind.Circle: return r <= w / 2f ? white : clear;
                 case Kind.Ring: return r <= w / 2f && r >= w / 2f - 3 ? white : clear;

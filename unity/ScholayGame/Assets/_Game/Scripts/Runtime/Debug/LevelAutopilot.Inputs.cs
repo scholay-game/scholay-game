@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Linq;
 using UnityEngine;
 
 namespace ScholayGame
@@ -28,7 +29,7 @@ namespace ScholayGame
             PlayerController.ChordWindow = .25f;
 
             // ---- J+L: L starts the back-hop, J right after takes it back and casts the rapid core instead
-            var rapid = Ready(bar, PlayerController.RapidSlot);
+            var rapid = Ready(bar, p.TriggerSlot(PlayerController.RapidSlot));
             int uses = rapid?.Uses ?? 0, chords = p.ChordCasts;
             float x0 = p.Body.x;
             p.autoBackHopPress = true; yield return null;
@@ -42,7 +43,7 @@ namespace ScholayGame
             yield return IaiMove(bar);
 
             // ---- K+L: K starts the swing, L right after cuts it and casts the combo core; no back-hop
-            var combo = Ready(bar, PlayerController.ComboSlot);
+            var combo = Ready(bar, p.TriggerSlot(PlayerController.ComboSlot));
             uses = combo?.Uses ?? 0; chords = p.ChordCasts;
             p.autoMeleePress = true; yield return null;
             bool swung = p.State == PlayerState.Melee;
@@ -55,7 +56,7 @@ namespace ScholayGame
 
             // ---- a guest's chord (LAN host): its L already started the back-hop here; its K+L, judged on its own
             // machine, takes the hop back the same way
-            combo = Ready(bar, PlayerController.ComboSlot);
+            combo = Ready(bar, p.TriggerSlot(PlayerController.ComboSlot));
             uses = combo?.Uses ?? 0;
             p.autoBackHopPress = true; yield return null;
             bool queued = p.QueueLanChord(PlayerController.ComboSlot);
@@ -68,7 +69,7 @@ namespace ScholayGame
 
             // ---- 空格+L: L on the way up does nothing; L at the jump's peak casts the ride / transform core (a car
             // still parked from an earlier check is brought over, see below)
-            var ride = Ready(bar, PlayerController.RideSlot);
+            var ride = Ready(bar, p.TriggerSlot(PlayerController.RideSlot));
             uses = ride?.Uses ?? 0;
             int apex = p.ApexCasts, interrupted = p.CastsInterrupted;
             string said = null; System.Action<string> listen = m => said = m;
@@ -99,7 +100,7 @@ namespace ScholayGame
                 yield return Settle();
                 var parked = machines.VehicleRoot;
                 bool left = !machines.Driving && parked;
-                ride = Ready(bar, PlayerController.RideSlot);
+                ride = Ready(bar, p.TriggerSlot(PlayerController.RideSlot));
                 uses = ride?.Uses ?? 0;
                 said = null;
                 p.Notice += listen;
@@ -122,7 +123,7 @@ namespace ScholayGame
 
             // ---- 长按 K (接招): a tap is a swing; held past the threshold the hero takes the stance, and let go untouched
             // casts the plain technique core
-            var tech = Ready(bar, PlayerController.TechniqueSlot);
+            var tech = Ready(bar, p.TriggerSlot(PlayerController.TechniqueSlot));
             uses = tech?.Uses ?? 0;
             int holds = p.HoldCasts, bonuses = p.CatchBonusesTaken;
             p.autoMeleePress = true; p.autoMeleeHeld = true; yield return null;
@@ -134,13 +135,13 @@ namespace ScholayGame
             yield return null;
             p.autoMeleePress = true; p.autoMeleeHeld = true; yield return null;
             yield return GameTime(PlayerController.HoldMeleeSeconds + .05f);
-            string meter = Lamps();   // [guard][攒劲]: the guard lamp lit cyan, 攒劲 still out
+            string meter = Lamps();   // [guard][攒劲]: the guard lamp lit purple, 攒劲 still out
             float released = p.X, facing = p.Facing;
             bool stance = p.InCatchStance;
             Capture("inputs_catch_stance");
             p.autoMeleeHeld = false; yield return null;
             yield return Until(() => tech == null || tech.Uses > uses, 1.5f);
-            Check(tech != null && tapOnly && stance && meter == "Cyan Off" && p.HoldCasts == holds + 1 && tech.Uses == uses + 1 &&
+            Check(tech != null && tapOnly && stance && meter == "Purple Off" && p.HoldCasts == holds + 1 && tech.Uses == uses + 1 &&
                   p.LastCatch == CatchResult.Plain && p.CatchBonusesTaken == bonuses,
                 $"inputs: K held takes the 接招 stance and let go untouched casts slot 5 {tech?.name} plain, the bar over the head lights its guard lamp ({meter}); a tap only swings ({tapOnly}, stance {stance}, holds +{p.HoldCasts - holds}, uses +{(tech?.Uses ?? 0) - uses}, last {p.LastCatch}, bonus +{p.CatchBonusesTaken - bonuses})");
             yield return Settle();
@@ -152,7 +153,7 @@ namespace ScholayGame
             bool god = Dev.God;
             Dev.SetGod(false);
             p.Heal();
-            tech = Ready(bar, PlayerController.TechniqueSlot);
+            tech = Ready(bar, p.TriggerSlot(PlayerController.TechniqueSlot));
             uses = tech?.Uses ?? 0;
             int precise = p.PreciseCatches, hp = p.Hp;
             bonuses = p.CatchBonusesTaken;
@@ -171,7 +172,7 @@ namespace ScholayGame
 
             // ---- 接招 硬扛: a later blow lands at half without staggering and builds 攒劲; let go casts the stronger core
             p.Heal();
-            tech = Ready(bar, PlayerController.TechniqueSlot);
+            tech = Ready(bar, p.TriggerSlot(PlayerController.TechniqueSlot));
             uses = tech?.Uses ?? 0;
             int tanked = p.TankedBlows;
             hp = p.Hp;
@@ -182,13 +183,13 @@ namespace ScholayGame
             bool landed = p.InCatchStance && p.TakeHit(12, p.X + p.Facing * .8f, false);
             yield return null;
             bool braced = p.State == PlayerState.Free && p.InCatchStance && p.CatchCharge == 1;
-            string charged = Lamps();   // 攒劲 lit gold beside the guard
+            string charged = Lamps();   // 攒劲 lit white beside the guard
             Capture("inputs_catch_tanked");
             int lost = hp - p.Hp, cut = Mathf.Max(1, Mathf.RoundToInt(12 * (1f - PlayerController.CatchCut)));
             p.autoMeleeHeld = false; yield return null;
             yield return Until(() => tech == null || tech.Uses > uses, 1.5f);
             Dev.SetGod(god);
-            Check(tech != null && landed && braced && lost == cut && charged == "Cyan Gold" && p.TankedBlows == tanked + 1 &&
+            Check(tech != null && landed && braced && lost == cut && charged == "Purple White" && p.TankedBlows == tanked + 1 &&
                   tech.Uses == uses + 1 && p.LastCatch == CatchResult.Tanked && p.CatchBonusesTaken == bonuses + 1,
                 $"inputs: a blow later in the stance is taken (硬扛): {lost} of 12 (want {cut}), no stagger, 攒劲, and let go casts {tech?.name} with the bonus (braced {braced}, bar {charged}, uses +{(tech?.Uses ?? 0) - uses}, last {p.LastCatch}, bonus +{p.CatchBonusesTaken - bonuses})");
             Check(MoveCatch(p) == CatchResult.Tanked, $"inputs: {tech?.name} plays its 硬扛 version (record {MoveCatch(p)})");
@@ -197,7 +198,7 @@ namespace ScholayGame
 
             // ---- 被动: a kill of a normal enemy adds one follower of the summon core, no key and no cooldown; at most
             // MaxFollowers each
-            var summon = Ready(bar, PlayerController.SummonSlot);
+            var summon = Ready(bar, p.TriggerSlot(PlayerController.SummonSlot));
             uses = summon?.Uses ?? 0;
             p.ClearFollowers();
             int added = p.FollowersAdded;
@@ -234,7 +235,7 @@ namespace ScholayGame
                 yield return Until(() => p.State == PlayerState.Free, 2f);
                 yield return Wait(.2f);
                 var row = p.CampSkillBar;
-                var move = row != null ? Ready(row, PlayerController.TechniqueSlot) : null;
+                var move = row != null ? Ready(row, p.TriggerSlot(PlayerController.TechniqueSlot)) : null;
                 uses = move?.Uses ?? 0;
                 bonuses = p.CatchBonusesTaken;
                 Dev.SetGod(false);
@@ -276,7 +277,7 @@ namespace ScholayGame
                 d.ClearEnemies();
                 yield return null;
                 Check(first && second && third && !fourth && count == PlayerController.MaxFollowers && p.Followers == 0,
-                    $"inputs: {p.Def.id} gets followers of {row?.At(PlayerController.SummonSlot)?.skill?.name} up to {PlayerController.MaxFollowers} ({first}/{second}/{third}/{fourth}, {count} on the field, {p.Followers} after clearing)");
+                    $"inputs: {p.Def.id} gets followers of {row?.At(p.TriggerSlot(PlayerController.SummonSlot))?.skill?.name} up to {PlayerController.MaxFollowers} ({first}/{second}/{third}/{fourth}, {count} on the field, {p.Followers} after clearing)");
                 if (row == null) continue;
                 yield return ComboCoreMoves(row);
                 yield return MeterChecks(row);
@@ -295,12 +296,12 @@ namespace ScholayGame
 
         // J+L 居合 (0.2.0 M3): the rapid core strikes the dummy in front while the hero hops back a small step, shorter
         // and lower than the L back-hop (IaiHop: about 1.9 back and .29 high, against 3.2 and .48), and lands free.
-        // Relie's 杖挑 launches the dummy in front with the staff and a second one farther on with the crescent.
+        // Relie's 剑挑 launches the dummy in front with the staff and a second one farther on with the crescent.
         IEnumerator IaiMove(PracticeSkillBook row)
         {
             p.Teleport(0f, 1.2f, 1f);
             yield return null;
-            var iai = Ready(row, PlayerController.RapidSlot);
+            var iai = Ready(row, p.TriggerSlot(PlayerController.RapidSlot));
             int uses = iai?.Uses ?? 0;
             var dummy = d.SpawnEnemy(p.X + 1.2f, p.Depth, 500);
             var far = p.Def.id == "zebra" ? d.SpawnEnemy(p.X + 4f, p.Depth, 500) : null;
@@ -339,7 +340,7 @@ namespace ScholayGame
         {
             p.Teleport(0f, 1.2f, 1f);
             yield return null;
-            var move = Ready(row, PlayerController.TechniqueSlot);
+            var move = Ready(row, p.TriggerSlot(PlayerController.TechniqueSlot));
             int uses = move?.Uses ?? 0, precise = p.PreciseCatches;
             var foe = d.SpawnEnemy(p.X + .9f, p.Depth, 500);
             yield return null;
@@ -377,8 +378,8 @@ namespace ScholayGame
         };
 
         // K+L goes off at once (0.2.0 M3, 只换触发). Buck's one-hand flip carries him a short way forward and knocks the
-        // dummy down; Yami's back kick launches it and she rides the kick back in a short hop. Either stays inside one
-        // back-hop. Relie's 两仪掌法 has its own check (YinYangPalms).
+        // dummy down; Yami's 后撩踢 (主创 12-21) takes a half step in, no hop, and kicks the dummy away. Relie's
+        // 两仪掌法 has its own check (YinYangPalms).
         IEnumerator ComboCoreMoves(PracticeSkillBook row)
         {
             if (p.Def.id == "zebra")
@@ -388,7 +389,7 @@ namespace ScholayGame
             }
             p.Teleport(0f, 1.2f, 1f);
             yield return null;
-            var combo = Ready(row, PlayerController.ComboSlot);
+            var combo = Ready(row, p.TriggerSlot(PlayerController.ComboSlot));
             int uses = combo?.Uses ?? 0;
             var dummy = d.SpawnEnemy(p.X + 1.2f, p.Depth, 500);
             yield return null;
@@ -398,7 +399,7 @@ namespace ScholayGame
             p.autoMeleePress = true; yield return null;
             p.autoBackHopPress = true; yield return null;
             yield return Until(() => combo == null || combo.Uses > uses, 1.5f);
-            for (float end = Time.time + .7f; Time.time < end; )   // the flip runs .59 s, the kick and hop .42 s
+            for (float end = Time.time + .7f; Time.time < end; )   // the flip runs .59 s, the kick .34 s
             {
                 highest = Mathf.Max(highest, p.Body.height);
                 downed |= dummy && dummy.State is EnemyState.Down or EnemyState.Air;
@@ -414,8 +415,8 @@ namespace ScholayGame
             if (p.Def.id == "gorilla")
                 Check(ok && moved > .95f && moved < 1.4f && dealt > 0 && downed, $"inputs: {what}; the flip carries him about 1.2 forward and knocks the dummy down");
             else if (p.Def.id == "giraffe")
-                Check(ok && moved < -1.35f && moved > -1.85f && highest > .2f && highest < .5f && dealt > 0 && launched,
-                    $"inputs: {what}; the kick launches the dummy and she hops about 1.6 back, low");
+                Check(ok && moved > .2f && moved < .75f && highest < .05f && dealt > 0 && launched,
+                    $"inputs: {what}; a half step in (about {YamiPracticeCombat.BackKickStep:0.0}, no hop) and the kick sends the dummy away");
             else
                 Check(ok, $"inputs: {what}");
             d.ClearEnemies();
@@ -430,7 +431,7 @@ namespace ScholayGame
         IEnumerator YinYangPalms(PracticeSkillBook row)
         {
             var palms = p.Kit is WizardKit relie ? relie.Practice : null;
-            var combo = Ready(row, PlayerController.ComboSlot);
+            var combo = Ready(row, p.TriggerSlot(PlayerController.ComboSlot));
             p.Teleport(0f, 1.2f, 1f);
             yield return null;
             var foe = d.SpawnEnemy(p.X + .9f, p.Depth, 4000);
@@ -480,11 +481,12 @@ namespace ScholayGame
                 p.autoMeleePress = true; yield return null;
                 p.autoBackHopPress = true; yield return null;
                 yield return Until(() => combo == null || combo.Uses > uses, 1.5f);
-                float until = Time.time + 1.5f;
+                float until = Time.time + 1.5f, castAt = Time.time, landedIn = -1f;
                 do
                 {
                     bool pose = p.View.clip && p.View.clip.id == WizardPractice.YangPalmClip;
                     shown |= pose;
+                    if (landedIn < 0f && hits.Count > beforePalm) landedIn = Time.time - castAt;
                     if (pose && !captured && p.View.frame >= 4) { captured = true; Capture("inputs_yang_palm"); }
                     yield return null;
                 } while (Occupied(p) && Time.time < until);
@@ -497,8 +499,8 @@ namespace ScholayGame
                 int setOff = palms ? palms.YangPalmLayers : -1, left = WizardPractice.YinOn(foe);
                 Check(combo != null && combo.Uses == uses + 1 && shown && moved > WizardPractice.YangSlide - .15f &&
                       moved < WizardPractice.YangSlide + .1f && hits.Count > beforePalm && Mathf.Abs(palm.damage - expect) <= 1 &&
-                      setOff == WizardPractice.YinLayers && left == 0,
-                    $"inputs: zebra K+L 阳掌 slides {moved:0.00} (about {WizardPractice.YangSlide}) and sets off {setOff} 阴 for {palm.damage}{(palm.crit ? "!" : "")} (expect {expect}), {left} left (clip shown {shown}, uses +{(combo?.Uses ?? 0) - uses})");
+                      setOff == WizardPractice.YinLayers && left == 0 && landedIn >= 0f && landedIn <= WizardPractice.YangWindup + .1f,
+                    $"inputs: zebra K+L 阳掌 lands {landedIn:0.00} s after the press (about {WizardPractice.YangWindup}), slides {moved:0.00} (about {WizardPractice.YangSlide}) and sets off {setOff} 阴 for {palm.damage}{(palm.crit ? "!" : "")} (expect {expect}), {left} left (clip shown {shown}, uses +{(combo?.Uses ?? 0) - uses})");
 
                 // ---- an enemy that takes no K for 3 seconds drops its 阴; the next K starts over at 7/8
                 yield return Settle();
@@ -528,6 +530,38 @@ namespace ScholayGame
                 int anew = WizardPractice.YinOn(foe);
                 Check(laid == 2 && kept == 2 && gone == 0 && hits.Count > last && Mathf.Abs(again - 7f / 8f) < .001f && anew == 1,
                     $"inputs: zebra 阴 lasts 3 s after the last K ({laid} laid, {kept} at 2.6 s, {gone} at 3.2 s) and the next K starts over at 7/8 ({again:0.###}, {anew} 阴)");
+
+                // ---- 少阳拳 (no words in play, the lead 12-18; a ComboStance since 12-21): its four segments show as the
+                // stance's lamps over her head, three green (black fists) and a white finisher, the first going out as it
+                // lands; the black fist lays one 阴
+                yield return Until(() => p.State == PlayerState.Free && !Occupied(p), 2f);
+                var yang = p.Kit.PracticeSkill("zebra.tajriba.combo.a");
+                if (yang != null) yang.ReadyAt = 0f;
+                bool castFists = yang != null && p.UseSkillForTest(yang);
+                yield return Until(() => p.CastingSkill == null && p.Meter.lamps == 4, 2.5f);
+                string LampRow()
+                {
+                    var m = p.Meter; string row = "";
+                    for (int i = 0; i < m.lamps; i++) row += m.LampAt(i, out _).ToString()[0];
+                    return row;
+                }
+                string atCast = LampRow();
+                p.Teleport(0f, 1.2f, 1f);
+                foe.Teleport(.9f, 1.2f);
+                yield return null;
+                int beforeFist = hits.Count, yinBefore = WizardPractice.YinOn(foe);
+                p.autoMeleePress = true; yield return null;
+                yield return Until(() => hits.Count > beforeFist, 1f);
+                yield return null;
+                string afterFirst = LampRow();
+                int yinLaid = WizardPractice.YinOn(foe) - yinBefore;
+                string palmsDrawn = DamageNumbers.StagesShown(p.MeterSeat) is { } units ? string.Join(" ", units.Select(u => u.sprite)) : "none";
+                yield return Until(() => p.State == PlayerState.Free, 1.5f);
+                Capture("inputs_meter_fists");
+                Check(castFists && atCast == "GGGW" && afterFirst == "OGGW" && yinLaid == 1 &&
+                      palmsDrawn == "melee-relie-out melee-relie-lit melee-relie-lit melee-relie-finish",
+                    $"inputs: zebra 少阳拳 shows its four segments as stance lamps, the white fist the finisher, and a black fist lays one 阴 (at the cast {atCast}, after the first fist {afterFirst}; want GGGW then OGGW; 阴 +{yinLaid}; drawn {palmsDrawn})");
+                ComboStance.Withdraw(p);
             }
             finally { CombatEvents.Hit -= Record; }
             yield return Settle();
@@ -541,7 +575,7 @@ namespace ScholayGame
         {
             p.Teleport(0f, 1.2f, 1f);
             yield return null;
-            var dive = Ready(row, PlayerController.RideSlot);
+            var dive = Ready(row, p.TriggerSlot(PlayerController.RideSlot));
             int uses = dive?.Uses ?? 0;
             p.autoJumpPress = true; yield return null;
             yield return Until(() => p.AtJumpPeak, 1f);
@@ -562,13 +596,16 @@ namespace ScholayGame
                 $"inputs: {p.Def.id} 空格+L {dive?.name} dives from the jump's peak into the floor (cast {cast}, starts at {high:0.00}, lowest {lowest:0.00} within .45 s, travel {travel:0.00}, ends {p.State} at {p.Body.height:0.00})");
         }
 
-        // A heavy blow while aiming (Yami's 神圣箭雨, Relie's 天外之力) breaks the aim at once, so the knockdown runs its
-        // course instead of leaving the hero down and invulnerable until the aim lets go.
+        // A heavy blow while aiming (Relie's 天外之力) breaks the aim at once, so the knockdown runs its
+        // course instead of leaving the hero down and invulnerable until the aim lets go. (神圣箭雨 is a J supply since
+        // 12-21 and aims at nothing; Yami's Ub moves no longer aim either: DrawBrokenByKnockdown; nor Relie's: WindUpBrokenByKnockdown.)
         IEnumerator AimBrokenByKnockdown()
         {
+            if (p.Def.id == "giraffe") { yield return DrawBrokenByKnockdown(); yield break; }
+            if (p.Def.id == "zebra") { yield return WindUpBrokenByKnockdown(); yield break; }
             p.Teleport(0f, 1.2f, 1f);
             yield return null;
-            string id = p.Def.id == "giraffe" ? "giraffe.ustadi.rapid.b" : "zebra.ustadi.charge.a";
+            string id = p.Def.id == "giraffe" ? "giraffe.ustadi.charge.a" : "zebra.ustadi.charge.a";
             var aimed = p.Kit?.PracticeSkill(id);
             if (aimed != null) aimed.ReadyAt = 0f;
             bool cast = aimed != null && p.UseSkillForTest(aimed);
@@ -589,6 +626,87 @@ namespace ScholayGame
             yield return Settle();
         }
 
+        // Yami's Ub (主创 12-21): no aim, half a second of bow draw, then one big blow. A knockdown in the draw loses the
+        // move at once (nothing leaves the bow) and she gets up as usual instead of staying rooted in the draw.
+        IEnumerator DrawBrokenByKnockdown()
+        {
+            p.Teleport(0f, 1.2f, 1f);
+            yield return null;
+            var yami = p.Kit as YamiKit;
+            var sword = p.Kit?.PracticeSkill("giraffe.ustadi.charge.a");
+            if (sword != null) sword.ReadyAt = 0f;
+            int loosed = yami != null && yami.Practice ? yami.Practice.UbLoosed : -1;
+            bool cast = sword != null && p.UseSkillForTest(sword);
+            yield return Until(() => p.CastingSkill == null, 2f);
+            yield return null;
+            bool drawing = Occupied(p);
+            yield return Until(() => !p.Invulnerable, .25f);
+            bool god = Dev.God;
+            Dev.SetGod(false);
+            bool hit = p.TakeHit(12, p.X + p.Facing * .8f, true);
+            Dev.SetGod(god);
+            yield return null; yield return null;
+            bool broken = !Occupied(p), down = p.State == PlayerState.Down;
+            yield return Until(() => p.State == PlayerState.Free, 2.5f);
+            yield return GameTime(.6f);   // past the draw's half second: nothing may leave the bow late
+            bool lost = yami != null && yami.Practice && yami.Practice.UbLoosed == loosed;
+            Check(cast && drawing && hit && broken && down && lost && p.State == PlayerState.Free,
+                $"inputs: giraffe knocked down while drawing {sword?.name}: the draw breaks at once, nothing is loosed and she gets up (cast {cast}, drawing {drawing}, hit {hit}, broken {broken}, down {down}, lost {lost}, now {p.State})");
+            p.Heal();
+            yield return Settle();
+        }
+
+        // Relie's Ub (主创 12-21): 天外之力 aims at nothing. Cast, and the wind-up holds the controls for half a second; a knockdown
+        // in it loses the move at once (no meteor lands on the dummy on the line) and she gets up as usual. Then a clean cast:
+        // the meteors rain down along her facing and the dummy 4 ahead takes several of them.
+        IEnumerator WindUpBrokenByKnockdown()
+        {
+            p.Teleport(0f, 1.2f, 1f);
+            yield return null;
+            var wizard = p.Kit as WizardKit;
+            var meteor = p.Kit?.PracticeSkill("zebra.ustadi.charge.a");
+            var dummy = d.SpawnEnemy(p.X + p.Facing * 4f, p.Depth, 5000);
+            yield return null;
+            int hp = dummy ? dummy.hp : 0;
+            if (meteor != null) meteor.ReadyAt = 0f;
+            yield return Until(() => !p.Invulnerable, 1.5f);
+            bool cast = meteor != null && p.UseSkillForTest(meteor);
+            yield return Until(() => p.CastingSkill == null, 2f);
+            bool winding = Occupied(p);
+            bool god = Dev.God;
+            Dev.SetGod(false);
+            bool hit = p.TakeHit(12, p.X + p.Facing * .8f, true);
+            Dev.SetGod(god);
+            yield return null; yield return null;
+            bool broken = !Occupied(p), down = p.State == PlayerState.Down;
+            yield return Until(() => p.State == PlayerState.Free, 2.5f);
+            yield return GameTime(.8f);   // past the wind-up and the roll: nothing may land late
+            bool lost = dummy && dummy.hp == hp;
+            Check(cast && winding && hit && broken && down && lost && p.State == PlayerState.Free,
+                $"inputs: zebra knocked down in the wind-up of {meteor?.name}: the move is lost at once, nothing lands and she gets up (cast {cast}, winding up {winding}, hit {hit}, broken {broken}, down {down}, lost {lost}, now {p.State})");
+            p.Heal();
+            yield return Until(() => !p.Invulnerable, 2f);
+
+            // the clean cast: the half-second wind-up, then the rain from just ahead of her out to MeteorLength
+            p.Teleport(0f, 1.2f, 1f);
+            yield return null;
+            if (dummy && dummy.Alive) dummy.Teleport(p.X + p.Facing * 4f, p.Depth);
+            hp = dummy ? dummy.hp : 0;
+            if (meteor != null) meteor.ReadyAt = 0f;
+            bool again = meteor != null && p.UseSkillForTest(meteor);
+            yield return Until(() => p.CastingSkill == null, 2f);
+            bool held = Occupied(p);
+            yield return GameTime(.3f);
+            bool stillHeld = Occupied(p), untouched = dummy && dummy.hp == hp;
+            yield return Until(() => !Occupied(p), 1f);
+            yield return GameTime(.8f);
+            int dealt = dummy ? hp - dummy.hp : 0, struck = wizard != null && wizard.Practice ? wizard.Practice.MeteorHits : 0;
+            Check(again && held && stillHeld && untouched && !Occupied(p) && struck == 1 && dealt > 0,
+                $"inputs: zebra {meteor?.name} winds up half a second (held {held}/{stillHeld}, dummy untouched {untouched}), then the rain comes down: {struck} struck, {dealt} dealt to the dummy 4 ahead");
+            d.ClearEnemies();
+            yield return Settle();
+        }
+
         // a Yami or Relie move that holds the controls (an aim, a form, a scripted move)
         static bool Occupied(PlayerController hero) =>
             hero.Kit is YamiKit yami && yami.Practice ? yami.Practice.OccupiesControls :
@@ -606,6 +724,7 @@ namespace ScholayGame
         {
             var skill = bar.At(slot)?.skill;
             if (skill != null) skill.ReadyAt = 0f;
+            p.ResetEvadeCooldown();   // 空中 L's own wait after an evade (PlayerController.AirEvade)
             return skill;
         }
 
@@ -638,7 +757,7 @@ namespace ScholayGame
                 d.SnapCamera();
                 yield return Settle();
                 p.ResetBatSwings();
-                var ride = Ready(bar, PlayerController.RideSlot);
+                var ride = Ready(bar, p.TriggerSlot(PlayerController.RideSlot));
                 int uses = ride?.Uses ?? 0;
                 p.autoJumpPress = true; yield return null;
                 yield return Until(() => p.AtJumpPeak, 1f);
@@ -687,7 +806,7 @@ namespace ScholayGame
                     {
                         int fans = RhinoBatSpark.Fans;
                         p.autoFire = true;
-                        yield return GameTime(.9f);
+                        yield return GameTime(p.Def.chargeSeconds + .15f);
                         bool charging = p.IsChargingRanged;
                         p.autoFire = false;
                         yield return Until(() => RhinoBatSpark.Fans > fans, 1.2f);

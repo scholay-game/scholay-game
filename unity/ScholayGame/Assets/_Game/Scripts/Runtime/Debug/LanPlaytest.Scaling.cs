@@ -95,6 +95,7 @@ namespace ScholayGame
             if (!director.Cleared)
             {
                 if (director.Wave <= scalingWave || director.EnemiesAlive == 0) return;   // the next wave is on its way
+                if (director.StillSpawning) return;   // a locked room's wave comes out a few at a time (LevelDirector.Arena)
                 var wave = Enemy.All.Where(e => e && e.Alive).ToList();
                 if (!scalingAsking)
                 {
@@ -126,7 +127,7 @@ namespace ScholayGame
                     DamageSystem.Deal(new DamagePacket { attacker = hero, owner = hero, min = 100, max = 100, noCrit = true,
                         reaction = new HitInfo { type = HitType.Light } }, boss);
                     int dealt = hp - boss.hp;
-                    if (dealt <= 0 || !boss.Alive || boss.State == EnemyState.Down || boss.Poise != poise - dealt)
+                    if (dealt <= 0 || !boss.Alive || boss.State == EnemyState.Down || boss.Poise != (Enemy.BossBaseline ? poise : poise - dealt))   // 12-21: no poise breaks
                     { Fail($"a blow of {dealt} left the boss's poise at {boss.Poise}/{boss.poiseMax} (it was {poise})"); return; }
                     Debug.Log($"[LanTest] scaling: a blow of {dealt} leaves the boss's poise at {boss.Poise}/{boss.poiseMax}; " +
                         $"one player's boss would be at {Mathf.Max(0, 160 - dealt)}/160");
@@ -188,11 +189,47 @@ namespace ScholayGame
         void ScalingLeave()
         {
             if (!LanProgress.CanAdvance) return;
+            var s = LanProgress.Campaign;
+            if (s.UsesMaze && !s.restingAtCamp) { ScalingMazeDoor(s, FindAnyObjectByType<LevelDirector>()); return; }
             foreach (var slot in LanSession.Slots)
             {
                 var actor = LanWorld.ForSeat(slot.seat);
-                if (slot.online && actor && actor.IsAlive) actor.Body.x = LevelDirector.ExitX;
+                if (slot.online && actor && actor.IsAlive) LevelDirector.StandAtExit(actor);
             }
+        }
+
+        // A maze room is left by a door, not by the right edge (ExitX moves nobody on). The goal is the chapter's 挑战房 while
+        // it is not yet cleared, then the boss's room. The host takes the door one step nearer: into a room not yet open it is
+        // a vote that takes the whole party; into a cleared room the host walks there alone (LanWorld.TickMazeVote) and takes
+        // the next door from that room, until a vote moves the party.
+        string scalingDoorAt;
+        float scalingDoorSince;
+        void ScalingMazeDoor(CampaignState s, LevelDirector director)
+        {
+            string here = LanWorld.Current ? LanWorld.Current.LocalCell : null;
+            if (string.IsNullOrEmpty(here)) here = s.MazeCell;
+            string key = LanSession.RoomEpoch + "|" + here;
+            // once a room; again if nothing came of it in 5 s (a hero just come in by a ladder is still held)
+            if (scalingDoorAt == key && Time.unscaledTime - scalingDoorSince < 5f) return;
+            var adj = s.MazeAdjacency();
+            bool Done(string cell) => s.MazeIsCleared(cell) || (cell == s.MazeCell && director.Cleared);
+            string goal = null;
+            foreach (var cell in adj.Keys) if (s.MazeCode(cell) == "挑" && !Done(cell)) { goal = cell; break; }
+            if (goal == null) foreach (var cell in adj.Keys) if (s.MazeCode(cell) == "王") { goal = cell; break; }
+            if (goal == null) { Fail("no 挑战房 or boss room in the maze of chapter " + s.chapter); return; }
+            var dist = MazeDeal.Distances(adj, goal);
+            var doors = s.MazeDoors(here).FindAll(d => s.MazeCode(d.to) != "王" || d.to == goal);
+            if (doors.Count == 0) { Fail("no door out of " + here + " toward " + goal); return; }
+            int Far((CampaignState.MazeSide side, string to) d) => dist.TryGetValue(d.to, out var v) ? v : 999;
+            doors.Sort((x, y) => Far(x).CompareTo(Far(y)));
+            var door = doors[0];
+            bool vote = !s.MazeCanWalkInto(door.to);
+            if (vote && here == s.MazeCell) Gather();
+            var spot = LevelDirector.MazeDoorSpot(door.side);
+            LanWorld.ForSeat(0).Teleport(spot.x, spot.y, 1f);
+            scalingDoorAt = key; scalingDoorSince = Time.unscaledTime;
+            Debug.Log($"[LanTest] scaling: maze door {here} → {door.to} ({s.MazeCode(door.to)}, {(vote ? "a vote" : "alone")}), " +
+                $"on the way to {goal} ({s.MazeCode(goal)})");
         }
 
         // What a seat has had out of its kills: 数据 and 样本 on the floor for it, in its backpack and in its drop meters.
@@ -231,6 +268,10 @@ namespace ScholayGame
                 case NodeKind.Elite:
                     crowd = true;
                     if (n == 1) { soloMobs = LevelDirector.SoloWave1; paidMobs = Mathf.Min(soloMobs, LevelDirector.PaidWave1); }
+                    else if (n < director.TotalWaves)
+                    {   // 撑过三波 (ChallengeRoom): a second wave of mobs before the elites
+                        soloMobs = LevelDirector.SoloWave2; paidMobs = Mathf.Min(soloMobs, LevelDirector.PaidWave2);
+                    }
                     else
                     {
                         elites = Mathf.Clamp(CycleBalance.ElitesOf(campaign.playthrough), 0, 6);
@@ -298,7 +339,7 @@ namespace ScholayGame
                     $"one player's wave carries {soloPay} and {soloWorth:0.000}");
                 return false;
             }
-            scalingPay += soloPay; scalingDrops += soloWorth;
+            scalingPay += soloPay; if (!LanProgress.Occupies) scalingDrops += soloWorth;   // a maze run drops nothing (学招改占用)
             Debug.Log($"[LanTest] scaling: {party} players, {ScalingRoom(director)} room wave {n}: {mobs} mobs (one player: {soloMobs})" +
                 (elites > 0 ? $", {elites} elite" : "") + (bosses > 0 ? ", the boss" : "") + "; " + string.Join(", ", health) +
                 $"; the wave carries {pay} 经费 and {worth:0.0} of drops for each player, as it does for one");

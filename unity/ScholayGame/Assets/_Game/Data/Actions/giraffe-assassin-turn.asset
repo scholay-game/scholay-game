@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: giraffe-assassin-turn
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: giraffe-assassin-turn
+  body:
+  - {fileID: 2580885013495950976, guid: 898b034c0e8df49c0a035bbfb385eb30, type: 3}
+  - {fileID: -137870356587267841, guid: 898b034c0e8df49c0a035bbfb385eb30, type: 3}
+  - {fileID: -6083388451381027577, guid: 898b034c0e8df49c0a035bbfb385eb30, type: 3}
+  - {fileID: 6690238847949873629, guid: 898b034c0e8df49c0a035bbfb385eb30, type: 3}
+  - {fileID: -430113410383635127, guid: 898b034c0e8df49c0a035bbfb385eb30, type: 3}
+  - {fileID: -8046290751417081506, guid: 898b034c0e8df49c0a035bbfb385eb30, type: 3}
+  - {fileID: -5972241952505633312, guid: 898b034c0e8df49c0a035bbfb385eb30, type: 3}
+  - {fileID: 7066785449821347314, guid: 898b034c0e8df49c0a035bbfb385eb30, type: 3}
+  over: []
+  frameSeconds:
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

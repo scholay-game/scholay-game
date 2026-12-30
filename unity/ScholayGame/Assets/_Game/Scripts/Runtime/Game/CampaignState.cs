@@ -10,7 +10,7 @@ namespace ScholayGame
     /// -> the playthrough final (third playthrough: then the hidden fight) -> camp of the next playthrough.
     /// The camp comes back only at a playthrough's start and after a defeat (restingAtCamp keeps the checkpoint).
     [Serializable]
-    public class CampaignState
+    public partial class CampaignState
     {
         public int playthrough = 1;    // 1..3; 4+ = loop mode
         public int soloCharacter;
@@ -34,7 +34,7 @@ namespace ScholayGame
         };
         // A receipt refers to a specific encounter, independently of its position on the map.
         // Preserve earlier elite, boss, camp and currency-drop identifiers for upgraded saves.
-        internal int RewardStep => chapter != 1 || !branchingSchool ? step : step switch
+        internal int RewardStep => UsesMaze ? MazeRewardStep : chapter != 1 || !branchingSchool ? step : step switch
         {
             1 => 5, // the added training fight
             2 => schoolPath == SchoolPath.Elite ? 1 : playthrough == 1 ? 2 : 4,
@@ -50,6 +50,9 @@ namespace ScholayGame
         public int nextChapter = 1;    // which chapter the hub sends the player to
         public bool hiddenCleared;
         public List<RunSkillGrowth> heroGrowth;
+        /// Save format. 0 = before the 2026-12-17 dungeon redesign. Bump SaveVersion when old saves need changing.
+        public int saveVersion;
+        public const int SaveVersion = 2;
 
         internal RunSkillGrowth GrowthFor(string hero)
         {
@@ -66,6 +69,8 @@ namespace ScholayGame
             public string room;
             public ChapterDef chapter;
             public EnemyDef boss;      // Boss / Final nodes
+            public string cell;        // maze: the room's cell ("row,col"); null on the linear path
+            public bool revisit;       // maze: a room already cleared, walked back into: no fight, doors open
         }
 
         // ------------------------------------------------------------ persistence
@@ -83,6 +88,12 @@ namespace ScholayGame
                 catch (Exception e) { Debug.LogWarning($"[Campaign] save unreadable, starting over: {e.Message}"); }
                 current ??= new CampaignState();
                 current.UpgradeStory();
+                if (current.UpgradeSave() && File.Exists(SavePath))
+                {
+                    try { File.Copy(SavePath, Path.Combine(LanProgress.DataPath, $"campaign-before-v{SaveVersion}-{DateTime.Now:yyyyMMdd-HHmmss}.json"), true); }
+                    catch (Exception e) { Debug.LogWarning($"[Campaign] could not back up the old save: {e.Message}"); }
+                    current.Save();
+                }
                 return current;
             }
         }
@@ -92,6 +103,12 @@ namespace ScholayGame
         internal bool TrySave()
         {
             if (LanSession.Active || LanMenu.CampPractice != null) return false;
+            TakeWallet();
+            return Write();
+        }
+
+        bool Write()
+        {
             try { LanProgress.SaveAtomic(SavePath, this); return true; }
             catch (Exception e) { Debug.LogWarning($"[Campaign] save failed: {e.Message}"); return false; }
         }
@@ -99,32 +116,24 @@ namespace ScholayGame
         /// A single-player save exists (written on the first departure).
         public static bool HasSave => File.Exists(SavePath);
 
-        /// 单人「新的冒险」：先把旧存档另存为 campaign-replaced-时间.json，再从一周目营地重新开始。
-        public static void StartOver()
-        {
-            if (LanSession.Active || LanMenu.CampPractice != null) return;
-            try
-            {
-                if (File.Exists(SavePath))
-                    File.Copy(SavePath, Path.Combine(LanProgress.DataPath, $"campaign-replaced-{DateTime.Now:yyyyMMdd-HHmmss}.json"), true);
-            }
-            catch (Exception e) { Debug.LogWarning($"[Campaign] could not back up the old save: {e.Message}"); }
-            Reset();
-        }
-
         /// One line for the save page: hero, playthrough, where the run stands.
         public string Summary()
         {
             int hero = Mathf.Clamp(soloCharacter, 0, CharacterDef.Roster.Count - 1);
+            return $"{CharacterDef.Roster[hero].displayName} · {RunSummary()}";
+        }
+
+        internal string RunSummary()
+        {
             string run = playthrough <= Campaign.Playthroughs ? $"{"一二三"[playthrough - 1]}周目" : "循环模式";
             var ch = chapter >= 1 && chapter <= Campaign.Chapters.Length ? Campaign.Chapter(chapter) : null;
             string where = ch != null ? $"第 {ch.number} 章 {ch.name}"
                 : chapter == 0 ? "无主之地营地" : chapter == 8 ? "隐藏战" : "周目终战";
             if (restingAtCamp && chapter > 0) where += "（营地休整）";
-            return $"{CharacterDef.Roster[hero].displayName} · {run} · {where}";
+            return $"{run} · {where}";
         }
 
-        public static void Reset() { if (LanSession.Active || LanMenu.CampPractice != null) return; current = new CampaignState(); current.Save(); }
+        public static void Reset() { if (LanSession.Active || LanMenu.CampPractice != null) return; current = new CampaignState { saveVersion = SaveVersion }; RunData.Load(current.wallet); current.Write(); }
 
         /// Dev helper: jump straight to a chapter (1..6), the final (7) or the hidden fight (8).
         public static void JumpTo(int chapter, int playthrough = 0)
@@ -135,11 +144,26 @@ namespace ScholayGame
             s.branchingSchool = chapter == 1;
             s.schoolPath = SchoolPath.Undecided;
             s.nextChapter = Mathf.Clamp(chapter, 1, 6);
+            s.ForgetRoomStart();
+            s.ResetMaze(newRun: false);
+            if (s.UsesMaze) s.StartMaze(chapter);   // single-player: the chapter's maze, at its entry
             s.Save();
         }
 
         // ------------------------------------------------------------ story
         public bool Seen(string key) => seenBeats.Contains(key);
+
+        /// How far this playthrough has come at best: 1..6, or 7 from its final on. A defeat sends the run back to
+        /// chapter 1, but the chapters cleared before it stay counted (their closing cards are in seenBeats).
+        internal int FurthestChapter
+        {
+            get
+            {
+                int far = Mathf.Clamp(chapter, 1, 7);
+                for (int c = far; c <= Campaign.Chapters.Length; c++) if (Seen($"{playthrough}-C{c}")) far = c + 1;
+                return far;
+            }
+        }
 
         /// Record a scene as played (once per save). False if it already was.
         public bool MarkSeen(string key)
@@ -164,8 +188,30 @@ namespace ScholayGame
                     if (parts.Length == 2 && int.TryParse(parts[0], out int run) && int.TryParse(parts[1], out int ch))
                         add.Add($"{run}-C{ch}");
                 }
+                // the finals' cards before 2026-12-30, by their segments
+                else if (key == "2-F/pre") add.Add("2-F-1");
+                else if (key == "3-F/pre") { add.Add("3-6"); add.Add("3-F-1"); }
+                else if (key == "3-F/finish") add.Add("3-F-2");
+                else if (key == "3-H/pre") add.Add("3-H-1");
             }
             foreach (var key in add) if (!seenBeats.Contains(key)) seenBeats.Add(key);
+        }
+
+        /// Brings an older save up to SaveVersion. True when something changed.
+        /// v2 (2026-12-17, the dungeon redesign, lead's call): the run starts over from the camp before chapter 1 and
+        /// in-run growth is cleared; playthrough, recruited heroes, chosen hero, seen story and the hidden-fight flag stay.
+        /// Achievement cards live in collection.json and are not touched.
+        internal bool UpgradeSave()
+        {
+            if (saveVersion >= SaveVersion) return false;
+            if (saveVersion < 2)
+            {
+                chapter = 0; step = 0; nextChapter = 1; bossPick = ""; restingAtCamp = false;
+                branchingSchool = false; schoolPath = SchoolPath.Undecided;
+                heroGrowth = null;
+            }
+            saveVersion = SaveVersion;
+            return true;
         }
 
         // ------------------------------------------------------------ flow
@@ -250,6 +296,7 @@ namespace ScholayGame
         public Node CurrentNode()
         {
             if (restingAtCamp) return new Node { kind = NodeKind.Hub, room = Campaign.HubRoom };
+            if (UsesMaze) return MazeNode(Campaign.Chapter(chapter));
             if (chapter >= 1 && chapter <= Campaign.Chapters.Length)
             {
                 var c = Campaign.Chapter(chapter);
@@ -294,7 +341,17 @@ namespace ScholayGame
         /// Called when the player walks out through the exit of the current room.
         public bool Advance()
         {
+            string start = roomStart; bool won = roomWon;
+            ForgetRoomStart();   // the next room has its own start; until it begins, this save is it
+            if (Step()) return true;
+            roomStart = start; roomWon = won;
+            return false;
+        }
+
+        bool Step()
+        {
             if (restingAtCamp) { restingAtCamp = false; Save(); return true; }
+            if (MazeAdvance()) return true;
             if (FirstChapterPracticeRoom)
             {
                 // Draw at the exit. The room and its receipt identity share a single checkpoint.
@@ -332,8 +389,10 @@ namespace ScholayGame
             else
             {   // playthrough done
                 if (chapter == 8) hiddenCleared = true;
+                if (this == Current) PlayRecorder.Ended("won");
                 playthrough++;
                 chapter = 0; step = 0; nextChapter = 1; bossPick = "";
+                ResetMaze(newRun: true);
             }
             Save();
             return true;

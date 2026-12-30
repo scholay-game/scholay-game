@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: zebra-sword-peach-staff-flick
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: zebra-sword-peach-staff-flick
+  body:
+  - {fileID: 7528397688862251807, guid: efa9b599f468146da8f0552078ee94ad, type: 3}
+  - {fileID: -5610776375075351832, guid: efa9b599f468146da8f0552078ee94ad, type: 3}
+  - {fileID: -6649731176788562886, guid: efa9b599f468146da8f0552078ee94ad, type: 3}
+  - {fileID: 7632289088392357986, guid: efa9b599f468146da8f0552078ee94ad, type: 3}
+  - {fileID: 5319487833499301055, guid: efa9b599f468146da8f0552078ee94ad, type: 3}
+  - {fileID: 7801108915251839051, guid: efa9b599f468146da8f0552078ee94ad, type: 3}
+  - {fileID: -5405518682976010040, guid: efa9b599f468146da8f0552078ee94ad, type: 3}
+  over: []
+  frameSeconds:
+  - 0.055
+  - 0.055
+  - 0.055
+  - 0.055
+  - 0.055
+  - 0.055
+  - 0.055
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: 2
+  chargeHoldFrame: -1
+  impactFrame: -1
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: rhino-rush-1
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: rhino-rush-1
+  body:
+  - {fileID: 1003087453338214167, guid: f7caacd4d7aa345ed92c333dfb840bbc, type: 3}
+  - {fileID: 4712818648535056875, guid: f7caacd4d7aa345ed92c333dfb840bbc, type: 3}
+  - {fileID: 853529299830287787, guid: f7caacd4d7aa345ed92c333dfb840bbc, type: 3}
+  - {fileID: 2692844795776535595, guid: f7caacd4d7aa345ed92c333dfb840bbc, type: 3}
+  - {fileID: -3176872715245372701, guid: f7caacd4d7aa345ed92c333dfb840bbc, type: 3}
+  - {fileID: -3975739772547024554, guid: f7caacd4d7aa345ed92c333dfb840bbc, type: 3}
+  - {fileID: 312857733699086897, guid: f7caacd4d7aa345ed92c333dfb840bbc, type: 3}
+  - {fileID: 8749829542564853758, guid: f7caacd4d7aa345ed92c333dfb840bbc, type: 3}
+  over: []
+  frameSeconds:
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle:
+  - {x: 0.7, y: 0.6}
+  - {x: 0.71, y: 0.6}
+  - {x: 1.01, y: 0.6}
+  - {x: 1, y: 0.6}
+  - {x: 1.01, y: 0.6}
+  - {x: 1, y: 0.6}
+  - {x: 0.89, y: 0.82}
+  - {x: 0.48, y: 1.35}
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: 2
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

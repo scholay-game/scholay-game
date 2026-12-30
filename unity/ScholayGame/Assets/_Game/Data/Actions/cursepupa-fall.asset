@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: cursepupa-fall
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: cursepupa-fall
+  body:
+  - {fileID: 7989475635472601205, guid: 8c27e0ed261b4417a9e8f107e8dc1a63, type: 3}
+  - {fileID: 1082893779253717786, guid: 8c27e0ed261b4417a9e8f107e8dc1a63, type: 3}
+  - {fileID: -1712675475704238686, guid: 8c27e0ed261b4417a9e8f107e8dc1a63, type: 3}
+  - {fileID: -7957403144989864238, guid: 8c27e0ed261b4417a9e8f107e8dc1a63, type: 3}
+  - {fileID: -4531429338956156125, guid: 8c27e0ed261b4417a9e8f107e8dc1a63, type: 3}
+  - {fileID: 6481691998341502698, guid: 8c27e0ed261b4417a9e8f107e8dc1a63, type: 3}
+  - {fileID: -3080267276275337755, guid: 8c27e0ed261b4417a9e8f107e8dc1a63, type: 3}
+  - {fileID: 4384809460948881143, guid: 8c27e0ed261b4417a9e8f107e8dc1a63, type: 3}
+  - {fileID: -3466138947852160157, guid: 8c27e0ed261b4417a9e8f107e8dc1a63, type: 3}
+  over: []
+  frameSeconds:
+  - 0.09
+  - 0.09
+  - 0.11
+  - 0.09
+  - 0.08
+  - 0.09
+  - 0.09
+  - 0.09
+  - 0.12
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: 3
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: yeloti-talk
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: yeloti-talk
+  body:
+  - {fileID: 5473473902228920791, guid: 004e426cca38e43819c7adce233f6f27, type: 3}
+  - {fileID: -1079671157850101222, guid: 004e426cca38e43819c7adce233f6f27, type: 3}
+  - {fileID: 1608771267268662193, guid: 004e426cca38e43819c7adce233f6f27, type: 3}
+  - {fileID: 7538861624793344926, guid: 004e426cca38e43819c7adce233f6f27, type: 3}
+  - {fileID: 6487302681727991257, guid: 004e426cca38e43819c7adce233f6f27, type: 3}
+  - {fileID: -1907369817205640954, guid: 004e426cca38e43819c7adce233f6f27, type: 3}
+  - {fileID: -1546735461178640889, guid: 004e426cca38e43819c7adce233f6f27, type: 3}
+  - {fileID: -7747063426206264789, guid: 004e426cca38e43819c7adce233f6f27, type: 3}
+  over: []
+  frameSeconds:
+  - 0.09
+  - 0.09
+  - 0.09
+  - 0.09
+  - 0.09
+  - 0.09
+  - 0.09
+  - 0.09
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

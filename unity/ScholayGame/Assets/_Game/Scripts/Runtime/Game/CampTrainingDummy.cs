@@ -4,28 +4,31 @@ namespace ScholayGame
 {
     public sealed class CampTrainingDummy : MonoBehaviour
     {
-        public const float WorldHeight = 1.55f;
+        public const float WorldHeight = 1.6f;
         public string Label { get; private set; }
         Transform art;
         float struckAt = float.NegativeInfinity, lean;
         float launchVelocity;
         Enemy target;
 
-        internal static CampTrainingDummy Spawn(Transform parent, string label, float x, float depth)
+        internal static string Art(int look) => "camp-dummy-" + (look + 1);   // drawn at their own size (100 px a unit), scaled by the depth they stand at
+        internal int Look { get; private set; }
+
+        internal static CampTrainingDummy Spawn(Transform parent, string label, float x, float depth, int look = 0)
         {
             var go = new GameObject(label);
             go.SetActive(false);
             go.transform.SetParent(parent, false);
             var dummy = go.AddComponent<CampTrainingDummy>();
-            dummy.Label = label;
+            dummy.Label = label; dummy.Look = look;
             dummy.target = go.AddComponent<Enemy>();
             dummy.target.InitTrainingTarget(dummy, x, depth);
             dummy.art = new GameObject("Wood").transform;
             dummy.art.SetParent(go.transform, false);
             var sr = dummy.art.gameObject.AddComponent<SpriteRenderer>();
-            sr.sprite = GameSprites.Get("camp-training-dummy");
+            sr.sprite = GameSprites.Get(Art(look));
             if (ActorLighting.SharedMaterial) sr.sharedMaterial = ActorLighting.SharedMaterial;
-            if (sr.sprite) dummy.art.localScale = Vector3.one * (WorldHeight / sr.sprite.bounds.size.y);
+            if (sr.sprite) dummy.art.localScale = Vector3.one * (sr.sprite.rect.height / 100f / sr.sprite.bounds.size.y / DepthBody.Scale(depth));
             sr.sortingOrder = dummy.target.Body.SortingOrder;
             go.SetActive(true);
             return dummy;
@@ -33,16 +36,18 @@ namespace ScholayGame
 
         internal void Receive(HitInfo hit)
         {
+            bool slam = false; int by = DamageNumbers.By(hit.owner);
             if (!hit.tick)
             {
                 struckAt = Time.time;
                 if (hit.meleeFinisher && hit.type == HitType.Launch) launchVelocity = 7.6f;
                 lean = (hit.dirX < 0 ? 1f : -1f) * (hit.big ? 14f : 8f);
-                Fx.Impact(hit.point, new Vector2(hit.dirX, 0), hit.big, target.Body.SortingOrder + 5,
-                    hit.meleeStyle, hit.meleeFinisher || hit.critical, hit.chargePower, hit.chargeAccent, hit.rhinoCell, hit.element, hit.critical);
+                slam = Fx.Impact(hit.point, new Vector2(hit.dirX, 0), hit.big, target.Body.SortingOrder + 5,
+                    hit.meleeStyle, hit.meleeFinisher || hit.critical, hit.chargePower, hit.chargeAccent, hit.rhinoCell, hit.element, hit.critical, burst: hit.chargeBurst, by: by);
                 GameFeel.Shake(hit.shake, .1f);
             }
-            DamageNumbers.Number(target.Center + Vector3.up * .45f, hit.damage, hit.big, hit.critical);
+            // the readout shows whatever the setting says, like the rest only to the one who struck
+            if (DamageNumbers.Mine(by)) DamageNumbers.Hit(GetInstanceID(), DamageNumbers.Over(target, hit.point, hit.dirX), hit.damage, DamageNumbers.Of(hit), hit.dirX, slam);
         }
 
         void Update()

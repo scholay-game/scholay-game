@@ -302,13 +302,15 @@ namespace ScholayGame
             CampaignOptions("", out _);
         }
 
-        /// tools/unity check campaign real,hero=0,cycle=2,chapter=1,until=1,deaths=3,boss=cursepupa/difa,reaction=0.5,hold=0.45,shop
+        /// tools/unity check campaign real,hero=0,cycle=2,chapter=1,until=1,deaths=3,boss=cursepupa/difa,reaction=0.5,hold=0.45,shop,
+        /// gear=0/3/5 (that many pieces of one set all run long, CampaignGear), gearset=1-6 (whose), route=0-5 (what it studies), rides (牛犀犀 fights from his three vehicles)
         /// (any of them, any order).
         static bool CampaignOptions(string only, out string bad)
         {
             CampaignAutopilot.Hero = CampaignAutopilot.Cycle = CampaignAutopilot.Chapter = -1;
             CampaignAutopilot.UntilChapter = CampaignAutopilot.MaxDeaths = -1;
-            CampaignAutopilot.RealCombat = CampaignAutopilot.Shop = null;
+            CampaignAutopilot.Gear = CampaignAutopilot.GearSet = CampaignAutopilot.Route = -1;
+            CampaignAutopilot.RealCombat = CampaignAutopilot.Shop = CampaignAutopilot.Rides = null;
             CampaignAutopilot.Bosses = null;
             CampaignAutopilot.Reaction = CampaignAutopilot.Hold = -1f;
             bad = null;
@@ -317,6 +319,7 @@ namespace ScholayGame
                 var kv = part.Trim().Split('=');
                 if (kv.Length == 1 && kv[0] == "real") { CampaignAutopilot.RealCombat = true; continue; }
                 if (kv.Length == 1 && kv[0] == "shop") { CampaignAutopilot.Shop = true; continue; }
+                if (kv.Length == 1 && kv[0] == "rides") { CampaignAutopilot.Rides = true; continue; }
                 if (kv.Length == 2 && kv[0] == "boss") { CampaignAutopilot.Bosses = kv[1]; continue; }
                 if (kv.Length == 2 && kv[0] == "reaction" && float.TryParse(kv[1], System.Globalization.NumberStyles.Float,
                         System.Globalization.CultureInfo.InvariantCulture, out float reaction) && reaction > 0f)
@@ -332,6 +335,9 @@ namespace ScholayGame
                     case "chapter": CampaignAutopilot.Chapter = v; break;
                     case "until": CampaignAutopilot.UntilChapter = v; break;
                     case "deaths": CampaignAutopilot.MaxDeaths = v; break;
+                    case "gear": CampaignAutopilot.Gear = v; break;
+                    case "route": CampaignAutopilot.Route = v; break;
+                    case "gearset": CampaignAutopilot.GearSet = v; break;
                     default: bad = part; return false;
                 }
             }

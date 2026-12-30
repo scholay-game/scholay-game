@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: zebra-fish-throw
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: zebra-fish-throw
+  body:
+  - {fileID: -1230720756311763628, guid: 649786360b2904ebb8eb2dfede3631c8, type: 3}
+  - {fileID: -3778452204833819328, guid: 649786360b2904ebb8eb2dfede3631c8, type: 3}
+  - {fileID: -2113586206843477708, guid: 649786360b2904ebb8eb2dfede3631c8, type: 3}
+  - {fileID: 275057738923380446, guid: 649786360b2904ebb8eb2dfede3631c8, type: 3}
+  - {fileID: -760168000472293830, guid: 649786360b2904ebb8eb2dfede3631c8, type: 3}
+  - {fileID: -2173875658558409463, guid: 649786360b2904ebb8eb2dfede3631c8, type: 3}
+  - {fileID: 5210558827514246827, guid: 649786360b2904ebb8eb2dfede3631c8, type: 3}
+  over: []
+  frameSeconds:
+  - 0.09
+  - 0.1
+  - 0.17
+  - 0.06
+  - 0.09
+  - 0.11
+  - 0.11
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle:
+  - {x: 0.48, y: 1.68}
+  - {x: -0.3, y: 1.68}
+  - {x: -0.62, y: 1.64}
+  - {x: 1.33, y: 0.14}
+  - {x: 1.35, y: 0.12}
+  - {x: 1.34, y: 0.92}
+  - {x: 1.08, y: 1.59}
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

@@ -14,32 +14,24 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
   id: giraffe-walk
   body:
-  - {fileID: -4206428931156809978, guid: 3a2108cdbd5904581acfc91da6b0193c, type: 3}
-  - {fileID: 5445386878806824949, guid: 3a2108cdbd5904581acfc91da6b0193c, type: 3}
-  - {fileID: 4355800848478061774, guid: 3a2108cdbd5904581acfc91da6b0193c, type: 3}
-  - {fileID: -5296550982822363898, guid: 3a2108cdbd5904581acfc91da6b0193c, type: 3}
-  - {fileID: 8209012873874663685, guid: 3a2108cdbd5904581acfc91da6b0193c, type: 3}
-  - {fileID: -9099255035946242944, guid: 3a2108cdbd5904581acfc91da6b0193c, type: 3}
-  - {fileID: -789533013, guid: 3a2108cdbd5904581acfc91da6b0193c, type: 3}
-  - {fileID: -1870895534, guid: 3a2108cdbd5904581acfc91da6b0193c, type: 3}
-  over:
-  - {fileID: -679351569054773499, guid: c198f37f16a93423b884bcdc10f28cbf, type: 3}
-  - {fileID: -814227044, guid: c198f37f16a93423b884bcdc10f28cbf, type: 3}
-  - {fileID: 1660378137, guid: c198f37f16a93423b884bcdc10f28cbf, type: 3}
-  - {fileID: 628134390, guid: c198f37f16a93423b884bcdc10f28cbf, type: 3}
-  - {fileID: -933244420, guid: c198f37f16a93423b884bcdc10f28cbf, type: 3}
-  - {fileID: -1680024499, guid: c198f37f16a93423b884bcdc10f28cbf, type: 3}
-  - {fileID: 1965594433, guid: c198f37f16a93423b884bcdc10f28cbf, type: 3}
-  - {fileID: -441886342, guid: c198f37f16a93423b884bcdc10f28cbf, type: 3}
+  - {fileID: 798304967848321090, guid: 4c2d9c155eee54c0b8a2e6eb6189259a, type: 3}
+  - {fileID: 8979513799263084074, guid: 4c2d9c155eee54c0b8a2e6eb6189259a, type: 3}
+  - {fileID: -7005324805332504389, guid: 4c2d9c155eee54c0b8a2e6eb6189259a, type: 3}
+  - {fileID: 6945466209211644929, guid: 4c2d9c155eee54c0b8a2e6eb6189259a, type: 3}
+  - {fileID: -3840362536788097385, guid: 4c2d9c155eee54c0b8a2e6eb6189259a, type: 3}
+  - {fileID: -4468267503346672339, guid: 4c2d9c155eee54c0b8a2e6eb6189259a, type: 3}
+  - {fileID: 5299339152275443244, guid: 4c2d9c155eee54c0b8a2e6eb6189259a, type: 3}
+  - {fileID: -7909679767553190360, guid: 4c2d9c155eee54c0b8a2e6eb6189259a, type: 3}
+  over: []
   frameSeconds:
-  - 0.12
-  - 0.12
-  - 0.12
-  - 0.12
-  - 0.12
-  - 0.12
-  - 0.12
-  - 0.12
+  - 0.1
+  - 0.1
+  - 0.1
+  - 0.1
+  - 0.1
+  - 0.1
+  - 0.1
+  - 0.1
   near:
     present: 0
     grip: []
@@ -60,4 +52,7 @@ MonoBehaviour:
   projectileReleaseFrame: -1
   chargeHoldFrame: -1
   impactFrame: -1
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
   weaponVariant: []

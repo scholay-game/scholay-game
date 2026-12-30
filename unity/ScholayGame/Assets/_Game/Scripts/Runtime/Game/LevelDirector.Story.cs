@@ -4,36 +4,98 @@ using UnityEngine;
 
 namespace ScholayGame
 {
-    /// When the story plays (planning/剧情脚本.md, StoryScript): a playthrough's opening in camp, the chapter card after
-    /// each chapter boss, the interlude room between chapters, and the camp's meerkats.
+    /// When the story plays (the script page, StoryScript): a playthrough's opening in camp, the room between two chapters,
+    /// before and after the finals, and the camp's meerkats.
     public partial class LevelDirector
     {
         static bool StoryRun(CampaignState s) => s.playthrough >= 1 && s.playthrough <= Campaign.Playthroughs;
 
-        /// Queue one segment of a scene ("" = its unnamed segment), once per save. False if it was played already,
-        /// does not exist, or this is the camp trial. `include` decides the conditional lines (the door joiners);
-        /// `beforeShot(segment, shot)` may queue actions ahead of a shot's first page (a boss getting up, darts).
-        internal bool PlayScene(string sceneId, string key = "", Func<StoryLine, bool> include = null,
-                                Action<int, int> beforeShot = null, bool markAfterPlayback = false)
+        StoryStroll stroll;
+        internal StoryStroll Stroll => stroll;
+        Vector2? storyLadder;   // where the scene of this room has its 云梯: the way out hangs there
+
+        /// A scene of the script that is still to be played in this save; null: played, not written, or the camp trial.
+        StoryScene ToTell(string id)
         {
-            if (!Story || LanMenu.CampPractice != null) return false;
-            var campaign = CampaignState.Current;
-            string seen = key == "" ? sceneId : sceneId + "/" + key;
-            if (campaign.Seen(seen)) return false;
-            var pages = StoryPage.Build(sceneId, key, include);
-            if (pages.Count == 0) return false;
-            if (!markAfterPlayback) campaign.MarkSeen(seen);
-            int segment = -1, shot = -1;
-            foreach (var page in pages)
+            if (!Story || LanMenu.CampPractice != null || CampaignState.Current.Seen(id)) return null;
+            var scene = StoryScript.Main ? StoryScript.Main.Scene(id) : null;
+            return scene != null && scene.rows.Length > 0 ? scene : null;
+        }
+
+        /// Queue a scene, once per save: it counts as played when it is over (leaving in the middle plays it again). `stay`:
+        /// the players stay in this room afterwards, each hero where the scene leaves it, and climb out by themselves.
+        bool Tell(string id, bool stay = false)
+        {
+            if (ToTell(id) is not { } scene) return false;
+            Story.Play(scene, stay ? WayOutRow(scene) : -1, theatre =>
             {
-                if (page.segment != segment || page.shot != shot)
+                CampaignState.Current.MarkSeen(id);
+                if (stay && theatre) Settle(theatre);
+                if (Story.FadeAlpha > 0f) Story.FadeTo(0f, .6f);
+            });
+            return true;
+        }
+
+        /// The row where the script has the party climb away: from there on it is the players' own (a gift may lie in the
+        /// room, the quay has its fish).
+        static int WayOutRow(StoryScene scene)
+        {
+            int n = scene.rows.Length;
+            while (n > 0 && scene.rows[n - 1] is var r && (r.type == "shot" && r.what == "black" || r.type == "act" && r.what is "ladder" ||
+                r.type == "act" && r.what is "walk" or "run" && r.target == LadderName(scene) && StoryTheatre.IsHero(r.Who) || r.type == "sound" && r.what.Contains("ladder"))) n--;
+            return n;
+        }
+
+        /// The crates and gear on the floor.
+        internal Transform Loot => gearField ? gearField.transform : null;
+
+        static string LadderName(StoryScene scene)
+        {
+            foreach (var r in scene.rows) if (r.type == "act" && r.what == "ladder" && StoryTheatre.IsHero(r.Who)) return r.target;
+            return "云梯";
+        }
+
+        /// The scene is over and the room goes on: the heroes stand where their doubles stood, whoever else is there stays.
+        void Settle(StoryTheatre theatre)
+        {
+            if (theatre.LadderAt(out var ladder)) storyLadder = ladder;
+            if (lan && !LanSession.IsHost) return;
+            foreach (var h in Heroes)
+                if (h && h.gameObject.activeInHierarchy && h.IsAlive && theatre.StandsAt(h.Def.id) is { } at) h.Teleport(at.x, at.y, 1f);
+            foreach (var pair in bystanders)
+                if (pair.Value && pair.Value.TryGetComponent<DepthBody>(out var body) && theatre.StandsAt(CharacterDef.Roster[pair.Key].id) is { } spot)
                 {
-                    segment = page.segment; shot = page.shot;
-                    beforeShot?.Invoke(segment, shot);
+                    if (pair.Value.TryGetComponent<NpcWalk>(out var walk)) Destroy(walk);
+                    body.x = spot.x; body.depth = spot.y;
                 }
-                Story.Play(new[] { page });
-            }
-            if (markAfterPlayback) Story.Then(() => campaign.MarkSeen(seen));
+            foreach (var one in theatre.WhoStays()) Stay(one);
+            if (LeavesByLadder && !spoils && storyLadder is { } way) HangWayUp(way);   // a boss's: once the chests are down (TickWayUp)
+            SnapCamera();
+        }
+
+        void Stay(StoryTheatre.Staying one)
+        {
+            var npc = SpawnNpc(one.look, one.at.x, one.at.y, Resident.None);
+            Face(npc, one.side);
+            var body = npc.GetComponent<DepthBody>();
+            body.height = one.height;
+            if (one.height > 0f) body.shadow.gameObject.SetActive(false);   // up on a bed
+            if (one.held) npc.GetComponent<NpcIdle>().Perform(one.held, stay: true, atEnd: true);
+        }
+
+        /// This machine shows another room for a scene (or its own again), the painting only. False: that room is not painted.
+        internal bool ShowStoryRoom(string room)
+        {
+            var art = assets ? assets.Room(room) : null;
+            if (!art || !art.HasArt || !backdrop) { Debug.Log("[Story] no room " + room + " yet"); return false; }
+            RoomSpace.Use(art);
+            Destroy(backdrop.gameObject);
+            backdrop = new GameObject("背景").transform;
+            backdrop.SetParent(world, false);
+            var painted = PaintedRoom.Build(art, backdrop, ExitX);
+            parallax = painted.parallax; door = painted.doorLamp;
+            if (Cleared && door && !LeavesByLadder) door.color = new Color32(0x7F, 0xE0, 0xC8, 0xFF);
+            if (wayUp) wayUp.gameObject.SetActive(room == CurrentRoom);
             return true;
         }
 
@@ -44,19 +106,20 @@ namespace ScholayGame
         {
             var s = CampaignState.Current;
             bool departing = s.chapter == 0 && s.nextChapter == 1 && !s.restingAtCamp;
-            if (StoryRun(s) && departing) PlayScene($"{s.playthrough}-0", markAfterPlayback: true);
+            if (StoryRun(s) && departing) Tell($"{s.playthrough}-0");
 
-            var lookout = SpawnNpc("meerkat", 3.5f, DepthBody.Stretch(2.6f));
-            var scout = SpawnNpc("meerkat", 5.2f, DepthBody.Stretch(2.0f), Resident.Scout);
-            // the three children brought home from the school's infirmary (1-T1) stay around the heroes
-            if (s.Seen("1-T1"))
-                for (int i = 0; i < 3; i++)
+            var lookout = OpenCampPeople();
+            var scout = SpawnNpc("meerkat", Camp.Sentry.x, Camp.Sentry.y, Resident.Scout);   // at the big gate
+            SpawnNpc(CampChief.Prefix, Camp.Chief.x, Camp.Chief.y, Resident.Chief);   // 营地升级 (肖莱币)
+            // the children brought home stay around the heroes: two from the infirmary (1-1), the third from the institute (1-3)
+            int kids = s.Seen("1-3") || s.Seen("1-T1") || s.playthrough > 1 ? 3 : s.Seen("1-1") ? 2 : 0;
+                for (int i = 0; i < kids; i++)
                 {
-                    var kid = SpawnNpc("meerkat", -3.5f + i * 0.9f, DepthBody.Stretch(0.7f + i * 0.5f), Resident.None);
+                    var kid = SpawnNpc($"meerkatkit{i + 1}", Camp.Den(i).x, Camp.Den(i).y, Resident.None);
                     if (!kid) continue;
-                    kid.transform.localScale = Vector3.one * 0.6f;
+                    if (kid.TryGetComponent<NpcIdle>(out var pup)) pup.SetWalkClip(assets.Clip($"meerkatkit{i + 1}-run"));
                     float angle = i * 2.1f;
-                    Follow(kid, () => new Vector2(Mathf.Cos(Time.time * .7f + angle) * 1.6f, Mathf.Sin(Time.time * .7f + angle) * .6f), 0.35f, 2.6f);
+                    Follow(kid, () => new Vector2(Mathf.Cos(Time.time * .7f + angle) * 1.6f, Mathf.Sin(Time.time * .7f + angle) * .6f), 0.35f, 2.6f, home: Camp.Den(i));
                 }
             // setting out for the last time, the whole tribe walks the heroes to the edge of the camp (3-0)
             if (s.playthrough == 3 && departing)
@@ -64,10 +127,24 @@ namespace ScholayGame
                 Follow(lookout, () => new Vector2(-1.6f, .5f), 0.6f, 3f);
                 Follow(scout, () => new Vector2(-2.4f, -.4f), 0.6f, 3f);
             }
+            PlaceBystanders(Gathering.Camp);
         }
 
+        GameObject campLookout, campTrader;
+
+        /// The people who come with a part of the camp: the trader behind the market's counter (level 2), the sentry on the
+        /// lookout's ledge (level 5). Again when the chief has sold a level. Co-op: by the host's camp.
+        internal GameObject OpenCampPeople()
+        {
+            if (!campTrader && CampLevels.Open("I")) campTrader = SpawnNpc("meerkat", Camp.Trader.x, Camp.Trader.y, Resident.None);
+            if (!campLookout && CampLevels.Open("D")) campLookout = SpawnNpc("meerkat", Camp.Lookout.x, Camp.Lookout.y);
+            return campLookout;
+        }
+
+        const float KidsFollow = 14f;
+
         /// Make a story NPC keep near the nearest hero (offset in x and depth).
-        void Follow(GameObject npc, Func<Vector2> offset, float stopWithin, float speed)
+        void Follow(GameObject npc, Func<Vector2> offset, float stopWithin, float speed, Vector2? home = null)
         {
             if (!npc) return;
             var walk = npc.AddComponent<NpcWalk>();
@@ -76,9 +153,13 @@ namespace ScholayGame
             walk.Target = () =>
             {
                 var hero = NearestHero(body.x, body.depth);
+                // the children play at their den and only run along with a hero who comes by
+                if (home is Vector2 den && (!hero || (new Vector2(hero.X, hero.Depth) - den).sqrMagnitude > KidsFollow * KidsFollow)) return den;
                 if (!hero) return new Vector2(body.x, body.depth);
                 var o = offset();
-                return new Vector2(Mathf.Clamp(hero.X + o.x, PlayerMinX, PlayerMaxX), hero.Depth + o.y);
+                float x = hero.X + o.x;
+                if (x < PlayerMinX || x > PlayerMaxX) x = hero.X - o.x;   // no room on that side: on the other, not on top of one another
+                return new Vector2(Mathf.Clamp(x, PlayerMinX, PlayerMaxX), hero.Depth + o.y);
             };
         }
 
@@ -88,36 +169,77 @@ namespace ScholayGame
         {
             var chatter = StoryScript.Main ? StoryScript.Main.chatter : null;
             string sound = chatter != null && chatter.Length > 0 ? chatter[Mathf.Abs(seed + (int)role * 7 + line * 3) % chatter.Length] : "吱！";
-            bool paper = role == Resident.Lookout && line == 0 && CampaignState.Current.playthrough >= 2;
+            bool paper = (role == Resident.Lookout || role == Resident.Scout && !CampLevels.Open("D")) && line == 0 && CampaignState.Current.playthrough >= 2;
             return paper ? "（递过来一张旧报纸）" + sound : sound;
         }
 
         // ---------------------------------------------------------------- combat rooms
 
-        /// Entering a combat room: the hidden area's banner, the finals' opening scenes.
+        /// Entering a combat room: the hidden area's sound, the finals' opening scenes.
         void BeginRoomStory()
         {
             var s = CampaignState.Current;
-            if (Node.kind == NodeKind.Normal && s.step == 0 && s.InHiddenArea(Node.chapter))
-                hud.Banner("地图上的问号，变成了一扇门", 3f);
-            if (Node.kind == NodeKind.Final) BeginFinalStory();
+            if (Node.kind == NodeKind.Normal && (s.UsesMaze ? Node.cell == s.MazeEntry && !Node.revisit : s.step == 0) && s.InHiddenArea(Node.chapter))
+                GameAudio.Play(GameAudio.Cue.UiPage);   // no banner (第五张清单): the scope's question mark is a door now, a page turns
+            if (Node.kind == NodeKind.Final)
+            {   // whoever is not in the party came along and stands behind it, for the final's scenes
+                BeginFinalStory();
+                PlaceBystanders(Gathering.Entrance);
+            }
         }
 
-        /// The room's last enemy fell: a chapter boss leaves behind what the heroes learned (知晓新的事, "1-C3");
-        /// the ape knight and the tapir's machine get their after-fight scenes, the tapir's leads into the ending.
+        /// The room's last enemy fell. The scenes that follow a boss in its own room: chapter 6's of the second journey, the
+        /// hidden area's of the third, the ape knight's, and the tapir's, which leads into the ending.
         void ClearedStory()
         {
             var s = CampaignState.Current;
             if (Completed || !StoryRun(s)) return;
-            if (Node.kind == NodeKind.Boss && Node.chapter != null) PlayScene($"{s.playthrough}-C{Node.chapter.number}");
-            if (Node.kind != NodeKind.Final) return;
-            string id = FinalScene();
-            if (id == "2-F") PlayScene(id, "post");
-            else if (id == "3-H")
+            if (Node.kind == NodeKind.Boss && Node.chapter != null)
             {
-                PlayScene(id, "post");
-                if (PlayScene("3-E")) Story.Then(() => { Story.FadeTo(1f, 1.2f); FinishRoomNow(); }, 2f, "the end");
+                s.MarkSeen($"{s.playthrough}-C{Node.chapter.number}");   // how far this journey has come (FurthestChapter, the city map)
+                if (s.playthrough == 2 && Node.chapter.number == 6) Walk("2-6");
+                else if (s.playthrough == 3 && Node.chapter.number == 4 && ToTell("3-4") != null) { Falls(); Tell("3-4", stay: true); }
             }
+            if (Node.kind != NodeKind.Final) return;
+            switch (FinalScene())
+            {
+                case "1-F" when ToTell("1-F") != null && !(CampaignBoss && CampaignBoss.Held): LigerAsleep(); break;       // left in the middle of it
+                case "3-F" when ToTell("3-F-2") != null && !(CampaignBoss && CampaignBoss.Held): Tell("3-F-2"); Leave("to the hidden lab"); break;
+                case "2-F" when ToTell("2-F-2") != null: Falls(); Tell("2-F-2", stay: true); break;
+                case "3-H":
+                    if (ToTell("3-E") == null) break;
+                    Falls(); Tell("3-H-2"); Tell("3-E");
+                    Leave("the end");
+                    break;
+            }
+        }
+
+        /// The fallen boss is seen for a moment, then the picture goes dark for the scene.
+        void Falls()
+        {
+            Story.Then(() => { }, 1.5f, "fallen");
+            Story.Then(() => Story.FadeTo(1f, .5f), .6f, "dark");
+        }
+
+        void Leave(string label)
+        {
+            Story.Then(() => Story.FadeTo(1f, .7f), .8f);
+            Story.Then(FinishRoomNow, 2f, label);
+        }
+
+        /// 边走边说: the scene goes on around the players while they walk (StoryStroll).
+        void Walk(string id)
+        {
+            if (ToTell(id) is { } scene && (!lan || LanSession.IsHost)) stroll = StoryStroll.Begin(this, scene);
+        }
+        /// A co-op guest: the host's stroll is at this row (null: none).
+        internal void FollowStroll(string key)
+        {
+            if (stroll) { stroll.Remote(key); return; }
+            int cut = string.IsNullOrEmpty(key) ? -1 : key.IndexOf('#');
+            if (cut < 0 || !StoryScript.Main || StoryScript.Main.Scene(key.Substring(0, cut)) is not { } scene) return;
+            stroll = StoryStroll.Begin(this, scene);
+            stroll.Remote(key);
         }
 
         // ---------------------------------------------------------------- finals
@@ -130,34 +252,28 @@ namespace ScholayGame
             return s.chapter == 8 ? "3-H" : $"{s.playthrough}-F";
         }
 
+        /// What comes before the fight: the classroom behind chapter 6 (1-6, 3-6), then the final's own first scene.
         void BeginFinalStory()
         {
             string id = FinalScene();
             if (id == null || !CampaignBoss) return;
             // the liger and the mandrill do not simply die: their fights end in a scene (BossHeld)
-            if ((id == "1-F" && !CampaignState.Current.Seen("1-F/phase")) || id == "3-F")
-                CampaignBoss.OnHeld = BossHeld;
-            if (id == "3-F")
+            if (id == "1-F" && ToTell("1-F") != null || id == "3-F") CampaignBoss.OnHeld = BossHeld;
+            switch (id)
             {
-                var joined = JoinAtDoor();
-                if (joined.Count > 0) PlayScene(id, "door", line => joined.Contains(line.speaker));
+                case "1-F": Tell("1-6"); break;
+                case "2-F": Tell("2-F-1"); break;
+                case "3-F": JoinAtDoor(); Tell("3-6"); Tell("3-F-1"); break;
+                case "3-H": Tell("3-H-1"); break;
             }
-            PlayScene(id, "pre");
         }
 
-        /// 3-F: Buck and Yami have to see this one through. Whoever of the two is not in the party steps in at the door:
-        /// alone, as a companion who fights; in co-op (no computer allies there) as a bystander who only watches.
-        List<string> JoinAtDoor()
+        /// 3-F: Buck and Yami have to see this one through. Whoever of the two is not in the party fights along as a
+        /// companion when alone; in co-op (no computer allies there) the two stand behind the party (PlaceBystanders).
+        void JoinAtDoor()
         {
-            var joined = new List<string>();
-            foreach (var (index, id) in new[] { (1, "gorilla"), (2, "giraffe") })
-            {
-                if (Heroes.Exists(h => h && h.CharIndex == index)) continue;
-                if (!lan) { if (AddSoloCompanion(index)) joined.Add(id); }
-                else if (LanSession.IsHost && SpawnNpc(id, -4.2f + joined.Count * 1.1f, DepthBody.Stretch(2.2f - joined.Count * .5f), Resident.None))
-                    joined.Add(id);
-            }
-            return joined;
+            if (lan) return;
+            foreach (int index in new[] { 1, 2 }) if (!InParty(index)) AddSoloCompanion(index);
         }
 
         void BossHeld(Enemy boss)
@@ -166,47 +282,36 @@ namespace ScholayGame
             else MandrillFalls(boss);
         }
 
-        /// 1-F: the liger gets up again, darts from behind put the heroes to sleep, and they wake in the doctor's
-        /// infirmary. The fight counts as won; the room ends with the story (on to the next journey's camp).
+        /// 1-F: the liger is down but not dead. The fight counts as won; the room ends with the scene (on to the next
+        /// journey's camp).
         void LigerRises(Enemy boss)
         {
             if (!lan) LanProgress.AwardSoloRoom(Player, CampaignState.Current);
             else if (LanSession.IsHost) lan.RoomCleared();
-            PlayScene("1-F", "phase", null, (segment, shot) =>
-            {
-                if (shot == 0) Story.Then(boss.StandUp, 1.4f, "liger rises");
-                else Story.Then(() =>
-                {   // four soft hits in the neck; the room darkens from the edges
-                    for (int i = 0; i < 4; i++) GameAudio.At(GameAudio.Cue.Shot, Player ? Player.X : 0f, 1.8f + i * .06f, i * .24f);
-                    Story.FadeTo(.75f, 2.4f);
-                }, 1.6f, "darts");
-            });
-            Story.Then(() => Story.FadeTo(1f, 1.2f), 1.6f, "asleep");
-            PlayScene("1-F", "wake");
-            Story.Then(FinishRoomNow, 2f, "home");
+            LigerAsleep();
         }
 
-        /// 3-F: the mandrill goes down still breathing. After Yami's words Buck ends it in the dark; the achievement card
-        /// follows and the party goes on to the hidden lab behind the main switch.
+        void LigerAsleep()
+        {
+            Falls();
+            Tell("1-F");
+            Leave("home");
+        }
+
+        /// 3-F: the mandrill goes down still breathing; what is said there ends it, and the party goes on to the hidden fight.
         void MandrillFalls(Enemy boss)
         {
-            bool played = PlayScene("3-F", "finish", null, (segment, shot) =>
-            {
-                if (shot != 2) return;
-                Story.Then(() => Story.FadeTo(1f, .6f), .7f, "lights out");
-                Story.Then(() => { boss.Release(); GameAudio.At(GameAudio.Cue.BossLand, boss.X, .7f); }, 1f, "thud");
-                Story.Then(() => Story.FadeTo(0f, .8f), .8f);
-            }, markAfterPlayback: true);
-            if (!played)
-            {
-                // A rematch after reading the ending (including old saves that marked it on the first line).
+            if (ToTell("3-F-2") == null)
+            {   // a rematch after the ending
                 boss.Release();
                 OpenExit();
+                Story.Then(FinishRoomNow, 2f, "to the hidden lab");
+                return;
             }
-            if (StoryScript.Main)
-                foreach (var a in StoryScript.Main.achievements)
-                    if (a.scene == "3-F" && (played || lan || !StoryCollection.Has(a.id)))
-                        Story.Play(new[] { new StoryPage { achievement = a.id } });
+            Falls();
+            Tell("3-F-2");
+            Story.Then(() => Story.FadeTo(1f, .5f), .6f);
+            Story.Then(boss.Release, 1.2f, "thud");
             Story.Then(FinishRoomNow, 2f, "to the hidden lab");
         }
 
@@ -216,7 +321,7 @@ namespace ScholayGame
             if (Completed) return;
             if (Story) Story.FadeTo(1f, .4f);
             if (lan)
-            {   // a save that cannot move on yet leaves the door open: walking out retries it
+            {   // a save that cannot move on yet leaves the room open: climbing the ladder (WayUp) retries it
                 if (LanSession.IsHost && !lan.AdvanceNow()) { Story.FadeTo(0f, .4f); OpenExit(); }
                 return;
             }
@@ -227,38 +332,36 @@ namespace ScholayGame
 
         // ---------------------------------------------------------------- interludes
 
-        /// The story room after a chapter: no enemies and the exit open. On the first journey the tapir doctor waits
-        /// here (1-T1 ... 1-T5); afterwards the room is empty.
+        /// The room between two chapters: no enemies, the exit open, and the scene of the chapter just won ("1-1" ... "3-5").
+        /// Up by the ladder that hangs there afterwards (WayUp).
         void BeginInterlude()
         {
             var s = CampaignState.Current;
-            int number = Node.chapter.number;
             OpenExit();
-            if (s.playthrough != 1) return;
+            string id = $"{s.playthrough}-{Node.chapter.number}";
+            var scene = StoryRun(s) ? ToTell(id) : null;
+            PlaceBystanders(Gathering.Entrance, walkIn: !lan && (scene == null || scene.walk));
+            if (scene == null) StillHere(id);
+            else if (scene.walk) Walk(id);
+            else Tell(id, stay: true);
+        }
 
-            SpawnNpc("tapir", 2.4f, DepthBody.Stretch(1.9f), Resident.None);
-            var kids = new List<GameObject>();
-            if (number == 1)
-                for (int i = 0; i < 3; i++)
-                {   // the missing meerkat children, found in the school's infirmary
-                    var kid = SpawnNpc("meerkat", 0.6f + i * 0.7f, DepthBody.Stretch(0.9f + i * 0.45f), Resident.None);
-                    if (!kid) continue;
-                    kid.transform.localScale = new Vector3(-0.6f, 0.6f, 1f);
-                    kids.Add(kid);
-                }
-            if (!PlayScene($"1-T{number}") || kids.Count == 0) return;
-            // they run out of the right-hand door, home to the camp
-            Story.Then(() =>
-            {
-                for (int i = 0; i < kids.Count; i++)
-                {
-                    if (!kids[i]) continue;
-                    var walk = kids[i].AddComponent<NpcWalk>();
-                    float depth = DepthBody.Stretch(1.1f + i * 0.4f);
-                    walk.Speed = 5.5f + i * 0.4f; walk.VanishAtEnd = true;
-                    walk.Target = () => new Vector2(ExitX + 1.5f, depth);
-                }
-            }, 1.2f, "meerkats run home");
+        /// The stopped scene of this room begins at once: nobody comes down the ladder before it (its own people do).
+        bool SceneWaits => Node.kind == NodeKind.Interlude && StoryRun(CampaignState.Current) &&
+            StoryScript.Main && StoryScript.Main.Scene($"{CampaignState.Current.playthrough}-{Node.chapter.number}") is { walk: false } scene && !CampaignState.Current.Seen(scene.id);
+
+        /// Back in a room whose scene was played (a save picked up again): whoever stayed there stands there.
+        void StillHere(string id)
+        {
+            var scene = StoryRun(CampaignState.Current) && StoryScript.Main ? StoryScript.Main.Scene(id) : null;
+            if (scene == null || scene.walk || scene.places.Length != 1 || lan && !LanSession.IsHost) return;
+            var theatre = StoryTheatre.Raise(this, Story, scene);
+            int until = WayOutRow(scene);
+            foreach (int row in scene.Beats) if (row < until) theatre.Run(row, true);
+            if (theatre.LadderAt(out var ladder)) storyLadder = ladder;
+            foreach (var one in theatre.WhoStays()) Stay(one);
+            theatre.gameObject.SetActive(false);
+            Destroy(theatre.gameObject);
         }
     }
 }

@@ -33,7 +33,7 @@ namespace ScholayGame
     // The players start without -campaign-progression, so the host can cast every move.
     public sealed partial class LanPlaytest
     {
-        enum Act { Walk, Bow, Rain, Iai, Sword, Tracking, WoodHand, Ball, Caught, Cats, Dogs, Gate, Talisman, Palm, Monkey, Brace, Car }
+        enum Act { Walk, Bow, Rain, Iai, Sword, Tracking, WoodHand, Ball, Caught, Cats, Dogs, Gate, FireGate, ElementGate, Trigrams, Talisman, Palm, Monkey, Brace, Car }
 
         // The move, its name in the log, the seat whose hero does it, how long the step runs, and for how many seconds
         // the hero's own machine must find it held while it presses a direction (0: not measured; -1: the control,
@@ -43,19 +43,22 @@ namespace ScholayGame
         {
             (Act.Walk, "雅美 walks freely (the measure's control)", 2, 1.8f, -1f),
             (Act.Bow, "雅美 长按 J: the bow's landing mark", 2, 3f, .5f),
-            (Act.Rain, "雅美 神圣箭雨: the landing mark and the rain of arrows", 2, 6.4f, .5f),
+            (Act.Rain, "雅美 神圣箭雨: ten taps of J, each an arrow up and five down around her", 2, 6.4f, 0f),
             (Act.Iai, "雅美 古式居合: the heavy arrow", 2, 2.2f, 0f),
-            (Act.Sword, "雅美 神剑御雷: the arrows on the sealed enemy", 2, 4.8f, 0f),
+            (Act.Sword, "雅美 神剑御雷: twelve light swords, sent by J, and the thunder", 2, 7.4f, 0f),
             (Act.Tracking, "雅美 浮空追踪箭: the tracking arrows", 2, 3.4f, 0f),
             (Act.WoodHand, "雅美's follower 枯木之手", 2, 2.6f, 0f),
             (Act.Ball, "热烈 宝贝球", 3, 2.4f, 0f),
             (Act.Caught, "热烈's caught follower and its missiles", 3, 3.6f, 0f),
-            (Act.Cats, "热烈 召唤小猫", 3, 3.6f, 0f),
+            (Act.Cats, "热烈 脏辫狮子", 3, 3.6f, 0f),
             (Act.Dogs, "热烈 召唤犬群", 3, 3.6f, 0f),
             (Act.Gate, "热烈 召唤之门", 3, 9.6f, 0f),
+            (Act.FireGate, "热烈 火焰之门", 3, 10.4f, 0f),
+            (Act.ElementGate, "热烈 元素之门: its thirty shots, and it bursts", 3, 15f, 0f),
+            (Act.Trigrams, "热烈 八卦阵: eight taps of K, and it goes up in smoke", 3, 9f, 0f),
             (Act.Talisman, "热烈 长按 K 接招, then 爆炸符's talisman", 3, 3.2f, .5f),
             (Act.Palm, "热烈 阳掌", 3, 2.4f, .15f),
-            (Act.Monkey, "巴克's follower 勃朗宁小猴 and its muzzle flash", 1, 3.8f, 0f),
+            (Act.Monkey, "巴克's follower 拆件猴 and its muzzle flash", 1, 3.8f, 0f),
             (Act.Brace, "巴克 长按 K 接招", 1, 2.8f, .5f),
             (Act.Car, "巴克 stands in 牛犀犀's 老爷车", 1, 3.6f, .5f),
         };
@@ -69,9 +72,9 @@ namespace ScholayGame
         {
             (1f, null, 2.25f),                     // Walk
             (.65f, "shape-FloorTarget", 2.25f),    // Bow: the mark is there only while J is held (.4 to 2 s)
-            (4.6f, "shot-arrow", 6f),              // Rain: the mark has gone six steps on, and the rain is falling on it
+            (1.8f, "shot-arrow", .5f),             // Rain: the arrows fall around her
             (.4f, "shot-arrow", 2.25f),            // Iai
-            (3.2f, null, 2.25f),                   // Sword
+            (2.3f, "shot-arrow", 2.25f),           // Sword: the swords over her head and the first ones sent
             (.9f, "shot-arrow", 2.25f),            // Tracking
             (1.5f, null, 2.25f),                   // WoodHand
             (1f, null, -2f),                       // Ball: thrown away from the enemy
@@ -79,6 +82,9 @@ namespace ScholayGame
             (2.4f, null, 2.25f),                   // Cats
             (2.6f, null, 2.25f),                   // Dogs
             (4f, null, 2.25f),                     // Gate
+            (4.5f, null, 2.25f),                   // FireGate
+            (4f, null, 2.25f),                     // ElementGate
+            (3.4f, null, 2.25f),                   // Trigrams
             (1.9f, "shape-Square", 2.25f),         // Talisman: after the held K (.4 to 1.9 s)
             (.7f, null, 2.25f),                    // Palm
             (1f, "fxlib-fx-muzzle", 2.25f),        // Monkey
@@ -88,6 +94,9 @@ namespace ScholayGame
         };
         static readonly string[] VisualHeroes = { "rhino", "gorilla", "giraffe", "zebra" };
         static readonly (float x, float depth)[] VisualSpots = { (-7f, 1.2f), (-4.6f, 2f), (-2.2f, 2.8f), (.2f, 3.6f) };
+        // in the painted camp the four stand in the training yard: the same spots there are outside the pups' fence
+        static (float x, float depth) VisualSpot(int seat) =>
+            Camp.Here ? (VisualSpots[seat].x + 43.5f, VisualSpots[seat].depth + 12f) : VisualSpots[seat];
         static readonly string[] VisualDoing = { "-idle", "-move", "-attack", "-death" };
         const float VisualLead = .4f, VisualDrift = .05f;
         // a machine that stood still this long in a step says so: after .35 s without a guest's news the host lets go
@@ -169,24 +178,24 @@ namespace ScholayGame
         }
 
         // The shared pictures on this machine's screen in this frame, and for how long each has been there.
+        readonly List<string> visualShades = new();
         void WatchVisuals()
         {
             float dt = Time.unscaledDeltaTime;
             if (Time.realtimeSinceStartup - visualAt > dt) visualStall = Mathf.Max(visualStall, dt);   // not the frame the step began in
             LanWorld.TestSharedSprites(visualShared);
             var circle = SpriteFactory.Get(SpriteFactory.Kind.Circle);
-            int strips = 0;
             visualNow.Clear();
             foreach (var (sr, name) in visualShared)
             {
                 if (string.IsNullOrEmpty(name)) continue;
                 // a name this machine could not find is drawn as the plain circle (LanVisual.Resolve)
                 if (ordinal != 0 && sr.sprite == circle && name != circle.name) { visualLost.Add(VisualName(name)); continue; }
-                if (name.IndexOf("-strip-", StringComparison.Ordinal) >= 0) { strips++; continue; }
                 string shader = sr.sharedMaterial ? sr.sharedMaterial.shader.name : null;
                 visualNow.Add(VisualName(name) + (shader == "Scholay/SpriteFlash" ? " lit" : shader == "Scholay/SkillFxAdditive" ? " glow" : ""));
             }
-            if (strips > 0) visualNow.Add($"door of {strips} strips");
+            LanWorld.TestShades(visualShades);   // and the shadows under them, which every machine lays by itself
+            foreach (string shadow in visualShades) visualNow.Add(VisualName(shadow));
             foreach (string thing in visualNow)
             {
                 visualRun.TryGetValue(thing, out float run);
@@ -206,7 +215,7 @@ namespace ScholayGame
                 if (t >= after && (picture == null || last || visualNow.Any(name => name.StartsWith(picture, StringComparison.Ordinal))))
                 {
                     visualShot = true;
-                    SaveScreen($"step{visualStep + 1:00}-{step.act}-seat{ordinal}.png", VisualSpots[step.seat].x + ahead);
+                    SaveScreen($"step{visualStep + 1:00}-{step.act}-seat{ordinal}.png", VisualSpot(step.seat).x + ahead);
                 }
             }
         }
@@ -224,7 +233,7 @@ namespace ScholayGame
                 int id = sr.GetInstanceID();
                 if (!visualStood) { visualStanding.Add(id); continue; }
                 if (visualStanding.Contains(id) || visualSharedNow.Contains(id)) continue;
-                if (sr.GetComponentInParent<LayeredCharacterView>() || sr.GetComponent<ContactShadow>()) continue;
+                if (sr.GetComponentInParent<LayeredCharacterView>() || sr.GetComponent<ContactShadow>() || sr.GetComponent<FloorShade>() || sr.GetComponentInParent<Silhouette>()) continue;
                 // a shared picture that was ended in this frame: its marker is already off, and it is gone by the next
                 // (a long frame made one look like half a second of a picture the guests do not get)
                 if (sr.GetComponentInParent<LanVisual>(true) is { isActiveAndEnabled: false }) continue;
@@ -251,8 +260,21 @@ namespace ScholayGame
             {
                 case Act.Walk: move = RightBetween(t, .4f, 1.4f); break;
                 case Act.Bow: fire = t >= .4f && t < 2f; move = RightBetween(t, .9f, 1.8f); break;
-                // the card takes .85 s to cast before she aims; after the walk the arrows are left alone and the aim lets go
-                case Act.Rain: move = RightBetween(t, 1.6f, 2.6f); break;
+                // 神圣箭雨 casts for .85 s, then ten taps; she walks while shooting (主创 12-21)
+                case Act.Rain:
+                    if (visualTaps < 10 && t >= 1.1f + visualTaps * .35f) { tap = true; visualTaps++; }
+                    move = RightBetween(t, 1.6f, 2.6f);
+                    break;
+                // 神剑御雷 casts for 1.8 s, then twelve taps; the twelfth calls the thunder
+                case Act.Sword:
+                    if (visualTaps < 12 && t >= 2.1f + visualTaps * .35f) { tap = true; visualTaps++; }
+                    break;
+                case Act.ElementGate:
+                    if (visualTaps < 45 && t >= 1.8f + visualTaps * .26f) { tap = true; visualTaps++; }
+                    break;
+                case Act.Trigrams:
+                    if (visualTaps < 12 && t >= 1.6f + visualTaps * .55f) { press = true; visualTaps++; }
+                    break;
                 case Act.Tracking:
                     if (visualTaps < 5 && t >= .9f + visualTaps * .35f) { tap = true; visualTaps++; }
                     break;
@@ -276,8 +298,8 @@ namespace ScholayGame
         {
             var (act, _, seat, _, _) = VisualSteps[step];
             for (int s = 0; s < count; s++)
-                LanWorld.ForSeat(s).Teleport(VisualSpots[s].x, VisualSpots[s].depth, s == seat && act == Act.Ball ? -1f : 1f);
-            float x = VisualSpots[seat].x + (act is Act.Talisman or Act.Palm ? 1.2f : 4.5f), depth = VisualSpots[seat].depth;
+                LanWorld.ForSeat(s).Teleport(VisualSpot(s).x, VisualSpot(s).depth, s == seat && act == Act.Ball ? -1f : 1f);
+            float x = VisualSpot(seat).x + (act is Act.Talisman or Act.Palm ? 1.2f : 4.5f), depth = VisualSpot(seat).depth;
             if (!visualDummy || !visualDummy.Alive) visualDummy = level.SpawnEnemy(x, depth, 900000);
             visualDummy.Teleport(x, depth);
         }
@@ -288,16 +310,19 @@ namespace ScholayGame
             switch (act)
             {
                 case Act.Bow: return new[] { "shape-FloorTarget" };
-                case Act.Rain: return new[] { "shape-FloorTarget", "shot-arrow" };
+                case Act.Rain: return new[] { "shot-arrow" };
                 case Act.Iai: case Act.Sword: case Act.Tracking: return new[] { "shot-arrow" };
-                case Act.WoodHand: return new[] { "summon-yami-wood-hand" };
+                case Act.WoodHand: return new[] { "summon-yami-withered-hand" };
                 case Act.Ball: return new[] { "shot-schoolbag-ball" };
-                case Act.Caught: return new[] { "relie-capture-spirit", "shot-homing" };   // a caught enemy becomes a 收服之灵
-                case Act.Cats: return new[] { "summon-relie-persian", "summon-relie-blue", "summon-relie-siamese", "shot-homing" };
-                case Act.Dogs: return new[] { "summon-relie-shepherd", "summon-relie-doberman", "summon-relie-retriever", "shot-homing" };
-                case Act.Gate: return new[] { "door of 16 strips" };
+                case Act.Caught: return new[] { "shieldmech-" };   // a caught enemy fights on in its own body
+                case Act.Cats: return new[] { "summon-relie-lion" };
+                case Act.Dogs: return new[] { "summon-relie-shepherd", "summon-relie-doberman", "summon-relie-retriever" };
+                case Act.Gate: return new[] { "relie-recall-light-gate" };
+                case Act.FireGate: return new[] { "relie-fire-light-gate", "relie-fire-light-gate-floor", "fxlib-ground-fire" };
+                case Act.ElementGate: return new[] { "relie-element-light-gate", "relie-element-light-gate-floor" };
+                case Act.Trigrams: return new[] { "relie-trigram-light-gate", "relie-trigram-light-gate-dark", "relie-trigram-light-gate-floor", "relie-trigram-sign" };
                 case Act.Talisman: return new[] { "shape-Square" };
-                case Act.Monkey: return new[] { "summon-buck-harmonica-monkey", "fxlib-fx-muzzle" };   // the flash is a library clip (Fx.Spawn)
+                case Act.Monkey: return new[] { "summon-buck-stripper-monkey", "fxlib-fx-muzzle" };   // the flash is a library clip (Fx.Spawn)
                 default: return Array.Empty<string>();
             }
         }
@@ -335,6 +360,9 @@ namespace ScholayGame
                 case Act.Cats: return CastVisual(relie, RunSkillTuning.Cats);
                 case Act.Dogs: return CastVisual(relie, RunSkillTuning.Dogs);
                 case Act.Gate: return CastVisual(relie, RunSkillTuning.Recall);
+                case Act.FireGate: return CastVisual(relie, "zebra.ustadi.charge.ult");
+                case Act.ElementGate: return CastVisual(relie, "zebra.ustadi.rapid.ult");
+                case Act.Trigrams: return CastVisual(relie, "zebra.tajriba.combo.ult");
                 case Act.Palm: return CastVisual(relie, WizardPractice.PalmsId);
                 case Act.Monkey: return FollowVisual(buck);
                 case Act.Car:
@@ -351,7 +379,7 @@ namespace ScholayGame
         {
             switch (act)
             {
-                case Act.Tracking:
+                case Act.Tracking: case Act.Rain: case Act.Sword:   // Ua's supplies (FireSupply)
                     if (LanWorld.ForSeat(2).TryGetComponent<FireSupply>(out var supply)) supply.End();
                     break;
                 case Act.WoodHand: LanWorld.ForSeat(2).ClearFollowers(); break;

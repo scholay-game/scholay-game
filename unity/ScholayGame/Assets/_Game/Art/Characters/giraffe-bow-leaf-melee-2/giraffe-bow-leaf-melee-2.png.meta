@@ -139,7 +139,7 @@ TextureImporter:
         width: 256
         height: 256
       alignment: 9
-      pivot: {x: 0.47265625, y: 0.12890625}
+      pivot: {x: 0.5, y: 0.12890625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -161,7 +161,7 @@ TextureImporter:
         width: 256
         height: 256
       alignment: 9
-      pivot: {x: 0.47265625, y: 0.12890625}
+      pivot: {x: 0.5, y: 0.12890625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -183,7 +183,7 @@ TextureImporter:
         width: 256
         height: 256
       alignment: 9
-      pivot: {x: 0.47265625, y: 0.12890625}
+      pivot: {x: 0.5, y: 0.12890625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -205,7 +205,7 @@ TextureImporter:
         width: 256
         height: 256
       alignment: 9
-      pivot: {x: 0.47265625, y: 0.12890625}
+      pivot: {x: 0.5, y: 0.12890625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -227,7 +227,7 @@ TextureImporter:
         width: 256
         height: 256
       alignment: 9
-      pivot: {x: 0.47265625, y: 0.12890625}
+      pivot: {x: 0.5, y: 0.12890625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -249,7 +249,7 @@ TextureImporter:
         width: 256
         height: 256
       alignment: 9
-      pivot: {x: 0.47265625, y: 0.12890625}
+      pivot: {x: 0.5, y: 0.12890625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -271,7 +271,7 @@ TextureImporter:
         width: 256
         height: 256
       alignment: 9
-      pivot: {x: 0.47265625, y: 0.12890625}
+      pivot: {x: 0.5, y: 0.12890625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -280,6 +280,28 @@ TextureImporter:
       bones: []
       spriteID: 1129c45c6158d7c80800000000000000
       internalID: -8323350203464904175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-bow-leaf-melee-2_7
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12890625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a86fc184880924c16a6a077eb3035297
+      internalID: 32852591
       vertices: []
       indices: 
       edges: []
@@ -305,6 +327,7 @@ TextureImporter:
       giraffe-bow-leaf-melee-2_4: -4995516892090448331
       giraffe-bow-leaf-melee-2_5: -5933063581599641431
       giraffe-bow-leaf-melee-2_6: -8323350203464904175
+      giraffe-bow-leaf-melee-2_7: 32852591
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

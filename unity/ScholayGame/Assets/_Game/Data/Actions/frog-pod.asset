@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: frog-pod
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: frog-pod
+  body:
+  - {fileID: 8028903135094635758, guid: d469bbd9808ab4874b55c150dfe52fdb, type: 3}
+  - {fileID: 3373140425557138404, guid: d469bbd9808ab4874b55c150dfe52fdb, type: 3}
+  - {fileID: 2362293736979633719, guid: d469bbd9808ab4874b55c150dfe52fdb, type: 3}
+  - {fileID: 7946207750930631621, guid: d469bbd9808ab4874b55c150dfe52fdb, type: 3}
+  - {fileID: -5223585067142245627, guid: d469bbd9808ab4874b55c150dfe52fdb, type: 3}
+  - {fileID: 767885038611064906, guid: d469bbd9808ab4874b55c150dfe52fdb, type: 3}
+  - {fileID: -3554855073899259851, guid: d469bbd9808ab4874b55c150dfe52fdb, type: 3}
+  - {fileID: 402068578311226944, guid: d469bbd9808ab4874b55c150dfe52fdb, type: 3}
+  over: []
+  frameSeconds:
+  - 0.28
+  - 0.28
+  - 0.28
+  - 0.28
+  - 0.28
+  - 0.28
+  - 0.28
+  - 0.28
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  bakedMuzzleLower: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

@@ -1,0 +1,364 @@
+fileFormatVersion: 2
+guid: babe2eb4c7c7646eb93804a71b1b0877
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6077944434830411741
+    second: mandrill-perch-body_0
+  - first:
+      213: -2347713830506690799
+    second: mandrill-perch-body_1
+  - first:
+      213: -5382578362701626503
+    second: mandrill-perch-body_2
+  - first:
+      213: 1608557180884501041
+    second: mandrill-perch-body_3
+  - first:
+      213: -3867175374222421917
+    second: mandrill-perch-body_4
+  - first:
+      213: -6065111941392176127
+    second: mandrill-perch-body_5
+  - first:
+      213: 4330148481152248383
+    second: mandrill-perch-body_6
+  - first:
+      213: 7895310882094548141
+    second: mandrill-perch-body_7
+  - first:
+      213: -92957884499434311
+    second: mandrill-perch-body_8
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: mandrill-perch-body_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 566
+        height: 566
+      alignment: 9
+      pivot: {x: 0.49845406, y: 0.030035336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd701aad242395450800000000000000
+      internalID: 6077944434830411741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mandrill-perch-body_1
+      rect:
+        serializedVersion: 2
+        x: 566
+        y: 0
+        width: 566
+        height: 566
+      alignment: 9
+      pivot: {x: 0.49845406, y: 0.030035336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 117806ab5be3b6fd0800000000000000
+      internalID: -2347713830506690799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mandrill-perch-body_2
+      rect:
+        serializedVersion: 2
+        x: 1132
+        y: 0
+        width: 566
+        height: 566
+      alignment: 9
+      pivot: {x: 0.49845406, y: 0.030035336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 973477b4f7d3d45b0800000000000000
+      internalID: -5382578362701626503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mandrill-perch-body_3
+      rect:
+        serializedVersion: 2
+        x: 1698
+        y: 0
+        width: 566
+        height: 566
+      alignment: 9
+      pivot: {x: 0.49845406, y: 0.030035336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1324687cb3eb25610800000000000000
+      internalID: 1608557180884501041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mandrill-perch-body_4
+      rect:
+        serializedVersion: 2
+        x: 2264
+        y: 0
+        width: 566
+        height: 566
+      alignment: 9
+      pivot: {x: 0.49845406, y: 0.030035336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 360955f7c78055ac0800000000000000
+      internalID: -3867175374222421917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mandrill-perch-body_5
+      rect:
+        serializedVersion: 2
+        x: 2830
+        y: 0
+        width: 566
+        height: 566
+      alignment: 9
+      pivot: {x: 0.49845406, y: 0.030035336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10ce65ad2d464dba0800000000000000
+      internalID: -6065111941392176127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mandrill-perch-body_6
+      rect:
+        serializedVersion: 2
+        x: 3396
+        y: 0
+        width: 566
+        height: 566
+      alignment: 9
+      pivot: {x: 0.49845406, y: 0.030035336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3ae6cbf917c71c30800000000000000
+      internalID: 4330148481152248383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mandrill-perch-body_7
+      rect:
+        serializedVersion: 2
+        x: 3962
+        y: 0
+        width: 566
+        height: 566
+      alignment: 9
+      pivot: {x: 0.49845406, y: 0.030035336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da485868a67c19d60800000000000000
+      internalID: 7895310882094548141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mandrill-perch-body_8
+      rect:
+        serializedVersion: 2
+        x: 4528
+        y: 0
+        width: 566
+        height: 566
+      alignment: 9
+      pivot: {x: 0.49845406, y: 0.030035336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b4e65beb4fb5bef0800000000000000
+      internalID: -92957884499434311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 78052d7b71d334011bfd40adc3358573
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      mandrill-perch-body_0: 6077944434830411741
+      mandrill-perch-body_1: -2347713830506690799
+      mandrill-perch-body_2: -5382578362701626503
+      mandrill-perch-body_3: 1608557180884501041
+      mandrill-perch-body_4: -3867175374222421917
+      mandrill-perch-body_5: -6065111941392176127
+      mandrill-perch-body_6: 4330148481152248383
+      mandrill-perch-body_7: 7895310882094548141
+      mandrill-perch-body_8: -92957884499434311
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

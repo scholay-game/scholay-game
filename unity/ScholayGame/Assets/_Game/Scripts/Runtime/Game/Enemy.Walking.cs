@@ -4,6 +4,8 @@ namespace ScholayGame
 {
     public partial class Enemy
     {
+        const float MechStride = .95f;
+        float trodden;
         int walkOrder;
         PlayerController walkTarget;
         float approachDistance, approachStartDepth;
@@ -53,6 +55,9 @@ namespace ScholayGame
             walkVelocity = Vector2.MoveTowards(walkVelocity, steering, (isBoss ? 3f : 4f) * dt);
             body.x = Mathf.Clamp(x + walkVelocity.x * moveSpeed * speedScale * dt, minX, maxX);
             body.depth = Mathf.Clamp(depth + walkVelocity.y * depthSpeed * speedScale * dt, DepthBody.MinDepth, DepthBody.MaxDepth);
+            // a machine's tread, one a stride
+            trodden += Mathf.Abs(body.x - x) + Mathf.Abs(body.depth - depth);
+            if (trodden > MechStride && !isBoss && Mechanical(clipPrefix)) { trodden = 0f; GameAudio.Action(GameAudio.Cue.MechStep, body.x, isElite ? .85f : 1f); }
             anim.Play(Mathf.Abs(body.x - x) + Mathf.Abs(body.depth - depth) > .01f * dt ? move : idle);
         }
 

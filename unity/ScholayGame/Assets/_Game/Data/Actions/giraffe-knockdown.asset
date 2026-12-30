@@ -14,20 +14,24 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
   id: giraffe-knockdown
   body:
-  - {fileID: 1449520644053409131, guid: b1a5cdb0f48a04930ab70cf6b44d4753, type: 3}
-  - {fileID: -6280737368851592365, guid: b1a5cdb0f48a04930ab70cf6b44d4753, type: 3}
-  - {fileID: -1103572975851288905, guid: b1a5cdb0f48a04930ab70cf6b44d4753, type: 3}
-  - {fileID: -788020340881284474, guid: b1a5cdb0f48a04930ab70cf6b44d4753, type: 3}
-  over:
-  - {fileID: 4758225055238606651, guid: 38dae4f63b0d046f58c26a7440824b99, type: 3}
-  - {fileID: 484830465, guid: 38dae4f63b0d046f58c26a7440824b99, type: 3}
-  - {fileID: -1002568994, guid: 38dae4f63b0d046f58c26a7440824b99, type: 3}
-  - {fileID: 11243956, guid: 38dae4f63b0d046f58c26a7440824b99, type: 3}
+  - {fileID: -3528415060671418629, guid: 785d8cf6778ad42b7b6fbeef3c258437, type: 3}
+  - {fileID: 2236761180604847958, guid: 785d8cf6778ad42b7b6fbeef3c258437, type: 3}
+  - {fileID: -6014487023407867021, guid: 785d8cf6778ad42b7b6fbeef3c258437, type: 3}
+  - {fileID: 6991480667792908361, guid: 785d8cf6778ad42b7b6fbeef3c258437, type: 3}
+  - {fileID: -4063240470876492165, guid: 785d8cf6778ad42b7b6fbeef3c258437, type: 3}
+  - {fileID: -7731938843937312227, guid: 785d8cf6778ad42b7b6fbeef3c258437, type: 3}
+  - {fileID: -753636076453808087, guid: 785d8cf6778ad42b7b6fbeef3c258437, type: 3}
+  - {fileID: -6725394639130089215, guid: 785d8cf6778ad42b7b6fbeef3c258437, type: 3}
+  over: []
   frameSeconds:
-  - 0.16
-  - 0.16
-  - 0.16
-  - 0.16
+  - 0.08
+  - 0.08
+  - 0.08
+  - 0.08
+  - 0.08
+  - 0.08
+  - 0.08
+  - 0.08
   near:
     present: 0
     grip: []
@@ -41,6 +45,7 @@ MonoBehaviour:
     angle: []
     visible: 
   bakedMuzzle: []
+  bakedMuzzleLower: []
   firstShellPoses: 
   nextShellPoses: 
   settleShellPoses: 
@@ -48,4 +53,7 @@ MonoBehaviour:
   projectileReleaseFrame: -1
   chargeHoldFrame: -1
   impactFrame: -1
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
   weaponVariant: []

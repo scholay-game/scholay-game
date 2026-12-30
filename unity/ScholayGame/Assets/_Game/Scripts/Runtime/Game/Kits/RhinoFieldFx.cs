@@ -33,16 +33,12 @@ namespace ScholayGame
         internal static readonly Clip Burst = new("magnet-burst", 33), Crack = new("magma-crack", 24), Column = new("magma-column", 25);
         static readonly Clip Link = new("magnet-link", 30), Bind = new("magnet-bind", 29);
         const float RideFps = 1f / .12f;
-        internal static readonly Clip LiquidShot = new("ride-liquid-shot", RideFps), LiquidHit = new("ride-liquid-hit", RideFps);
-        internal static readonly Clip BusShot = new("ride-bus-shot", RideFps), AmberImpact = new("ride-amber-impact", RideFps);
-        internal static readonly Clip ChemicalBurst = new("ride-chemical-burst", RideFps), BusOverload = new("ride-bus-overload", RideFps);
         internal static readonly Clip GroundRise = new("ride-ground-rise", RideFps), GroundDive = new("ride-ground-dive", RideFps);
         static readonly Dictionary<string,Clip> clips = new() {
             {"magnet-ring",MagnetRing},{"magma-ring",LavaRing},{"storm-eye",StormEye},
             {"magnet-burst",Burst},{"magnet-link",Link},{"magnet-bind",Bind},{"magma-crack",Crack},
             {"magma-column",Column},{"storm-wall",StormWall},{"storm-dust",StormDust},
-            {"ride-liquid-shot",LiquidShot},{"ride-liquid-hit",LiquidHit},{"ride-bus-shot",BusShot},{"ride-amber-impact",AmberImpact},
-            {"ride-chemical-burst",ChemicalBurst},{"ride-bus-overload",BusOverload},{"ride-ground-rise",GroundRise},{"ride-ground-dive",GroundDive}
+            {"ride-ground-rise",GroundRise},{"ride-ground-dive",GroundDive}
         };
         internal static Sprite Resolve(string name)
         {
@@ -131,7 +127,7 @@ namespace ScholayGame
         bool lava;
         internal static RhinoFieldFootprint Create(Transform parent,bool lava)
         {
-            var go=new GameObject("投掷落点");go.transform.SetParent(parent,false);
+            var go=new GameObject("作用范围");go.transform.SetParent(parent,false);
             var footprint=go.AddComponent<RhinoFieldFootprint>();
             footprint.lava=lava;
             footprint.art=lava?RhinoFieldFx.LavaRing:RhinoFieldFx.MagnetRing;
@@ -142,7 +138,8 @@ namespace ScholayGame
             return footprint;
         }
 
-        internal void Place(Vector2 at,float facing,float minX,float maxX,int active,float alpha)
+        /// Draws the first `shown` rings (the trap: its one ring; the reflector: the segments of the lava line erupted so far).
+        internal void Place(Vector2 at,float facing,float minX,float maxX,int shown,float alpha)
         {
             var radius=lava?RhinoField.LavaArea:RhinoField.MagnetArea;
             float previousX=float.NegativeInfinity;
@@ -151,12 +148,10 @@ namespace ScholayGame
                 float x=lava?RhinoField.SegmentX(at.x,facing,i,minX,maxX):at.x;
                 // Several clamped segments may coincide at a wall. Draw that ellipse once.
                 bool duplicate=x==previousX;
-                rings[i].enabled=!duplicate && (active<0 || i>=active);
-                if(active>=0 && i==active) rings[i].enabled=true;
+                rings[i].enabled=!duplicate && i<shown;
                 previousX=x;
                 if(!rings[i].enabled)continue;
-                RhinoFieldFx.Ground(rings[i],art,new Vector2(x,at.y),radius,Time.time+i*.05f,
-                    (i==Mathf.Max(0,active) ? alpha : alpha*.43f));
+                RhinoFieldFx.Ground(rings[i],art,new Vector2(x,at.y),radius,Time.time+i*.05f,alpha);
             }
         }
     }

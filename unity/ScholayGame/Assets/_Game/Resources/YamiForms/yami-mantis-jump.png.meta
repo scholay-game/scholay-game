@@ -1,0 +1,429 @@
+fileFormatVersion: 2
+guid: 8ca0613de442403096da8af45b5bb4a1
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 80
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: yami-mantis-jump_00
+      rect:
+        serializedVersion: 2
+        x: 601
+        y: 180
+        width: 107
+        height: 143
+      alignment: 9
+      pivot: {x: 0.57009346, y: 0.006993007}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 88e6eb505566544e98ca1ab82dca9e8e
+      internalID: 1786269580550381198
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-mantis-jump_01
+      rect:
+        serializedVersion: 2
+        x: 815
+        y: 191
+        width: 116
+        height: 132
+      alignment: 9
+      pivot: {x: 0.56034483, y: 0.0075757576}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 838d4737bcae50daaa218d39b78c5e5c
+      internalID: 3035862902856506972
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-mantis-jump_02
+      rect:
+        serializedVersion: 2
+        x: 501
+        y: 10
+        width: 118
+        height: 122
+      alignment: 9
+      pivot: {x: 0.53389831, y: 0.0081967213}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f944f7bab0e5503aa7df2c4170ce0dd8
+      internalID: 2873063746862714328
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-mantis-jump_03
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 171
+        width: 109
+        height: 152
+      alignment: 9
+      pivot: {x: 0.50458716, y: 0.0065789474}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b18980c03e44596d96cb204f1e0bb039
+      internalID: 1642442013285265465
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-mantis-jump_04
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 5
+        width: 204
+        height: 127
+      alignment: 9
+      pivot: {x: 0.48039216, y: -0.047244094}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 20b906012b1758d7b8a731265f90fd58
+      internalID: 4082285628116499800
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-mantis-jump_05
+      rect:
+        serializedVersion: 2
+        x: 619
+        y: 12
+        width: 189
+        height: 120
+      alignment: 9
+      pivot: {x: 0.48148148, y: -0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3aea862aa46051a688e806df254d8b98
+      internalID: 641770502373608344
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-mantis-jump_06
+      rect:
+        serializedVersion: 2
+        x: 808
+        y: 13
+        width: 189
+        height: 119
+      alignment: 9
+      pivot: {x: 0.48148148, y: -0.11764706}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8915ab702d415ec59f2aa7516ca5370c
+      internalID: 2245791332354569996
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-mantis-jump_07
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 1
+        width: 188
+        height: 131
+      alignment: 9
+      pivot: {x: 0.4787234, y: -0.030534351}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 20c4d67bac82556286f57c61fc39224c
+      internalID: 501443693806953036
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-mantis-jump_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 132
+        width: 188
+        height: 191
+      alignment: 9
+      pivot: {x: 0.47340426, y: 0.0052356021}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 87550c05d6cb51c0be932954a8e8eb42
+      internalID: 4508993095515827010
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-mantis-jump_09
+      rect:
+        serializedVersion: 2
+        x: 188
+        y: 148
+        width: 188
+        height: 175
+      alignment: 9
+      pivot: {x: 0.47340426, y: 0.0057142857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4a8bdc4af64d527b8c9795dc563c90f1
+      internalID: 907358623510597873
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-mantis-jump_10
+      rect:
+        serializedVersion: 2
+        x: 485
+        y: 177
+        width: 116
+        height: 146
+      alignment: 9
+      pivot: {x: 0.52586207, y: 0.0068493151}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07a92b14c70f5703ac8a6f9fce5f400a
+      internalID: 3209500416607731722
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-mantis-jump_11
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 109
+        height: 132
+      alignment: 9
+      pivot: {x: 0.53211009, y: 0.0075757576}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ce7c50c45a325737a16cab50d7b7f219
+      internalID: 2408488264441262617
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-mantis-jump_12
+      rect:
+        serializedVersion: 2
+        x: 708
+        y: 180
+        width: 107
+        height: 143
+      alignment: 9
+      pivot: {x: 0.57009346, y: 0.006993007}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 045acf493e095a579adbc82ee975a56e
+      internalID: 1935360568696612206
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 7ab6b8b4072d47d4af8af54bb94e297e
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      yami-mantis-jump_00: 1786269580550381198
+      yami-mantis-jump_01: 3035862902856506972
+      yami-mantis-jump_02: 2873063746862714328
+      yami-mantis-jump_03: 1642442013285265465
+      yami-mantis-jump_04: 4082285628116499800
+      yami-mantis-jump_05: 641770502373608344
+      yami-mantis-jump_06: 2245791332354569996
+      yami-mantis-jump_07: 501443693806953036
+      yami-mantis-jump_08: 4508993095515827010
+      yami-mantis-jump_09: 907358623510597873
+      yami-mantis-jump_10: 3209500416607731722
+      yami-mantis-jump_11: 2408488264441262617
+      yami-mantis-jump_12: 1935360568696612206
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

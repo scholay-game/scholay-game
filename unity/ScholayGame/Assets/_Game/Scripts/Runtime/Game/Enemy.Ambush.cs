@@ -37,6 +37,8 @@ namespace ScholayGame
         {
             // 第 3 章小怪拟色伏击机甲：图鉴里就是迷彩伏击
             ["camomech"] = new AmbushSpec(),
+            // 主创 12-21 整局难度 D：第 2 章清洗工也会隐身绕背
+            ["scrubber"] = new AmbushSpec(),
         };
 
         /// Seconds between one enemy's ambushes (tuning key enemy.ambushCooldown; each wait is ±25 %). 0: nobody ambushes.
@@ -155,10 +157,11 @@ namespace ScholayGame
             DropCloak();
             if (Mathf.Abs(prey.X - body.x) > .05f) facing = Mathf.Sign(prey.X - body.x);
             GameAudio.Action(GameAudio.Cue.AmbushBell, body.x);
-            State = EnemyState.Windup; timer = windupTotal = ambush.windup;
+            State = EnemyState.Windup; timer = windupTotal = GearWarn(ambush.windup, "绕后偷袭", isElite);
             hitHeroes.Clear(); hitSummons.Clear(); vx = 0f;
             // the claw crescent: its thick arc lies ahead of it, under the hero's back
             WarnForward(ambush.step, .14f, ambush.reach * visualScale, .42f, TeleRed, SpriteFactory.Kind.ThreatCrescent);
+            BeginWindup(null, true);   // the bell is its wind-up sound; the flash comes as with any other
         }
 
         /// The crackle stops in an electric pulse.

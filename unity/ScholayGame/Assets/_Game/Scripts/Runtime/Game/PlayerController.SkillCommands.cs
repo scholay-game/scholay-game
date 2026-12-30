@@ -21,7 +21,7 @@ namespace ScholayGame
             }
         }
 
-        readonly DirectionPress[] commandHistory = new DirectionPress[3];
+        readonly DirectionPress[] commandHistory = new DirectionPress[SkillCommandCatalog.MaxDirections];
         int commandCount, commandAxes;
         Vector2 commandMove;
         char commandButton;
@@ -54,11 +54,23 @@ namespace ScholayGame
             if (commandCount > 0 && Time.time - commandHistory[commandCount-1].at > DirectionWindow) commandCount = 0;
             if (commandCount == commandHistory.Length)
             {
-                commandHistory[0] = commandHistory[1];
-                commandHistory[1] = commandHistory[2];
+                System.Array.Copy(commandHistory, 1, commandHistory, 0, commandHistory.Length - 1);
                 commandCount--;
             }
             commandHistory[commandCount++] = new DirectionPress { axes = pressed, at = Time.time, facing = Facing };
+        }
+
+        /// 触屏 (TouchMotion): the thumb's motion comes whole, with the button it ends on, and takes the place of the keys' presses.
+        internal void TakeTouchMotion(Vector2 movement, int motion)
+        {
+            if (Companion != null || !IsAlive) return;
+            commandMove = movement;
+            commandCount = commandAxes = 0;
+            if (Mathf.Abs(movement.x) < .45f || movement.x*Facing < 0f) sprintCommandUsed = false;
+            if (motion == 0 || CastingSkill != null || TryGetComponent<RhinoMachines>(out var machine) && machine.AimingDetonation) return;
+            foreach (char way in TouchMotion.Unpack(motion, out float faced))
+                commandHistory[commandCount++] = new DirectionPress { at = Time.time, facing = faced,
+                    axes = way switch { 'U' => 1, 'D' => 2, 'F' => faced > 0f ? 4 : 8, _ => faced > 0f ? 8 : 4 } };
         }
 
         bool MatchesCombatDirections(string sequence)
@@ -67,8 +79,8 @@ namespace ScholayGame
             if (length < 1 || length > commandCount || Time.time-commandHistory[commandCount-1].at > ButtonWindow) return false;
             int start = commandCount-length;
             float originFacing = commandHistory[start].facing;
-            bool middle = length == 3;
-            if (middle && Time.time - commandHistory[start].at > .72f) return false;
+            bool middle = length >= 3;
+            if (middle && Time.time - commandHistory[start].at > .72f + (length - 3) * .3f) return false;   // a recorded one may have four
             for (int i = 0; i < length; i++)
             {
                 var press = commandHistory[start+i];
@@ -83,13 +95,13 @@ namespace ScholayGame
         {
             if (Kit == null) return null;
             var camp = CampSkillBar;
-            if (camp != null) return camp.ResolveKnown(id);
+            if (camp != null) return camp.ResolveKnown(id) ?? Kit.OffRowSkill(id);   // 第 9 招起: not on the row, still 搓 out
             var equipped = Kit.Skills;
-            if (equipped == null) return null;
+            if (equipped == null) return Kit.OffRowSkill(id);
             var commandSkill = Kit.PracticeSkill(id);
             foreach (var known in equipped)
                 if (known != null && (known == commandSkill || known.id == id || known.id == commandSkill?.id)) return known;
-            return null;
+            return Kit.OffRowSkill(id);   // 第 9 招起 (a co-op seat on the host comes this way, with no camp bar)
         }
 
         internal Skill FindCombatCommand(char button, out bool chosenSprint) =>
@@ -117,9 +129,14 @@ namespace ScholayGame
                     var rule=rules[i];
                     bool core=rule.id.EndsWith(".core");
                     if (core && !coreCombos) continue;
-                    if (!core && growth != null && PracticeSkillBook.TryFind(Def.id, rule.id, out int bigRoute, out int bigStage) &&
-                        bigRoute == SkillLoadout.OpenRoute(Def.id))
-                        rule.directions=growth.Command(bigStage);
+                    // 5e: a middle move or ultimate answers to its slot's 搓招 (or its own off the row), button and all
+                    if (!core && PracticeSkillBook.TryFind(Def.id, rule.id, out int bigRoute, out int bigStage))
+                    {
+                        string motion = CommandMotionOf(growth, bigRoute, bigStage, rule.id);
+                        if (motion.Length < 2) continue;
+                        rule.directions = motion.Substring(0, motion.Length - 1);
+                        rule.button = motion[motion.Length - 1];
+                    }
                     if (rule.button!=button || rule.directions.Length==0 || rule.directions.Length<=priority) continue;
                     bool exact=MatchesCombatDirections(rule.directions);
                     bool alias=!exact && sprint && rule.id=="gorilla.tajriba.technique.core" && rule.directions=="FF";
@@ -135,9 +152,31 @@ namespace ScholayGame
             return chosen;
         }
 
+        /// The 搓招 (directions + button) a middle move or ultimate answers to: in a run RunSkillGrowth.Motion; in the camp
+        /// trial (no run growth) its quick key's default, or its own off the row.
+        string CommandMotionOf(RunSkillGrowth growth, int route, int stage, string id)
+        {
+            if (growth != null) return growth.Motion(route, stage);
+            int slot = SkillLoadout.SlotOf(Def.id, route, stage, SkillLoadout.PracticeRoute(Def.id), null);
+            if (LanSession.InGame && LanSeat != LanSession.LocalSeat)   // another machine's hero: its recording is not here
+                return slot >= SkillLoadout.Cores ? SkillCommandCatalog.SlotDefaults[slot - SkillLoadout.Cores] : SkillCommandCatalog.Own(id);
+            return slot >= SkillLoadout.Cores ? SlotCommands.Of(Def.id, slot - SkillLoadout.Cores) : SlotCommands.OffRow(Def.id, SkillCommandCatalog.Own(id));
+        }
+
+        /// For the checks: the move `directions` + `button` casts for this hero now, or null.
+        internal string CommandSkillOf(string directions, char button)
+        {
+            TakeTouchMotion(commandMove, TouchMotion.Pack(directions, Facing));
+            string id = FindCombatCommand(button, out _)?.id;
+            commandCount = 0;
+            return id;
+        }
+
         internal bool TryCombatCommand(char button)
         {
             if (CastingSkill != null || TryGetComponent<RhinoMachines>(out var machine) && machine.AimingDetonation) return true;
+            if (Kit is WizardKit beast && beast.Practice && beast.Practice.Gallops) return false;   // 木之灵 runs and holds J or K: no 搓招 in that
+            if (OnSaddle) return false;   // no 搓招 on a friend's back: J shoots, K is the mount's
             Skill chosen=FindCombatCommand(button,out bool chosenSprint,out string directions);
             // 前 and 后 were read against the way he faced at the first press (MatchesCombatDirections); the arrows over
             // his head show them that way round on screen
@@ -149,7 +188,7 @@ namespace ScholayGame
                 return RhinoRapidBuff.Active(this) && (rhinoRapid.IsUsing(chosen) || rhinoRapid.CanReplaceWith(chosen));
             commandButton=button;
             if (chosenSprint) sprintCommandUsed=true;
-            if (button=='J' && CastingSkill == null) ResumeSkillFire();
+            if (button=='J' && !FireButtonHeld && CastingSkill == null) ResumeSkillFire();   // held: UseResolvedSkill has done it
             return true;
         }
 
@@ -160,13 +199,14 @@ namespace ScholayGame
             commandMove=Vector2.zero;
             sprintCommandUsed=false;
             NetworkMeleeHeld=false;
+            NetworkHopHeld=false;
         }
 
         bool HoldingBuckCommand()
         {
             if (commandButton=='J') return FireButtonHeld;
             return commandButton=='K' && (keyboardEnabled
-                ? Keyboard.current?.kKey.isPressed == true || Gamepad.current?.buttonNorth.isPressed == true
+                ? KeyBinds.Held(GameKey.Melee)
                 : NetworkMeleeHeld);
         }
     }

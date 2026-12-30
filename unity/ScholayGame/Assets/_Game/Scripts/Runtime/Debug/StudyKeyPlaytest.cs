@@ -15,7 +15,7 @@ namespace ScholayGame
     // The keys that open 研习 in a run (0.2.0 playtest: P went through an outdated 技能配置 page first; the lead,
     // 2026-12-07: 有敌人的时候禁用，清完场才可以打开和加点). From a fresh isolated save, with a simulated keyboard and pad:
     // in the camp P opens 研习 and P goes back; in the first chapter room P, the pad's Select, B and D-pad up open
-    // nothing while enemies are up and say 清场后才能研习, and the pause menu's 研习 is off; after the clear P opens 研习,
+    // 研习 while enemies are up as well (12-25), and the pause menu's 研习 does; a move is learned there; after the clear P opens 研习,
     // Enter studies, and P / the pad's B / Esc / Select each go back to play; the pause menu's 研习 opens it and Esc
     // returns to that menu. In the camp trial P still opens 技能配置 (the route picker). The HUD's hint row says P 研习
     // while a run's room is clear, names no P key during a fight, and says P 技能配置 in the trial; after the clear the
@@ -23,7 +23,6 @@ namespace ScholayGame
     // Development build: -study-key-test <output dir> -scholayDataPath <empty dir> [-study-key-hero rhino]
     internal sealed class StudyKeyPlaytest : MonoBehaviour
     {
-        const string Refusal = "清场后才能研习";
         string output, heroId;
         Keyboard kb;
         Gamepad pad;
@@ -75,8 +74,8 @@ namespace ScholayGame
             yield return Tap(Key.P);
             if (!Check(InPlay(), "camp: P again goes back to play")) yield break;
 
-            // The first chapter room, enemies up: every study key is refused.
-            camp.Player.Teleport(LevelDirector.ExitX, 1.2f, 1);
+            // The first chapter room, enemies up: every study key opens the board there too (12-25).
+            LevelDirector.StandAtExit(camp.Player, 1.2f);
             yield return PlaytestReadiness.Room("c1a", camp);
             var level = FindAnyObjectByType<LevelDirector>();
             var growth = level.SoloGrowth;
@@ -89,35 +88,47 @@ namespace ScholayGame
             if (!Check(level.EnemiesAlive > 0, "the first wave is up")) yield break;
             Enemy.AiPaused = true;   // the hero stands in the fight while the keys are tried
             for (int r = 0; r < StudyResource.Count; r++) growth.Add(r, 3);   // several moves would be affordable
-            int levels = growth.levels.Sum(), held = growth.HeldTotal;
+            var lent = new GearAttrs(); for (int k = 0; k < 3; k++) lent[k] = 30;   // where learning takes the gear's attributes
+            CampaignState.Current.RunGear.RoomBoost = lent; GearBag.Version++; level.Player.TickGearNow();
             var keys = new (string name, Func<IEnumerator> press)[]
             {
                 ("P", () => Tap(Key.P)), ("Select", () => Push(GamepadButton.Select)),
-                ("B", () => Tap(Key.B)), ("D-pad up", () => Push(GamepadButton.DpadUp)),
+                ("D-pad up", () => Push(GamepadButton.DpadUp)),
             };
             foreach (var key in keys)
             {
-                level.LocalNotice("");   // so each key has to put the refusal up itself
                 yield return rendered;
                 yield return key.press();
-                bool refused = InPlay() && Says(Refusal) && level.EnemiesAlive > 0 && growth.levels.Sum() == levels && growth.HeldTotal == held;
-                if (!Check(refused, $"fight: {key.name} opens nothing and says {Refusal}")) yield break;
-                if (key.name == "P") yield return Capture("2-战斗中按P-清场后才能研习");
+                if (!Check(StudyPage() && LanMenu.SoloPaused && level.EnemiesAlive > 0, $"fight: {key.name} opens 研习 and the game waits")) yield break;
+                if (key.name == "P")
+                {
+                    string own = level.Player.Def.id;
+                    int route = SkillLoadout.OpenRoute(own), before = growth.Level(route, 0);
+                    var core = StudyPage().transform.Find(PracticeSkillBook.GuideId(own, route, 0))?.GetComponent<Button>();
+                    if (!Check(core && core.interactable, "fight: the main core can be raised")) yield break;
+                    core.Select();
+                    yield return rendered;
+                    yield return Tap(Key.Enter);
+                    yield return rendered;
+                    if (!Check(growth.Level(route, 0) == before + 1 && StudyPage(), $"fight: Enter raises it to Lv.{before + 1}, the board stays")) yield break;
+                    yield return Capture("2-战斗中按P-学了一级");
+                }
+                yield return Tap(Key.Escape);
+                if (!Check(InPlay() && level.EnemiesAlive > 0, "fight: Esc goes back to the fight")) yield break;
             }
-            if (!Check(!HintRow().Contains("P ") && !HintRow().Contains("研习") && !HintRow().Contains("技能配置"),
-                "fight: the hint row names no P key: " + HintRow())) yield break;
 
-            // The pause menu during the fight: 研习 in place of 技能配置, greyed out until the room is clear.
+            // The pause menu during the fight: 研习 in place of 技能配置, and it opens.
             yield return Tap(Key.Escape);
-            var locked = MenuButton("清场后可研习");
-            if (!Check(locked && !locked.interactable && !MenuButton("研习") && !MenuButton("技能配置") && MenuButton("回到游戏") && LanMenu.SoloPaused,
-                "fight: the pause menu's 研习 is off (清场后可研习), no 技能配置")) yield break;
+            var open2 = MenuButton("研习");
+            if (!Check(open2 && open2.interactable && !MenuButton("技能配置") && MenuButton("回到游戏") && LanMenu.SoloPaused,
+                "fight: the pause menu has 研习, no 技能配置")) yield break;
             yield return Capture("2b-战斗中-暂停菜单");
-            locked.onClick.Invoke();   // a disabled uGUI button ignores clicks; this is OpenStudy itself, which must refuse too
+            open2.onClick.Invoke();
             yield return rendered;
-            if (!Check(!StudyPage() && MenuButton("回到游戏"), "fight: 研习 from the pause menu does not open")) yield break;
+            if (!Check(StudyPage(), "fight: 研习 from the pause menu opens")) yield break;
             yield return Tap(Key.Escape);
-            if (!Check(InPlay() && level.EnemiesAlive > 0, "fight: Esc goes back to the fight")) yield break;
+            yield return Tap(Key.Escape);
+            if (!Check(InPlay() && level.EnemiesAlive > 0, "fight: and Esc twice goes back to the fight")) yield break;
 
             // The cleared room: P opens 研习, Enter studies, and each way out goes back to play.
             Enemy.AiPaused = false;
@@ -144,8 +155,8 @@ namespace ScholayGame
             static bool BookSaysP() => FindObjectsByType<RectTransform>().FirstOrDefault(r => r.name == "可研习提示") is { } book &&
                 book.gameObject.activeInHierarchy && book.GetComponentsInChildren<Text>().Any(t => t.enabled && t.text == "P");
             for (float until = Time.unscaledTime + 5; !BookSaysP() && Time.unscaledTime < until;) yield return null;
-            if (!Check(BookSaysP() && Says("研习P") && !Says("研习B") && !Says("已清场 · 按"),
-                "cleared: the backpack box says 研习P and the book at the top right shows P (no cue line)")) yield break;
+            if (!Check(BookSaysP() && !Says("研习B") && !Says("已清场 · 按"),
+                "cleared: the book at the top right shows P (no cue line)")) yield break;
             yield return Capture("3a-清场后-背包栏和提示写P");
             string hero = level.Player.Def.id;
             int main = SkillLoadout.OpenRoute(hero);
@@ -169,7 +180,7 @@ namespace ScholayGame
             var ways = new (string open, Func<IEnumerator> press, string close, Func<IEnumerator> back)[]
             {
                 ("Select", () => Push(GamepadButton.Select), "the pad's B", () => Push(GamepadButton.East)),
-                ("B", () => Tap(Key.B), "Esc", () => Tap(Key.Escape)),
+                ("P", () => Tap(Key.P), "Esc", () => Tap(Key.Escape)),
                 ("D-pad up", () => Push(GamepadButton.DpadUp), "Select", () => Push(GamepadButton.Select)),
             };
             foreach (var way in ways)
@@ -183,12 +194,42 @@ namespace ScholayGame
             // The pause menu after the clear: 研习 opens the page, and Esc there returns to the menu.
             yield return Tap(Key.Escape);
             var studyButton = MenuButton("研习");
-            if (!Check(studyButton && studyButton.interactable && !MenuButton("清场后可研习") && !MenuButton("技能配置"), "cleared: the pause menu's 研习 is on")) yield break;
+            if (!Check(studyButton && studyButton.interactable && !MenuButton("技能配置"), "cleared: the pause menu's 研习 is on")) yield break;
             studyButton.onClick.Invoke();
             yield return rendered;
             if (!Check(StudyPage() && LanMenu.SoloPaused, "cleared: the pause menu's 研习 opens it")) yield break;
             yield return Tap(Key.Escape);
             if (!Check(!StudyPage() && MenuButton("回到游戏") && LanMenu.SoloPaused, "cleared: Esc on 研习 goes back to the pause menu")) yield break;
+
+            // 设置 → 键位, as a player changes a key: a cap, Esc (nothing changes, the page stays), the cap again, then U; the pad's the same.
+            KeyBinds.Trying = true;   // not written down
+            var settings = FindObjectsByType<Button>().FirstOrDefault(b => b.name.Contains("设置"));
+            if (!Check(settings, "keys: the pause menu has 设置")) yield break;
+            settings.onClick.Invoke();
+            yield return rendered;
+            MenuButton("键位").onClick.Invoke();
+            yield return rendered;
+            if (!Check(MenuButton("键 Hop"), "keys: 键位 shows 闪避's cap")) yield break;
+            MenuButton("键 Hop").onClick.Invoke();
+            yield return rendered;
+            yield return Tap(Key.Escape);
+            yield return new WaitForSecondsRealtime(.2f);
+            if (!Check(MenuButton("键 Hop") && KeyBinds.Name(GameKey.Hop) == "L", "keys: Esc leaves 闪避 on L and stays on the page")) yield break;
+            MenuButton("键 Hop").onClick.Invoke();
+            yield return rendered;
+            yield return Tap(Key.U);
+            yield return new WaitForSecondsRealtime(.2f);
+            if (!Check(MenuButton("键 Hop") && KeyBinds.Name(GameKey.Hop) == "U", "keys: 闪避 takes U, now " + KeyBinds.Name(GameKey.Hop))) yield break;
+            MenuButton("手柄 Fire").onClick.Invoke();
+            yield return rendered;
+            yield return Push(GamepadButton.RightShoulder);
+            yield return new WaitForSecondsRealtime(.2f);
+            if (!Check(KeyBinds.Name(GameKey.Fire, true) == "RB", "keys: 射击 on the pad takes RB, now " + KeyBinds.Name(GameKey.Fire, true))) yield break;
+            yield return Capture("4-键位-改过");
+            KeyBinds.Load("");
+            KeyBinds.Trying = false;
+            yield return Tap(Key.Escape);
+            if (!Check(MenuButton("回到游戏") && LanMenu.SoloPaused, "keys: Esc goes back to the pause menu")) yield break;
             yield return Tap(Key.Escape);
             if (!Check(InPlay(), "cleared: Esc on the pause menu goes back to play")) yield break;
 
@@ -206,7 +247,7 @@ namespace ScholayGame
             yield return Tap(Key.P);
             if (!Check(InPlay(), "camp trial: P goes back to play")) yield break;
             yield return Tap(Key.Escape);
-            if (!Check(MenuButton("技能配置") && !MenuButton("研习") && !MenuButton("清场后可研习"), "camp trial: the pause menu keeps 技能配置")) yield break;
+            if (!Check(MenuButton("技能配置") && !MenuButton("研习"), "camp trial: the pause menu keeps 技能配置")) yield break;
             yield return Tap(Key.Escape);
 
             string result = $"PASS {passed.Count} checks ({heroId}, {Screen.width}x{Screen.height})\n" + string.Join("\n", passed.Select(p => "ok " + p));

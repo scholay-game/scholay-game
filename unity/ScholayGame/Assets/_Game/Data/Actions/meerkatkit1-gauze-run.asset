@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: meerkatkit1-gauze-run
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: meerkatkit1-gauze-run
+  body:
+  - {fileID: 6664157765187088608, guid: fbf8ec8c215294bc2a032d747a33e835, type: 3}
+  - {fileID: 342763326080239798, guid: fbf8ec8c215294bc2a032d747a33e835, type: 3}
+  - {fileID: -2659903136628572524, guid: fbf8ec8c215294bc2a032d747a33e835, type: 3}
+  - {fileID: 8989083300592544287, guid: fbf8ec8c215294bc2a032d747a33e835, type: 3}
+  - {fileID: -7429703933448509783, guid: fbf8ec8c215294bc2a032d747a33e835, type: 3}
+  - {fileID: -6113524338688827557, guid: fbf8ec8c215294bc2a032d747a33e835, type: 3}
+  - {fileID: 9023687716188798888, guid: fbf8ec8c215294bc2a032d747a33e835, type: 3}
+  - {fileID: -2536745987786823544, guid: fbf8ec8c215294bc2a032d747a33e835, type: 3}
+  over: []
+  frameSeconds:
+  - 0.08
+  - 0.08
+  - 0.08
+  - 0.08
+  - 0.08
+  - 0.08
+  - 0.08
+  - 0.08
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  bakedMuzzleLower: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

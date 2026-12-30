@@ -1,0 +1,503 @@
+fileFormatVersion: 2
+guid: 6f18da6d94b7f42dfbc4a716095cf172
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 416131443472970105
+    second: rhino-xiliu-lift-3_0
+  - first:
+      213: -8049204985682115954
+    second: rhino-xiliu-lift-3_1
+  - first:
+      213: -8968020205745186666
+    second: rhino-xiliu-lift-3_2
+  - first:
+      213: 6288245313216363945
+    second: rhino-xiliu-lift-3_3
+  - first:
+      213: 7028718845828309237
+    second: rhino-xiliu-lift-3_4
+  - first:
+      213: -3924871462716007771
+    second: rhino-xiliu-lift-3_5
+  - first:
+      213: -3245562578560577446
+    second: rhino-xiliu-lift-3_6
+  - first:
+      213: 2124269124784947558
+    second: rhino-xiliu-lift-3_7
+  - first:
+      213: 4398742443476535094
+    second: rhino-xiliu-lift-3_8
+  - first:
+      213: 7175030414796378987
+    second: rhino-xiliu-lift-3_9
+  - first:
+      213: -4017766936970872579
+    second: rhino-xiliu-lift-3_10
+  - first:
+      213: -5173686162948356240
+    second: rhino-xiliu-lift-3_11
+  - first:
+      213: 4984963558897395826
+    second: rhino-xiliu-lift-3_12
+  - first:
+      213: -2293733161815787954
+    second: rhino-xiliu-lift-3_13
+  - first:
+      213: 3644327402645938183
+    second: rhino-xiliu-lift-3_14
+  - first:
+      213: 3293843584608208277
+    second: rhino-xiliu-lift-3_15
+  - first:
+      213: 105637237553998149
+    second: rhino-xiliu-lift-3_16
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: rhino-xiliu-lift-3_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 344
+        height: 256
+      alignment: 9
+      pivot: {x: 0.47674417, y: 0.1796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 971b314d75566c500800000000000000
+      internalID: 416131443472970105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rhino-xiliu-lift-3_1
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 0
+        width: 344
+        height: 256
+      alignment: 9
+      pivot: {x: 0.47674417, y: 0.1796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e824d1846ba7b4090800000000000000
+      internalID: -8049204985682115954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rhino-xiliu-lift-3_2
+      rect:
+        serializedVersion: 2
+        x: 688
+        y: 0
+        width: 344
+        height: 256
+      alignment: 9
+      pivot: {x: 0.47674417, y: 0.1796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 698580233213b8380800000000000000
+      internalID: -8968020205745186666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rhino-xiliu-lift-3_3
+      rect:
+        serializedVersion: 2
+        x: 1032
+        y: 0
+        width: 344
+        height: 256
+      alignment: 9
+      pivot: {x: 0.47674417, y: 0.1796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9adb6cabbc5544750800000000000000
+      internalID: 6288245313216363945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rhino-xiliu-lift-3_4
+      rect:
+        serializedVersion: 2
+        x: 1376
+        y: 0
+        width: 344
+        height: 256
+      alignment: 9
+      pivot: {x: 0.47674417, y: 0.1796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f0a0bfec860b8160800000000000000
+      internalID: 7028718845828309237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rhino-xiliu-lift-3_5
+      rect:
+        serializedVersion: 2
+        x: 1720
+        y: 0
+        width: 344
+        height: 256
+      alignment: 9
+      pivot: {x: 0.47674417, y: 0.1796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5aa9eb3133e0889c0800000000000000
+      internalID: -3924871462716007771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rhino-xiliu-lift-3_6
+      rect:
+        serializedVersion: 2
+        x: 2064
+        y: 0
+        width: 344
+        height: 256
+      alignment: 9
+      pivot: {x: 0.47674417, y: 0.1796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a509890d70275f2d0800000000000000
+      internalID: -3245562578560577446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rhino-xiliu-lift-3_7
+      rect:
+        serializedVersion: 2
+        x: 2408
+        y: 0
+        width: 344
+        height: 256
+      alignment: 9
+      pivot: {x: 0.47674417, y: 0.1796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 661032e938bea7d10800000000000000
+      internalID: 2124269124784947558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rhino-xiliu-lift-3_8
+      rect:
+        serializedVersion: 2
+        x: 2752
+        y: 0
+        width: 344
+        height: 256
+      alignment: 9
+      pivot: {x: 0.47674417, y: 0.1796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6374ad162f87b0d30800000000000000
+      internalID: 4398742443476535094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rhino-xiliu-lift-3_9
+      rect:
+        serializedVersion: 2
+        x: 3096
+        y: 0
+        width: 344
+        height: 256
+      alignment: 9
+      pivot: {x: 0.47674417, y: 0.1796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b63df86b524d29360800000000000000
+      internalID: 7175030414796378987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rhino-xiliu-lift-3_10
+      rect:
+        serializedVersion: 2
+        x: 3440
+        y: 0
+        width: 344
+        height: 256
+      alignment: 9
+      pivot: {x: 0.47674417, y: 0.1796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df8ba8302460e38c0800000000000000
+      internalID: -4017766936970872579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rhino-xiliu-lift-3_11
+      rect:
+        serializedVersion: 2
+        x: 3784
+        y: 0
+        width: 344
+        height: 256
+      alignment: 9
+      pivot: {x: 0.47674417, y: 0.1796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0770c1e98df5338b0800000000000000
+      internalID: -5173686162948356240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rhino-xiliu-lift-3_12
+      rect:
+        serializedVersion: 2
+        x: 4128
+        y: 0
+        width: 344
+        height: 256
+      alignment: 9
+      pivot: {x: 0.47674417, y: 0.1796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 278a85202f52e2540800000000000000
+      internalID: 4984963558897395826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rhino-xiliu-lift-3_13
+      rect:
+        serializedVersion: 2
+        x: 4472
+        y: 0
+        width: 344
+        height: 256
+      alignment: 9
+      pivot: {x: 0.47674417, y: 0.1796875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e46bf6097d50b20e0800000000000000
+      internalID: -2293733161815787954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 42f23afcf374744e58d421a979b0cad2
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      rhino-xiliu-lift-3_0: 416131443472970105
+      rhino-xiliu-lift-3_1: -8049204985682115954
+      rhino-xiliu-lift-3_10: -4017766936970872579
+      rhino-xiliu-lift-3_11: -5173686162948356240
+      rhino-xiliu-lift-3_12: 4984963558897395826
+      rhino-xiliu-lift-3_13: -2293733161815787954
+      rhino-xiliu-lift-3_2: -8968020205745186666
+      rhino-xiliu-lift-3_3: 6288245313216363945
+      rhino-xiliu-lift-3_4: 7028718845828309237
+      rhino-xiliu-lift-3_5: -3924871462716007771
+      rhino-xiliu-lift-3_6: -3245562578560577446
+      rhino-xiliu-lift-3_7: 2124269124784947558
+      rhino-xiliu-lift-3_8: 4398742443476535094
+      rhino-xiliu-lift-3_9: 7175030414796378987
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

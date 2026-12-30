@@ -120,7 +120,7 @@ namespace ScholayGame
 
         /// 二段翻滚: every player hero has it from the start (2026-12-03, skill points are gone). AI companions
         /// keep the single roll. The old point purchase (BuyChainRoll and its receipts) is no longer offered.
-        public static bool CanChainRoll(PlayerController actor) => actor && actor.Companion == null;
+        public static bool CanChainRoll(PlayerController actor) => actor && actor.Companion == null && actor.ChainRollsAllowed > 0;
 
         internal static void AwardSoloRoom(PlayerController actor, CampaignState campaign)
         {

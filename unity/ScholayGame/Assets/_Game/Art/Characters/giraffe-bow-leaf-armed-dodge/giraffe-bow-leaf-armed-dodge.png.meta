@@ -90,7 +90,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 0
@@ -284,6 +284,94 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: giraffe-bow-leaf-armed-dodge_7
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12890625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a2b38198a0ad46fe8f7d74fbc13194c
+      internalID: -1679200611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-bow-leaf-armed-dodge_8
+      rect:
+        serializedVersion: 2
+        x: 2048
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12890625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3aa619899e8104a709aa73e6b6a9ab5b
+      internalID: -138822555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-bow-leaf-armed-dodge_9
+      rect:
+        serializedVersion: 2
+        x: 2304
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12890625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c342c2b0df0b44c7eb5810335f29acfb
+      internalID: -265794222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-bow-leaf-armed-dodge_10
+      rect:
+        serializedVersion: 2
+        x: 2560
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12890625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e4cb9906fc87f4e1caf2947aaf4f894f
+      internalID: 394998351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -300,11 +388,15 @@ TextureImporter:
     nameFileIdTable:
       giraffe-bow-leaf-armed-dodge_0: 7887669761595614948
       giraffe-bow-leaf-armed-dodge_1: 6559715466929449743
+      giraffe-bow-leaf-armed-dodge_10: 394998351
       giraffe-bow-leaf-armed-dodge_2: 207815898612492685
       giraffe-bow-leaf-armed-dodge_3: 1695476057516029143
       giraffe-bow-leaf-armed-dodge_4: 616363862799595021
       giraffe-bow-leaf-armed-dodge_5: -5785584865388361701
       giraffe-bow-leaf-armed-dodge_6: -7453884674324808282
+      giraffe-bow-leaf-armed-dodge_7: -1679200611
+      giraffe-bow-leaf-armed-dodge_8: -138822555
+      giraffe-bow-leaf-armed-dodge_9: -265794222
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

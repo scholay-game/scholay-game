@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: summon-buck-stripper-monkey-idle
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: summon-buck-stripper-monkey-idle
+  body:
+  - {fileID: -2062629231787079522, guid: 22874e3f52c2748ae816facfd20ffb98, type: 3}
+  - {fileID: 2746380389752777170, guid: 22874e3f52c2748ae816facfd20ffb98, type: 3}
+  - {fileID: -3062318878409510199, guid: 22874e3f52c2748ae816facfd20ffb98, type: 3}
+  - {fileID: 8564292656236940221, guid: 22874e3f52c2748ae816facfd20ffb98, type: 3}
+  - {fileID: -3084732279238981528, guid: 22874e3f52c2748ae816facfd20ffb98, type: 3}
+  over: []
+  frameSeconds:
+  - 0.26
+  - 0.15
+  - 0.17
+  - 0.17
+  - 0.15
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

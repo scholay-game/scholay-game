@@ -26,7 +26,7 @@ namespace ScholayGame
     /// in -scholayDataPath (a copy of a save an earlier version wrote), to the campaign's end or through playthrough
     /// -campaign-until-cycle. It checks that the save's study levels, backpack and spend survived the load, and leaves the
     /// save it ended on beside the report (continued-campaign.json). A fresh batch process only: the save is read once.
-    public class CampaignAutopilot : MonoBehaviour
+    public partial class CampaignAutopilot : MonoBehaviour
     {
         public static bool Requested, Done;
         public static string Report = "";
@@ -43,16 +43,23 @@ namespace ScholayGame
         //   merchant the hero spends its 经费 on what its next study is short of; by default it never trades),
         //   UntilCycle -campaign-until-cycle <1-3> (stop once that playthrough is finished, instead of the starting one),
         //   Continue -campaign-continue (keep the save in the data folder and walk on from where it stands).
+        //   Gear -campaign-gear <0, 3 or 5> (the hero wears that many pieces of one set all run long, 0 = never a set's
+        //   rule: CampaignGear), GearSet -campaign-gear-set <chapter 1-6> (whose set; unless given, the first one
+        //   of the attribute the studied school takes: CampaignGear.OwnSet).
+        //   Seed -campaign-seed <1 or more> (the maze, the drops and the dice at each room's start are the same in every run of
+        //   that seed; the fights still part ways, as they run in real time).
+        //   Bring -campaign-bring <0 or 1> (首领宝箱: crates of rooms nobody fought never / always come along: to measure what they are worth).
         //   -1 / null = not set.
-        public static int Hero = -1, Cycle = -1, Chapter = -1, UntilChapter = -1, MaxDeaths = -1, UntilCycle = -1;
-        public static bool? RealCombat, Shop, Continue;
+        public static int Seed = -1;
+        public static int Hero = -1, Cycle = -1, Chapter = -1, UntilChapter = -1, MaxDeaths = -1, UntilCycle = -1, Gear = -1, GearSet = -1, Route = -1, Bring = -1;
+        public static bool? RealCombat, Shop, Continue, Rides;
         /// The save as it stood before the game was started, set by the batch entry point (CampaignPlaytest): entering
         /// a room can write the save again before this component starts, and -campaign-continue checks against the
         /// file an earlier version wrote. Null: read the file when the run starts.
         public static string SaveBefore;
         public static string Bosses;
         public static float Reaction = -1f, Hold = -1f;
-        const int MaxRooms = 160;
+        const int MaxRooms = 480;   // the maze chapters walk more rooms than the old five-room chapters
         const float StoryLimit = 120f;   // the longest scene (the liger's end) reads in well under a minute
         // real combat: a room attempt longer than this is stuck (the bot cannot reach or hurt something)
         const float RoomLimit = 300f, BossRoomLimit = 600f;
@@ -84,22 +91,45 @@ namespace ScholayGame
         // where the run starts and whether it walks every journey (the default) or only the starting one
         int startCycle = 1, startChapter, endCycle = 1;
         bool real, wholeCampaign, cycleDone, shop, continued;
+        int studyRoute = -1;
+        int seed;   // -campaign-seed, 0: none
+        void Dice(int room)
+        {
+            if (seed <= 0) return;
+            Random.InitState(seed * 1000 + room);
+            DamageSystem.Rng = new System.Random(seed * 1000 + room);
+        }
         // what the merchant sold the hero per playthrough: [文献, 数据, 样本, 经费 paid] (Shop)
         readonly SortedDictionary<int, int[]> boughtByCycle = new SortedDictionary<int, int[]>();
         int maxDeaths;
         string[] bosses;   // -campaign-bosses
+        int gearTier = -1, gearSet = 1;   // -campaign-gear, -campaign-gear-set (CampaignGear)
 
         // real combat, per playthrough and chapter
         sealed class ChapterCombat
         {
             public float fight;              // seconds of fighting (story pages and walking to the exit left out)
-            public int rooms, tries, deaths, assisted, hits, dodges, skills;
+            public int rooms, tries, deaths, assisted, hits, dodges, skills, mashed;
             public string levels = "";       // the hero's skill levels when the chapter was left
             public string spent = "", held = "";   // study resources spent so far and left in the backpack (文献/数据/样本)
+            // the run's gear as the chapter was left (智力/技艺/体能, pieces worn and carried, chapter rules lit), the share of
+            // HP the hero walked on with and its max, the lowest share any fight of the chapter brought it to, plates eaten
+            public string gear = "", rules = "", sets = "", packAttrs = "";
+            public int worn, pack, maxHp;
+            public float hpLeft = 1f, hpLow = 1f;
+            public int plates;
+            public int funds = -1;           // 经费 in hand when the chapter was left (the bot spends none on gear)
+            public int foodPaid;             // 经费 the bot paid the merchant for food this chapter (BuyFood)
             public readonly Dictionary<string, int> hitsBy = new Dictionary<string, int>();   // HitSource -> hits
             // damage the hero and its summons dealt while the bot fought, by source; the bot's seconds by what it was doing
             public readonly Dictionary<DamageSource, long> dealt = new Dictionary<DamageSource, long>();
             public readonly Dictionary<string, float> doing = new Dictionary<string, float>();
+            // 主创 12-21 整局难度: damage by kind (普攻近战 K, 普攻远程 J and air shots, 召唤, 技能 by the route of the bot's
+            // last cast, 状态, 效果), and each boss fight: seconds, poise breaks, times down, stunned, launched, frozen
+            public readonly Dictionary<string, long> kind = new Dictionary<string, long>();
+            public readonly List<string> bosses = new List<string>();
+            // the same damage and seconds by the scene: a boss room, three or more enemies about, one or two (SCENE rows)
+            public readonly Dictionary<string, (long dealt, float seconds)> scenes = new Dictionary<string, (long, float)>();
         }
         readonly SortedDictionary<(int cycle, int chapter), ChapterCombat> combat = new SortedDictionary<(int, int), ChapterCombat>();
         readonly Dictionary<string, int> roomDefeats = new Dictionary<string, int>();   // "playthrough/chapter/step" -> defeats there
@@ -126,9 +156,12 @@ namespace ScholayGame
             roomDrops += drop.amount;
         }
 
+        void CountPlate(int tier) { if (real) Combat(CampaignState.Current).plates++; }
+
         void OnDestroy()
         {
             ResourceField.Dropped -= CountDrop;
+            GearField.Ate -= CountPlate;
             CombatEvents.Hurt -= OnHurt;
             CombatEvents.Hit -= OnHit;
             if (running == this) running = null;
@@ -204,10 +237,25 @@ namespace ScholayGame
             float hold = Option(Hold, "-campaign-hold");
             CampaignBot.Hold = hold > 0f ? hold : 0f;
             shop = Option(Shop, "-campaign-shop");
+            studyRoute = Option(Route, "-campaign-route");   // 0-5 (Fa Fb Ua Ub Ta Tb): the bot studies that route instead of the hero's main one
+            seed = Mathf.Max(0, Option(Seed, "-campaign-seed"));
+            MazeRng.FixedSeed = seed > 0 ? unchecked((uint)seed * 2654435761u) | 1u : 0u;
+            Dice(0);
+            BeginRides();
+            LevelDirector.BringForChecks = Option(Bring, "-campaign-bring");
+            gearTier = Option(Gear, "-campaign-gear");
+            gearSet = Option(GearSet, "-campaign-gear-set");   // below 1: the hero's own, once it is known
+            if (gearTier >= 0 && !CampaignGear.Valid(gearTier))
+            {
+                Fail($"-campaign-gear {gearTier}: 0, 3 or 5");
+                Finish();
+                yield break;
+            }
             bosses = Option(Bosses, "-campaign-bosses").Split(new[] { ',', '/' }, System.StringSplitOptions.RemoveEmptyEntries);
             if (hero >= 0 && hero < CharacterDef.Roster.Count) { CampaignState.Current.soloCharacter = hero; CampaignState.Current.Save(); }
             if (!continued && (startCycle > 1 || startChapter > 0)) CampaignState.JumpTo(startChapter, startCycle);
             var def = CharacterDef.Roster[Mathf.Clamp(CampaignState.Current.soloCharacter, 0, CharacterDef.Roster.Count - 1)];
+            if (gearSet < 1) gearSet = CampaignGear.OwnSet(studyRoute is >= 0 and < RunSkillGrowth.Routes ? studyRoute : SkillLoadout.OpenRoute(def.id));
             log.AppendLine($"hero {def.id} {def.displayName}" + (real ? ", real combat (solo, no companions)" : "") +
                            (continued ? $", continuing the save 「{CampaignState.Current.Summary()}」" : "") +
                            (wholeCampaign && !continued ? "" : $", from playthrough {startCycle} {Where(startChapter)}") +
@@ -220,12 +268,17 @@ namespace ScholayGame
                                $"a room is cleared for the hero after {maxDeaths} defeat(s) or {RoomLimit:0} s ({BossRoomLimit:0} s for a boss); " +
                                $"the bot acts {CampaignBot.Reaction:0.00} s after a warning shows" +
                                (CampaignBot.Hold > 0f ? $" and holds J {CampaignBot.Hold:0.00} s for each shot" : "") +
-                               (shop ? "; at the merchant it buys what its next study is short of" : ""));
+                               (shop ? "; at the merchant it buys what its next study is short of" : "") +
+                               (seed > 0 ? $"; seed {seed}" : "") +
+                               (gearTier < 0 ? "" : gearTier == 0 ? "; gear tier 0: never two pieces of one set"
+                                   : $"; gear tier {gearTier}: {gearTier} pieces of chapter {gearSet}'s set from the first room on"));
             if (continued) CheckLoadedGrowth(def.id);
             else StoryCollection.Clear();   // a continued save keeps the cards its player had
             ResourceField.Dropped += CountDrop;
-            StoryCard.AutoAdvanceSeconds = 1.0f;   // at least a second a page: a scene can end a room soon after a death,
-            StoryCard.Log.Clear();                 // and reloading while death effects are pending deadlocks the editor
+            GearField.Ate -= CountPlate;
+            GearField.Ate += CountPlate;
+            StoryStage.AutoAdvanceSeconds = .25f;   // a beat; the actions around a scene keep their own time: a scene can end a room soon after a death,
+            StoryStage.Log.Clear();                 // and reloading while death effects are pending deadlocks the editor
             if (real && DeveloperSkillAccess.Enabled)
             {   // batch mode hands out every skill and no drops unless asked not to
                 Fail("real combat plays the real skill row and drops: add -campaign-progression");
@@ -258,8 +311,9 @@ namespace ScholayGame
                 }
                 if (!d || d == last || !d.Story) { Fail($"room {room}: level did not load"); break; }
                 last = d;
+                Dice(room + 1);
                 if (real) WatchDoor(d);
-                // Real combat leaves the pause to the game: a story page at the door holds the enemies (StoryCard), as in
+                // Real combat leaves the pause to the game: a scene at the door holds the enemies (StoryStage), as in
                 // play. Until 2026-12-06 this unpaused them under the page, and the 猿骑士 charged the waiting hero (the
                 // 12-05 baseline's hits "from nowhere" in the second final, planning/二周目数值台账.md).
                 if (!real) Enemy.AiPaused = true;
@@ -276,21 +330,24 @@ namespace ScholayGame
                     stoppedEarly = true;
                     break;
                 }
+                bool maze = s.UsesMaze && !s.restingAtCamp;
                 var route = s.Route();
-                if (route.Rooms[route.Current] != n.kind)
+                if (!maze && route.Rooms[route.Current] != n.kind)
                     Fail($"room {room}: the route does not match the loaded room {n.kind}");
                 var predictedNext = route.Rooms[route.Next];
-                string tag = $"p{s.playthrough}-{room:D3}-{d.CurrentRoom}";
+                string tag = $"p{s.playthrough}-{room:D3}-{d.CurrentRoom}" + (maze && !s.mazeInterlude ? $"@{s.MazeCell}{s.MazeCode(s.MazeCell)}" : "");
+                if (maze) CheckMazeRoom(d, s, tag);
 
                 // the flow between chapters: boss -> interlude (chapters 1-5) -> straight into the next chapter
                 if (previous == NodeKind.Boss && previousChapter < Campaign.Chapters.Length && n.kind != NodeKind.Interlude)
                     Fail($"{tag}: chapter {previousChapter} boss led to {n.kind}, not its interlude");
                 if (previous == NodeKind.Interlude && n.kind != NodeKind.Normal)
                     Fail($"{tag}: an interlude led to {n.kind}, not the next chapter");
-                if (n.kind == NodeKind.Normal && s.step == 0 && n.chapter?.number == 4 && s.playthrough == 3 && d.CurrentRoom != n.chapter.hiddenNormal)
+                if (n.kind == NodeKind.Normal && (maze ? s.MazeCell == s.MazeEntry && !n.revisit : s.step == 0) && n.chapter?.number == 4 && s.playthrough == 3 && d.CurrentRoom != n.chapter.hiddenNormal)
                     Fail($"{tag}: the third journey's chapter 4 is not the hidden area");
 
                 yield return new WaitForSecondsRealtime(0.6f);
+                CheckKept(d, s, tag);
                 bool painted = d.assets.Room(d.CurrentRoom) != null;
                 var line = $"{tag,-28} {n.kind,-9} art {(painted ? "yes" : "NO ")}";
                 // photograph each room the first time it shows up (the hidden area only exists on the third journey)
@@ -298,14 +355,24 @@ namespace ScholayGame
                 bool firstVisit = photographed.Add("room-" + d.CurrentRoom);
                 if (firstVisit || n.kind == NodeKind.Final) Capture(tag);
 
+                // the four travel together: whoever is not in the party stands in the camp, by an interlude's exit and
+                // behind the party at a final
+                if (n.kind == NodeKind.Hub || n.kind == NodeKind.Interlude || n.kind == NodeKind.Final) CheckBystanders(d, tag);
+
+                if (rides) CheckRideArrival(d, tag);
+
                 // the story at the door (an opening, the interlude's talk, a final's first words) turns itself
                 int before = d.Story.Shown;
                 yield return WatchStory(d);
+
+                if (!real && FormsWalk) yield return WearForm(d, tag, room);
 
                 // clear every wave (a story boss holds at zero and its scene may end the room by itself)
                 var seen = new HashSet<string>();
                 if (real)
                 {
+                    KeepGearTier(d, s, tag);
+                    if (rides) LearnRides(d, tag);
                     yield return RealFight(d, s, n, tag, firstVisit, seen);
                     if (fightDefeated)
                     {   // back to camp, and the room again after it (the camp keeps the checkpoint)
@@ -330,13 +397,16 @@ namespace ScholayGame
                         if (d.CampaignBoss && d.CampaignBoss.Alive && seen.Add("boss-shot") && (firstVisit || n.kind == NodeKind.Final))
                             Capture(tag + "-boss");
                         Finisher(d, seen);
-                        if (d.Story.CurrentPage?.Segment?.key == "finish" && d.Story.CurrentPage.sceneId == "3-F" &&
-                            s.Seen("3-F/finish"))
+                        if (d.Story.CurrentScene == "3-F-2" && d.Story.CurrentKey != "" && s.Seen("3-F-2"))
                             Fail($"{tag}: interrupted mandrill dialogue would be skipped on reload");
                     }
                 }
                 bool cleared = d && d.Cleared, completed = d && d.Completed;
                 if (!cleared && !completed) { Fail($"{tag}: room never cleared"); break; }
+                // and once the room is clear they wait by the exit; a boss room's 首领宝箱 falls first and they come down after
+                // it, so there they are counted when everything is down (below, after TakeGear)
+                bool spoilsFirst = cleared && !completed && d.SpoilsComing;
+                if (cleared && !completed && !spoilsFirst && n.kind != NodeKind.Hub) CheckBystanders(d, tag + " cleared");
                 // the scenes the clear set off (a chapter card, a final's last scenes)
                 yield return WatchStory(d);
                 completed = !d || d.Completed;
@@ -360,6 +430,7 @@ namespace ScholayGame
                     // are pending can deadlock the editor (PreloadManager vs. SpriteRenderer cleanup), which real play
                     // never hits because walking to the exit takes seconds.
                     yield return new WaitForSecondsRealtime(3f);
+                    if (rides && d && d.Player) RhinoMachines.LeaveSeat(d.Player);   // a teleport does not take him out of it
                     // pick up this room's drops, then study like a companion would (new moves first, then the lowest).
                     // Left to right: a drop on the door mat (a fight that ended at the exit) walks the hero out, last.
                     var growth = d.SoloGrowth;
@@ -377,16 +448,35 @@ namespace ScholayGame
                     if (growth != null)
                     {
                         // the main branch only, so the 一周目能学到几成 numbers stay comparable with earlier runs
-                        int main = SkillLoadout.OpenRoute(d.Player.Def.id);
+                        int main = studyRoute is >= 0 and < RunSkillGrowth.Routes ? studyRoute : SkillLoadout.OpenRoute(d.Player.Def.id);
                         var paid = new int[StudyResource.Count + 1];
                         for (int guard = 0; guard < 64; guard++)
                         {
                             int pick = -1;
                             for (int stage = 0; stage < RunSkillGrowth.Stages; stage++)
-                                if (growth.StudyBlock(d.Player.Def.id, main, stage) == null && (pick < 0 || growth.Level(main, stage) < growth.Level(main, pick))) pick = stage;
+                                if (growth.StudyBlock(d.Player.Def.id, main, stage) == null &&
+                                    !(stage == 0 && growth.Level(main, 0) > 0 && !AnyMiddle(growth) &&
+                                      CampaignGear.KeepsForMiddle(growth, d.Player.Gear, d.Player.Def.id, main, growth.Level(main, 0) + 1)) &&
+                                    (pick < 0 || growth.Level(main, stage) < growth.Level(main, pick))) pick = stage;
+                            // 主创 12-21: the first middle move waits for every core, so while it does the bot learns the
+                            // other branches' cores first (one level each), as a player has to
+                            if (growth.MiddleWaitsForCores(1))
+                            {
+                                int core = -1;
+                                for (int r = 0; r < RunSkillGrowth.Routes && core < 0; r++)
+                                    if (growth.Level(r, 0) <= 0 && growth.StudyBlock(d.Player.Def.id, r, 0) == null) core = r;
+                                if (core >= 0) { if (!d.StudySoloSkill(core, 0)) { Fail($"{tag}: could not study the core of route {core}"); break; } continue; }
+                            }
                             if (pick < 0 && !(shop && BuyForStudy(d, growth, main, paid))) break;
                             if (pick < 0) continue;
+                            bool firstMiddle = pick is 1 or 2 && !AnyMiddle(growth);
                             if (!d.StudySoloSkill(main, pick)) { Fail($"{tag}: could not study stage {pick}"); break; }
+                            if (firstMiddle)
+                            {   // 主创 12-21 六核门槛: which room the first middle move comes in
+                                string first = $"{tag} first middle move (stage {pick}) learned after {room} rooms";
+                                log.AppendLine(first);
+                                Debug.Log("[CampaignAutopilot] " + first);
+                            }
                         }
                         if (paid[StudyResource.Count] > 0)
                         {
@@ -404,25 +494,60 @@ namespace ScholayGame
                         {
                             var chapterStats = Combat(s);
                             chapterStats.levels = Levels(growth, main);
-                            chapterStats.spent = $"{growth.Spent(0)}/{growth.Spent(1)}/{growth.Spent(2)}";
-                            chapterStats.held = $"{growth.Held(0)}/{growth.Held(1)}/{growth.Held(2)}";
+                            if (growth.Occupies)
+                            {   // the maze: a learned level takes attribute points, not 文献/数据/样本 (those no longer drop)
+                                var used = growth.Used;
+                                int known = 0, lv = 0;
+                                for (int node = 0; node < RunSkillGrowth.Nodes; node++)
+                                {
+                                    int l = growth.Level(node / RunSkillGrowth.Stages, node % RunSkillGrowth.Stages);
+                                    if (l > 0) { known++; lv += l; }
+                                }
+                                chapterStats.spent = $"{used.i:0}/{used.t:0}/{used.p:0}";
+                                chapterStats.held = $"{known} moves {lv} levels";
+                            }
+                            else
+                            {
+                                chapterStats.spent = $"{growth.Spent(0)}/{growth.Spent(1)}/{growth.Spent(2)}";
+                                chapterStats.held = $"{growth.Held(0)}/{growth.Held(1)}/{growth.Held(2)}";
+                            }
                         }
                     }
-                    if (d && !d.Completed)
+                    if (d && !d.Completed) yield return TakeGear(d, s, tag);
+                    if (spoilsFirst && d && !d.Completed)
                     {
-                        d.Player.Teleport(LevelDirector.ExitX, s.FirstChapterPracticeRoom ? DepthBody.MaxDepth - .2f : 1.2f, 1f);
+                        if (d.SpoilsComing) Fail($"{tag}: the boss chest and the crates brought along were not all down after 40 s");
+                        CheckBystanders(d, tag + " cleared");
+                    }
+                    KeepsNow(d, s);
+                    if (d && !d.Completed && d.MazeDoorsActive)
+                    {   // the maze: walk through the door towards the boss (with one detour off the entry a chapter)
+                        var (side, to) = MazeStep(s);
+                        mazeTarget = to;
+                        var spot = LevelDirector.MazeDoorSpot(side);
+                        if (rides) yield return RideThroughDoor(d, spot, tag);
+                        if (d && !d.Completed) d.Player.Teleport(spot.x, spot.y, 1f);
+                        float tw = Time.realtimeSinceStartup;
+                        while (d && !d.Completed && Time.realtimeSinceStartup - tw < 5f) yield return null;
+                        if (d && !d.Completed) { Fail($"{tag}: the {side} door did not trigger"); break; }
+                        if (s.MazeCell != to) { Fail($"{tag}: walked through the {side} door into {s.MazeCell}, not {to}"); break; }
+                    }
+                    else if (d && !d.Completed)
+                    {
+                        LevelDirector.StandAtExit(d.Player, s.FirstChapterPracticeRoom ? DepthBody.MaxDepth - .2f : 1.2f);
                         float tw = Time.realtimeSinceStartup;
                         while (d && !d.Completed && Time.realtimeSinceStartup - tw < 5f) yield return null;
                         if (d && !d.Completed) { Fail($"{tag}: exit did not trigger"); break; }
                     }
                 }
                 var after = s.Route();
-                if (predictedNext == NodeKind.RandomRoom)
+                if (maze) { }   // the maze checks its own way (CheckMazeRoom on arrival, the door above)
+                else if (predictedNext == NodeKind.RandomRoom)
                 {
                     if (!s.ChosenSchoolBranch.HasValue) Fail($"{tag}: upper exit did not draw the next encounter");
                     else predictedNext = s.ChosenSchoolBranch.Value;
                 }
-                if (after.Rooms[after.Current] != predictedNext)
+                if (!maze && !s.UsesMaze && after.Rooms[after.Current] != predictedNext)
                     Fail($"{tag}: map predicted {predictedNext}, reached {after.Rooms[after.Current]}");
                 previous = n.kind;
                 previousChapter = n.chapter?.number ?? 0;
@@ -437,6 +562,59 @@ namespace ScholayGame
             if (wholeCampaign && !stoppedEarly && !continued) CheckStory();
             if (continued) log.AppendLine($"the save now stands at 「{end.Summary()}」");
             Finish();
+        }
+
+        // ---------------------------------------------------------------- maze (phase 1)
+        static string mazeTarget;
+        static readonly HashSet<string> mazeDetoured = new();
+
+        /// The loaded room is the one the save says, its kind follows its code, and only seen rooms were walked into.
+        void CheckMazeRoom(LevelDirector d, CampaignState s, string tag)
+        {
+            if (s.mazeInterlude) return;
+            var n = d.Node;
+            if (n.cell != s.MazeCell) Fail($"{tag}: loaded cell {n.cell}, the save says {s.MazeCell}");
+            if (mazeTarget != null && mazeTarget != s.MazeCell && s.MazeCell != s.MazeEntry) Fail($"{tag}: expected {mazeTarget}");
+            mazeTarget = null;
+            string code = s.MazeCode(s.MazeCell);
+            NodeKind want = code switch
+            {
+                "挑" => NodeKind.Elite, "王" => NodeKind.Boss, "商" => NodeKind.Shop, "宝" => NodeKind.Chest, "剧" => NodeKind.Story, "补" => NodeKind.Supply,
+                "固" => NodeKind.Fixed, "趣" => n.kind == NodeKind.Fun ? NodeKind.Fun : NodeKind.Curio, _ => NodeKind.Normal,
+            };
+            if (n.kind != want) Fail($"{tag}: code {code} loaded as {n.kind}, not {want}");
+            if (n.revisit != s.mazeCleared.Contains(s.MazeCell)) Fail($"{tag}: revisit flag {n.revisit} but cleared {s.mazeCleared.Contains(s.MazeCell)}");
+            // minesweeper sight: before this room is cleared, nothing beyond the cleared rooms' doors shows
+            foreach (var c in s.MazeSeen())
+            {
+                bool ok = c == s.MazeCell || s.mazeCleared.Contains(c) || s.mazeCleared.Exists(x => s.MazeDoors(x).Exists(e => e.to == c));
+                if (!ok) Fail($"{tag}: {c} is seen without a cleared neighbour");
+            }
+        }
+
+        /// Which door to take: the next room on the shortest corridor path to the boss; once a chapter, from the entry,
+        /// first a side room off that path and back again (a revisit).
+        static (CampaignState.MazeSide side, string to) MazeStep(CampaignState s)
+        {
+            var adj = s.MazeAdjacency();   // the doors as they are now (迷宫变换 may have changed them)
+            string boss = s.Dealt.boss, here = s.MazeCell;
+            var dist = MazeDeal.Distances(adj, boss);
+            var doors = s.MazeOpenDoors();
+            string key = $"{s.playthrough}/{s.chapter}/{s.mazeSeed}";
+            if (here == s.MazeEntry && mazeDetoured.Add(key))
+            {
+                int dh = dist.TryGetValue(here, out var v0) ? v0 : 999;
+                foreach (var dd in doors)
+                    if ((dist.TryGetValue(dd.to, out var v) ? v : 999) >= dh && s.MazeCode(dd.to) != "王") return dd;
+            }
+            (CampaignState.MazeSide, string) best = doors[0];
+            int bestD = int.MaxValue;
+            foreach (var dd in doors)
+            {
+                int v = dist.TryGetValue(dd.to, out var x) ? x : 999;
+                if (v < bestD) { bestD = v; best = dd; }
+            }
+            return best;
         }
 
         static string Where(int chapter) => chapter == 0 ? "camp" : chapter == 7 ? "final" : chapter == 8 ? "hidden fight" : "chapter " + chapter;
@@ -505,6 +683,12 @@ namespace ScholayGame
 
         /// Shop runs, at the merchant: buy what the lowest move the bot would study next is short of (the next one that
         /// the 经费 covers), as a player spending everything on the main branch would. `paid` adds up 文献/数据/样本/经费.
+        static bool AnyMiddle(RunSkillGrowth g)
+        {
+            for (int r = 0; r < RunSkillGrowth.Routes; r++) if (g.Level(r, 1) > 0 || g.Level(r, 2) > 0) return true;
+            return false;
+        }
+
         static bool BuyForStudy(LevelDirector d, RunSkillGrowth growth, int main, int[] paid)
         {
             var run = RunState.Current;
@@ -598,6 +782,81 @@ namespace ScholayGame
             if (fightStats == null || !fighter || e.damage <= 0 || !ReferenceEquals(e.owner, fighter)) return;
             fightStats.dealt.TryGetValue(e.source, out long n);
             fightStats.dealt[e.source] = n + e.damage;
+            string k = e.source switch
+            {
+                DamageSource.Melee => "普攻近战",
+                DamageSource.Weapon or DamageSource.AirShot => "普攻远程",
+                DamageSource.Summon => "召唤",
+                DamageSource.Skill => "技能·" + SkillRoute(),
+                DamageSource.Status => "状态",
+                _ => "效果",
+            };
+            fightStats.kind.TryGetValue(k, out long m);
+            fightStats.kind[k] = m + e.damage;
+            AddScene(fightStats, e.damage, 0f);
+        }
+
+        string scene;   // the scene of the frame just gone; null: nobody left to hit
+        void AddScene(ChapterCombat c, long dealt, float seconds)
+        {
+            if (scene == null) return;
+            c.scenes.TryGetValue(scene, out var s);
+            c.scenes[scene] = (s.dealt + dealt, s.seconds + seconds);
+        }
+
+        static string SceneNow(bool boss)
+        {
+            int about = 0;
+            foreach (var e in Enemy.AttackTargets) if (e && e.Alive && !e.Cage) about++;
+            return about == 0 ? null : boss ? "首领房" : about >= 3 ? "怪多(3只起)" : "怪少(1-2只)";
+        }
+
+        /// The route code of the bot's last cast, from the skill row slot it used (the run's growth places middle moves).
+        string SkillRoute()
+        {
+            if (bot == null || !fighter || fighter.Def == null) return "?";
+            var growth = fighter.RunGrowth;
+            if (SkillLoadout.Locate(fighter.Def.id, bot.LastSlot, -1, growth, out int r, out _) && r >= 0) return PracticeSkillBook.Codes[r];
+            int byId = PracticeSkillBook.RouteOfSkill(bot.LastSkill);
+            return byId >= 0 ? PracticeSkillBook.Codes[byId] : "?";
+        }
+
+        // the boss of the fight going on, and what has happened to it so far
+        Enemy watchedBoss;
+        EnemyState bossState;
+        bool bossFrozen;
+        int bossDowns, bossStuns, bossAir, bossFreezes, bossBreaksAtStart;
+        float bossSeen;
+        string bossName;   // kept here: a beaten boss may be destroyed before its room is over
+        int bossBreaks;
+
+        void WatchBoss(LevelDirector d)
+        {
+            var b = d ? d.CampaignBoss : null;
+            if (!b) return;
+            if (b != watchedBoss)
+            {
+                watchedBoss = b; bossName = b.clipPrefix; bossState = b.State; bossFrozen = b.Frozen; bossSeen = Time.time;
+                bossDowns = bossStuns = bossAir = bossFreezes = 0; bossBreaksAtStart = b.PoiseBreaks;
+            }
+            bossBreaks = b.PoiseBreaks - bossBreaksAtStart;
+            if (b.State != bossState)
+            {
+                if (b.State == EnemyState.Down && bossState != EnemyState.Air) bossDowns++;
+                if (b.State == EnemyState.Stun) bossStuns++;
+                if (b.State == EnemyState.Air) { bossAir++; bossDowns++; }
+                bossState = b.State;
+            }
+            if (b.Frozen && !bossFrozen) bossFreezes++;
+            bossFrozen = b.Frozen;
+        }
+
+        void EndBoss(ChapterCombat stats, bool won)
+        {
+            if (bossName == null) return;
+            stats.bosses.Add($"{bossName}	{(won ? "won" : "lost")}	{Time.time - bossSeen:0}	{bossBreaks}	" +
+                             $"{bossDowns}	{bossStuns}	{bossAir}	{bossFreezes}");
+            watchedBoss = null; bossName = null;
         }
 
         /// "prince·Charge 3, hopper 1": most hits first.
@@ -607,6 +866,92 @@ namespace ScholayGame
         /// One attempt at a room with the enemies fighting back: CampaignBot plays until the room is clear, the hero falls,
         /// or the attempt runs out of time. A room that already cost maxDeaths defeats (or one that runs out of time) is
         /// finished off by the autopilot.
+        /// The solo maze's gear (phase 3): open the room's crates, take the piece that raises the desk's 当量 most (a 2 选 1
+        /// crate sends the rest away), eat the plates the hero needs, then wear what the desk's greedy player would
+        /// (GearBag.AutoEquip). Records the gear and HP the chapter is left with (GEAR rows).
+        IEnumerator TakeGear(LevelDirector d, CampaignState s, string tag)
+        {
+            var bag = d.Player ? d.Player.Gear : null;
+            if (bag == null) yield break;
+            // a boss room: 首领宝箱, then the crates brought along
+            for (float t0 = Time.time; d && !d.Completed && d.SpoilsComing && Time.time - t0 < 40f;) { if (d.Story && d.Story.Showing) break; yield return null; }
+            if (!d || d.Completed || !d.Player) yield break;
+            string hero = d.Player.Def.id;
+            for (int guard = 0; guard < 60 && d && !d.Completed && d.GearFloor; guard++)
+            {
+                var next = d.GearFloor.NextFor(d.Player, o => gearTier >= 0 && !CampaignGear.May(bag, o.item, gearTier, gearSet)
+                    ? -1 : bag.ScoreWith(o, hero));   // (a fixed gear tier: a set piece it may not wear comes last)
+                if (next == null) break;
+                d.Player.Teleport(next.Value.x, next.Value.y, 1f);
+                yield return null; yield return null; yield return null;
+                if (!d.GearFloor.OpenAt(d.Player)) d.GearFloor.TakeAt(d.Player);   // F at its crate, E at a piece (主创 12-22)
+                yield return null;
+            }
+            if (!d || d.Completed || !d.Player) yield break;
+            KeepGearTier(d, s, tag);   // before the greedy player sees them: set pieces beyond the tier are gone
+            // a piece for an attribute the next moves lack beats a stronger one, as for a player reading the study board
+            // (12-23: half the runs reached chapter 3 without a middle move while the backpack was full of other pieces)
+            var growth = d.SoloGrowth;
+            int main = studyRoute is >= 0 and < RunSkillGrowth.Routes ? studyRoute : SkillLoadout.OpenRoute(hero);
+            System.Func<GearLoadout, double> lacking = null;
+            if (growth != null && growth.Occupies && main >= 0)
+            {
+                var need = CampaignGear.Needs(growth, hero, main);
+                // the tier's own pieces stay on (KeepGearTier would put them back and undo the choice)
+                var kit = gearTier > 0 ? CampaignGear.Kit(gearTier, gearSet, hero) : new List<GearItem>();
+                lacking = l => 6 * CampaignGear.Short(GearMath.AttrsOf(DesignData.Current.gear, l), need)   // 6: gear.json keepSkill
+                               + 1000 * CampaignGear.Missing(l, kit);
+            }
+            if (bag.AutoEquip(hero, lacking) > 0) s.Save();
+            KeepGearTier(d, s, tag);   // and after it: the tier's own pieces are back on
+            if (!real) yield break;
+            var c = Combat(s);
+            if (d.Node.kind == NodeKind.Shop) c.foodPaid += BuyFood(d, s, bag);
+            var a = bag.Attrs();
+            c.gear = $"{a.i:0}/{a.t:0}/{a.p:0}";
+            c.worn = bag.worn.Count;
+            c.pack = bag.pack.Count;
+            c.rules = string.Join(",", bag.Rules());
+            c.sets = CampaignGear.Sets(bag);
+            c.packAttrs = CampaignGear.PackAttrs(bag);
+            c.hpLeft = d.Player.maxHp > 0 ? d.Player.Hp / (float)d.Player.maxHp : 1f;
+            c.maxHp = d.Player.maxHp;
+            c.funds = RunState.Current?.Currency ?? -1;
+        }
+
+        /// The fixed gear tier (-campaign-gear): what the hero wears brought to it. Fails the run when it cannot be.
+        void KeepGearTier(LevelDirector d, CampaignState s, string tag)
+        {
+            var bag = gearTier >= 0 && d && d.Player ? d.Player.Gear : null;
+            if (bag == null) return;
+            string hero = d.Player.Def.id;
+            if (CampaignGear.Keep(bag, hero, gearTier, gearSet)) s.Save();
+            string wrong = CampaignGear.Wrong(bag, hero, gearTier, gearSet);
+            if (wrong != null && gearWrong.Add(wrong)) Fail($"{tag}: gear tier {gearTier}: {wrong}");
+        }
+        readonly HashSet<string> gearWrong = new HashSet<string>();   // each complaint once, not in every room
+
+        /// At the merchant, as a careful player would: HP carries from room to room in the solo maze and only food heals,
+        /// so buy plates (the big one first while it all fits) until the hero is at 70% or the 经费 runs out. Returns what it paid.
+        static int BuyFood(LevelDirector d, CampaignState s, GearBag bag)
+        {
+            var p = d.Player; var run = RunState.Current;
+            if (!p || run == null) return 0;
+            int paid = 0;
+            for (int guard = 0; guard < 12 && p.IsAlive && p.Hp < p.maxHp * .7f; guard++)
+            {
+                float missing = 1f - p.Hp / (float)p.maxHp;
+                int tier = missing >= GearField.FoodShare(2) ? 2 : missing >= GearField.FoodShare(1) ? 1 : 0;
+                int before = run.Currency;
+                bool ok = false;
+                for (int t = tier; t >= 0 && !ok; t--) ok = StallTrade.Do(StallDeal.Food, t, bag, run, p, s.chapter, 0);
+                if (!ok) break;
+                paid += before - run.Currency;
+            }
+            if (paid > 0) s.Save();
+            return paid;
+        }
+
         IEnumerator RealFight(LevelDirector d, CampaignState s, CampaignState.Node n, string tag, bool firstVisit, HashSet<string> seen)
         {
             fightDefeated = fightAssisted = false;
@@ -622,19 +967,21 @@ namespace ScholayGame
             string key = $"{s.playthrough}/{s.chapter}/{s.step}";
             roomDefeats.TryGetValue(key, out int defeats);
             bool peaceful = d.Peaceful || d.Cleared;
+            if (d.Chest && d.Chest.HoldsCrate) d.Chest.DevSolve();   // a 宝箱房's mechanism: solved, as a player would (第 7 阶段 7e)
             var stats = Combat(s);
             if (!peaceful) stats.tries++;
             fightStats = peaceful ? null : stats;
             CombatEvents.Hit -= OnHit;
             CombatEvents.Hit += OnHit;
             // (the camp a defeat leads to keeps the lost room's place in the save: never count it as that room)
-            bool assist = !peaceful && defeats >= maxDeaths;
+            bool assist = !peaceful && defeats >= maxDeaths && !(rides && FirstRideAtBoss(d));
             if (assist) { fightAssisted = true; fightWhy = $"{defeats} defeats"; }
             bool boss = n.kind == NodeKind.Boss || n.kind == NodeKind.Final;
             float limit = boss ? BossRoomLimit : RoomLimit;
             bot = new CampaignBot(d.Player);
             int deathsBefore = RunState.Current?.Data.Deaths ?? 0;
             float started = Time.time, nextLook = 0f;
+            scene = null;
             while (d && !d.Cleared && !d.Completed && d.Player.IsAlive)
             {
                 float now = Time.time;
@@ -649,7 +996,7 @@ namespace ScholayGame
                         if (e && e.Alive) seen.Add(e.clipPrefix == e.gameObject.name ? e.gameObject.name : e.gameObject.name + "(no art)");
                     // the autopilot's finishing blows are not the hero's damage (DAMAGE rows)
                     if (assist) { bot.Release(); fightStats = null; Finisher(d, seen); }
-                    if (d.Story.CurrentPage?.Segment?.key == "finish" && d.Story.CurrentPage.sceneId == "3-F" && s.Seen("3-F/finish"))
+                    if (d.Story.CurrentScene == "3-F-2" && d.Story.CurrentKey != "" && s.Seen("3-F-2"))
                         Fail($"{tag}: interrupted mandrill dialogue would be skipped on reload");
                 }
                 if (!assist)
@@ -658,11 +1005,17 @@ namespace ScholayGame
                     {   // the frame just gone, spent on what the bot chose last tick
                         stats.doing.TryGetValue(bot.Doing, out float spentDoing);
                         stats.doing[bot.Doing] = spentDoing + Time.deltaTime;
+                        AddScene(stats, 0, Time.deltaTime);
+                        scene = SceneNow(boss);
+                        if (d.Player.maxHp > 0) stats.hpLow = Mathf.Min(stats.hpLow, d.Player.Hp / (float)d.Player.maxHp);
                     }
+                    WatchBoss(d);
                     bot.Tick();
                 }
                 yield return null;
             }
+            if (!peaceful) EndBoss(stats, d && d.Player.IsAlive);
+            watchedBoss = null; bossName = null;
             bot.Release();
             CombatEvents.Hurt -= OnHurt;
             CombatEvents.Hit -= OnHit;
@@ -674,6 +1027,7 @@ namespace ScholayGame
                 stats.fight += fightSeconds;
                 stats.dodges += bot.Dodges;
                 stats.skills += bot.SkillsUsed;
+                stats.mashed += bot.Mashed;
                 if (d) stats.hits += d.Player.HitsTaken;
                 foreach (var pair in attemptHits)
                 {
@@ -702,32 +1056,24 @@ namespace ScholayGame
         IEnumerator WatchStory(LevelDirector d)
         {
             float t = Time.realtimeSinceStartup;
-            while (d && d.Story && d.Story.Showing && Time.realtimeSinceStartup - t < StoryLimit)
+            while (d && !d.Completed && d.Story && (d.Story.Showing || d.Stroll && !d.Stroll.Over) && Time.realtimeSinceStartup - t < StoryLimit)
             {
                 Note(d);
                 yield return null;
             }
-            if (d && d.Story && d.Story.Showing) Fail($"story still on screen after {StoryLimit:0} s");
+            if (d && !d.Completed && d.Story && (d.Story.Showing || d.Stroll && !d.Stroll.Over)) Fail($"story still on screen after {StoryLimit:0} s");
         }
 
         void Note(LevelDirector d)
         {
-            var page = d && d.Story ? d.Story.CurrentPage : null;
-            if (page == null) return;
-            if (page.IsCard && cardsChecked.Add(page.Key))
+            string key = d && d.Story ? d.Story.CurrentKey : "";
+            if (key == "") return;
+            if (key[0] == '@' && cardsChecked.Add(key))
             {
-                string panelId = page.achievement != null
-                    ? (StoryScript.Main ? StoryScript.Main.Achievement(page.achievement)?.image : null)
-                    : page.Shot?.panel;
-                if (string.IsNullOrEmpty(panelId) || !GameSprites.Get(panelId))
-                {
-                    int cycle = CampaignState.Current.playthrough;
-                    string what = $"p{cycle} card {page.Key} panel '{panelId}'";
-                    missingArt.Add(what);
-                    if (cycle == 1) Fail("no illustration (插图待补): " + what);
-                }
+                string picture = StoryScript.Main ? StoryScript.Main.Achievement(key.Substring(1))?.image : null;
+                if (string.IsNullOrEmpty(picture) || !GameSprites.Get(picture)) missingArt.Add($"achievement {key} picture '{picture}'");
             }
-            string id = page.achievement != null ? "achievement-" + page.achievement : page.sceneId;
+            string id = key[0] == '@' ? "achievement-" + key.Substring(1) : d.Story.CurrentScene;
             if (photographed.Add(id)) Capture("scene-" + id);
         }
 
@@ -735,24 +1081,32 @@ namespace ScholayGame
         void CheckStory()
         {
             var played = new List<string>();
-            foreach (var key in StoryCard.Log)
+            foreach (var key in StoryStage.Log)
             {
                 if (key.StartsWith("!")) continue;
-                string id = key.StartsWith("@") ? key : key.Split('|')[0];
+                string id = key.StartsWith("@") ? key : key.Split('#')[0];
                 if (played.Count == 0 || played[played.Count - 1] != id) played.Add(id);
             }
             var script = StoryScript.Main;
             if (!script) { Fail("no story script (Resources/Story)"); return; }
             int pages = 0;
-            foreach (var key in StoryCard.Log) if (!key.StartsWith("!")) pages++;
+            foreach (var key in StoryStage.Log) if (!key.StartsWith("!")) pages++;
             log.AppendLine($"story: {played.Count} scene runs, {pages} pages, order {string.Join(" ", played)}");
             foreach (var scene in script.scenes)
                 if (!played.Contains(scene.id)) Fail($"scene {scene.id} never played");
             var repeats = new HashSet<string>();
-            foreach (var id in played) if (!repeats.Add(id) && !id.EndsWith("-F") && id != "3-H") Fail($"scene {id} played twice");
+            foreach (var id in played) if (!repeats.Add(id) && !id.Contains("-F") && !id.StartsWith("3-H")) Fail($"scene {id} played twice");
             foreach (var a in script.achievements)
-                if (!StoryCollection.Has(a.id) || StoryCard.Log.FindAll(key => key == "@" + a.id).Count != 1)
+                if (!StoryCollection.Has(a.id) || StoryStage.Log.FindAll(key => key == "@" + a.id).Count != 1)
                     Fail($"achievement 《{a.title}》 must be shown once and unlocked");
+        }
+
+        void CheckBystanders(LevelDirector d, string tag)
+        {
+            var absent = d.AbsentHeroes();
+            int standing = d.Bystanders.Count(b => b && b.activeInHierarchy);
+            if (standing != absent.Count)
+                Fail($"{tag}: {absent.Count} heroes are not in the party but {standing} stand in the room");
         }
 
         void Fail(string msg) { fails++; log.AppendLine("FAIL " + msg); }
@@ -761,6 +1115,7 @@ namespace ScholayGame
 
         void Finish()
         {
+            if (rides) ReportRides();
             log.AppendLine($"story cards checked: {cardsChecked.Count}, without art: {missingArt.Count}");
             foreach (var m in missingArt) log.AppendLine("  no art: " + m);
             log.AppendLine("drops by chapter (leader, floor): playthrough chapter 文献 数据 样本 total (lost)");
@@ -794,7 +1149,7 @@ namespace ScholayGame
             if (collectionBackup != null) File.WriteAllText(StoryCollection.SavePath, collectionBackup);
             else if (File.Exists(StoryCollection.SavePath)) File.Delete(StoryCollection.SavePath);
             StoryCollection.Forget();
-            StoryCard.AutoAdvanceSeconds = 0;
+            StoryStage.AutoAdvanceSeconds = 0;
             Enemy.AiPaused = false;
             CampaignBot.Reaction = CampaignBot.DefaultReaction;
             CampaignBot.Hold = 0f;
@@ -806,8 +1161,9 @@ namespace ScholayGame
         {
             log.AppendLine("real combat by chapter: fight = seconds of fighting (retries included); tries = attempts at its fights;");
             log.AppendLine("  assisted = rooms the autopilot cleared after the defeats or time ran out; drops as in the table above");
-            log.AppendLine("  levels = the main branch's General / middle A / middle B / ultimate; spent, held = study resources 文献/数据/样本 spent so far and left");
-            log.AppendLine("CHAPTER\tplaythrough\tchapter\tfight_s\trooms\ttries\tdeaths\tassisted\thits\tdodges\tskills\t文献\t数据\t样本\tlost\tlevels\tspent\theld");
+            log.AppendLine("  levels = the main branch's General / middle A / middle B / ultimate; spent, held = study resources 文献/数据/样本 spent so far and left;\n" +
+                          "  in the maze (no study drops) spent = 智力/技艺/体能 the learned moves take, held = moves known on every branch and their levels");
+            log.AppendLine("CHAPTER\tplaythrough\tchapter\tfight_s\trooms\ttries\tdeaths\tassisted\thits\tdodges\tskills\t文献\t数据\t样本\tlost\tlevels\tspent\theld\tmashed");
             var total = new ChapterCombat();
             var totalDrops = new int[StudyResource.Count + 1];
             foreach (var pair in combat)
@@ -817,10 +1173,12 @@ namespace ScholayGame
                 dropsByChapter.TryGetValue(pair.Key, out var t);
                 t ??= new int[StudyResource.Count + 1];
                 log.AppendLine($"CHAPTER\t{pair.Key.cycle}\t{ChapterName(pair.Key.chapter)}\t{c.fight:0}\t{c.rooms}\t{c.tries}\t{c.deaths}\t{c.assisted}\t" +
-                               $"{c.hits}\t{c.dodges}\t{c.skills}\t{t[0]}\t{t[1]}\t{t[2]}\t{t[3]}\t{c.levels}\t{c.spent}\t{c.held}");
+                               $"{c.hits}\t{c.dodges}\t{c.skills}\t{t[0]}\t{t[1]}\t{t[2]}\t{t[3]}\t{c.levels}\t{c.spent}\t{c.held}\t{c.mashed}");
                 total.fight += c.fight; total.rooms += c.rooms; total.tries += c.tries; total.deaths += c.deaths;
                 total.assisted += c.assisted; total.hits += c.hits; total.dodges += c.dodges; total.skills += c.skills;
                 foreach (var d in c.dealt) { total.dealt.TryGetValue(d.Key, out long n); total.dealt[d.Key] = n + d.Value; }
+                foreach (var d in c.kind) { total.kind.TryGetValue(d.Key, out long n); total.kind[d.Key] = n + d.Value; }
+                foreach (var d in c.scenes) { total.scenes.TryGetValue(d.Key, out var n); total.scenes[d.Key] = (n.dealt + d.Value.dealt, n.seconds + d.Value.seconds); }
                 foreach (var d in c.doing) { total.doing.TryGetValue(d.Key, out float n); total.doing[d.Key] = n + d.Value; }
                 for (int i = 0; i < t.Length; i++) totalDrops[i] += t[i];
             }
@@ -835,10 +1193,35 @@ namespace ScholayGame
             foreach (var pair in combat)
                 if (pair.Value.fight > 0.05f) log.AppendLine(DamageRow(pair.Key.cycle, ChapterName(pair.Key.chapter), pair.Value));
             log.AppendLine(DamageRow(startCycle, "all", total));
+            // the same by kind (主创 12-21 整局难度): 普攻 vs skills, and the skills by the route of the bot's last cast
+            log.AppendLine("KIND\tplaythrough\tchapter\tdealt\tby kind (share)");
+            foreach (var pair in combat)
+                if (pair.Value.fight > 0.05f) log.AppendLine(KindRow(pair.Key.cycle, ChapterName(pair.Key.chapter), pair.Value));
+            log.AppendLine(KindRow(startCycle, "all", total));
+            // the same by scene (主创 12-22 强弱表): damage a second in boss rooms, in a crowd, with one or two about
+            log.AppendLine("SCENE\tplaythrough\tchapter\tscene\tdealt\tseconds\tper_s");
+            foreach (var pair in combat)
+                foreach (var row in pair.Value.scenes) log.AppendLine(SceneRow(pair.Key.cycle, ChapterName(pair.Key.chapter), row.Key, row.Value));
+            foreach (var row in total.scenes) log.AppendLine(SceneRow(startCycle, "all", row.Key, row.Value));
+            // every boss fight: who, won or lost, seconds, poise breaks, times down (launches included), stuns, launches, freezes
+            log.AppendLine("BOSS\tplaythrough\tchapter\tboss\tresult\tseconds\tbreaks\tdowns\tstuns\tlaunched\tfrozen");
+            foreach (var pair in combat)
+                foreach (var row in pair.Value.bosses) log.AppendLine($"BOSS\t{pair.Key.cycle}\t{ChapterName(pair.Key.chapter)}\t{row}");
             // where the bot's fighting seconds went (CampaignBot.Doing)
             foreach (var pair in combat)
                 if (pair.Value.doing.Count > 0) log.AppendLine($"DOING\t{pair.Key.cycle}\t{ChapterName(pair.Key.chapter)}\t{DoingList(pair.Value.doing)}");
             log.AppendLine($"DOING\t{startCycle}\tall\t{DoingList(total.doing)}");
+            // the solo maze's gear and health (phase 3: HP carries from room to room, only food and the hookah heal):
+            // attributes 智力/技艺/体能, pieces worn and carried, chapter rules lit, the HP share the chapter was left with,
+            // the lowest share a fight of it reached (0 = a defeat), max HP, plates eaten
+            log.AppendLine("GEAR\tplaythrough\tchapter\tattrs\tworn\tpack\trules\thp_left\thp_low\tmax_hp\tplates\tfunds\tfood_paid\tsets\tpack_attrs");
+            foreach (var pair in combat)
+            {
+                var c = pair.Value;
+                if (c.tries == 0 && c.rooms == 0 && c.gear == "") continue;
+                log.AppendLine($"GEAR\t{pair.Key.cycle}\t{ChapterName(pair.Key.chapter)}\t{c.gear}\t{c.worn}\t{c.pack}\t{c.rules}\t" +
+                               $"{c.hpLeft * 100:0}%\t{c.hpLow * 100:0}%\t{c.maxHp}\t{c.plates}\t{c.funds}\t{c.foodPaid}\t{c.sets}\t{c.packAttrs}");
+            }
         }
 
         static string DamageRow(int cycle, string chapter, ChapterCombat c)
@@ -847,6 +1230,16 @@ namespace ScholayGame
             return $"DAMAGE\t{cycle}\t{chapter}\t{dealt}\t{dealt / Mathf.Max(1f, c.fight):0}\t" +
                    string.Join(", ", c.dealt.OrderByDescending(p => p.Value).Select(p => $"{p.Key} {p.Value}"));
         }
+
+        static string KindRow(int cycle, string chapter, ChapterCombat c)
+        {
+            long dealt = c.kind.Values.Sum();
+            return $"KIND\t{cycle}\t{chapter}\t{dealt}\t" + string.Join(", ", c.kind.OrderByDescending(p => p.Value)
+                .Select(p => $"{p.Key} {p.Value} ({100f * p.Value / Mathf.Max(1, dealt):0}%)"));
+        }
+
+        static string SceneRow(int cycle, string chapter, string name, (long dealt, float seconds) s) =>
+            $"SCENE\t{cycle}\t{chapter}\t{name}\t{s.dealt}\t{s.seconds:0}\t{s.dealt / Mathf.Max(.1f, s.seconds):0}";
 
         static string DoingList(Dictionary<string, float> doing) =>
             string.Join(", ", doing.OrderByDescending(p => p.Value).Select(p => $"{p.Key} {p.Value:0}"));

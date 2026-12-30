@@ -22,16 +22,20 @@ MonoBehaviour:
   - {fileID: 172554532130198839, guid: 44d7f9d0340c76145a3fd02b30d3c538, type: 3}
   - {fileID: -4651164100925673740, guid: 44d7f9d0340c76145a3fd02b30d3c538, type: 3}
   - {fileID: -1565091756656886122, guid: 44d7f9d0340c76145a3fd02b30d3c538, type: 3}
+  - {fileID: -1076509814, guid: 44d7f9d0340c76145a3fd02b30d3c538, type: 3}
+  - {fileID: 1539873995, guid: 44d7f9d0340c76145a3fd02b30d3c538, type: 3}
   over: []
   frameSeconds:
-  - 0.055
-  - 0.055
-  - 0.055
-  - 0.055
-  - 0.055
-  - 0.055
-  - 0.055
-  - 0.055
+  - 0.065
+  - 0.065
+  - 0.065
+  - 0.065
+  - 0.065
+  - 0.065
+  - 0.065
+  - 0.065
+  - 0.065
+  - 0.065
   near:
     present: 0
     grip: []
@@ -45,6 +49,7 @@ MonoBehaviour:
     angle: []
     visible: 
   bakedMuzzle: []
+  bakedMuzzleLower: []
   firstShellPoses: 
   nextShellPoses: 
   settleShellPoses: 
@@ -52,4 +57,7 @@ MonoBehaviour:
   projectileReleaseFrame: -1
   chargeHoldFrame: -1
   impactFrame: -1
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
   weaponVariant: []

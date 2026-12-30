@@ -45,8 +45,12 @@ namespace ScholayGame
         float absentSince;
         internal override bool AddFollower(Enemy victim) => Practice && Practice.AddFollower(victim);
         internal override int Followers => Practice ? Practice.Followers : 0;
+        internal override GameObject LastFollower => Practice ? Practice.LastFollower : null;
+        internal override void DropFollower(GameObject follower) { if (Practice) Practice.DropFollower(follower); }
+        internal override void LeaveRoom() { if (Practice) Practice.SendSummonsAway(); }
         internal override void ClearFollowers() { if (Practice) Practice.ClearFollowers(); }
         internal override bool Concealed => Practice && Practice.Concealed;
+        internal override SpriteRenderer FormBody => Practice ? Practice.FormBody : null;
         internal override bool OccupiesControls => Practice && Practice.OccupiesControls;
         internal override bool Rooted => bowReticle;   // 长按 J: the arrows move the landing mark, not her
 

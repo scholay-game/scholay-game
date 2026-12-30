@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: rhino-schoolbag-fish-bite
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: rhino-schoolbag-fish-bite
+  body:
+  - {fileID: 2260268009282051297, guid: 62987ce7af6684017872db34a9a6069d, type: 3}
+  - {fileID: 2488889325946491135, guid: 62987ce7af6684017872db34a9a6069d, type: 3}
+  - {fileID: 7408695893834938201, guid: 62987ce7af6684017872db34a9a6069d, type: 3}
+  - {fileID: 5968502693748217716, guid: 62987ce7af6684017872db34a9a6069d, type: 3}
+  - {fileID: 3015327520766880316, guid: 62987ce7af6684017872db34a9a6069d, type: 3}
+  - {fileID: -8877545860447905139, guid: 62987ce7af6684017872db34a9a6069d, type: 3}
+  - {fileID: -5776569014220189117, guid: 62987ce7af6684017872db34a9a6069d, type: 3}
+  over: []
+  frameSeconds:
+  - 0.07
+  - 0.12
+  - 0.09
+  - 0.1
+  - 0.09
+  - 0.08
+  - 0.09
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle:
+  - {x: 1.16, y: 1.61}
+  - {x: 1.2, y: 1.45}
+  - {x: 1.25, y: 1.07}
+  - {x: 1.19, y: 0.92}
+  - {x: 1.25, y: 1.08}
+  - {x: 1.28, y: 1.36}
+  - {x: 1.2, y: 1.72}
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

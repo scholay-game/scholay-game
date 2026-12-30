@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: rhino-schoolbag-fish-throw
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: rhino-schoolbag-fish-throw
+  body:
+  - {fileID: 2862155355446227916, guid: 10ade2e659b8846bb830641ad6b3a2e7, type: 3}
+  - {fileID: -1816176236487640654, guid: 10ade2e659b8846bb830641ad6b3a2e7, type: 3}
+  - {fileID: 6901584703811136423, guid: 10ade2e659b8846bb830641ad6b3a2e7, type: 3}
+  - {fileID: -7498856169318807075, guid: 10ade2e659b8846bb830641ad6b3a2e7, type: 3}
+  - {fileID: 9200622576152557821, guid: 10ade2e659b8846bb830641ad6b3a2e7, type: 3}
+  - {fileID: -4953282888625978934, guid: 10ade2e659b8846bb830641ad6b3a2e7, type: 3}
+  - {fileID: 6720505812989881847, guid: 10ade2e659b8846bb830641ad6b3a2e7, type: 3}
+  over: []
+  frameSeconds:
+  - 0.09
+  - 0.1
+  - 0.17
+  - 0.06
+  - 0.09
+  - 0.11
+  - 0.11
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle:
+  - {x: -0.48, y: 1.86}
+  - {x: -0.74, y: 1.73}
+  - {x: -0.79, y: 1.7}
+  - {x: 0.6, y: 0.91}
+  - {x: 1.07, y: 0.31}
+  - {x: 1.36, y: 0.72}
+  - {x: 1.12, y: 1.7}
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

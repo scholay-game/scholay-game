@@ -136,7 +136,7 @@ TextureImporter:
         width: 256
         height: 256
       alignment: 9
-      pivot: {x: 0.47265625, y: 0.12890625}
+      pivot: {x: 0.5, y: 0.12890625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -158,7 +158,7 @@ TextureImporter:
         width: 256
         height: 256
       alignment: 9
-      pivot: {x: 0.47265625, y: 0.12890625}
+      pivot: {x: 0.5, y: 0.12890625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -180,7 +180,7 @@ TextureImporter:
         width: 256
         height: 256
       alignment: 9
-      pivot: {x: 0.47265625, y: 0.12890625}
+      pivot: {x: 0.5, y: 0.12890625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -202,7 +202,7 @@ TextureImporter:
         width: 256
         height: 256
       alignment: 9
-      pivot: {x: 0.47265625, y: 0.12890625}
+      pivot: {x: 0.5, y: 0.12890625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -224,7 +224,7 @@ TextureImporter:
         width: 256
         height: 256
       alignment: 9
-      pivot: {x: 0.47265625, y: 0.12890625}
+      pivot: {x: 0.5, y: 0.12890625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -246,7 +246,7 @@ TextureImporter:
         width: 256
         height: 256
       alignment: 9
-      pivot: {x: 0.47265625, y: 0.12890625}
+      pivot: {x: 0.5, y: 0.12890625}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -255,6 +255,50 @@ TextureImporter:
       bones: []
       spriteID: ee485076222467a90800000000000000
       internalID: -7316587829092055826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-bow-leaf-air-melee_6
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12890625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d8c7bf294a9444cba82c446aaa4a3b8
+      internalID: 1485009780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-bow-leaf-air-melee_7
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12890625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 41ee2466a38fb404882e74691cc4c869
+      internalID: 799240215
       vertices: []
       indices: 
       edges: []
@@ -279,6 +323,8 @@ TextureImporter:
       giraffe-bow-leaf-air-melee_3: 4320380891316798591
       giraffe-bow-leaf-air-melee_4: -5093919126753250850
       giraffe-bow-leaf-air-melee_5: -7316587829092055826
+      giraffe-bow-leaf-air-melee_6: 1485009780
+      giraffe-bow-leaf-air-melee_7: 799240215
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

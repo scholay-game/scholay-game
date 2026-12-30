@@ -234,6 +234,72 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: giraffe-bow-leaf-armed-hurt_5
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12890625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6aee961097682467c9ba0eea9fce6ed7
+      internalID: 1837459634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-bow-leaf-armed-hurt_6
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12890625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a3b4114e856644e89d24f70f79b367c
+      internalID: 779345907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-bow-leaf-armed-hurt_7
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12890625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f040519fcd41456e8e960433d7935bb
+      internalID: -1326289794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -253,6 +319,9 @@ TextureImporter:
       giraffe-bow-leaf-armed-hurt_2: 4930356609496151970
       giraffe-bow-leaf-armed-hurt_3: -6903460369450086834
       giraffe-bow-leaf-armed-hurt_4: -9077124556641272633
+      giraffe-bow-leaf-armed-hurt_5: 1837459634
+      giraffe-bow-leaf-armed-hurt_6: 779345907
+      giraffe-bow-leaf-armed-hurt_7: -1326289794
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -1,6 +1,9 @@
 // Glowing skill effect layers (lava, fire, sparks): ADDED to the scene as light instead of painted over it, so the
 // dark room shows through and the glow reads as light. _Intensity above 1 pushes the brightest parts over the bloom
-// threshold (SceneAmbience's bloom starts at 1). Vertex alpha fades the whole layer.
+// threshold (SceneAmbience's bloom starts at 1). The renderer's colour tints the layer, its alpha fades it.
+// The SRP batcher leaves the vertices white and unflipped and hands over the renderer's colour and flip as
+// unity_SpriteColor and unity_SpriteProps; without it (a renderer with a property block) these are 1 and the vertices
+// carry both. So both are always multiplied in, as in URP's own sprite shaders.
 Shader "Scholay/SkillFxAdditive"
 {
     Properties
@@ -35,8 +38,8 @@ Shader "Scholay/SkillFxAdditive"
             Varyings vert (Attributes i)
             {
                 Varyings o;
-                o.positionCS = TransformObjectToHClip(i.positionOS.xyz);
-                o.color = i.color;
+                o.positionCS = TransformObjectToHClip(float3(i.positionOS.xy * unity_SpriteProps.xy, i.positionOS.z));
+                o.color = i.color * unity_SpriteColor;
                 o.uv = i.uv;
                 return o;
             }

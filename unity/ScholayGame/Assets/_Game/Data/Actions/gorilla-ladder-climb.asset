@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: gorilla-ladder-climb
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: gorilla-ladder-climb
+  body:
+  - {fileID: 2844201020079677569, guid: 9e433a477e31f416685925a06b99cf24, type: 3}
+  - {fileID: 5399409324560281188, guid: 9e433a477e31f416685925a06b99cf24, type: 3}
+  - {fileID: -2738133728306408883, guid: 9e433a477e31f416685925a06b99cf24, type: 3}
+  - {fileID: 717712561554876225, guid: 9e433a477e31f416685925a06b99cf24, type: 3}
+  - {fileID: -4424777142119743497, guid: 9e433a477e31f416685925a06b99cf24, type: 3}
+  - {fileID: -1590145145556462443, guid: 9e433a477e31f416685925a06b99cf24, type: 3}
+  - {fileID: -8650312416706700761, guid: 9e433a477e31f416685925a06b99cf24, type: 3}
+  - {fileID: -5155787579264848584, guid: 9e433a477e31f416685925a06b99cf24, type: 3}
+  over: []
+  frameSeconds:
+  - 0.07
+  - 0.07
+  - 0.07
+  - 0.07
+  - 0.07
+  - 0.07
+  - 0.07
+  - 0.07
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

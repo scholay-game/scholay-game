@@ -14,6 +14,7 @@
 | PVFX Foundry 像素特效 | `Assets/_Game/Resources/FxLib` 的一部分 | CC0 1.0，见 `Assets/StreamingAssets/VFX-Credits.txt` |
 | Kenney Particle Pack、Impact Sounds、RPG Audio | `FxLib` 和 `GameAudio` 的一部分 | CC0 1.0 |
 | 霞鹜文楷（LXGW WenKai） | `Assets/_Game/Resources/Fonts` | SIL Open Font License 1.1，全文在同目录的 `LXGWWenKai-OFL.txt` |
+| Jersey 10（伤害数字） | `Assets/_Game/Resources/Fonts` | SIL Open Font License 1.1，全文在同目录的 `Jersey10-OFL.txt` |
 
 ## 和发行版一样
 

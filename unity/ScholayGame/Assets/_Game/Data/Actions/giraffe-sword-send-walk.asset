@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: giraffe-sword-send-walk
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: giraffe-sword-send-walk
+  body:
+  - {fileID: 3235884599634928732, guid: c54454f78ab354a0dbe7c8a168e1a4d8, type: 3}
+  - {fileID: -3240527869801048820, guid: c54454f78ab354a0dbe7c8a168e1a4d8, type: 3}
+  - {fileID: -2206542628515118293, guid: c54454f78ab354a0dbe7c8a168e1a4d8, type: 3}
+  - {fileID: 8905355967160066746, guid: c54454f78ab354a0dbe7c8a168e1a4d8, type: 3}
+  - {fileID: -7266302561716803824, guid: c54454f78ab354a0dbe7c8a168e1a4d8, type: 3}
+  - {fileID: -5804579470213878947, guid: c54454f78ab354a0dbe7c8a168e1a4d8, type: 3}
+  - {fileID: 8843569080670533861, guid: c54454f78ab354a0dbe7c8a168e1a4d8, type: 3}
+  - {fileID: -4336216656655259275, guid: c54454f78ab354a0dbe7c8a168e1a4d8, type: 3}
+  over: []
+  frameSeconds:
+  - 0.09
+  - 0.09
+  - 0.09
+  - 0.09
+  - 0.09
+  - 0.09
+  - 0.09
+  - 0.09
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  bakedMuzzleLower: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

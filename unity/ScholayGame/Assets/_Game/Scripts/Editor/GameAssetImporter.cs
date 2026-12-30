@@ -73,6 +73,7 @@ namespace ScholayGame.EditorTools
             SceneArtImporter.ImportAll(src);
             BuildHolds(Path.Combine(src, "holds.json"));
             AssetDatabase.SaveAssets();
+            CharacterAtlases.Sync();
             Debug.Log($"[Import] done: {clips.Count} clips, {weapons.Count} weapons");
         }
 
@@ -84,6 +85,11 @@ namespace ScholayGame.EditorTools
             if (!names.All(n => File.Exists(Path.Combine(src, n)))) { Debug.LogWarning("[Import] no png for " + id); return default; }
             string dir = ArtChars + "/" + id;
             Directory.CreateDirectory(dir);
+            if (layered && Blank(Path.Combine(src, names[1])))
+            {   // nothing is drawn over the body in this action: no sheet for it (it would be loaded whole, as large as the body's)
+                AssetDatabase.DeleteAsset(dir + "/" + names[1]);
+                names = new[] { names[0] };
+            }
             var dst = names.Select(n => dir + "/" + n).ToArray();
             for (int i = 0; i < names.Length; i++) CopyIfChanged(Path.Combine(src, names[i]), dst[i]);
             return (id, metadata, dst);
@@ -97,6 +103,7 @@ namespace ScholayGame.EditorTools
             AssetDatabase.Refresh();
             foreach (var (id, meta, pngs) in clips) BuildClip(id, meta, pngs);
             AssetDatabase.SaveAssets();
+            CharacterAtlases.Sync();
             var scene = UnityEngine.SceneManagement.SceneManager.GetSceneByPath(LevelBuilder.LevelScene);
             bool opened = !scene.isLoaded;
             if (opened) scene = UnityEditor.SceneManagement.EditorSceneManager.OpenScene(LevelBuilder.LevelScene, UnityEditor.SceneManagement.OpenSceneMode.Additive);
@@ -114,6 +121,19 @@ namespace ScholayGame.EditorTools
             {
                 if (opened) UnityEditor.SceneManagement.EditorSceneManager.CloseScene(scene, true);
             }
+        }
+
+        /// True when no pixel of the picture shows.
+        internal static bool Blank(string png)
+        {
+            var t = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+            try
+            {
+                if (!t.LoadImage(File.ReadAllBytes(png))) return false;
+                foreach (var c in t.GetPixels32()) if (c.a != 0) return false;
+                return true;
+            }
+            finally { Object.DestroyImmediate(t); }
         }
 
         static void CopyIfChanged(string from, string to)
@@ -147,9 +167,11 @@ namespace ScholayGame.EditorTools
             clip.airFrame = (int?)m["air_frame"] ?? -1;
             clip.downFrame = (int?)m["down_frame"] ?? -1;
             clip.riseFrame = (int?)m["rise_frame"] ?? -1;
-            clip.bakedMuzzle = m["baked_muzzle"] is JArray tips && tips.Count == n
+            Vector2[] Muzzles(JToken token) => token is JArray tips && tips.Count == n
                 ? tips.Select(tip => new Vector2(((float)tip[0] - ax) / PPU, (fy - (float)tip[1]) / PPU)).ToArray()
                 : System.Array.Empty<Vector2>();
+            clip.bakedMuzzle = Muzzles(m["baked_muzzle"]);
+            clip.bakedMuzzleLower = Muzzles(m["baked_muzzle_lower"]);
             var shells = m["shell_poses"];
             clip.firstShellPoses = shells?["first"]?.ToObject<int[]>() ?? System.Array.Empty<int>();
             clip.nextShellPoses = shells?["next"]?.ToObject<int[]>() ?? System.Array.Empty<int>();
@@ -264,7 +286,7 @@ namespace ScholayGame.EditorTools
         // ---------- portraits (HUD) ----------
         public const string ArtPortraits = ProjectBootstrap.Root + "/Art/UI/Portraits";
 
-        static void ImportPortraits(string dir)
+        internal static void ImportPortraits(string dir)
         {
             if (!Directory.Exists(dir)) return;
             Directory.CreateDirectory(ArtPortraits);
@@ -289,12 +311,12 @@ namespace ScholayGame.EditorTools
         // ---------- loose sprites: icons, props, projectiles (loaded by name with GameSprites.Get) ----------
         public const string ResSprites = ProjectBootstrap.Root + "/Resources/Sprites";
 
-        static void ImportSprites(string dir)
+        internal static void ImportSprites(string dir, string only = "*.png")
         {
             if (!Directory.Exists(dir)) return;
             Directory.CreateDirectory(ResSprites);
             var copied = new List<string>();
-            foreach (var png in Directory.GetFiles(dir, "*.png"))
+            foreach (var png in Directory.GetFiles(dir, only))
             {
                 var dst = ResSprites + "/" + Path.GetFileName(png);
                 CopyIfChanged(png, dst);

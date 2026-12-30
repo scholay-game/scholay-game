@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System;
 using System.Linq;
 using UnityEngine;
@@ -16,29 +17,32 @@ namespace ScholayGame
         public const string LobbyScene = "LanLobby";
         public const string GameScene = "Level01";
 
-        enum Page { Home, Updates, SoloSave, Solo, Browse, Saves, Room, Playing, Pause, Settings, RouteMap, FieldGuide, RhinoSkills, PracticeHeroes, Study, Merchant }
+        enum Page { Home, Updates, Fresh, SoloSave, Solo, Browse, HostRun, Rooms, Address, Saves, Room, Playing, Pause, Settings, RouteMap, FieldGuide, RhinoSkills, PracticeHeroes, Study, Merchant, Gear, Camp, Link, TouchKeys }
         static LanMenu instance;
         CampaignState practice;
         internal static CampaignState CampPractice => instance ? instance.practice : null;
-        public static bool BlocksInput => instance && (instance.page != Page.Playing || instance.practicePickerClosedFrame == Time.frameCount || instance.growthClosedFrame == Time.frameCount);
+        public static bool BlocksInput => instance && (instance.page != Page.Playing || instance.practicePickerClosedFrame == Time.frameCount || instance.growthClosedFrame == Time.frameCount || instance.chatOpen);
+        /// 触屏: the page open now has one to go back to (TouchPad's 返回).
+        internal static bool CanGoBack => instance && (instance.chatOpen || instance.page is not (Page.Home or Page.Link or Page.Playing));
+        /// 5d: on the 游戏菜单 page the top skill strip lays out all eight quick slots and the mouse drags moves between them.
+        internal static bool ArrangingRow => instance && instance.page == Page.Pause;
         public static bool SoloPaused => instance && !LanSession.InGame &&
-            (instance.IsPausePage(instance.page) || instance.growthClosedFrame == Time.frameCount);
+            (instance.IsPausePage(instance.page) || instance.growthClosedFrame == Time.frameCount || instance.chatPaused);
         Page page;
         Canvas canvas;
         RectTransform panel;
         Text status;
         Font font;
         string nickname, address = "", notice = "", viewKey;
-        bool startPending, returnPending, startInVajra, startAtRhinoRange;
+        bool startPending, returnPending, startAtRhinoRange;
         float soloSpeed = 1;
         int listPage, soloChoice = -1;
-        bool confirmNewSolo;   // 单人存档页：确认「新的冒险」会清空当前进度
-        const int RowsPerPage = 4;
+        string hostSlot;       // 联机续玩页开着的那份存档（null: the list of saves）
 
         static readonly Color Ink = new Color32(22, 22, 19, 250);
-        static readonly Color Cream = new Color32(238, 228, 204, 255);
-        static readonly Color Muted = new Color32(170, 164, 144, 255);
-        static readonly Color Gold = new Color32(214, 166, 46, 255);
+        static readonly Color Cream = new Color32(234, 223, 201, 255);
+        static readonly Color Muted = new Color32(164, 152, 131, 255);
+        static readonly Color Gold = new Color32(207, 167, 103, 255);   // amber, as words on the stone
         static readonly Color Slate = new Color32(30, 31, 27, 255);
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -91,11 +95,12 @@ namespace ScholayGame
 
         void OnDestroy()
         {
+            StopCover(); HoldKeys(false);
             LanSession.Started -= OnStarted;
             SceneManager.sceneLoaded -= SceneLoaded;
             if (instance == this)
             {
-                if (page == Page.Browse) LanSession.StopDiscovery();
+                if (Finds(page)) LanSession.StopDiscovery();
                 instance = null;
             }
         }
@@ -103,7 +108,7 @@ namespace ScholayGame
         void Start()
         {
             if (SceneManager.GetActiveScene().name != LobbyScene) return;
-            var args = Environment.GetCommandLineArgs();
+            var args = LaunchArgs.Get();
             if (args.Contains("-yami-camp"))
             {
                 EnterSolo(CharacterDef.Roster.FindIndex(c => c.id == "giraffe"), true);
@@ -115,10 +120,9 @@ namespace ScholayGame
                 EnterSolo(CharacterDef.Roster.FindIndex(c => c.id == "rhino"),true);
                 return;
             }
-            startInVajra = args.Contains("-buck-vajra");
-            bool quickStart = startInVajra;
+            bool quickStart = false;
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
-            quickStart |= args.Contains("-buck-range");
+            quickStart = args.Contains("-buck-range");
 #endif
             if (quickStart) EnterSolo(CharacterDef.Roster.FindIndex(c => c.id == "gorilla"), true);
         }
@@ -126,13 +130,10 @@ namespace ScholayGame
         internal static void SetUpPracticeStart(PlayerController player, DepthBody nearTarget)
         {
             if (!instance || CampPractice == null) return;
-            bool rhino = instance.startAtRhinoRange && player.Kit is RhinoKit;
-            var buck = player.Kit as BuckKit;
-            if (!rhino && (!instance.startInVajra || buck == null)) return;
-            instance.startAtRhinoRange = instance.startInVajra = false;
+            if (!instance.startAtRhinoRange || player.Kit is not RhinoKit) return;
+            instance.startAtRhinoRange = false;
             player.Teleport(nearTarget.x - 1.8f, nearTarget.depth, 1f);
             player.Body.Sync();
-            buck?.PrepareVajraPractice();
             Debug.Log($"[Camp] {player.Def.id} ready at training range, {player.Skills.Count(s => s != null)} skills equipped");
         }
 
@@ -155,13 +156,15 @@ namespace ScholayGame
             {
                 practice = null;
                 LobbyCamera();
-                Show(wasNetworkGame ? Page.Browse : Page.Home);
+                Show(LanSession.Active ? Page.Room : wasNetworkGame ? Page.Browse : Page.Home);   // Active: back in a room whose run has not started
                 wasNetworkGame = false;
             }
         }
 
         void Update()
         {
+            WatchPicture();
+            SyncChat();
             if (startPending)
             {
                 startPending = false;
@@ -171,6 +174,8 @@ namespace ScholayGame
                 SceneManager.LoadScene(GameScene);
                 return;
             }
+            if (climbOutAt > 0f && Time.unscaledTime >= climbOutAt) ExitGame();
+            if (SyncLink()) return;
             if (returnPending || ((page == Page.Playing || IsPausePage(page)) && wasNetworkGame && !LanSession.InGame))
             {
                 returnPending = false;
@@ -180,21 +185,31 @@ namespace ScholayGame
                 return;
             }
             if (LanSession.InGame) wasNetworkGame = true;
+            FollowCommands();
+            if (Capturing()) return;
             var kb = Keyboard.current;
-            var pad = Gamepad.current;
+            var pad = chatOpen ? null : Gamepad.current;
             if (SyncGrowthPanel(kb, pad)) return;
+            if (PadOpensGear(pad)) { OpenGear(); return; }
+            WatchModSlots();
+            if (SyncGearPanel(kb, pad)) return;
+            if (SyncCampPanel(kb, pad)) return;
             bool back = KeyPressed(kb?.escapeKey, KeyCode.Escape)
                 || ((page == Page.Playing || page == Page.Pause) && pad?.startButton.wasPressedThisFrame == true)
                 || (page != Page.Playing && pad?.buttonEast.wasPressedThisFrame == true);
             if (page != Page.Playing && !back) Navigate(kb, pad);
             // P opens 研习 for the hero in play (技能配置 in the camp trial) and closes it again
             // (gamepad: the View / Select button)
-            if (!back && (KeyPressed(kb?.pKey, KeyCode.P) || pad?.selectButton.wasPressedThisFrame == true)) ToggleSkillsHotkey();
+            if (!back && question == null && (Bound(GameKey.Skills, KeyCode.P, pad))) ToggleSkillsHotkey();
+            if (back && page == Page.Playing && CampFlight.TakesEscape()) back = false;   // a skip, not the pause page
             if (back)
             {
                 GameAudio.Play(page == Page.Playing ? GameAudio.Cue.UiPause : GameAudio.Cue.UiBack);
                 var field = CurrentControl() as InputField;
-                if (field && field.isFocused) { field.DeactivateInputField(); CycleFocus(1); }
+                if (question != null) Answer(false);
+                else if (field && field.isFocused) { field.DeactivateInputField(); CycleFocus(1); }
+                else if (page == Page.Link) { }   // only its own buttons lead away from it
+                else if (page == Page.TouchKeys) LeaveTouchKeys();
                 else if (page == Page.Settings) Show(settingsOrigin);
                 else if (page == Page.FieldGuide) Show(guideOrigin);
                 else if (page == Page.RouteMap) Show(Page.Pause);
@@ -202,29 +217,37 @@ namespace ScholayGame
                 else if (page == Page.PracticeHeroes) ClosePracticeHeroPicker();
                 else if (page == Page.Playing) Show(Page.Pause);
                 else if (page == Page.Pause) Show(Page.Playing);
-                else if (page == Page.Saves) Show(Page.Browse);
+                else if (page == Page.Saves && hostSlot != null) { hostSlot = null; Draw(); }
+                else if (page == Page.Saves) Show(Page.HostRun);
+                else if (page == Page.HostRun) Browse();
+                else if (page == Page.Rooms) { if (LanSession.Connecting) LanSession.Leave(); Browse(); }
+                else if (page == Page.Address) BackToRooms();
                 else if (page == Page.Updates) Show(Page.Home);
-                else if (page == Page.SoloSave && confirmNewSolo) { confirmNewSolo = false; Draw(); }
+                else if (page == Page.Fresh) LeaveFresh();   // a download goes on behind the first page
                 else if (page == Page.SoloSave) Show(Page.Home);
-                else if (page == Page.Solo) Show(CampaignState.HasSave ? Page.SoloSave : Page.Home);
+                else if (page == Page.Solo) Show(SoloRunWaits ? Page.SoloSave : Page.Home);
                 else if (page == Page.Room) { LanSession.Leave(); Browse(); }
-                else if (page == Page.Browse) { LanSession.Leave(); notice = ""; Show(Page.Home); }
+                else if (page == Page.Browse) BackHome();
             }
             // 更新内容 breaks its own lines at the canvas's pixel size: a resized window gets them broken again
             if (page == Page.Updates && canvas && Mathf.Abs(canvas.scaleFactor - updatesScale) > .001f) Draw();
-            if (page == Page.Browse && LanSession.Active && !LanSession.Connecting) Show(Page.Room);
+            SyncFresh();
+            WatchTouchKeys();
+            if (Finds(page) && LanSession.Active && !LanSession.Connecting) Show(Page.Room);
             if (page == Page.Room && !LanSession.Active && !LanSession.Connecting)
             {
                 notice = LanSession.Status;
                 Show(Page.Browse);
             }
-            if (page == Page.Room || page == Page.Browse)
+            if (page == Page.Home && LanSession.HasLastRoom && !homeLooks) { homeLooks = true; homeSince = Time.unscaledTime; LanSession.Discover(); }
+            if (page == Page.Home && LanSession.HasLastRoom && viewKey != HomeKey()) { Draw(); viewKey = HomeKey(); }
+            if (page == Page.Room || Finds(page))
             {
                 var key = page == Page.Room
                     ? string.Join("|", LanSession.Slots.Select(s => $"{s.seat}/{s.character}/{s.name}/{s.ready}/{s.online}")) + LanSession.CanStart
-                    : string.Join("|", LanSession.Discovered.Select(r => $"{r.address}/{r.port}/{r.players}/{r.inGame}/{r.name}/{PingText(r)}")) + LanSession.Connecting + LanSession.CanReconnect;
+                    : string.Join("|", RoomsAround.Select(r => $"{r.address}/{r.port}/{r.players}/{r.inGame}/{r.name}/{r.version}")) + LanSession.Connecting;
                 if (key != viewKey && !(CurrentControl() is InputField editing && editing.isFocused)) { Draw(); viewKey = key; }
-                if (status) status.text = string.IsNullOrEmpty(notice) ? LanSession.Status : notice;
+                if (status) status.text = page == Page.Room ? RoomTrouble() : string.IsNullOrEmpty(notice) ? LanSession.Status : notice;
             }
         }
         bool wasNetworkGame;
@@ -245,10 +268,16 @@ namespace ScholayGame
             if (next != page)
             {
                 RememberFocus();
+                question = null;
+                GraphicsSettings.Settle(false);   // a window nobody confirmed
+                if (page == Page.Home) StopCover();
                 listPage = updatesPage = 0;
-                if (next == Page.Browse) LanSession.Discover();
-                else if (page == Page.Browse) LanSession.StopDiscovery();
+                if (Finds(next) && !Finds(page)) LanSession.Discover();
+                else if (!Finds(next) && next != Page.Link && (Finds(page) || page == Page.Home)) LanSession.StopDiscovery();
+                homeLooks = false;
+                linkKey = null;
             }
+            if (page == Page.Link && next != Page.Link) Freeze(false);
             page = next;
             viewKey = null;
             Draw();
@@ -279,6 +308,10 @@ namespace ScholayGame
             t.alignment = TextAnchor.MiddleLeft;
             t.raycastTarget = false;
             t.supportRichText = false;
+            if (PadInHand.Touch && size < 20)
+            {   // a phone's glass is a hand wide: the small print two or three sizes up where its box has the room
+                t.resizeTextForBestFit = true; t.resizeTextMinSize = Mathf.Min(size, 10); t.resizeTextMaxSize = Mathf.Min(20, size + 3);
+            }
             return t;
         }
 
@@ -288,70 +321,32 @@ namespace ScholayGame
             var t = Box(panel, value, x, y, width, height);
             var bg = t.gameObject.AddComponent<Image>();
             bg.color = primary ? new Color32(18, 84, 40, 255) : Slate;  // primary: Rasta green, the rest near-black
-            UiSkin.Apply(bg, primary ? UiSkin.Look.Tab : UiSkin.Look.Slot, .8f);
+            bool rune = runeSkin && GameSprites.Get("selui-btn");
+            if (!rune) UiSkin.Apply(bg, primary ? UiSkin.Look.Tab : UiSkin.Look.Slot, .8f);
             var button = t.gameObject.AddComponent<Button>();
+            if (rune) RuneButton(button, bg);
+            if (runePage) { t.gameObject.AddComponent<HoverFocus>(); if (!enabled) bg.color = new Color(1, 1, 1, .55f); }
             button.targetGraphic = bg; button.interactable = enabled;
+            if (PadInHand.Touch && height is >= 40 and < 56) bg.raycastPadding = new Vector4(0, -5, 0, -5);   // a thumb may land a little above or below; the lower rows stand too close together for it
             button.onClick.AddListener(() => { GameAudio.Play(GameAudio.Cue.Click); action(); });
-            var label = Label(t, value, fontSize, primary ? new Color32(246, 214, 120, 255) : Cream, 10, 0, width - 20, height, primary);
+            var label = Label(t, value, fontSize, primary && !runePage ? new Color32(246, 214, 120, 255) : Cream, 10, 0, width - 20, height, (primary && !runePage) || (runePage && fontSize * canvas.scaleFactor >= 20));   // bold smears at small sizes
             label.alignment = TextAnchor.MiddleCenter;
             if (!primary) UiSkin.Soft(label, 1.2f, .5f).font = font;
-            if (!enabled) label.color = new Color32(150,159,153,255);
+            if (!enabled) label.color = rune ? new Color32(128, 118, 101, 255) : new Color32(150,159,153,255);
             return button;
-        }
-
-        void Volume(bool music, float y)
-        {
-            Label(panel, music ? "音乐" : "音效", 17, Muted, 34, y, 72, 40);
-            var area = Box(panel, music ? "Music volume" : "Effects volume", 108, y, 216, 40);
-            area.gameObject.AddComponent<Image>().color = Color.clear;
-            var track = Box(area, "Track", 8, 17, 200, 6);
-            UiSkin.Apply(track.gameObject.AddComponent<Image>(), UiSkin.Look.Track, .4f).color = UiSkin.TrackFill;
-            var handle = Box(track, "Handle", 0, 0, 16, 16);
-            UiSkin.Apply(handle.gameObject.AddComponent<Image>(), UiSkin.Look.Meter, .9f).color = Gold;
-            handle.pivot = new Vector2(.5f, .5f);
-            handle.anchoredPosition = Vector2.zero;
-            var slider = area.gameObject.AddComponent<Slider>();
-            slider.handleRect = handle;
-            slider.targetGraphic = handle.GetComponent<Image>();
-            slider.value = music ? GameAudio.MusicGain : GameAudio.EffectsGain;
-            var label = Label(panel, Mathf.RoundToInt(slider.value * 100) + "%", 16, Cream, 338, y, 62, 40);
-            slider.onValueChanged.AddListener(v =>
-            {
-                GameAudio.SetGain(music, v);
-                label.text = Mathf.RoundToInt(v * 100) + "%";
-                if (!music) GameAudio.Play(GameAudio.Cue.Click);
-            });
-        }
-
-        // Direction combos on or off (GameSettings.ComboCommands); the skill bar casts either way.
-        void ComboToggle(float y)
-        {
-            Label(panel, "连招", 17, Muted, 34, y, 72, 40);
-            bool on = GameSettings.ComboCommands;
-            var toggle = Button(on ? "开启" : "关闭", 108, y, 120, () => { GameSettings.ComboCommands = !GameSettings.ComboCommands; Draw(); }, on);
-            toggle.name = "Combo commands";   // a fixed name keeps the focus on it after the redraw
-            Label(panel, on ? "方向键 + J/K 放技能" : "只用技能栏的按键放技能", 15, Muted, 242, y, 300, 40);
-        }
-
-        // 连点辅助 (GameSettings.TapAssist): holding J or K taps a tap buff for the player; off, holding J charges.
-        void TapAssistToggle(float y)
-        {
-            Label(panel, "连点辅助", 17, Muted, 34, y, 72, 40);
-            bool on = GameSettings.TapAssist;
-            var toggle = Button(on ? "开启" : "关闭", 108, y, 120, () => { GameSettings.TapAssist = !GameSettings.TapAssist; Draw(); }, on);
-            toggle.name = "Tap assist";
-            Label(panel, on ? "按住 J/K 自动连点" : "点一下出一招，按住 J 蓄力", 15, Muted, 242, y, 300, 40);
         }
 
         void Field(string value, string hint, int limit, float x, float y, float width, Action<string> changed)
         {
             var t = Box(panel, hint, x, y, width, 42);
             var bg = t.gameObject.AddComponent<Image>(); bg.color = new Color32(236, 232, 214, 255);
-            UiSkin.Apply(bg, UiSkin.Look.Paper, .7f);
+            if (runePage) Framed(bg, "selui-row"); else UiSkin.Apply(bg, UiSkin.Look.Paper, .7f);
             var input = t.gameObject.AddComponent<InputField>(); input.targetGraphic = bg;
-            var label = Label(t, "", 18, Ink, 12, 0, width - 24, 42);
-            var placeholder = Label(t, hint, 16, new Color32(89, 104, 98, 255), 12, 0, width - 24, 42);
+            var label = Label(t, "", 18, Ink, runePage ? 34 : 12, 0, width - (runePage ? 62 : 24), 42);
+            var placeholder = Label(t, hint, 16, new Color32(89, 104, 98, 255), runePage ? 34 : 12, 0, width - (runePage ? 62 : 24), 42);
+            if (runePage) { label.color = Cream; placeholder.color = Muted; input.customCaretColor = true; input.caretColor = Gold; input.transition = Selectable.Transition.None; }
             input.textComponent = label; input.placeholder = placeholder;
+            input.shouldActivateOnSelect = false;
             input.characterLimit = limit; input.text = value;
             input.onValueChanged.AddListener(s => changed(s));
         }
@@ -368,8 +363,15 @@ namespace ScholayGame
 
         void Draw()
         {
+            DrawPage();
+            if (question != null && canvas.enabled) DrawQuestion((RectTransform)canvas.transform);
+        }
+
+        void DrawPage()
+        {
             var root = (RectTransform)canvas.transform;
             if (lastDrawn == page) RememberFocus();
+            asking = false;
             lastDrawn = page;
             foreach (Transform child in root) { child.gameObject.SetActive(false); Destroy(child.gameObject); }
             // The focus frame sat on one of those controls and goes with it. Destroy switches a hierarchy's components
@@ -377,26 +379,40 @@ namespace ScholayGame
             // in LateUpdate, and a frame moved from there to the new control stayed switched off and never drew again.
             focusFrame = null;
             status = null;
+            runeSkin = runePage = false; focusArt = null; boardRoot = boardCam = boardCard = null; boardFull = null; boardName = boardRole = boardSchool = boardWeapon = boardText = null; boardHover = -1;
             canvas.enabled = page != Page.Playing;
             if (!canvas.enabled) return;
             var back = Box(root, "Background", 0, 0, 1, 1);
             Stretch(back);
             var bg = back.gameObject.AddComponent<Image>();
-            if (IsPausePage(page)) bg.color = new Color(0.04f, 0.09f, 0.10f, 0.65f);
+            if (page == Page.TouchKeys && settingsOrigin == Page.Pause) { bg.color = Color.clear; bg.raycastTarget = false; }   // the fight behind it, dimmed by TouchPad
+            else if (IsPausePage(page) || (page == Page.Link && InGameScene)) bg.color = new Color(0.04f, 0.09f, 0.10f, 0.65f);
+            else if (page == Page.Solo || page == Page.Room)
+            {
+                // 选角板: the four-hero picture fills the screen and the controls sit in a bar along the bottom
+                bg.color = Ink;
+                if (page == Page.Room) DrawRoom(root); else DrawSelect(root);
+                RestoreFocus();
+                return;
+            }
+            else if (page == Page.Home)
+            {
+                DrawCover(root, bg);
+                Scrim(root, "Left shade", UiSkin.Fade.FromLeft, new Color(0, 0, 0, .28f));
+            }
             else
             {
-                bg.sprite = GameSprites.Get("menu-bg") ?? GameSprites.Get("story-intro1");
+                bg.sprite = GameSprites.Get(CoverStill);
                 bg.color = bg.sprite ? Color.white : Ink;
                 var fit = back.gameObject.AddComponent<AspectRatioFitter>();
                 fit.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
-                fit.aspectRatio = 16f / 9f;
-                // Scrims between the picture and the UI, back to front: dim the whole picture, darken the left side the
-                // panel sits on, and close the top and bottom edges, so the menu reads as a layer above the art.
-                Scrim(root, "Dim", UiSkin.Fade.Flat, new Color(0, 0, 0, .38f));
-                Scrim(root, "Left shade", UiSkin.Fade.FromLeft, new Color(0, 0, 0, .8f));
-                Scrim(root, "Bottom shade", UiSkin.Fade.FromBottom, new Color(0, 0, 0, .7f));
-                Scrim(root, "Top shade", UiSkin.Fade.FromTop, new Color(0, 0, 0, .45f));
+                fit.aspectRatio = 1376f / 768;
+                // the picture is dark and quiet already: one even layer sets the panel off from it
+                Scrim(root, "Dim", UiSkin.Fade.Flat, new Color(0, 0, 0, .4f));
             }
+            if (page == Page.Link) { DrawLink(root); RestoreFocus(); return; }
+            if (page == Page.Gear) { DrawGear(root); RestoreFocus(); return; }
+            if (page == Page.Camp) { DrawCamp(root); RestoreFocus(); return; }
             if (page == Page.Study || page == Page.Merchant)
             {
                 if (page == Page.Study) DrawStudy(root); else DrawMerchant(root);
@@ -407,7 +423,9 @@ namespace ScholayGame
             {
                 if (page == Page.RouteMap)
                 {
-                    panel = CampaignRouteView.Draw(root, CampaignState.Current.Route());
+                    var cs = CampaignState.Current;
+                    panel = cs.UsesMaze && !cs.restingAtCamp ? MazeMapView.DrawPage(root, cs, UnityEngine.Object.FindFirstObjectByType<LevelDirector>()?.Cleared == true) : CampaignRouteView.Draw(root, cs.Route());
+                    runeSkin = runePage = RuneKit;
                     Button("返回", 772, 28, 108, () => Show(Page.Pause));
                 }
                 else if (page == Page.PracticeHeroes) DrawPracticeHeroes(root);
@@ -416,187 +434,160 @@ namespace ScholayGame
                 RestoreFocus();
                 return;
             }
+            if (page == Page.TouchKeys) { DrawTouchKeys(root); RestoreFocus(); return; }
+            if (page == Page.Settings) { DrawSettings(root); RestoreFocus(); return; }
+            if (page == Page.Home) { DrawHome(root); RestoreFocus(); return; }
             panel = Box(root, "Lobby panel", 0, 0, 590, 606);
-            panel.anchorMin = panel.anchorMax = new Vector2(0.06f, 0.5f);  // left: the menu art keeps its heroes on the right
-            panel.pivot = new Vector2(0, 0.5f); panel.anchoredPosition = Vector2.zero;
-            UiSkin.Apply(panel.gameObject.AddComponent<Image>(), UiSkin.Look.Panel, 1.3f).color = UiSkin.PanelFill;
-            // Rasta stripe under the title: green, yellow, red
-            Rule(panel, 34, 99, 520, 3, UiSkin.RastaGreen);
-            Rule(panel, 34, 102, 520, 3, UiSkin.RastaYellow);
-            Rule(panel, 34, 105, 520, 3, UiSkin.RastaRed);
+            panel.anchorMin = panel.anchorMax = new Vector2(0, 0.5f);  // left: the menu art keeps its heroes on the right
+            panel.pivot = new Vector2(0, 0.5f); panel.anchoredPosition = new Vector2(78, 0);
+            if (RuneKit) RunePanelArt(24, 34);
+            else UiSkin.Apply(panel.gameObject.AddComponent<Image>(), UiSkin.Look.Panel, 1.3f).color = UiSkin.PanelFill;
             string title = page switch
             {
-                Page.Home => "肖莱物语", Page.Settings => "游戏设置", Page.Room => "队伍准备", Page.Saves => "继续合作战役",
-                Page.SoloSave => "单人游戏", Page.Updates => "更新内容", Page.Solo => "选择角色", Page.Pause => "游戏菜单", _ => "局域网合作"
+                Page.HostRun => "开房", Page.Rooms => "加入", Page.Address => "找不到房间？", Page.Saves => "继续存档", Page.SoloSave => "单人游戏", Page.Updates => "更新内容", Page.Fresh => "有新版", Page.Pause => "游戏菜单", _ => "局域网合作"
             };
-            bool home = page == Page.Home;
-            Label(panel, title, home ? 58 : 41, Cream, 34, home ? 6 : 18, 520, home ? 70 : 80, true).alignment = TextAnchor.MiddleCenter;
-            if (home)
-            {
-                // the English name, small and spaced, between the title and the Rasta stripe
-                Label(panel, "S C H O L A Y     T A L E S", 18, Gold, 34, 70, 520, 26).alignment = TextAnchor.MiddleCenter;
-                // a centred column of large buttons that fills the panel down to its frame (no key-hint line on this page)
-                const float w = 470, x = (590 - w) / 2, h = 68, step = 84;
-                const int size = 27;
-                Button("单人游戏", x, 136, w, OpenSolo, true, true, h, size);
-                Button("局域网合作", x, 136 + step, w, Browse, false, true, h, size);
-                Button("游戏设置", x, 136 + 2 * step, w, OpenSettings, false, true, h, size);
-                Button("图鉴", x, 136 + 3 * step, w, OpenFieldGuide, false, true, h, size);
-                Button("更新内容", x, 136 + 4 * step + 24, (w - 14) / 2, () => { listPage = 0; Show(Page.Updates); }, false, true, h, size);
-                Button("退出游戏", x + (w + 14) / 2, 136 + 4 * step + 24, (w - 14) / 2, Application.Quit, false, true, h, size);
-                // which package this is: version, CI build number and day, so a new download is easy to tell apart
-                Label(panel, BuildInfo.Line, 15, Muted, 34, 568, 520, 28).alignment = TextAnchor.MiddleCenter;
-            }
-            else if (page == Page.Updates) Updates();
+            Label(panel, title, 38, Cream, 34, 26, 522, 50, true).alignment = TextAnchor.MiddleCenter;
+            Divider(panel, 75, 76, 440, 26);
+            if (page == Page.Updates) Updates();
+            else if (page == Page.Fresh) Fresh();
             else if (page == Page.SoloSave) SoloSave();
-            else if (page == Page.Solo)
-            {
-                Label(panel, "选择主角出发。想带队友时，可在营地招募。", 19, Muted, 34, 108, 520, 42);
-                for (int i = 0; i < CharacterDef.Roster.Count; i++)
-                {
-                    int character = i;
-                    var choice = Button(CharacterDef.Roster[i].displayName, 34 + i % 2 * 266, 156 + i / 2 * 62, 251,
-                        () => { soloChoice = character; Draw(); }, soloChoice == character);
-                    Portrait(choice.transform, CharacterDef.Roster[i].id, 9, 2, 48, 40);
-                }
-                if (soloChoice >= 0) ShowCharacter(root, CharacterDef.Roster[soloChoice]);
-                Button("出发", 34, 336, 251, () => StartSolo(soloChoice), true, soloChoice >= 0);
-                Button("营地试炼", 300, 336, 251, () => EnterSolo(soloChoice, true), false, soloChoice >= 0);
-                Button("技能配置",34,397,251,()=>OpenSkillTree(soloChoice), enabled: soloChoice >= 0);
-                Button("返回", 34, 492, 95, () => Show(CampaignState.HasSave ? Page.SoloSave : Page.Home));
-            }
-            else if (page == Page.Pause)
-            {
-                Label(panel, LanSession.InGame ? "联机战斗仍在进行" : "", 19, Muted, 34, 93, 510, 42);
-                Button("回到游戏", 34, 166, 290, () => Show(Page.Playing), true);
-                Button("游戏设置", 34, 224, 290, OpenSettings);
-                var level = FindAnyObjectByType<LevelDirector>();
-                if (level && level.CampaignMode && CampPractice == null)
-                    Button("战役路线", 342, 224, 178, () => Show(Page.RouteMap));
-                Button("图鉴", 34, 282, 290, OpenFieldGuide);
-                var localLevel = LanSession.Active ? null : level;
-                if (localLevel && localLevel.CanManageSoloParty)
-                    Button("队伍管理", 342, 282, 178, () => BeginPartyMenu(localLevel));
-                // a run opens 研习 once the room is clear; in the camp trial 技能配置 picks the main route on keys 7-9
-                pauseStudyReady = StudyReady;
-                if (LocalGrowth != null) Button(growthLevel && growthLevel.StudyOpen ? "研习" : "清场后可研习",34,340,290,OpenStudy, enabled: pauseStudyReady);
-                else if (LocalStudyHero() >= 0) Button("技能配置",34,340,290,()=>OpenSkillTree(LocalStudyHero()));
-                Button(LanSession.IsHost ? "关闭房间并回到大厅" : "返回主菜单", 34, 418, 290, ExitGame);
-            }
-            else if (page == Page.Settings)
-            {
-                Volume(true, 165); Volume(false, 225);
-                ComboToggle(285); TapAssistToggle(338);
-                Button("返回", 34, 408, 140, () => Show(settingsOrigin));
-                // asset credits: the CC0 packs (optional, kept as thanks); our own effects and sounds need none
-                Label(panel, "素材鸣谢　特效: PVFX Foundry · Kenney\n" +
-                    "音效: Kenney　　音乐: Juhani Junkala", 13, Muted, 34, 466, 522, 58)
-                    .alignment = TextAnchor.MiddleCenter;
-            }
+            else if (page == Page.Pause) PauseMenu();
             else if (page == Page.Browse) Browser();
+            else if (page == Page.HostRun) HostRunPage();
+            else if (page == Page.Rooms) RoomList();
+            else if (page == Page.Address) AddressPage();
             else if (page == Page.Saves) Saves();
-            else Room();
-            if (page == Page.Browse || page == Page.Room || page == Page.Saves)
-                status = Label(panel, notice, 15, Gold, 34, 552, 526, 45);
-            if (page != Page.Browse && page != Page.Saves && page != Page.Room && page != Page.Home)
-                Label(panel, page == Page.Settings ? "↑ ↓  选择      ← →  调整      Enter  切换      Esc  返回" :
-                    page == Page.Home ? "方向键  选择      Enter  确认      Tab  切换焦点" : "方向键  选择      Enter  确认      Esc  返回", 16, Muted, 34, 537, 522, 48).alignment = TextAnchor.MiddleCenter;
+            if (Finds(page) || page == Page.Saves)
+            {
+                status = Label(panel, notice, 18, Gold, 180, 505, 236, 56);
+                status.horizontalOverflow = HorizontalWrapMode.Wrap; status.verticalOverflow = VerticalWrapMode.Overflow;
+            }
+            else KeyRow(34, 541, 522, 48, 0, "↑ ↓ ← →", "Enter", "Esc");   // the keys as caps, no words (第五张清单)
             RestoreFocus();
         }
 
-        /// 单人游戏：有存档时先选「继续冒险」或「新的冒险」，没有存档直接选角。
+        /// 主页：左边一条窄石板，上面是标题、四个大按钮、两个小按钮；四个人在右边走。
+        void DrawHome(RectTransform root)
+        {
+            panel = Box(root, "主页", 0, 0, 333, 673);
+            panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(0, .5f);
+            panel.anchoredPosition = new Vector2(34, 0);
+            if (RuneKit) RunePanelArt(0, 0, .56f);
+            else UiSkin.Apply(panel.gameObject.AddComponent<Image>(), UiSkin.Look.Panel, 1.3f).color = UiSkin.PanelFill;
+            // the full name on two lines. The font's Ⅰ is a bare stroke, so the numeral is drawn with its serifs
+            UiSkin.Soft(Label(panel, "肖莱物语", 49, Cream, 33, 60, 220, 66, true), 2.5f, .8f).alignment = TextAnchor.MiddleCenter;
+            Numeral(258, 75);
+            UiSkin.Soft(Label(panel, "调　查", 30, Gold, 20, 121, 293, 40, true), 2, .8f).alignment = TextAnchor.MiddleCenter;
+            Label(panel, "S C H O L A Y   T A L E S", 13, Muted, 20, 163, 293, 20).alignment = TextAnchor.MiddleCenter;
+            var lines = new[] { Ochre, Amber, Pine };
+            for (int i = 0; i < 3; i++) Rule(panel, 102 + i * 44, 190, 40, 4, lines[i]);
+            const float x = 36.5f, w = 260;
+            float h = 59, top = 214, step = 70;
+            if (LanSession.HasLastRoom)
+            {   // one more on top: the others stand closer
+                ReturnButton(x, 200, w, 68);
+                h = 51; top = 274; step = 57;
+            }
+            Button("单人游戏", x, top, w, OpenSolo, true, true, h, 23);
+            Button("局域网合作", x, top + step, w, Browse, false, true, h, 23);
+            Button("游戏设置", x, top + 2 * step, w, OpenSettings, false, true, h, 23);
+            Button("图鉴", x, top + 3 * step, w, OpenFieldGuide, false, true, h, 23);
+            float foot = LanSession.HasLastRoom ? 516 : 512;
+            Button("更新内容", x, foot, 127, () => { listPage = 0; Show(Page.Updates); }, false, true, 48, 17);
+            Button("退出游戏", x + 133, foot, 127, Application.Quit, false, true, 48, 17);
+            // which package this is: version, CI build number and day, so a new download is easy to tell apart
+            if (HasNews) Button("新版 " + GameUpdate.News.version, x, foot + 54, w, OpenFresh, true, true, 44, 19).GetComponentInChildren<Text>().color = Gold;
+            Label(panel, BuildInfo.Line, 13, Muted, 20, HasNews ? foot + 101 : 580, 293, 24).alignment = TextAnchor.MiddleCenter;
+        }
+
+        void Numeral(float x, float y)
+        {
+            for (int shade = 1; shade >= 0; shade--)   // its shadow first, then the strokes
+            {
+                var colour = shade == 1 ? new Color(0, 0, 0, .7f) : Cream;
+                float d = shade * 2.5f;
+                Rule(panel, x + d, y + d, 18, 5, colour); Rule(panel, x + 6 + d, y + 5 + d, 6, 27, colour); Rule(panel, x + d, y + 32 + d, 18, 5, colour);
+            }
+        }
+
+        void PauseMenu()
+        {
+            var top = Button("回到游戏", 34, 128, 522, () => Show(Page.Playing), true, true, 58, 22);
+            var entries = new List<Button>();
+            void Entry(string name, Action action, bool enabled = true)
+            {
+                int n = entries.Count;
+                entries.Add(Button(name, 34 + n % 2 * 265, 206 + n / 2 * 70, 257, action, false, enabled, 54, 20));
+            }
+            var level = FindAnyObjectByType<LevelDirector>();
+            var localLevel = LanSession.Active ? null : level;
+            // a run opens 研习 once the room is clear; in the camp trial 技能配置 picks the main route on keys 7-9
+            pauseStudyReady = StudyReady;
+            if (LocalGrowth != null) Entry("研习", OpenStudy, pauseStudyReady);   // grey only while the hero is down or a story page is up
+            else if (LocalStudyHero() >= 0) Entry("技能配置", () => OpenSkillTree(LocalStudyHero()));
+            if (LocalGear != null) Entry("装备", OpenGear);
+            if (level && level.CampaignMode && CampPractice == null) Entry("战役路线", () => Show(Page.RouteMap));
+            if (localLevel && localLevel.CanManageSoloParty) Entry("队伍管理", () => BeginPartyMenu(localLevel));
+            Entry("游戏设置", OpenSettings);
+            Entry("图鉴", OpenFieldGuide);
+            var leave = Button(LanSession.IsHost ? "关闭房间并回到大厅" : "返回主菜单", 34, 440, 522, AskToLeave, false, true, 54, 20);
+            // up and down go row by row (the automatic pick skips a row whose near button is greyed)
+            Button InRow(int row, int column)
+            {
+                if (row < 0) return top;
+                if (row * 2 >= entries.Count) return leave;
+                for (int c = 0; c < 2; c++)
+                {
+                    int i = row * 2 + (column + c) % 2;
+                    if (i < entries.Count && entries[i].interactable) return entries[i];
+                }
+                return null;
+            }
+            for (int i = 0; i < entries.Count; i++)
+            {
+                int other = i ^ 1;
+                var beside = other < entries.Count && entries[other].interactable ? entries[other] : null;
+                entries[i].navigation = new Navigation { mode = Navigation.Mode.Explicit, selectOnUp = InRow(i / 2 - 1, i % 2) ?? top,
+                    selectOnDown = InRow(i / 2 + 1, i % 2) ?? leave, selectOnLeft = beside, selectOnRight = beside };
+            }
+            top.navigation = new Navigation { mode = Navigation.Mode.Explicit, selectOnDown = InRow(0, 0) ?? leave };
+            leave.navigation = new Navigation { mode = Navigation.Mode.Explicit, selectOnUp = InRow((entries.Count - 1) / 2, 0) ?? top };
+        }
+
+        /// A solo run was left unfinished (主创 12-20: 「下次要么选择继续游戏，要么选择重新开始」).
+        static bool SoloRunWaits => CampaignState.HasSave && CampaignState.Current.HasRun;
+
+        /// 单人游戏：有没打完的一局先选「继续游戏」或「重新开始」，没有就选角。
         void OpenSolo()
         {
-            confirmNewSolo = false;
-            if (CampaignState.HasSave) Show(Page.SoloSave);
-            else { soloChoice = -1; Show(Page.Solo); }
+            if (SoloRunWaits) Show(Page.SoloSave);
+            else PickSoloHero();
         }
 
-        void SoloSave()
+        void PickSoloHero()
         {
-            string summary = CampaignState.Current.Summary();
-            if (!confirmNewSolo)
-            {
-                Label(panel, "当前存档", 17, Muted, 34, 118, 520, 30);
-                Label(panel, summary, 22, Cream, 34, 150, 520, 64);
-                Button("继续冒险", 34, 240, 517, () =>
-                {
-                    soloChoice = Mathf.Clamp(CampaignState.Current.soloCharacter, 0, CharacterDef.Roster.Count - 1);
-                    Show(Page.Solo);
-                }, true, true, 60, 22);
-                Button("新的冒险", 34, 316, 517, () => { confirmNewSolo = true; Draw(); }, false, true, 60, 22);
-                Button("返回", 34, 492, 95, () => Show(Page.Home));
-            }
-            else
-            {
-                Label(panel, "开始新的冒险？", 24, Cream, 34, 122, 520, 40);
-                Label(panel, $"当前进度（{summary}）和局内成长会被清空，从一周目营地重新开始。\n图鉴和已获得的成就卡保留。旧存档会另存一份备份。",
-                    18, Muted, 34, 168, 520, 96);
-                Button("取消", 34, 300, 251, () => { confirmNewSolo = false; Draw(); }, true);
-                Button("清空并重新开始", 300, 300, 251, () =>
-                {
-                    CampaignState.StartOver();
-                    confirmNewSolo = false;
-                    soloChoice = -1;
-                    Show(Page.Solo);
-                });
-            }
+            soloChoice = CampaignState.HasSave ? Mathf.Clamp(CampaignState.Current.soloCharacter, 0, CharacterDef.Roster.Count - 1) : -1;
+            Show(Page.Solo);
         }
 
-        void Browse()
-        {
-            if (page == Page.Home) LanSession.ClearLobbyStatus();
-            notice = "";
-            Show(Page.Browse);
-        }
+        void SoloSave() => ResumeOrRestart(CampaignState.Current.AtRoomStart().Summary(), ContinueSolo,
+            () => { CampaignState.GiveUpRun(); PickSoloHero(); }, () => Show(Page.Home));
 
-        void Browser()
+        /// The page both kinds of save share: go on from the room, or lose this run and start at camp (asked once more).
+        void ResumeOrRestart(string summary, Action resume, Action restart, Action back)
         {
-            Label(panel, "玩家名", 16, Muted, 34, 100, 80, 40);
-            Field(nickname, "玩家名", 24, 120, 100, 431, s => nickname = s);
-            Button("新建战役", 34, 161, 164, () => Host(null), true, !LanSession.Connecting);
-            Button("继续存档", 209, 161, 164, () => Show(Page.Saves), false, !LanSession.Connecting);
-            Button("刷新房间", 384, 161, 167, () => { notice = ""; LanSession.Discover(); });
-            var rooms = LanSession.Discovered;
-            if (rooms.Length == 0) Label(panel, "未发现房间，可输入房主的局域网 IP 加入。", 17, Muted, 34, 215, 515, 56);
-            int offset = Math.Min(listPage * RowsPerPage, Math.Max(0, rooms.Length - 1));
-            for (int i = offset; i < Math.Min(rooms.Length, offset + RowsPerPage); i++)
-            {
-                var room = rooms[i];
-                string state = room.inGame ? "战役中" : "准备中";
-                Button($"{room.name}    {room.players}/4    {state}    {room.address}{PingText(room)}", 34, 220 + (i - offset) * 47,
-                    517, () => Join(room.address, room.port), false, !LanSession.Connecting);
-            }
-            Field(address, "房主 IP，例如 192.168.1.10", 45, 34, 422, 336, s => address = s);
-            Button("加入", 380, 422, 171, () => Join(address.Trim(), 7777), true, !LanSession.Connecting);
-            Button("返回", 34, 492, 95, () => { LanSession.Leave(); notice = ""; Show(Page.Home); });
-            if (rooms.Length > RowsPerPage)
-                Button("下一页", 143, 492, 95, () => { listPage = (listPage + 1) % ((rooms.Length + 3) / 4); Draw(); });
-            if (LanSession.CanReconnect)
-                Button("重新连接", 380, 492, 171, () => { notice = ""; LanSession.Reconnect(); }, false, !LanSession.Connecting);
-        }
-
-        /// Coarse round trip for a room row (steps of 10 ms, so the list is not redrawn on every ping).
-        static string PingText(LanRoom room) =>
-            room.ping < 0 ? "" : room.ping < 10 ? "  <10ms" : $"  {Math.Min(999, room.ping / 10 * 10)}ms";
-
-        void Saves()
-        {
-            var saves = LanProgress.ListSlots();
-            if (saves.Length == 0) Label(panel, "还没有合作战役存档。", 19, Muted, 34, 137, 510, 48);
-            for (int i = listPage * RowsPerPage; i < Math.Min(saves.Length, (listPage + 1) * RowsPerPage); i++)
-            {
-                string slot = saves[i];
-                Button(slot, 34, 130 + (i % RowsPerPage) * 58, 517, () => Host(slot));
-            }
-            Button("返回", 34, 492, 95, Browse);
-            if (saves.Length > RowsPerPage)
-                Button("下一页", 142, 492, 95, () => { listPage = (listPage + 1) % ((saves.Length + 3) / 4); Draw(); });
+            Label(panel, summary, 22, Cream, 34, 150, 520, 64);
+            Button("继续游戏", 34, 240, 517, resume, true, true, 60, 22);
+            Button("重新开始", 34, 316, 517, () => Ask("重新开始？", "这一局算失败，回营地，从第一章打。\n周目、营地和图鉴保留。", "重新开始", restart), false, true, 60, 22);
+            Button("返回", 34, 492, 95, back);
         }
 
         string PlayerName()
         {
             string value = string.IsNullOrWhiteSpace(nickname) ? "玩家" : nickname.Trim();
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            if (NameForChecks != null) return value;   // the player's own name on this machine stays as it is
+#endif
             PlayerPrefs.SetString("lan.nickname", value);
             return value;
         }
@@ -613,51 +604,50 @@ namespace ScholayGame
             }
             var saved = LanProgress.Roster.Select(m => new LanSlot { seat = m.seat, character = m.character,
                 playerId = m.playerId, name = m.name }).ToArray();
-            if (LanSession.Host(PlayerName(), saved)) Show(Page.Room);
+            if (LanSession.Host(PlayerName(), saved, RoomPort)) { LanChat.Clear(); Show(Page.Room); }
             else { notice = LanSession.Status; LanProgress.Leave(); }
         }
 
         void Join(string ip, ushort port)
         {
-            notice = "";
+            if (LanSession.Connecting) return;
+            notice = ""; LanChat.Clear(); joining = ip = (ip ?? "").Trim();
             LanSession.Join(ip, PlayerName(), port);
         }
 
-        void Room()
-        {
-            Label(panel, (LanSession.IsHost ? "房主地址  " + LanSession.LocalAddress : "已加入房间") + "     版本 " + Application.version,
-                16, Muted, 34, 115, 525, 28);
-            var slots = LanSession.Slots;
-            var mine = slots.FirstOrDefault(s => s.seat == LanSession.LocalSeat);
-            foreach (var s in slots)
-            {
-                string who = s.seat == LanSession.LocalSeat ? "（我）" : "";
-                string state = !s.online ? "离线" : s.ready ? "已准备" : "未准备";
-                string character = s.character >= 0 && s.character < CharacterDef.Roster.Count ? CharacterDef.Roster[s.character].displayName : "待选角";
-                Label(panel, $"{s.seat + 1}   {s.name}{who}    ·    {character}    ·    {state}", 20, Cream, 34, 149 + 37 * s.seat, 517, 35);
-            }
-            Label(panel, "选择角色", 16, Muted, 34, 306, 517, 31);
-            for (int i = 0; i < CharacterDef.Roster.Count; i++)
-            {
-                int character = i;
-                bool available = !slots.Any(s => s.seat != LanSession.LocalSeat && s.character == character);
-                Button(CharacterDef.Roster[i].displayName, 34 + i * 132, 348, 121,
-                    () => LanSession.Configure(character), mine != null && mine.character == i,
-                    available && mine != null && !LanSession.RosterLocked && (!mine.ready || LanSession.IsHost));
-            }
-            var ready = Button(mine != null && mine.ready ? "取消准备" : "准备", 34, 429, 165,
-                () => LanSession.Ready(mine == null || !mine.ready), true, mine != null && mine.character >= 0);
-            ready.name = "准备开关";   // focus survives a roster redraw while the visible action changes
-            if (LanSession.IsHost) Button("出发", 211, 429, 165, () => LanSession.StartGame(), true, LanSession.CanStart);
-            Button("离开房间", 34, 492, 120, () => { LanSession.Leave(); Browse(); });
-            if (mine != null) Button("技能配置",382,429,169,()=>OpenSkillTree(mine.character), enabled: mine.character >= 0);
-        }
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        internal static string NameForChecks;
+        internal static ushort PortForChecks = 7777;
+        internal static void RenameForChecks() { if (instance) instance.nickname = NameForChecks; }
+        static ushort RoomPort => PortForChecks;
+        /// A check keeps to its own two games: another room on the network is somebody's.
+        static LanRoom[] RoomsAround => NameForChecks == null ? LanSession.Discovered : LanSession.Discovered.Where(r => r.port == PortForChecks).ToArray();
+#else
+        static LanRoom[] RoomsAround => LanSession.Discovered;
+        const ushort RoomPort = 7777;
+#endif
 
         internal static void StartSolo(int character) => EnterSolo(character, false);
         internal static void StartCampTrial(int character) => EnterSolo(character, true);
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
         /// UI review screenshots (UiShots): the P key during play.
         internal static void PressSkillsKeyForShots() { if (instance) instance.ToggleSkillsHotkey(); }
+        /// 选角板 review: a room hosted with two saved teammates (offline) who already took 巴克 and 热烈, and the host on
+        /// 牛犀犀, so the board shows the others' seat tags. tools/unity exec ScholayGame.LanMenu.HostRoomForShots
+        internal static void HostRoomForShots()
+        {
+            if (!instance || LanSession.Active) return;
+            int Hero(string id) => CharacterDef.Roster.FindIndex(h => h.id == id);
+            var saved = new[]
+            {
+                new LanSlot { seat = 0, character = Hero("rhino"), playerId = LanSession.LocalPlayerId, name = instance.PlayerName() },
+                new LanSlot { seat = 1, character = Hero("gorilla"), playerId = "shots-seat-2", name = "阿强" },
+                new LanSlot { seat = 2, character = Hero("zebra"), playerId = "shots-seat-3", name = "小美" },
+            };
+            if (LanSession.Host(instance.PlayerName(), saved)) instance.Show(Page.Room);
+        }
+        /// The checks (LevelAutopilot.Devices, 5d): the 游戏菜单 page, or back to play.
+        internal static void ShowPauseForChecks(bool open) { if (instance) instance.Show(open ? Page.Pause : Page.Playing); }
         /// UI review screenshots (UiShots): 技能配置 opened from the pause menu, or back to play.
         internal static void ShowSkillTreeForShots(int hero, bool open)
         {
@@ -672,6 +662,7 @@ namespace ScholayGame
         {
             if (SceneManager.GetActiveScene().name != LobbyScene || LanSession.Active || !LanSession.ValidCharacter(character)) return;
             if (practice && !instance) return;
+            LanChat.Clear();
             if (!practice && !DeveloperSkillAccess.Enabled) LanProgress.SetStudyRoutes(character, LanProgress.StudyChoice(character));
             LanSession.ClearLobbyStatus();
             if (instance)
@@ -683,9 +674,22 @@ namespace ScholayGame
             {
                 CampaignState.Current.soloCharacter = character;
                 CampaignState.Current.RestAtCamp();
+                RunData.Load(CampaignState.Current.wallet);
                 CampaignState.Current.Save();
             }
             if (instance) instance.Show(Page.Playing);
+            LoadingScreen.Load(() => SceneManager.LoadScene(GameScene));
+        }
+
+        /// 继续游戏: straight into the room the run stands in, with its own hero.
+        internal static void ContinueSolo()
+        {
+            if (SceneManager.GetActiveScene().name != LobbyScene || LanSession.Active) return;
+            CampaignState.ContinueSolo();
+            int hero = Mathf.Clamp(CampaignState.Current.soloCharacter, 0, CharacterDef.Roster.Count - 1);
+            if (!DeveloperSkillAccess.Enabled) LanProgress.SetStudyRoutes(hero, LanProgress.StudyChoice(hero));
+            LanSession.ClearLobbyStatus();
+            if (instance) { instance.practice = null; instance.notice = ""; instance.Show(Page.Playing); }
             LoadingScreen.Load(() => SceneManager.LoadScene(GameScene));
         }
 
@@ -694,8 +698,37 @@ namespace ScholayGame
             if (CampPractice != null) instance.ExitGame();
         }
 
+        /// Leaving a co-op run is asked about first, with what it costs (主创 2026-12-25). Losing the connection costs nothing.
+        void AskToLeave()
+        {
+            if (!LanSession.InGame) { ClimbOut(); return; }
+            bool run = LanProgress.InRunNow;
+            if (LanSession.IsHost) Ask("关掉房间？", "队友也会断开。这一局留在存档里，下次用「继续存档」接着打。", "关掉房间", ClimbOut);
+            else if (run) Ask("退出这一局？", "退出就算放弃这一局：装备、学会的招和经费都没了，\n队伍回到营地以前进不来。", "放弃并退出", ClimbOut);
+            else Ask("退出房间？", "现在在营地，退出不会丢东西。", "退出", ClimbOut);
+        }
+
+        float climbOutAt;   // the party is on the ladder out; the game goes back to the lobby then
+        /// The pause page's way out: in a room of the run the heroes climb the ladder first (主创 12-20). Pressed again
+        /// on the way up, it goes at once.
+        void ClimbOut()
+        {
+            float wait = climbOutAt > 0f ? 0f : LanSession.Active ? LanWorld.ClimbOut() : SoloClimbOut();
+            if (wait <= 0f) { ExitGame(); return; }
+            climbOutAt = Time.unscaledTime + wait;
+            Show(Page.Playing);
+        }
+        static float SoloClimbOut()
+        {
+            var level = FindAnyObjectByType<LevelDirector>();
+            return level && level.CanClimbOut && level.Player && level.Player.IsAlive && !SkyLift.Holding(level.Player) ? level.ClimbAway() : 0f;
+        }
+        internal static void AskToLeaveForChecks() { if (instance) { instance.Show(Page.Pause); instance.AskToLeave(); } }
+        internal static void ClimbOutForChecks() { if (instance) instance.ClimbOut(); }
+
         void ExitGame()
         {
+            climbOutAt = 0f;
             if (LanSession.Active) LanSession.Leave();
             notice = ""; returnPending = true;
         }

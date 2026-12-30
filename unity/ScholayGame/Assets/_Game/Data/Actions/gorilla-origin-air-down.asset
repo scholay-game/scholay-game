@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: gorilla-origin-air-down
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: gorilla-origin-air-down
+  body:
+  - {fileID: -2188879240422900777, guid: 851a8251fd1f047af92be7c506652095, type: 3}
+  - {fileID: -6660878731510079458, guid: 851a8251fd1f047af92be7c506652095, type: 3}
+  - {fileID: -5461390631298942134, guid: 851a8251fd1f047af92be7c506652095, type: 3}
+  - {fileID: -201022067500361646, guid: 851a8251fd1f047af92be7c506652095, type: 3}
+  over: []
+  frameSeconds:
+  - 0.045
+  - 0.045
+  - 0.045
+  - 0.045
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle:
+  - {x: 0.99, y: 0.12}
+  - {x: 0.76, y: 0.28}
+  - {x: 0.87, y: 0.2}
+  - {x: 1, y: 0.12}
+  bakedMuzzleLower: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

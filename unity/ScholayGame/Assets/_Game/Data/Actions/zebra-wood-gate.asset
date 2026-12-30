@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: zebra-wood-gate
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: zebra-wood-gate
+  body:
+  - {fileID: -8987342519058129370, guid: 36e42153da34d4d8cb4e40340c1857cb, type: 3}
+  - {fileID: 68446967592649657, guid: 36e42153da34d4d8cb4e40340c1857cb, type: 3}
+  - {fileID: 5578705848506722175, guid: 36e42153da34d4d8cb4e40340c1857cb, type: 3}
+  - {fileID: -3070424743046294538, guid: 36e42153da34d4d8cb4e40340c1857cb, type: 3}
+  - {fileID: 6263324029961461970, guid: 36e42153da34d4d8cb4e40340c1857cb, type: 3}
+  - {fileID: 7358755882039825503, guid: 36e42153da34d4d8cb4e40340c1857cb, type: 3}
+  - {fileID: 5872267087086920664, guid: 36e42153da34d4d8cb4e40340c1857cb, type: 3}
+  - {fileID: 8094911724324573187, guid: 36e42153da34d4d8cb4e40340c1857cb, type: 3}
+  - {fileID: -5341418445098441865, guid: 36e42153da34d4d8cb4e40340c1857cb, type: 3}
+  - {fileID: -6592384475357534283, guid: 36e42153da34d4d8cb4e40340c1857cb, type: 3}
+  - {fileID: 464191143020528534, guid: 36e42153da34d4d8cb4e40340c1857cb, type: 3}
+  over: []
+  frameSeconds:
+  - 0.18
+  - 0.26
+  - 0.26
+  - 0.23
+  - 0.23
+  - 0.24
+  - 0.1
+  - 0.08
+  - 0.08
+  - 0.08
+  - 0.08
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  bakedMuzzleLower: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: 6
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

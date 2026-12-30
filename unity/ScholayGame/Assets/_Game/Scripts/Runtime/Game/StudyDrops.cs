@@ -75,11 +75,11 @@ namespace ScholayGame
         /// What this machine's player can see: in LAN only its own drops and the shared ones of the current room.
         internal static IEnumerable<ResourceDrop> Visible() => LanSession.InGame ? LanProgress.VisibleDrops() : solo;
 
-        /// Solo: walk over a pile to take it. Returns the label of what was collected, or null.
-        internal static string CollectSolo(PlayerController player, RunSkillGrowth growth)
+        /// Solo: walk over a pile to take it. Returns the resource collected (the last one), or -1.
+        internal static int CollectSolo(PlayerController player, RunSkillGrowth growth)
         {
-            if (!player || !player.IsAlive || growth == null) return null;
-            string label = null;
+            if (!player || !player.IsAlive || growth == null) return -1;
+            int label = -1;
             for (int i = solo.Count - 1; i >= 0; i--)
             {
                 var d = solo[i];
@@ -88,16 +88,16 @@ namespace ScholayGame
                 if (!near) continue;
                 growth.Add(d.resource, d.amount);
                 solo.RemoveAt(i);
-                label = StudyDrops.Label(d.resource, d.amount);
+                label = d.resource;
             }
             return label;
         }
     }
 
-    /// Draws the visible floor drops: a glow in the resource's colour, its sign, and a bob. Placeholder art.
+    /// Draws the visible floor drops: the resource's sign standing on the floor in the room's light, a faint halo in its colour.
     public sealed class ResourceDropView : MonoBehaviour
     {
-        sealed class Pile { public Transform root; public SpriteRenderer glow, core; public TextMesh label; public float seed; }
+        sealed class Pile { public Transform root; public DepthBody body; public SpriteRenderer core; public TextMesh label; }
         readonly Dictionary<int, Pile> piles = new Dictionary<int, Pile>();
         readonly HashSet<int> seen = new HashSet<int>();
         static readonly SpriteFactory.Kind[] Shapes = { SpriteFactory.Kind.Square, SpriteFactory.Kind.Star, SpriteFactory.Kind.Blob };
@@ -118,15 +118,10 @@ namespace ScholayGame
                 if (d == null || !StudyResource.Valid(d.resource)) continue;
                 seen.Add(d.id);
                 if (!piles.TryGetValue(d.id, out var pile)) piles[d.id] = pile = Make(d);
-                var ground = new Vector3(d.x, DepthBody.ScreenY(d.depth), 0);
-                float bob = Mathf.Sin((Time.time + pile.seed) * 3f) * .07f;
-                pile.root.position = ground;
-                pile.core.transform.position = ground + Vector3.up * (.42f + bob);
-                // the glow is a flat ellipse on the floor (Make: .95 x .3), pulsing; a uniform scale had made it a round disc
-                pile.glow.transform.localScale = new Vector3(.95f, .3f, .32f) / .32f * (1f + .12f * Mathf.Sin((Time.time + pile.seed) * 4f));
+                pile.body.x = d.x; pile.body.depth = d.depth;
                 pile.label.text = d.amount > 1 ? "×" + d.amount : "";
-                int order = 1000 - Mathf.RoundToInt(d.depth * 100f);
-                pile.glow.sortingOrder = order - 2; pile.core.sortingOrder = order + 2;
+                int order = pile.body.SortingOrder;
+                pile.core.sortingOrder = order + 2;
                 pile.label.GetComponent<MeshRenderer>().sortingOrder = order + 3;
             }
             if (piles.Count == seen.Count) return;
@@ -145,13 +140,16 @@ namespace ScholayGame
             var color = StudyResource.Colors[d.resource];
             var root = new GameObject("drop " + StudyResource.Names[d.resource]).transform;
             root.SetParent(transform);
-            var pile = new Pile { root = root, seed = d.id * .37f };
-            var glowColor = color; glowColor.a = .45f;
-            pile.glow = WorldUtil.Rect(root, "glow", root.position, new Vector2(.95f, .3f), glowColor, 0, SpriteFactory.Kind.Circle);
-            pile.core = WorldUtil.Rect(root, "sign", root.position, new Vector2(.42f, .42f), color, 0, Shapes[d.resource]);
-            // The resource's icon over its coloured glow; the coloured shape stays where the icon is missing.
+            var pile = new Pile { root = root, body = ItemLook.Stand(root, "pile", d.x, d.depth, .5f) };
+            pile.core = ItemLook.Picture(pile.body, "sign");
+            pile.core.sprite = SpriteFactory.Get(Shapes[d.resource]);
+            pile.core.transform.localScale = Vector3.one * (.42f / pile.core.sprite.bounds.size.x);
+            pile.core.color = color;
+            // The resource's icon; the coloured shape stays where the icon is missing.
             bool icon = GameSprites.Use(pile.core, StudyResource.Icons[d.resource], IconWidth);
             if (icon) pile.core.color = Color.white;
+            ItemLook.Rest(pile.core);
+            ItemLook.Dress(pile.core, color, ItemLook.Plain);
             float scale = pile.core.transform.localScale.x;
             var text = new GameObject("count");
             text.transform.SetParent(pile.core.transform, false);

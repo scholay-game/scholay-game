@@ -113,20 +113,20 @@ TextureImporter:
       name: relie-water-spirit_00
       rect:
         serializedVersion: 2
-        x: 0
-        y: 384
-        width: 128
-        height: 128
+        x: 800
+        y: 70
+        width: 127
+        height: 76
       alignment: 9
-      pivot: {x: 0.5, y: 0.0625}
+      pivot: {x: 0.50506187, y: 0.013157895}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bcc51c8adb7d4db495022f11994c4d56
-      internalID: 5983993438274982284
+      spriteID: 0c44d2185ebe5dfa921d40ca7b851cc0
+      internalID: 1305270705407204544
       vertices: []
       indices:
       edges: []
@@ -135,20 +135,20 @@ TextureImporter:
       name: relie-water-spirit_01
       rect:
         serializedVersion: 2
-        x: 128
-        y: 384
+        x: 533
+        y: 56
         width: 128
-        height: 128
+        height: 90
       alignment: 9
-      pivot: {x: 0.5, y: 0.0625}
+      pivot: {x: 0.48549107, y: 0.011111111}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 08176338bdcb47b6b0c93821e8e82bf2
-      internalID: -6971004679890209747
+      spriteID: 865d45efcb7654b49b367c7b70e9f2b4
+      internalID: 1960891557383631540
       vertices: []
       indices:
       edges: []
@@ -157,20 +157,20 @@ TextureImporter:
       name: relie-water-spirit_02
       rect:
         serializedVersion: 2
-        x: 256
-        y: 384
-        width: 128
-        height: 128
+        x: 343
+        y: 35
+        width: 114
+        height: 111
       alignment: 9
-      pivot: {x: 0.5, y: 0.0625}
+      pivot: {x: 0.51002506, y: 0.009009009}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c1c05b2cd5b34dac8c56a75605ea79aa
-      internalID: -9075697986642938173
+      spriteID: dd811661c9fd51eb8f92934e9929b89f
+      internalID: 1122121222955055263
       vertices: []
       indices:
       edges: []
@@ -179,20 +179,20 @@ TextureImporter:
       name: relie-water-spirit_03
       rect:
         serializedVersion: 2
-        x: 384
-        y: 384
-        width: 128
-        height: 128
+        x: 256
+        y: 12
+        width: 87
+        height: 134
       alignment: 9
-      pivot: {x: 0.5, y: 0.0625}
+      pivot: {x: 0.4729064, y: 0.0074626866}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1d409be60934476292f7e4b8997172e9
-      internalID: 8044237047674498843
+      spriteID: 019af935707b5d98a41c8eb81a7c10f2
+      internalID: 2602111606082769138
       vertices: []
       indices:
       edges: []
@@ -201,20 +201,20 @@ TextureImporter:
       name: relie-water-spirit_04
       rect:
         serializedVersion: 2
-        x: 512
-        y: 384
-        width: 128
-        height: 128
+        x: 457
+        y: 45
+        width: 76
+        height: 101
       alignment: 9
-      pivot: {x: 0.5, y: 0.0625}
+      pivot: {x: 0.52819549, y: 0.0099009901}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 10e72f632ed24fcdadb23463eeeae2cd
-      internalID: -4483412201457423983
+      spriteID: f1fd0e5b839e5e20b0461d2b48ffa481
+      internalID: 3478499833935799425
       vertices: []
       indices:
       edges: []
@@ -223,20 +223,20 @@ TextureImporter:
       name: relie-water-spirit_05
       rect:
         serializedVersion: 2
-        x: 640
-        y: 384
-        width: 128
-        height: 128
+        x: 927
+        y: 90
+        width: 47
+        height: 56
       alignment: 9
-      pivot: {x: 0.5, y: 0.0625}
+      pivot: {x: 0.51367781, y: 0.017857143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 638b738f471049f1ad3b60a0e7391004
-      internalID: -7955006013245547533
+      spriteID: 13d1cfbe76255ea488e8ff9a765b95e2
+      internalID: 642043985776055778
       vertices: []
       indices:
       edges: []
@@ -245,20 +245,20 @@ TextureImporter:
       name: relie-water-spirit_06
       rect:
         serializedVersion: 2
-        x: 768
-        y: 384
-        width: 128
-        height: 128
+        x: 1091
+        y: 107
+        width: 61
+        height: 39
       alignment: 9
-      pivot: {x: 0.5, y: 0.0625}
+      pivot: {x: 0.41217799, y: 0.025641026}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 090e14e685ca4847a150169eb60c0c9e
-      internalID: -7498815930316998096
+      spriteID: 998eda7828c050bd8e7d77ca7cc0d52d
+      internalID: 1044122400179934509
       vertices: []
       indices:
       edges: []
@@ -267,20 +267,20 @@ TextureImporter:
       name: relie-water-spirit_07
       rect:
         serializedVersion: 2
-        x: 896
-        y: 384
-        width: 128
-        height: 128
+        x: 974
+        y: 104
+        width: 58
+        height: 42
       alignment: 9
-      pivot: {x: 0.5, y: 0.0625}
+      pivot: {x: 0.43349754, y: 0.023809524}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5c79c527f6c04267806d1a4b2cf8ef24
-      internalID: -638161863014621960
+      spriteID: 76a095c1c2945bef8f17cbda0d2b6431
+      internalID: 1087561972417520689
       vertices: []
       indices:
       edges: []
@@ -289,20 +289,20 @@ TextureImporter:
       name: relie-water-spirit_08
       rect:
         serializedVersion: 2
-        x: 1024
-        y: 384
-        width: 128
-        height: 128
+        x: 1032
+        y: 105
+        width: 59
+        height: 41
       alignment: 9
-      pivot: {x: 0.5, y: 0.0625}
+      pivot: {x: 0.42615012, y: 0.024390244}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9011a84c5e22465f8d99320b29ee5c89
-      internalID: -931290405415020320
+      spriteID: ce275cc7b3525bd3a75a97d07f668bfe
+      internalID: 2835745837129567230
       vertices: []
       indices:
       edges: []
@@ -311,20 +311,20 @@ TextureImporter:
       name: relie-water-spirit_09
       rect:
         serializedVersion: 2
-        x: 1152
-        y: 256
-        width: 256
-        height: 256
+        x: 661
+        y: 65
+        width: 139
+        height: 81
       alignment: 9
-      pivot: {x: 0.5, y: 0.0234375}
+      pivot: {x: 0.64131552, y: 0.012345679}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9fbfcd0a588b4fbabadce37edc697198
-      internalID: -1477300819640842398
+      spriteID: bd17c912ba455dfcbbfad8e262f3cf64
+      internalID: 4322005259249766244
       vertices: []
       indices:
       edges: []
@@ -333,20 +333,20 @@ TextureImporter:
       name: relie-water-spirit_10
       rect:
         serializedVersion: 2
-        x: 1408
-        y: 256
-        width: 256
-        height: 256
+        x: 1011
+        y: 212
+        width: 150
+        height: 149
       alignment: 9
-      pivot: {x: 0.5, y: 0.0234375}
+      pivot: {x: 0.62761905, y: 0.0067114094}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 39a6c9f75fdd4438abdad39e27238d8c
-      internalID: 4514759490343480560
+      spriteID: 6b55488db0e35a69a28e6b2ac1b87062
+      internalID: 2490045475365351522
       vertices: []
       indices:
       edges: []
@@ -355,20 +355,20 @@ TextureImporter:
       name: relie-water-spirit_11
       rect:
         serializedVersion: 2
-        x: 1664
-        y: 256
-        width: 256
-        height: 256
+        x: 217
+        y: 149
+        width: 165
+        height: 212
       alignment: 9
-      pivot: {x: 0.5, y: 0.0234375}
+      pivot: {x: 0.57662338, y: 0.0047169811}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 957f5cd72d1c47668502f7520382bd86
-      internalID: -9127907402143104314
+      spriteID: 7acbc49762275677a96fb6413046fa62
+      internalID: 2985805469069015650
       vertices: []
       indices:
       edges: []
@@ -378,19 +378,19 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 0
-        width: 256
-        height: 256
+        y: 146
+        width: 217
+        height: 215
       alignment: 9
-      pivot: {x: 0.5, y: 0.0234375}
+      pivot: {x: 0.45227123, y: 0.0046511628}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: df7bb34977f843baa58e2965742e4ed0
-      internalID: -6023013348075404498
+      spriteID: b8c55a0d9f12574ca721728f3c558b79
+      internalID: 2819660801228770169
       vertices: []
       indices:
       edges: []
@@ -399,20 +399,20 @@ TextureImporter:
       name: relie-water-spirit_13
       rect:
         serializedVersion: 2
-        x: 256
-        y: 0
-        width: 256
-        height: 256
+        x: 513
+        y: 200
+        width: 234
+        height: 161
       alignment: 9
-      pivot: {x: 0.5, y: 0.0234375}
+      pivot: {x: 0.54334554, y: 0.0062111801}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 677dbd09f3d04b4b976016b4142e5534
-      internalID: -8380681289376008258
+      spriteID: 777fc1347d3b5bdc84cb09f8f26c3a76
+      internalID: 345380761247693430
       vertices: []
       indices:
       edges: []
@@ -421,20 +421,20 @@ TextureImporter:
       name: relie-water-spirit_14
       rect:
         serializedVersion: 2
-        x: 512
+        x: 0
         y: 0
         width: 256
-        height: 256
+        height: 146
       alignment: 9
-      pivot: {x: 0.5, y: 0.0234375}
+      pivot: {x: 0.46540179, y: 0.0068493151}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 43e447fb3ff243b1b8f222eeea337e51
-      internalID: -10690539412083391
+      spriteID: 23f15574b6115503b3486326d56c5903
+      internalID: 3695312512698046723
       vertices: []
       indices:
       edges: []
@@ -443,20 +443,20 @@ TextureImporter:
       name: relie-water-spirit_15
       rect:
         serializedVersion: 2
-        x: 768
-        y: 0
-        width: 256
-        height: 256
+        x: 747
+        y: 206
+        width: 264
+        height: 155
       alignment: 9
-      pivot: {x: 0.5, y: 0.0234375}
+      pivot: {x: 0.50811688, y: 0.0064516129}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1c82caa8a12249099ccebc5927184a6e
-      internalID: 4707595927805645560
+      spriteID: 2177bf18580a58deb64053635b568e43
+      internalID: 3909216162756857411
       vertices: []
       indices:
       edges: []
@@ -465,42 +465,20 @@ TextureImporter:
       name: relie-water-spirit_16
       rect:
         serializedVersion: 2
-        x: 1024
-        y: 0
-        width: 256
-        height: 256
+        x: 382
+        y: 179
+        width: 131
+        height: 182
       alignment: 9
-      pivot: {x: 0.5, y: 0.0234375}
+      pivot: {x: 0.59651036, y: 0.0054945055}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 81e3a6ae7a1b4c03a91aa0a64dfa7356
-      internalID: -6914560580588897936
-      vertices: []
-      indices:
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: relie-water-spirit_17
-      rect:
-        serializedVersion: 2
-        x: 1280
-        y: 0
-        width: 256
-        height: 256
-      alignment: 9
-      pivot: {x: 0.5, y: 0.0234375}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData:
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7d3b91843ac740fd895a7ada1e00dc03
-      internalID: -7004595007339660472
+      spriteID: 17efa2fb3000542390012527f05db151
+      internalID: 1153243833050181969
       vertices: []
       indices:
       edges: []
@@ -519,24 +497,23 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      relie-water-spirit_00: 5983993438274982284
-      relie-water-spirit_01: -6971004679890209747
-      relie-water-spirit_02: -9075697986642938173
-      relie-water-spirit_03: 8044237047674498843
-      relie-water-spirit_04: -4483412201457423983
-      relie-water-spirit_05: -7955006013245547533
-      relie-water-spirit_06: -7498815930316998096
-      relie-water-spirit_07: -638161863014621960
-      relie-water-spirit_08: -931290405415020320
-      relie-water-spirit_09: -1477300819640842398
-      relie-water-spirit_10: 4514759490343480560
-      relie-water-spirit_11: -9127907402143104314
-      relie-water-spirit_12: -6023013348075404498
-      relie-water-spirit_13: -8380681289376008258
-      relie-water-spirit_14: -10690539412083391
-      relie-water-spirit_15: 4707595927805645560
-      relie-water-spirit_16: -6914560580588897936
-      relie-water-spirit_17: -7004595007339660472
+      relie-water-spirit_00: 1305270705407204544
+      relie-water-spirit_01: 1960891557383631540
+      relie-water-spirit_02: 1122121222955055263
+      relie-water-spirit_03: 2602111606082769138
+      relie-water-spirit_04: 3478499833935799425
+      relie-water-spirit_05: 642043985776055778
+      relie-water-spirit_06: 1044122400179934509
+      relie-water-spirit_07: 1087561972417520689
+      relie-water-spirit_08: 2835745837129567230
+      relie-water-spirit_09: 4322005259249766244
+      relie-water-spirit_10: 2490045475365351522
+      relie-water-spirit_11: 2985805469069015650
+      relie-water-spirit_12: 2819660801228770169
+      relie-water-spirit_13: 345380761247693430
+      relie-water-spirit_14: 3695312512698046723
+      relie-water-spirit_15: 3909216162756857411
+      relie-water-spirit_16: 1153243833050181969
   mipmapLimitGroupName:
   pSDRemoveMatte: 0
   userData:

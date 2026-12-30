@@ -1,0 +1,613 @@
+fileFormatVersion: 2
+guid: a5491f1889a5469ab80f6d4d9c6cb66e
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 80
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: yami-crane-kick_00
+      rect:
+        serializedVersion: 2
+        x: 347
+        y: 173
+        width: 134
+        height: 146
+      alignment: 9
+      pivot: {x: 0.55970149, y: 0.0068493151}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e68488f1747c50379d6c7d08821bb7b1
+      internalID: 2120207000080725937
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-crane-kick_01
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 1
+        width: 134
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0069444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f7c0ca6ccbd53f4817554140b5ae8ce
+      internalID: 105082611379661006
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-crane-kick_02
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 10
+        width: 161
+        height: 135
+      alignment: 9
+      pivot: {x: 0.22981366, y: 0.0074074074}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 46fccb26c1845024b4bdba6ade24fad2
+      internalID: 3800398628726831826
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-crane-kick_03
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 10
+        width: 161
+        height: 135
+      alignment: 9
+      pivot: {x: 0.22981366, y: 0.0074074074}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eccdb8f627c75e8cbd14ec1905719f40
+      internalID: 4401402328057487168
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-crane-kick_04
+      rect:
+        serializedVersion: 2
+        x: 879
+        y: 9
+        width: 161
+        height: 136
+      alignment: 9
+      pivot: {x: 0.2484472, y: 0.0073529412}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eda25b30d9df5cff91950c5d9e34bbfb
+      internalID: 1266932466400410619
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-crane-kick_05
+      rect:
+        serializedVersion: 2
+        x: 745
+        y: 5
+        width: 134
+        height: 140
+      alignment: 9
+      pivot: {x: 0.37313433, y: 0.0071428571}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f8508fc7600d56ab9d41449c6be08ea1
+      internalID: 2108041539201568417
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-crane-kick_06
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 1
+        width: 134
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0069444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0f1c99ce15850e680044d39d253d303
+      internalID: 1210810644026115
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-crane-kick_07
+      rect:
+        serializedVersion: 2
+        x: 481
+        y: 173
+        width: 134
+        height: 146
+      alignment: 9
+      pivot: {x: 0.55970149, y: 0.0068493151}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf5a2928090951f6a40143ede6bafc31
+      internalID: 2594429549399440433
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-crane-kick_08
+      rect:
+        serializedVersion: 2
+        x: 615
+        y: 173
+        width: 134
+        height: 146
+      alignment: 9
+      pivot: {x: 0.55970149, y: 0.0068493151}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 06308fda649c51fb800f99eef41d5c89
+      internalID: 4391376227490953
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-crane-kick_09
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 1
+        width: 154
+        height: 144
+      alignment: 9
+      pivot: {x: 0.4025974, y: 0.0069444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: efc8d42d1dbd54cba963d6a1e0468c36
+      internalID: 2982463368990198838
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-crane-kick_10
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 1
+        width: 154
+        height: 144
+      alignment: 9
+      pivot: {x: 0.4025974, y: 0.0069444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 15317b2fd72652c98835d13b2dc34864
+      internalID: 591608978170136676
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-crane-kick_11
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 152
+        height: 145
+      alignment: 9
+      pivot: {x: 0.42763158, y: 0.0068965517}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 58827ce76e2e5f9d95d658f7accd5471
+      internalID: 1573542940591871089
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-crane-kick_12
+      rect:
+        serializedVersion: 2
+        x: 749
+        y: 173
+        width: 97
+        height: 146
+      alignment: 9
+      pivot: {x: 0.73195876, y: 0.0068493151}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8463072260615709961242828c86f5c5
+      internalID: 1590406746886043077
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-crane-kick_13
+      rect:
+        serializedVersion: 2
+        x: 846
+        y: 173
+        width: 96
+        height: 146
+      alignment: 9
+      pivot: {x: 0.75, y: 0.0068493151}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4603ff134211510a885e6fc035984625
+      internalID: 603042271437800997
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-crane-kick_14
+      rect:
+        serializedVersion: 2
+        x: 942
+        y: 173
+        width: 99
+        height: 146
+      alignment: 9
+      pivot: {x: 0.77777778, y: 0.0068493151}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7425a2d765aa5cffbac795247fda9faf
+      internalID: 4235517958561636271
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-crane-kick_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 145
+        width: 174
+        height: 174
+      alignment: 9
+      pivot: {x: 0.67241379, y: 0.0057471264}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 411d3ada3b24567eaee14c80e85b89cf
+      internalID: 3378065312042420687
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-crane-kick_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 145
+        width: 174
+        height: 174
+      alignment: 9
+      pivot: {x: 0.67241379, y: 0.0057471264}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5eabbd7a2979506d9a1bb4aea21fc47c
+      internalID: 1881295931494614140
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-crane-kick_17
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 171
+        width: 173
+        height: 148
+      alignment: 9
+      pivot: {x: 0.67052023, y: 0.0067567568}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2db4c5467a2f5b4c9f1484cc1f3089b7
+      internalID: 2239560926941448631
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-crane-kick_18
+      rect:
+        serializedVersion: 2
+        x: 574
+        y: 3
+        width: 171
+        height: 142
+      alignment: 9
+      pivot: {x: 0.66666667, y: 0.0070422535}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3022f663eb4e5e3b9db9644ed62a4070
+      internalID: 2141853387554701424
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-crane-kick_19
+      rect:
+        serializedVersion: 2
+        x: 1041
+        y: 173
+        width: 141
+        height: 146
+      alignment: 9
+      pivot: {x: 0.66666667, y: 0.0068493151}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9474a610569b5fe0be17c8997823c40a
+      internalID: 4474265316287038474
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-crane-kick_20
+      rect:
+        serializedVersion: 2
+        x: 1182
+        y: 173
+        width: 134
+        height: 146
+      alignment: 9
+      pivot: {x: 0.55970149, y: 0.0068493151}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 064ab1be05b25c7588a55140cbeb6e50
+      internalID: 622993462201642576
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 7ab6b8b4072d47d4af8af54bb94e297e
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      yami-crane-kick_00: 2120207000080725937
+      yami-crane-kick_01: 105082611379661006
+      yami-crane-kick_02: 3800398628726831826
+      yami-crane-kick_03: 4401402328057487168
+      yami-crane-kick_04: 1266932466400410619
+      yami-crane-kick_05: 2108041539201568417
+      yami-crane-kick_06: 1210810644026115
+      yami-crane-kick_07: 2594429549399440433
+      yami-crane-kick_08: 4391376227490953
+      yami-crane-kick_09: 2982463368990198838
+      yami-crane-kick_10: 591608978170136676
+      yami-crane-kick_11: 1573542940591871089
+      yami-crane-kick_12: 1590406746886043077
+      yami-crane-kick_13: 603042271437800997
+      yami-crane-kick_14: 4235517958561636271
+      yami-crane-kick_15: 3378065312042420687
+      yami-crane-kick_16: 1881295931494614140
+      yami-crane-kick_17: 2239560926941448631
+      yami-crane-kick_18: 2141853387554701424
+      yami-crane-kick_19: 4474265316287038474
+      yami-crane-kick_20: 622993462201642576
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

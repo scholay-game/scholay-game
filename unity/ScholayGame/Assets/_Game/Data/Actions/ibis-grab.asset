@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: ibis-grab
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: ibis-grab
+  body:
+  - {fileID: 8203987482157057573, guid: ab34499c24a024aa69477210a2f2419d, type: 3}
+  - {fileID: -4847101760198820125, guid: ab34499c24a024aa69477210a2f2419d, type: 3}
+  - {fileID: 1480486510274938030, guid: ab34499c24a024aa69477210a2f2419d, type: 3}
+  - {fileID: -991265523165595137, guid: ab34499c24a024aa69477210a2f2419d, type: 3}
+  - {fileID: 9056512829029058407, guid: ab34499c24a024aa69477210a2f2419d, type: 3}
+  - {fileID: 5962737672656251399, guid: ab34499c24a024aa69477210a2f2419d, type: 3}
+  - {fileID: 7662646497087342346, guid: ab34499c24a024aa69477210a2f2419d, type: 3}
+  - {fileID: 2024540696657137120, guid: ab34499c24a024aa69477210a2f2419d, type: 3}
+  - {fileID: -4632575092796001595, guid: ab34499c24a024aa69477210a2f2419d, type: 3}
+  over: []
+  frameSeconds:
+  - 0.14
+  - 0.12
+  - 0.15
+  - 0.13
+  - 0.16
+  - 0.18
+  - 0.18
+  - 0.18
+  - 0.3
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  bakedMuzzleLower: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

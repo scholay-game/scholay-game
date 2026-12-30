@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: rhino-schoolbag-fish-nibble
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: rhino-schoolbag-fish-nibble
+  body:
+  - {fileID: -6118050713814433148, guid: 19d9fcc29e8f542c4bc0be582c7ff6f6, type: 3}
+  - {fileID: 3221223342550126851, guid: 19d9fcc29e8f542c4bc0be582c7ff6f6, type: 3}
+  - {fileID: 9162658831862490678, guid: 19d9fcc29e8f542c4bc0be582c7ff6f6, type: 3}
+  - {fileID: -5701799164842024372, guid: 19d9fcc29e8f542c4bc0be582c7ff6f6, type: 3}
+  - {fileID: 9056938414582047907, guid: 19d9fcc29e8f542c4bc0be582c7ff6f6, type: 3}
+  - {fileID: -8729921634068674872, guid: 19d9fcc29e8f542c4bc0be582c7ff6f6, type: 3}
+  - {fileID: -6395882555365613601, guid: 19d9fcc29e8f542c4bc0be582c7ff6f6, type: 3}
+  over: []
+  frameSeconds:
+  - 0.06
+  - 0.08
+  - 0.09
+  - 0.09
+  - 0.09
+  - 0.09
+  - 0.1
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle:
+  - {x: 1.12, y: 1.7}
+  - {x: 1.13, y: 1.67}
+  - {x: 1.2, y: 1.56}
+  - {x: 1.21, y: 1.51}
+  - {x: 1.2, y: 1.54}
+  - {x: 1.16, y: 1.65}
+  - {x: 1.12, y: 1.7}
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

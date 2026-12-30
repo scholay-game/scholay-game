@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: gorilla-twin-fire
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: gorilla-twin-fire
+  body:
+  - {fileID: -3950433612544482776, guid: f8ea39d4eb9dd4a2183bbf88a968ad0f, type: 3}
+  - {fileID: -3875209675003736013, guid: f8ea39d4eb9dd4a2183bbf88a968ad0f, type: 3}
+  - {fileID: -3687821641727795647, guid: f8ea39d4eb9dd4a2183bbf88a968ad0f, type: 3}
+  - {fileID: -7551366742476363980, guid: f8ea39d4eb9dd4a2183bbf88a968ad0f, type: 3}
+  - {fileID: -7386146770813580414, guid: f8ea39d4eb9dd4a2183bbf88a968ad0f, type: 3}
+  - {fileID: 7419665790766448173, guid: f8ea39d4eb9dd4a2183bbf88a968ad0f, type: 3}
+  - {fileID: -632831139650194001, guid: f8ea39d4eb9dd4a2183bbf88a968ad0f, type: 3}
+  over: []
+  frameSeconds:
+  - 0.06
+  - 0.06
+  - 0.08
+  - 0.07
+  - 0.07
+  - 0.065
+  - 0.075
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle:
+  - {x: 1.18, y: 0.9}
+  - {x: 0.82, y: 1.55}
+  - {x: 0.77, y: 1.6}
+  - {x: 0.86, y: 1.49}
+  - {x: 1.07, y: 1.18}
+  - {x: 1.22, y: 0.8}
+  - {x: 1.18, y: 0.88}
+  bakedMuzzleLower:
+  - {x: 0.54, y: 0.9}
+  - {x: 0.22, y: 1.33}
+  - {x: 0.18, y: 1.36}
+  - {x: 0.25, y: 1.29}
+  - {x: 0.44, y: 1.07}
+  - {x: 0.58, y: 0.82}
+  - {x: 0.54, y: 0.88}
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

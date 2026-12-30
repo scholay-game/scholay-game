@@ -3,8 +3,8 @@ using UnityEngine.InputSystem;
 
 namespace ScholayGame
 {
-    // 技能栏通用输入 (planning/0.2.0版本计划.md, M2). On the nine-slot row the six route cores answer to fixed inputs
-    // and keys 1-3 cast slots 7-9 (the main route's middle A, B and ultimate):
+    // 技能栏通用输入 (planning/0.2.0版本计划.md, M2). On the skill row the six route cores answer to fixed inputs and
+    // keys 1-8 cast the quick slots 7-14 (第 5 阶段; middle moves and ultimates, also cast by their 搓招):
     //   slot 1  ride / transform  空格+L: L in the air within ApexWindow of the jump's peak (a small second hop, then the
     //                             skill; the rhino's car lands under him and he drops into the seat, RhinoMachines)
     //   slot 2  summon            被动: a kill of a normal enemy may add one follower of the summon (PassiveChance, at
@@ -23,26 +23,89 @@ namespace ScholayGame
     {
         // the first-pass numbers of the version plan (第六节), tunable in the developer panel (Tuning, group global)
         internal static float ChordWindow = .07f, ApexWindow = .12f, HoldMeleeSeconds = .22f, PassiveChance = .15f;
+        /// The six universal inputs, each casting one route's core: 空格+L the route-0 core, J+L route 2's ... These are
+        /// routes, not row slots; TriggerSlot finds where the core sits on the row (SkillLoadout).
         internal const int RideSlot = 0, SummonSlot = 1, RapidSlot = 2, ChargeSlot = 3, TechniqueSlot = 4, ComboSlot = 5;
-        /// Keys 1-3 cast slots 7-9.
+        /// Keys 1-8 cast the quick slots 7-14.
         internal const int NumberKeys = SkillLoadout.Count - SkillLoadout.Cores;
         const float ApexHopSpeed = 3.6f;     // the small second hop before the ride or transform
         // how old an opening may be when its chord arrives (a guest's comes a little late)
-        static float ChordTakeBack => Mathf.Max(.2f, ChordWindow * 2f);
+        float ChordTakeBack => Mathf.Max(PlayedByTouch ? TouchPad.FlickSeconds + .06f : .2f, ChordWindow * 2f);
+        /// Fingers on a phone: here, or on this seat's own machine (LanWorld).
+        internal bool TouchSeat;
+        bool PlayedByTouch => keyboardEnabled && !LanSession.InGame ? PadInHand.Touch : TouchSeat;
         const float HoldMeterDelay = .08f;   // a K tap does not flash the bar over the head
 
         static readonly string[] TriggerLabels = { "空格+L", "被动", "J+L", "长按J", "长按K", "K+L" };
         // short: the hover tip gives them one line beside the route's name
-        static readonly string[] TriggerHints = { "跳起后在最高点附近按 L", "击杀小怪有概率多一个随从", "J、L 一起按",
+        static readonly string[] TriggerHints = { "跳起后在最高点附近按 L，按住无敌保持，松开结束", "击杀小怪有概率多一个随从", "J、L 一起按",
             "按住 J 蓄力，松开放出", "按住 K 接招，松开放出", "K、L 一起按" };
 
-        /// What casts row slot i: a core's universal input, or the number key of slots 7-9.
-        internal static string TriggerLabel(int slot) => slot >= 0 && slot < SkillLoadout.Cores ? TriggerLabels[slot] : "搓招";
+        /// What casts row slot i: a core's universal input, or the number key of a quick slot.
+        internal static string TriggerLabel(int slot) => SkillLoadout.CoreRoute(slot) is int r && r >= 0 ? TriggerLabels[r] :
+            (slot - SkillLoadout.Cores + 1).ToString();
 
-        internal static string TriggerHint(int slot) => slot >= 0 && slot < SkillLoadout.Cores ? TriggerHints[slot] :
-            "搓招，按法在 P 技能板上看和改";
+        internal static string TriggerHint(int slot) => SkillLoadout.CoreRoute(slot) is int r && r >= 0 ? TriggerHints[r] :
+            $"按 {slot - SkillLoadout.Cores + 1} 键，或者搓招（按法在 P 技能板上看和改）";
 
-        /// Gamepad: the D-pad walks the number-key slots (7-9) and RB casts the one it points at.
+        /// What casts route `route`'s core (the study board names the trigger of a route).
+        internal static string RouteTriggerLabel(int route) => route >= 0 && route < TriggerLabels.Length ? TriggerLabels[route] : "搓招";
+        internal static string RouteTriggerHint(int route) => route >= 0 && route < TriggerHints.Length ? TriggerHints[route] : "";
+
+        /// The row slot holding the core that universal input `trigger` (RideSlot ... ComboSlot) casts, or -1.
+        internal int TriggerSlot(int trigger)
+        {
+            if (Def == null) return -1;
+            var bar = CampSkillBar;
+            if (bar != null) return SkillLoadout.SlotOf(Def.id, trigger, 0, bar.MainRoute, null);
+            return SkillLoadout.SlotOf(Def.id, trigger, 0, SkillLoadout.OpenRoute(Def.id), RunGrowth);
+        }
+
+        /// The core that universal input `trigger` casts, or null (not on the row, not learned).
+        Skill TriggerSkill(int trigger) => RowSkill(TriggerSlot(trigger));
+
+        /// 手柄快捷施法 (第 5 阶段 5b, 策划稿待定表): the left stick pushed in and held, the hero stands still; pushed to one of
+        /// eight directions and let go, it casts that quick slot. Clockwise from straight up: up 1, up-right 2, right 3,
+        /// down-right 4, down 5, down-left 6, left 7, up-left 8. Let go in the middle (inside PadDeadZone), nothing.
+        internal const float PadDeadZone = .5f;
+
+        /// The quick slot (0-7) a stick direction points at, or -1 in the dead zone.
+        internal static int PadDirectionKey(Vector2 stick)
+        {
+            if (stick.magnitude < PadDeadZone) return -1;
+            float clockwise = Mathf.Atan2(stick.x, stick.y) * Mathf.Rad2Deg;   // 0 straight up, 90 right
+            return ((Mathf.RoundToInt(clockwise / 45f) % 8) + 8) % 8;
+        }
+
+        /// One machine's left-stick quick cast, read once a frame from its gamepad (the solo hero's ReadInput, or a LAN
+        /// seat's LanWorld.CaptureInput): Aiming while the stick is held in (the stick does not walk then), and the row
+        /// slot to cast on the frame it is let go, or -1.
+        internal sealed class PadStickCast
+        {
+            Vector2 aim;
+            internal bool Aiming { get; private set; }
+            /// The quick slot the held stick points at now (0-7), or -1: the HUD can light it.
+            internal int Pointing => Aiming ? PadDirectionKey(aim) : -1;
+
+            internal int Read(Gamepad gp)
+            {
+                if (gp == null) { Aiming = false; return -1; }
+                if (KeyBinds.Held(GameKey.Aim, kb: false))
+                {
+                    // the direction of the last frame held counts: the stick tends to spring back as the click is let go
+                    if (Aiming) aim = gp.leftStick.ReadValue(); else aim = Vector2.zero;
+                    Aiming = true;
+                    return -1;
+                }
+                if (!Aiming) return -1;
+                Aiming = false;
+                int key = PadDirectionKey(aim);
+                aim = Vector2.zero;
+                return key < 0 ? -1 : SkillLoadout.Cores + key;
+            }
+        }
+
+        /// Gamepad: the D-pad walks the quick slots and RB casts the one it points at (the legacy test room only).
         internal static int StepPadSlot(int slot, int step)
         {
             int i = Mathf.Clamp(slot - SkillLoadout.Cores, 0, NumberKeys - 1);
@@ -58,7 +121,7 @@ namespace ScholayGame
 
         internal int ChordCasts { get; private set; }
         internal int ApexCasts { get; private set; }
-        /// How often the 空格+L cue (a flash and a tone as the window opens) went off.
+        /// How often the 空格+L cue (a tone as the window opens) went off.
         internal int ApexCues { get; private set; }
         internal int HoldCasts { get; private set; }
         internal int FollowersAdded { get; private set; }
@@ -91,13 +154,13 @@ namespace ScholayGame
 
         /// The trigger's skill could start now: learned, active, available (cooldown, a running 速射 ...), and the hero
         /// free (after taking back a fresh opening). air: casting in the air (空格+L). cut: the hero's own attack or cast
-        /// may be cut off. A trigger that is not ready leaves its keys alone.
-        bool TriggerReady(int slot, bool air = false, bool cut = false)
+        /// may be cut off. A trigger that is not ready leaves its keys alone. `trigger` is RideSlot ... ComboSlot.
+        internal bool TriggerReady(int trigger, bool air = false, bool cut = false)
         {
-            var skill = RowSkill(slot);
+            var skill = TriggerSkill(trigger);
             if (skill == null || skill.passive || !IsAlive || Hp <= 0 || committingSkill || Stats.Has(ActorFlag.Frozen) ||
                 RunSkillLevel(SkillCastTimings.GuideId(Def.id, skill)) <= 0 || !SkillAvailable(skill, quiet: true)) return false;
-            if (air) return State == PlayerState.Air && CastingSkill == null && !RhinoMachines.RideBusy(this);
+            if (air) return State == PlayerState.Air && CastingSkill == null && !RhinoMachines.RideBusy(this) && !EvadeCoolingDown;
             if (CastingSkill != null) return cut;
             if (State == PlayerState.Free || State == PlayerState.Attack && seqIndex >= 1) return true;
             bool fresh = Time.time - openingAt <= ChordTakeBack;
@@ -105,6 +168,10 @@ namespace ScholayGame
             return (fresh || cut) && State is PlayerState.Melee or PlayerState.Punch ||
                 cut && State is PlayerState.Attack or PlayerState.Cast;
         }
+
+        /// J+L in Buck's 猿骑重铠 / 大圣重铠: the armour's own blow stands in for the guns (BuckArmorCombat).
+        bool ArmorDrawReady(int trigger) => trigger == RapidSlot && IsAlive && Kit is BuckKit buck && buck.Combat &&
+            buck.Combat.DrawReady(Time.time - openingAt <= ChordTakeBack);
 
         /// Undo what the first key of a chord started a moment ago; cutting, also end the hero's own attack or cast.
         void TakeBackOpening(bool cut)
@@ -126,7 +193,7 @@ namespace ScholayGame
             }
             else if ((fresh || cut) && State is PlayerState.Melee or PlayerState.Punch || cut && State is PlayerState.Attack or PlayerState.Cast)
             {
-                GhostFade.CancelAfterimage(view);
+                GhostFade.CancelAfterimage(view, ChangedPicture);
                 if (CastingSkill != null) CancelSkillWindup();
                 seqIndex = -1;
                 meleeQueued = punchQueued = false;
@@ -139,39 +206,37 @@ namespace ScholayGame
         internal bool AtJumpPeak => State == PlayerState.Air && !backHopping && NearApex;
 
         // Holding K already means something: 连点辅助 repeating a melee buff, a stance taking K taps, Buck's K command
-        // held down, a rhino strike or Buck's skill swing or heavy armour reading K, Yami's form, aim or move sequence,
+        // held down, a rhino strike or Buck's skill swing or 猿之重械 reading K, Yami's form, aim or move sequence,
         // Relie aiming a spell, or the rhino seated in (or aiming) his car.
         bool HoldMeleeClaimed =>
             TapAssist && (Kit is YamiKit yami && yami.Practice && yami.Practice.MeleeBuffActive ||
                           Kit is WizardKit wizard && wizard.Practice && wizard.Practice.MeleeBuffActive) ||
             TryGetComponent<ComboStance>(out var stance) && stance.SupplyActive || commandButton == 'K' || RhinoStrikes.Busy(this) ||
-            Kit is BuckKit buck && buck.Combat && (buck.Combat.MeleeActive || buck.Combat.FumboArmor != null) ||
+            Kit is BuckKit buck && buck.Combat && (buck.Combat.MeleeActive || buck.Combat.FumboArmor == "ape-rig") ||
             Kit is YamiKit archer && archer.Practice && archer.Practice.OccupiesControls ||
             Kit is WizardKit caster && caster.Practice && caster.Practice.OccupiesControls ||
             RhinoMachines.HidesActor(this) || TryGetComponent<RhinoMachines>(out var machines) && machines.AimingDetonation;
 
-        bool HoldMeleeShown => meleeHeldFrom >= 0f && Time.time - meleeHeldFrom >= HoldMeterDelay && RowSkill(TechniqueSlot) != null &&
+        bool HoldMeleeShown => meleeHeldFrom >= 0f && Time.time - meleeHeldFrom >= HoldMeterDelay && TriggerSkill(TechniqueSlot) != null &&
             !HoldMeleeClaimed;
         float HoldMeleeProgress => Mathf.Clamp01((Time.time - meleeHeldFrom) / HoldMeleeSeconds);
 
         /// Before anything acts on this frame's presses: note J, K and L going down (LB on a gamepad makes J and K chords).
         void SampleUniversalKeys(bool hop)
         {
-            var kb = keyboardEnabled ? Keyboard.current : null;
-            var gp = keyboardEnabled ? Gamepad.current : null;
-            jPressed = autoFirePress || kb?.jKey.wasPressedThisFrame == true ||
-                gp?.buttonWest.wasPressedThisFrame == true || gp?.rightTrigger.wasPressedThisFrame == true;
-            kPressed = autoMeleePress || kb?.kKey.wasPressedThisFrame == true || gp?.buttonNorth.wasPressedThisFrame == true;
+            jPressed = autoFirePress || keyboardEnabled && KeyBinds.Down(GameKey.Fire);
+            kPressed = autoMeleePress || keyboardEnabled && KeyBinds.Down(GameKey.Melee);
             lPressed = hop || autoBackHopPress || autoDodgePress;
-            padChord = gp?.leftShoulder.isPressed == true;
+            padChord = keyboardEnabled && KeyBinds.Held(GameKey.Chord, kb: false);
         }
 
-        /// LAN host: a guest's J+L or K+L, judged on its machine. False when the skill cannot start, and the second key
-        /// then acts as usual.
-        internal bool QueueLanChord(int slot)
+        /// LAN host: a guest's J+L or K+L (the trigger RapidSlot or ComboSlot), judged on its machine. False when the skill
+        /// cannot start, and the second key then acts as usual.
+        internal bool QueueLanChord(int trigger)
         {
-            if (slot != RapidSlot && slot != ComboSlot || !ReadsUniversalInputs || !TriggerReady(slot, cut: slot == RapidSlot)) return false;
-            lanChord = slot;
+            if (trigger != RapidSlot && trigger != ComboSlot || !ReadsUniversalInputs ||
+                !TriggerReady(trigger, cut: trigger == RapidSlot) && !ArmorDrawReady(trigger)) return false;
+            lanChord = trigger;
             autoBackHopPress = autoDodgePress = autoMeleePress = false;   // a first key that has not acted yet does not act
             lanHopDirection = null;
             return true;
@@ -197,31 +262,33 @@ namespace ScholayGame
                     melee = false;
                     HoldCasts++;
                     ArmCatchBonus(CatchResult.Precise, 0);
-                    return TechniqueSlot;
+                    return TriggerSlot(TechniqueSlot);
                 }
             }
-            int slot = -1;
-            if (lanChord >= 0) { slot = lanChord; lanChord = -1; }
+            int trigger = -1;
+            if (lanChord >= 0) { trigger = lanChord; lanChord = -1; }
             else if (LanSeat < 0 || !LanSession.InGame)
             {
-                int chord = chords.Read(now, jPressed, kPressed, lPressed, padChord);
-                if (chord >= 0 && TriggerReady(chord, cut: chord == RapidSlot)) slot = chord;
+                int chord = keyboardEnabled && TouchPad.Chord >= 0 ? TouchPad.Chord : chords.Read(now, jPressed, kPressed, lPressed, padChord);
+                if (chord >= 0 && (TriggerReady(chord, cut: chord == RapidSlot) || ArmorDrawReady(chord))) trigger = chord;
             }
-            if (slot >= 0)
+            if (trigger >= 0)
             {
-                TakeBackOpening(slot == RapidSlot);
+                TakeBackOpening(trigger == RapidSlot);
                 melee = hop = false;
                 DropCatch();
                 ChordCasts++;
-                return slot;
+                if (trigger == RapidSlot && Kit is BuckKit { Combat: { WornArmor: true } worn }) { worn.TryDraw(); return -1; }
+                return TriggerSlot(trigger);
             }
             if (hop && State == PlayerState.Air && !backHopping && NearApex && TriggerReady(RideSlot, air: true))
             {
                 hop = false;
                 hover = 0f; vz = ApexHopSpeed;
                 airTrigger = true;
+                BeginEvade();   // 空中 L is an evade: invulnerable from here (PlayerController.AirEvade)
                 ApexCasts++;
-                return RideSlot;
+                return TriggerSlot(RideSlot);
             }
             if (kPressed)
             {
@@ -233,7 +300,7 @@ namespace ScholayGame
                 bool held = MeleeButtonHeld;
                 if (held && !holdArmed && now - meleeHeldFrom >= HoldMeleeSeconds)
                 {
-                    if (HoldMeleeClaimed || RowSkill(TechniqueSlot) == null) meleeHeldFrom = -1f;
+                    if (HoldMeleeClaimed || TriggerSkill(TechniqueSlot) == null) meleeHeldFrom = -1f;
                     else
                     {
                         holdArmed = true;
@@ -254,7 +321,7 @@ namespace ScholayGame
                         melee = false;
                         HoldCasts++;
                         ArmCatchBonus(stance && charge > 0 ? CatchResult.Tanked : CatchResult.Plain, charge);
-                        return TechniqueSlot;
+                        return TriggerSlot(TechniqueSlot);
                     }
                 }
             }
@@ -274,7 +341,6 @@ namespace ScholayGame
             {
                 apexCued = true;
                 ApexCues++;
-                flash = Mathf.Max(flash, .05f);
                 GameAudio.Action(GameAudio.Cue.ChargeReady, body.x, 1.35f);
             }
         }
@@ -305,8 +371,12 @@ namespace ScholayGame
         {
             if (e.owner is not PlayerController p || !p || e.target is not Enemy enemy || enemy.isBoss ||
                 enemy.visualScale >= Enemy.EliteScale || LanSession.Active && !LanSession.IsHost || !p.UsesUniversalInputs || PassiveMuted) return;
-            if (Random.value < PassiveChance) p.AddFollower(enemy);
+            if (Random.value < p.FollowerChance) p.AddFollower(enemy);
         }
+
+        /// PassiveChance and MaxFollowers with what is worn.
+        internal float FollowerChance => PassiveChance + GearAdds("follow") / 100f;
+        internal int FollowerCap => MaxFollowers + Mathf.RoundToInt(GearAdds("followers"));
 
         /// The passive's followers still on the field.
         internal int Followers => Kit?.Followers ?? 0;
@@ -318,11 +388,15 @@ namespace ScholayGame
         /// it without the chance roll.
         internal bool AddFollower(Enemy victim)
         {
-            var skill = RowSkill(SummonSlot);
+            var skill = TriggerSkill(SummonSlot);
             if (skill == null || !IsAlive || Kit == null || RunSkillLevel(SkillCastTimings.GuideId(Def.id, skill)) <= 0 ||
-                Kit.Followers >= MaxFollowers || !Kit.AddFollower(victim)) return false;
+                Kit.Followers >= FollowerCap || !Kit.AddFollower(victim)) return false;
             FollowersAdded++;
-            Say($"{skill.name} · 多一个随从（{Kit.Followers}/{MaxFollowers}）");
+            var fresh = Kit.LastFollower;   // 主创 12-21: it lives 6 s, blinks its last second, then blows up (FollowerFuse)
+            if (fresh) FollowerFuse.Light(fresh, this, Kit.DropFollower);
+            // the new follower comes in a summon puff where the kill fell, no words (the lead 12-18), or down from above
+            bool entrance = fresh && fresh.TryGetComponent<ISummonEntrance>(out var comer) && comer.HasEntrance;
+            if (victim && !entrance) FxClip.Play("summon-poof", victim.Center, body.SortingOrder + 5, width: 1.5f, share: true);
             return true;
         }
     }

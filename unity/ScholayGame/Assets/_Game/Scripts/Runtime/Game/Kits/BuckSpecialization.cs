@@ -22,7 +22,6 @@ namespace ScholayGame
         }
         internal static string Instructions(Entry entry) => entry.description + (entry.id switch
         {
-            "flamethrower" => " 选用后按住 J 喷火，松开停火。",
             "ts-12" => " 选用后按住或轻点 J 射击。",
             _ => ""
         });

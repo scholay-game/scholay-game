@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: summon-rhino-woolly-idle
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: summon-rhino-woolly-idle
+  body:
+  - {fileID: -2312971964407393761, guid: b461da39ecd0c4c34abe2331983deb66, type: 3}
+  - {fileID: 8275037241344159380, guid: b461da39ecd0c4c34abe2331983deb66, type: 3}
+  - {fileID: 7572172485493598933, guid: b461da39ecd0c4c34abe2331983deb66, type: 3}
+  - {fileID: 9103505413927754157, guid: b461da39ecd0c4c34abe2331983deb66, type: 3}
+  - {fileID: -4997858756299091829, guid: b461da39ecd0c4c34abe2331983deb66, type: 3}
+  - {fileID: 1669959137478771780, guid: b461da39ecd0c4c34abe2331983deb66, type: 3}
+  - {fileID: 990602992770543970, guid: b461da39ecd0c4c34abe2331983deb66, type: 3}
+  - {fileID: 3383900783179485479, guid: b461da39ecd0c4c34abe2331983deb66, type: 3}
+  over: []
+  frameSeconds:
+  - 0.14
+  - 0.14
+  - 0.14
+  - 0.14
+  - 0.14
+  - 0.14
+  - 0.14
+  - 0.14
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

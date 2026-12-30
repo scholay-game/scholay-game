@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: rhino-meteor-spin-2
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: rhino-meteor-spin-2
+  body:
+  - {fileID: -2877455614889846432, guid: 22f2783d2c7194698b0c85ffc021a14e, type: 3}
+  - {fileID: 5765112042606297221, guid: 22f2783d2c7194698b0c85ffc021a14e, type: 3}
+  - {fileID: -5851439174812459361, guid: 22f2783d2c7194698b0c85ffc021a14e, type: 3}
+  - {fileID: -232844645729899608, guid: 22f2783d2c7194698b0c85ffc021a14e, type: 3}
+  - {fileID: -2110141410248194954, guid: 22f2783d2c7194698b0c85ffc021a14e, type: 3}
+  - {fileID: -7116524851496753378, guid: 22f2783d2c7194698b0c85ffc021a14e, type: 3}
+  - {fileID: -8116271738006977432, guid: 22f2783d2c7194698b0c85ffc021a14e, type: 3}
+  over: []
+  frameSeconds:
+  - 0.04
+  - 0.04
+  - 0.04
+  - 0.04
+  - 0.04
+  - 0.04
+  - 0.04
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  bakedMuzzleLower: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: 4
+  chargeHoldFrame: -1
+  impactFrame: -1
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

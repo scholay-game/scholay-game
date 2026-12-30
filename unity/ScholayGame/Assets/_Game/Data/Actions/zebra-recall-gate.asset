@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: zebra-recall-gate
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: zebra-recall-gate
+  body:
+  - {fileID: 2370514397446272077, guid: d2d621411a5c84b7084aa03c5643b2e6, type: 3}
+  - {fileID: 8186719140261524882, guid: d2d621411a5c84b7084aa03c5643b2e6, type: 3}
+  - {fileID: 6333386997314800198, guid: d2d621411a5c84b7084aa03c5643b2e6, type: 3}
+  - {fileID: -3790997131126629754, guid: d2d621411a5c84b7084aa03c5643b2e6, type: 3}
+  - {fileID: -1441087219502732107, guid: d2d621411a5c84b7084aa03c5643b2e6, type: 3}
+  - {fileID: -5117948015772120550, guid: d2d621411a5c84b7084aa03c5643b2e6, type: 3}
+  - {fileID: -1420712652387508714, guid: d2d621411a5c84b7084aa03c5643b2e6, type: 3}
+  - {fileID: -5662685837939310744, guid: d2d621411a5c84b7084aa03c5643b2e6, type: 3}
+  - {fileID: 8814063915522769381, guid: d2d621411a5c84b7084aa03c5643b2e6, type: 3}
+  - {fileID: -2147219599362311089, guid: d2d621411a5c84b7084aa03c5643b2e6, type: 3}
+  - {fileID: -8332333172403261954, guid: d2d621411a5c84b7084aa03c5643b2e6, type: 3}
+  - {fileID: -3715384976384679090, guid: d2d621411a5c84b7084aa03c5643b2e6, type: 3}
+  - {fileID: -5448210141285165303, guid: d2d621411a5c84b7084aa03c5643b2e6, type: 3}
+  over: []
+  frameSeconds:
+  - 0.13
+  - 0.13
+  - 0.15
+  - 0.15
+  - 0.13
+  - 0.11
+  - 0.11
+  - 0.15
+  - 0.18
+  - 0.09
+  - 0.11
+  - 0.11
+  - 0.08
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  bakedMuzzleLower: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: 9
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

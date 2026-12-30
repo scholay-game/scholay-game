@@ -10,6 +10,10 @@ namespace ScholayGame
         public int stacks;
         public int extraPierce;
         public Color? color;
+        /// What a single-shot hero's bullet (雅美, 热烈) carries while the attribute is triggered (3b); null: a plain one.
+        public AmmoRound round;
+        /// A spread hero's triggered shot: its affixes over the pellets by the ratio; null: a plain one.
+        public AmmoSpread mix;
     }
 
     /// A character's signature mechanics (SYSTEMS.md 三). One instance per character, created on first use and kept
@@ -39,10 +43,19 @@ namespace ScholayGame
         internal virtual bool AddFollower(Enemy victim) => false;
         /// The passive's followers still on the field.
         internal virtual int Followers => 0;
+        /// The follower AddFollower just made (its GameObject), for the shared fuse (FollowerFuse): 6 s, blink, blast.
+        internal virtual GameObject LastFollower => null;
+        /// Take one follower away (its fuse ran out): the kit's own list and bookkeeping; the fuse destroys the object.
+        internal virtual void DropFollower(GameObject follower) { }
         internal virtual void ClearFollowers() { }
+        /// The hero walks into another room alone (co-op, LanWorld.WalkAlone): everything it has called goes with it at once, the
+        /// guests' copies too, and the summon moves can be cast again, as in a new room.
+        internal virtual void LeaveRoom() { }
         /// A form stands in for the hero: her own sprites are hidden, her floor shadow stays. Co-op guests hide their
         /// copy of her the same way (LanWorld's ActorFrame.concealed).
         internal virtual bool Concealed => false;
+        /// What stands there instead of the hero then, or beside her (its shape is the shadow's, FloorShadow).
+        internal virtual SpriteRenderer FormBody => null;
         /// The kit has the hero for a move of its own (an aim, a form, a hop): the arrows do not walk it and J does not
         /// shoot. A co-op guest does not run its own copy of the hero ahead of the host then (ActorFrame.skillBusy).
         internal virtual bool OccupiesControls => false;
@@ -76,9 +89,26 @@ namespace ScholayGame
                 runSlots[slot] = skill;
                 learned.Add(id);
             }
+            // 第九十二段: a learned move off the row (the 9th and later) keeps its skill too, so its 搓招 casts it (OffRowSkill)
+            if (growth != null)
+                for (int node = 0; node < RunSkillGrowth.Nodes; node++)
+                {
+                    int route = node / RunSkillGrowth.Stages, stage = node % RunSkillGrowth.Stages;
+                    if (stage == 0 || growth.Level(route, stage) <= 0 || growth.KeyOf(node) >= 0) continue;
+                    string id = PracticeSkillBook.GuideId(hero, route, stage);
+                    if (!runLearned.ContainsKey(id)) runLearned[id] = PracticeSkill(id);
+                    learned.Add(id);
+                }
             // a move no longer learned (a new playthrough) starts fresh when it is learned again
             foreach (var id in new System.Collections.Generic.List<string>(runLearned.Keys))
                 if (!learned.Contains(id)) runLearned.Remove(id);
+        }
+        /// A learned move that is not on the row (第 9 招起): no key and no slot on the strip, but its 搓招 casts it.
+        internal Skill OffRowSkill(string id)
+        {
+            if (id == null || !P.UsesRunSkills || !runLearned.TryGetValue(id, out var skill) || skill == null) return null;
+            foreach (var s in runSlots) if (s == skill) return null;   // on the row: the row's own path finds it
+            return skill;
         }
         protected System.Collections.Generic.IReadOnlyList<Skill> GuideSkills { get; private set; }
         internal bool KnowsGuide(string id) => id != null && P.Def != null &&
@@ -113,10 +143,10 @@ namespace ScholayGame
             _ => null,
         };
 
-        /// Little "not now" puff when something is refused.
+        /// Little "not now" puff when something is refused: a puff and the denied sound, no words in play (the lead,
+        /// 12-18); `why` is kept for the callers but not shown.
         protected void Fizz(string why = null)
         {
-            if (why != null) P.Say(why);
             FxClip.Play("hop-dust", P.Center, P.Body.SortingOrder + 9, width: .8f, seconds: .35f, share: true);
             GameAudio.Action(GameAudio.Cue.Denied, P.X);
         }

@@ -12,13 +12,14 @@ using UnityEngine.UI;
 namespace ScholayGame
 {
     /// Drives the real lobby through the single-player save pages by pressing its buttons: no save goes straight to the
-    /// hero picker; with a save the page shows hero · playthrough · chapter, 继续冒险 preselects the saved hero, 新的冒险
-    /// asks again (取消 leaves the file alone), and 清空并重新开始 copies the old file to campaign-replaced-*.json, resets
-    /// the run and keeps the achievement cards. Also reads the home page's version line and the 更新内容 page: every
+    /// hero picker; with an unfinished run the page shows hero · playthrough · chapter and offers 继续游戏 and 重新开始, which
+    /// asks again (取消 leaves the file alone) and loses the run: the playthrough, the camp, the field guide and the story seen
+    /// stay. 设置 has no way to empty a save. Then it plays: leaving and coming
+    /// back to a fight, a won room, a boss and an interlude (SoloSaveProbe.Resume.cs). Also reads the home page's version line and the 更新内容 page: every
     /// note on a page inside its box, the keyboard focus drawn on every page, the page turned by a keyboard and a gamepad
     /// the Input System takes for real ones, and the line breaking on sentences the notes do not have yet.
     /// Needs an empty -scholayDataPath (the probe writes saves). Started by EditorTools.SoloSavePlaytest.
-    public class SoloSaveProbe : MonoBehaviour
+    public partial class SoloSaveProbe : MonoBehaviour
     {
         public static bool Requested, Done;
         public static string Report = "";
@@ -40,7 +41,8 @@ namespace ScholayGame
         T Field<T>(string name) => (T)typeof(LanMenu).GetField(name, BindingFlags.Instance | BindingFlags.NonPublic).GetValue(menu);
         string Texts => string.Join(" | ", menu.GetComponentsInChildren<Text>().Where(t => t.isActiveAndEnabled && t.text != "").Select(t => t.text));
 
-        Button Named(string label) => menu.GetComponentsInChildren<Button>().FirstOrDefault(b => b.gameObject.name == label && b.isActiveAndEnabled);
+        Button Named(string label) => menu.GetComponentsInChildren<Button>().Where(b => b.gameObject.name == label && b.isActiveAndEnabled)
+            .OrderByDescending(b => b.transform.parent.name == "确认框").FirstOrDefault();   // the box over the page first: both may say 重新开始
         bool Clickable(string label) { var button = Named(label); return button && button.interactable; }
         bool Greyed(string label) { var button = Named(label); return button && !button.interactable; }
         string Focus => menu.FramedControl ?? "nothing";
@@ -167,12 +169,15 @@ namespace ScholayGame
             // no save: straight to the hero picker
             yield return Press("单人游戏");
             Check(Page == "Solo", "without a save 单人游戏 goes straight to the hero picker");
+            yield return HeroBoard();
             yield return Press("返回");
-            Check(Page == "Home", "返回 goes home");
+            Check(Page == "Home", $"返回 goes home ({Page}, save {File.Exists(CampaignState.SavePath)})");
 
             // a save in the middle of chapter 3 with 雅美, some growth, and an achievement card
             var s = CampaignState.Current;
-            s.soloCharacter = 2; s.chapter = 3; s.step = 1; s.nextChapter = 3;
+            s.soloCharacter = 2; s.playthrough = 2; s.chapter = 3; s.step = 1; s.nextChapter = 3;
+            s.recruitedHeroes = 1 << 1; s.hiddenCleared = true; s.gearUnlocked.Add("检查"); s.MarkSeen("1-0"); s.MarkSeen("1-C2");
+            CampSave.Current.campLevel = 4; CampSave.Current.coins = 77; CampSave.Save();
             s.GrowthFor("giraffe").Add(StudyResource.Data, 3);
             s.Save();
             StoryCollection.Unlock("axiao");
@@ -181,32 +186,37 @@ namespace ScholayGame
             log.AppendLine("  saved: " + summary);
 
             yield return Press("单人游戏");
-            Check(Page == "SoloSave", "with a save 单人游戏 opens the save page");
-            Check(Texts.Contains(summary) && summary.Contains("雅美") && summary.Contains("一周目"), $"the save page shows 「{summary}」");
+            Check(Page == "SoloSave", "with an unfinished run 单人游戏 opens the save page");
+            Check(Texts.Contains(summary) && summary.Contains("雅美") && summary.Contains("二周目"), $"the save page shows 「{summary}」");
             log.AppendLine("  save page: " + Texts);
-            yield return Press("继续冒险");
-            Check(Page == "Solo" && Field<int>("soloChoice") == 2, "继续冒险 opens the hero picker with 雅美 chosen");
-            yield return Press("返回");
-            Check(Page == "SoloSave", "返回 from the hero picker comes back to the save page");
-
-            yield return Press("新的冒险");
-            Check(Page == "SoloSave" && Field<bool>("confirmNewSolo") && Texts.Contains("开始新的冒险？"), "新的冒险 asks once more");
+            Check(Clickable("继续游戏") && Clickable("重新开始") && !Named("继续冒险") && !Named("新的冒险"), "it offers 继续游戏 and 重新开始");
+            yield return Press("重新开始");
+            Check(Page == "SoloSave" && Field<bool>("asking") && Texts.Contains("重新开始？"), "重新开始 asks once more");
             log.AppendLine("  confirm page: " + Texts);
             yield return Press("取消");
-            Check(!Field<bool>("confirmNewSolo") && File.ReadAllText(CampaignState.SavePath) == oldJson &&
-                  Directory.GetFiles(dir, "campaign-replaced-*.json").Length == 0, "取消 keeps the save as it was");
-
-            yield return Press("新的冒险");
-            yield return Press("清空并重新开始");
-            var replaced = Directory.GetFiles(dir, "campaign-replaced-*.json");
-            Check(replaced.Length == 1 && File.ReadAllText(replaced[0]) == oldJson,
-                  "the old save is copied to " + (replaced.Length > 0 ? Path.GetFileName(replaced[0]) : "campaign-replaced-*.json (missing)"));
+            Check(!Field<bool>("asking") && File.ReadAllText(CampaignState.SavePath) == oldJson, "取消 keeps the save as it was");
+            yield return Press("重新开始");
+            yield return Press("重新开始");
             var fresh = CampaignState.Current;
-            Check(fresh.playthrough == 1 && fresh.chapter == 0 && fresh.step == 0 && fresh.GrowthFor("giraffe").HeldTotal == 0,
-                  $"the run starts over at the first camp (playthrough {fresh.playthrough}, chapter {fresh.chapter}, 雅美 holds {fresh.GrowthFor("giraffe").HeldTotal})");
-            Check(Page == "Solo" && Field<int>("soloChoice") == -1, "then the hero picker opens with nobody chosen");
-            StoryCollection.Forget();
-            Check(StoryCollection.Has("axiao") && File.Exists(StoryCollection.SavePath), "the achievement card 《阿魈》 is kept");
+            Check(fresh.playthrough == 2 && fresh.chapter == 0 && fresh.nextChapter == 1 && !fresh.HasRun && fresh.GrowthFor("giraffe").Held(1) == 3,
+                  $"the run is lost: camp, chapter 1 next; the study record stays (chapter {fresh.chapter}, 雅美 holds {fresh.GrowthFor("giraffe").HeldTotal})");
+            Check(Page == "Solo" && Field<int>("soloChoice") == 2, "then the hero picker opens with 雅美 chosen");
+            yield return Press("返回");
+            Check(Page == "Home", "返回 goes home: no unfinished run any more");
+
+            // what 重新开始 must not cost, read back from the files
+            ForgetMemory(); StoryCollection.Forget();
+            typeof(CampSave).GetField("current", BindingFlags.Static | BindingFlags.NonPublic).SetValue(null, null);
+            fresh = CampaignState.Current;
+            Check(fresh.playthrough == 2 && fresh.Seen("1-0") && fresh.Seen("1-C2") && fresh.hiddenCleared && fresh.IsRecruited(1) && fresh.gearUnlocked.Contains("检查"),
+                  $"重新开始 keeps the playthrough, the story seen, the hidden fight, the recruits and the boss pieces (playthrough {fresh.playthrough}, {fresh.seenBeats.Count} scenes)");
+            Check(CampLevels.Level == 4 && ScholayCoins.Balance == 77, $"and the camp (level {CampLevels.Level}, {ScholayCoins.Balance} 肖莱币)");
+            Check(StoryCollection.Has("axiao") && File.Exists(StoryCollection.SavePath), "and the achievement card 《阿魈》");
+            yield return Press("游戏设置");
+            Check(!Named("清空存档") && !Named("回到一周目") && !Named("新的冒险"), "设置 has no button that empties the save");
+            yield return Press("返回");
+            fresh.playthrough = 1; fresh.hiddenCleared = false; fresh.recruitedHeroes = 0; fresh.gearUnlocked.Clear(); fresh.Save();
+            yield return ResumeChecks();
             Finish();
         }
 
@@ -249,6 +259,94 @@ namespace ScholayGame
             Check(Texts != before && Greyed("下一页") && Focus == "下一页", $"pad: A on 下一页 turns to the last page again, greyed with the focus ({Focus})");
             yield return Tap(devices.pad, GamepadButton.East);
             Check(Page == "Home", $"pad: B goes back to the home page ({Page})");
+        }
+
+        /// 选角板: the picture lights the hero under the mouse or on the focused name, and keyboard, gamepad and mouse all
+        /// choose. Driven by test devices the Input System takes for real ones (the mouse goes through the UI module).
+        IEnumerator HeroBoard()
+        {
+            var board = Field<RectTransform>("boardRoot");
+            var heroes = Field<Image[]>("boardHero");
+            Check(board && heroes.All(h => h && h.sprite), "board: the four-hero picture and the four cutouts are up");
+            if (!board) yield break;
+            int Lit() => (int)typeof(LanMenu).GetMethod("BoardLit", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(menu, null);
+            string Name() => Field<Text>("boardName").text;
+            int rhino = HeroIndex("rhino"), giraffe = HeroIndex("giraffe"), gorilla = HeroIndex("gorilla"), zebra = HeroIndex("zebra");
+            using var devices = new TestDevices("Board");
+            var mouse = InputSystem.AddDevice<Mouse>("Board mouse");
+            // this Mac's own pointer may rest on one of the heroes, and a hovered hero is the lit one
+            var real = InputSystem.devices.Where(d => d is Mouse && d != mouse && d.enabled).ToArray();
+            foreach (var d in real) InputSystem.DisableDevice(d);
+            try
+            {
+                InputSystem.QueueStateEvent(mouse, new MouseState { position = new Vector2(-50, -50) });   // off the picture
+                yield return null; yield return null;
+                yield return null;
+                Check(Focus == "牛犀犀" && Lit() == rhino && Name() == "牛犀犀", $"board: opens on 牛犀犀, lit and named ({Focus}, lit {Lit()}, 「{Name()}」)");
+                yield return Tap(devices.kb, Key.RightArrow);
+                Check(Focus == "雅美" && Lit() == giraffe && Name() == "雅美", $"keys: → moves to 雅美 and lights her ({Focus}, lit {Lit()})");
+                yield return Tap(devices.kb, Key.Enter);
+                Check(Field<int>("soloChoice") == giraffe && Focus == "雅美", $"keys: Enter chooses 雅美 (choice {Field<int>("soloChoice")}, focus {Focus})");
+                yield return Tap(devices.pad, GamepadButton.DpadRight);
+                Check(Focus == "巴克" && Lit() == gorilla, $"pad: the D-pad moves to 巴克 and lights him ({Focus}, lit {Lit()})");
+                yield return Tap(devices.pad, GamepadButton.South);
+                Check(Field<int>("soloChoice") == gorilla, $"pad: A chooses 巴克 (choice {Field<int>("soloChoice")})");
+                // a cutout lit fades in: after a few frames it is close to full colour, the others close to clear
+                float waitUntil = Time.realtimeSinceStartup + .6f;
+                while (Time.realtimeSinceStartup < waitUntil) yield return null;
+                heroes = Field<Image[]>("boardHero");
+                Check(heroes[gorilla].color.a > .9f && heroes[rhino].color.a < .1f, $"board: the lit cutout shows, the others stay dim (巴克 {heroes[gorilla].color.a:0.00}, 牛犀犀 {heroes[rhino].color.a:0.00})");
+
+                // 运镜: choosing 巴克 closed the camera in on him
+                var cam = Field<RectTransform>("boardCam");
+                Check(cam && cam.localScale.x > 1.2f, $"camera: choosing 巴克 closes in on him (zoom {(cam ? cam.localScale.x : 0):0.00})");
+                Check(Field<Text>("boardRole").text.Replace("\n", "").Contains("霰弹枪") && Field<Text>("boardText").text == "" && Field<Text>("boardWeapon").text == "",
+                      $"card: 巴克's one line of role, no long description or weapon line (第五张清单; 「{Field<Text>("boardRole").text}」)");
+
+                mouse.MakeCurrent();
+                var corners = new Vector3[4];
+                // points of the picture where they are on screen now (the camera has moved the picture)
+                Vector2 At(float x, float y)
+                {
+                    Field<RectTransform>("boardCam").GetWorldCorners(corners);
+                    return new Vector2(Mathf.Lerp(corners[0].x, corners[2].x, x), Mathf.Lerp(corners[2].y, corners[0].y, y));
+                }
+                IEnumerator MoveTo(Vector2 p, bool down = false)
+                {
+                    InputSystem.QueueStateEvent(mouse, new MouseState { position = p }.WithButton(MouseButton.Left, down));
+                    for (int i = 0; i < 4; i++) yield return null;
+                }
+                // what the pointer is on at p: the first thing the mouse would hit there
+                string On(Vector2 p)
+                {
+                    var hits = new List<UnityEngine.EventSystems.RaycastResult>();
+                    var events = UnityEngine.EventSystems.EventSystem.current;
+                    events.RaycastAll(new UnityEngine.EventSystems.PointerEventData(events) { position = p }, hits);
+                    return $"{(hits.Count > 0 ? hits[0].gameObject.name : "nothing")} at {p.x:0},{p.y:0} of {Screen.width}×{Screen.height}";
+                }
+                yield return MoveTo(At(.5f, .45f));   // 巴克's chest
+                Check(Field<int>("boardHover") == gorilla, $"mouse: 巴克's chest lights 巴克 (hover {Field<int>("boardHover")})");
+                yield return MoveTo(At(.25f, .55f));  // 牛犀犀's chest
+                Check(Field<int>("boardHover") == rhino, $"mouse: 牛犀犀's chest lights 牛犀犀 (hover {Field<int>("boardHover")})");
+                yield return MoveTo(At(.15f, .04f));  // the dark sky above 雅美's cloak: nobody
+                Check(Field<int>("boardHover") == -1, $"mouse: the empty sky lights nobody (hover {Field<int>("boardHover")})");
+                var face = At(.72f, .2f);              // 热烈's face
+                yield return MoveTo(face);
+                Check(Field<int>("boardHover") == zebra && Lit() == zebra && Name() == "热烈", $"mouse: over 热烈's face lights her (hover {Field<int>("boardHover")}, 「{Name()}」, on {On(face)})");
+                Check(Mathf.Abs(Field<RectTransform>("boardCam").localScale.x - cam.localScale.x) < .05f, "mouse: hovering does not move the camera");
+                yield return MoveTo(face, true);
+                yield return MoveTo(face);
+                Check(Field<int>("soloChoice") == zebra, $"mouse: a click on her chooses 热烈 (choice {Field<int>("soloChoice")})");
+                Check(Clickable("出发") && Clickable("营地试炼"), "board: with a hero chosen 出发 and 营地试炼 are open");
+            }
+            finally
+            {
+                foreach (var d in real) InputSystem.EnableDevice(d);
+                if (mouse.added) InputSystem.RemoveDevice(mouse);
+            }
+            yield return null;
+
+            static int HeroIndex(string id) => CharacterDef.Roster.FindIndex(h => h.id == id);
         }
 
         /// The page's line breaking on sentences the notes do not have yet. Each sentence is pushed across the end of a

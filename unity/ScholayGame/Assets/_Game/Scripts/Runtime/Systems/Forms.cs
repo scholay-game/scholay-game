@@ -3,7 +3,7 @@ using UnityEngine;
 namespace ScholayGame
 {
     /// A parameter pack (SYSTEMS.md: 形态): stat modifiers + flags + bullet attribute + aura colour.
-    /// "只换参数包，不换模型": the rhino's three chambers, Buck's frenzy / vajra, Yami's summon styles.
+    /// "只换参数包，不换模型": the rhino's three chambers, Yami's summon styles.
     public class FormDef
     {
         public string id, name;

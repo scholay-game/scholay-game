@@ -7,8 +7,7 @@ namespace ScholayGame
         static readonly VehicleDetonationPreview[] Views = new VehicleDetonationPreview[5];
         static readonly Color Gold = new Color32(255, 192, 80, 250);
         static readonly Color Acid = new Color32(193, 229, 103, 250);
-        LineRenderer path, arrow;
-        SpriteRenderer cursor, blast;
+        SpriteRenderer cursor, blast, path, arrow;
 
         internal static void Show(int seat, Vector2 vehicleXZ, Vector2 targetXZ, Vector2 blastRadii, bool bus)
         {
@@ -38,22 +37,17 @@ namespace ScholayGame
             var area = new GameObject("爆炸范围");
             area.transform.SetParent(transform, false);
             blast = area.AddComponent<SpriteRenderer>();
-            path = Line("行驶方向", 2, .025f, false);
-            arrow = Line("前进箭头", 3, .045f, false);
+            // the route and its moving arrowhead are painted (FloorDecals/path-strip, path-arrow); code lays and tints them
+            path = Mark("行驶方向");
+            arrow = Mark("前进箭头");
+            arrow.sprite = FloorDecal.Strip("path-arrow");
         }
 
-        LineRenderer Line(string label, int count, float width, bool loop)
+        SpriteRenderer Mark(string label)
         {
             var obj = new GameObject(label);
             obj.transform.SetParent(transform, false);
-            var line = obj.AddComponent<LineRenderer>();
-            line.sharedMaterial = cursor.sharedMaterial;
-            line.useWorldSpace = true;
-            line.loop = loop;
-            line.widthMultiplier = width;
-            line.numCornerVertices = 2;
-            line.positionCount = count;
-            return line;
+            return obj.AddComponent<SpriteRenderer>();
         }
 
         void Draw(Vector2 start, Vector2 target, Vector2 radii, bool bus)
@@ -72,19 +66,14 @@ namespace ScholayGame
             path.enabled = arrow.enabled = distance > .25f;
             if (!path.enabled) return;
             path.sortingOrder = arrow.sortingOrder = order + 2;
-            path.startColor = new Color(color.r, color.g, color.b, .22f);
-            path.endColor = new Color(color.r, color.g, color.b, .70f);
-            path.SetPosition(0, from);
-            path.SetPosition(1, to);
-            Vector3 direction = delta / distance;
-            Vector3 side = new Vector3(-direction.y, direction.x, 0f);
-            float markerSize = Mathf.Min(.18f, distance * .22f);
-            Vector3 tip = from + delta * Mathf.Lerp(.35f, .82f, Mathf.Repeat(Time.time * .9f, 1f));
-            Vector3 basePoint = tip - direction * markerSize;
-            arrow.startColor = arrow.endColor = color;
-            arrow.SetPosition(0, basePoint + side * (markerSize * .6f));
-            arrow.SetPosition(1, tip);
-            arrow.SetPosition(2, basePoint - side * (markerSize * .6f));
+            path.color = new Color(color.r, color.g, color.b, .6f);
+            FloorDecal.Lay(path, "path-strip", from, to, .14f);
+            float markerSize = Mathf.Min(.36f, distance * .4f);
+            float t = Mathf.Repeat(Time.time * .9f, 1f);
+            arrow.color = new Color(color.r, color.g, color.b, Mathf.Min(1f, 4f * Mathf.Min(t, 1f - t) + .25f));   // fades at both ends of its run
+            arrow.transform.position = from + delta * Mathf.Lerp(.35f, .82f, t);
+            arrow.transform.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(delta.y, delta.x) * Mathf.Rad2Deg);
+            arrow.transform.localScale = Vector3.one * markerSize;
         }
     }
 }

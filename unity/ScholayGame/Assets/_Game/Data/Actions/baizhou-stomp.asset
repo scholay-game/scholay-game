@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: baizhou-stomp
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: baizhou-stomp
+  body:
+  - {fileID: -6029028998899476259, guid: f652bedf92fd24bcdbbb18f781bd8a52, type: 3}
+  - {fileID: 5619420322617064843, guid: f652bedf92fd24bcdbbb18f781bd8a52, type: 3}
+  - {fileID: -186846923829596373, guid: f652bedf92fd24bcdbbb18f781bd8a52, type: 3}
+  - {fileID: 3944583864416353915, guid: f652bedf92fd24bcdbbb18f781bd8a52, type: 3}
+  - {fileID: -6543960498974804925, guid: f652bedf92fd24bcdbbb18f781bd8a52, type: 3}
+  - {fileID: -928204712033580688, guid: f652bedf92fd24bcdbbb18f781bd8a52, type: 3}
+  - {fileID: 634642396990951898, guid: f652bedf92fd24bcdbbb18f781bd8a52, type: 3}
+  - {fileID: 363745075946133893, guid: f652bedf92fd24bcdbbb18f781bd8a52, type: 3}
+  - {fileID: -5757289976691440809, guid: f652bedf92fd24bcdbbb18f781bd8a52, type: 3}
+  over: []
+  frameSeconds:
+  - 0.1
+  - 0.11
+  - 0.12
+  - 0.13
+  - 0.14
+  - 0.09
+  - 0.08
+  - 0.13
+  - 0.13
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: 6
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

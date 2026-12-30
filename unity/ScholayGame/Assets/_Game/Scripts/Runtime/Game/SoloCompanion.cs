@@ -21,15 +21,19 @@ namespace ScholayGame
         {
             var leader = actor.Level.Player;
             var offset = Formation[Slot - 1];
-            return new Vector2(Mathf.Clamp(leader.X + offset.x * leader.Facing, actor.minX, actor.maxX),
+            var spot = new Vector2(Mathf.Clamp(leader.X + offset.x * leader.Facing, actor.minX, actor.maxX),
                 Mathf.Clamp(leader.Depth + offset.y, DepthBody.MinDepth, DepthBody.MaxDepth));
+            return RoomSpace.Walk != null ? RoomSpace.Walk.Nearest(spot) : FunFishing.OffBasin(spot);
         }
+
+        internal static bool StandStill;   // a check measures one hero: the others leave its enemies alone
 
         internal void Tick()
         {
             var level = actor.Level;
             var leader = level.Player;
             actor.autoMove = Vector2.zero;
+            if (StandStill) return;
             if (!actor.IsAlive || !leader.IsAlive || level.Completed || (level.Story && level.Story.Showing)) return;
 
             // Companions hold their ground between fights. Floor.Nearest excludes practice dummies.
@@ -59,7 +63,7 @@ namespace ScholayGame
                     var skills = actor.Skills;
                     // Prefer an available advanced move, falling back to the main route's core.
                     for (int i = skills.Count - 1; i >= 0; i--)
-                        if (skills[i] != null && !skills[i].passive && skills[i].CooldownLeft <= 0f) { skill = i; break; }
+                        if (skills[i] != null && !skills[i].passive && !skills[i].WaitingForEnd && skills[i].CooldownLeft <= 0f) { skill = i; break; }
                 }
                 nextSkill = Time.time + 5f + Slot * .5f;
                 if (actor.UseSkill(skill)) return;

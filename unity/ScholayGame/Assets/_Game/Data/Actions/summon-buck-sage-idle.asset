@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: summon-buck-sage-idle
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: summon-buck-sage-idle
+  body:
+  - {fileID: 3337755662135864511, guid: bac374089bb8c47a38646bc6f497d823, type: 3}
+  - {fileID: -6115959871503064989, guid: bac374089bb8c47a38646bc6f497d823, type: 3}
+  - {fileID: 7533212175196390457, guid: bac374089bb8c47a38646bc6f497d823, type: 3}
+  - {fileID: 2919591878081333471, guid: bac374089bb8c47a38646bc6f497d823, type: 3}
+  - {fileID: 3629204537796575479, guid: bac374089bb8c47a38646bc6f497d823, type: 3}
+  - {fileID: -6404031513938581460, guid: bac374089bb8c47a38646bc6f497d823, type: 3}
+  - {fileID: -6661336017722287703, guid: bac374089bb8c47a38646bc6f497d823, type: 3}
+  - {fileID: -7914773934185214020, guid: bac374089bb8c47a38646bc6f497d823, type: 3}
+  over: []
+  frameSeconds:
+  - 0.15
+  - 0.15
+  - 0.15
+  - 0.15
+  - 0.15
+  - 0.15
+  - 0.15
+  - 0.15
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

@@ -4,13 +4,19 @@ using UnityEngine;
 
 namespace ScholayGame
 {
-    /// The nine-slot row: slots 1-6 are the six route cores on their universal inputs, slots 7-9 are number keys 1-3.
-    /// In play the number keys hold the main route's middle A, B and ultimate in the order the player dragged them
-    /// (RunSkillGrowth.keys), and the row shows each move greyed until it is learned. The camp trial puts the route
-    /// picked in 技能配置 on the number keys, in its own dragged order.
+    /// The skill row: slots 1-6 are the six route cores on their universal inputs, slots 7-14 the eight quick slots on
+    /// number keys 1-8 (第 5 阶段技能栏, 策划稿第八十九、九十一段). In play the quick slots hold the middle moves and ultimates
+    /// the player put there (RunSkillGrowth.keys; a move newly learned takes the first free one); the main route's A, B and
+    /// ultimate start on keys 1-3 and show greyed until learned. A move learned past the eighth stays off the row and is
+    /// cast by its 搓招 only. The camp trial puts the route picked in 技能配置 on keys 1-3, in its own dragged order.
+    ///
+    /// 「槽位 → 招」(planning/地牢关卡与装备 9.3): this class is the one place that knows which move sits on which slot.
+    /// Locate gives the move on a slot, SlotOf the slot of a move; the universal inputs (PlayerController.TriggerSlot),
+    /// the row, the camp bar and the kits all go through them, so the layout can change (phase 4: any route learnable,
+    /// phase 5: eight quick slots) here alone. The kits themselves only know moves by id.
     internal static class SkillLoadout
     {
-        internal const int Count = 9, Cores = 6;
+        internal const int Count = 14, Cores = 6;
         static readonly Dictionary<string, int> openRoutes = new(), practiceRoutes = new();
         static readonly Dictionary<string, int[]> practiceKeys = new();
 
@@ -30,9 +36,27 @@ namespace ScholayGame
         /// middle A, B and ultimate. Also the rule of the earlier permanent study record and its six-core layout.
         internal static bool Playable(string hero, int route, int stage) => stage == 0 || route == OpenRoute(hero);
 
-        /// The fixed layout: slot `slot` with `main` on the number keys in A, B, ultimate order.
-        internal static int Route(int slot, int main) => slot < Cores ? slot : main;
-        internal static int Stage(int slot) => slot < Cores ? 0 : slot - Cores + 1;
+        /// 学招改占用 第 4 阶段: in a run every route's middle A, B and ultimate can be learned, not only the main route's
+        /// (六条路线都能学). Playable keeps the older rule for the permanent study record.
+        internal static bool Learnable(string hero, int route, int stage) =>
+            !string.IsNullOrEmpty(hero) && route >= 0 && route < Cores && stage >= 0 && stage < RunSkillGrowth.Stages;
+
+        /// The fixed layout: slot `slot` with `main` on keys 1-3 in A, B, ultimate order (-1 stage: keys 4-8, empty).
+        internal static int Route(int slot, int main) => slot < Cores ? CoreRoute(slot) : main;
+        internal static int Stage(int slot) => slot < Cores ? 0 : slot - Cores + 1 < RunSkillGrowth.Stages ? slot - Cores + 1 : -1;
+
+        /// The slot of route `route`'s core, and the route whose core is on `slot` (-1: none). Today each core sits on the
+        /// slot of its own universal input.
+        internal static int CoreSlot(int route) => route >= 0 && route < Cores ? route : -1;
+        internal static int CoreRoute(int slot) => slot >= 0 && slot < Cores ? slot : -1;
+
+        /// The slot holding route `route`'s stage `stage` (Locate's inverse), or -1 when it is not on the row.
+        internal static int SlotOf(string hero, int route, int stage, int main, RunSkillGrowth growth)
+        {
+            for (int slot = 0; slot < Count; slot++)
+                if (Locate(hero, slot, main, growth, out int r, out int s) && r == route && s == stage) return slot;
+            return -1;
+        }
 
         /// The route and stage on row slot `slot`. `growth` is the run's in play; null in the camp trial, where `main`
         /// (the route picked in 技能配置) fills the number keys in the trial's dragged order.
@@ -40,9 +64,9 @@ namespace ScholayGame
         {
             route = stage = -1;
             if (slot < 0 || slot >= Count) return false;
-            if (slot < Cores) { route = slot; stage = 0; return true; }
-            int node = growth != null ? growth.KeyNode(slot - Cores) :
-                main < 0 ? -1 : RunSkillGrowth.Node(main, PracticeStage(hero, slot - Cores));
+            if (slot < Cores) { route = CoreRoute(slot); stage = 0; return route >= 0; }
+            int trial = growth != null || main < 0 ? -1 : PracticeStage(hero, slot - Cores);   // -1: an empty trial key
+            int node = growth != null ? growth.KeyNode(slot - Cores) : trial < 0 ? -1 : RunSkillGrowth.Node(main, trial);
             if (node < 0) return false;
             route = node / RunSkillGrowth.Stages;
             stage = node % RunSkillGrowth.Stages;
@@ -57,9 +81,9 @@ namespace ScholayGame
             var growth = p.RunGrowth;
             if (growth != null)
                 return Locate(p.Def.id, slot, OpenRoute(p.Def.id), growth, out int route, out int stage) &&
-                    growth.Level(route, stage) <= 0 && Playable(p.Def.id, route, stage) ? PracticeSkillBook.GuideId(p.Def.id, route, stage) : null;
+                    growth.Level(route, stage) <= 0 && Learnable(p.Def.id, route, stage) ? PracticeSkillBook.GuideId(p.Def.id, route, stage) : null;
             // no run growth: a main-route stage on keys 1-3 that the equipped choice leaves out
-            if (kit.GuideChoice < 0 || slot < Cores) return null;
+            if (kit.GuideChoice < 0 || slot < Cores || Stage(slot) < 0) return null;
             int open = OpenRoute(p.Def.id);
             var skills = kit.Skills;
             if (open < 0 || skills != null && slot < skills.Count && skills[slot] != null) return null;
@@ -73,17 +97,20 @@ namespace ScholayGame
         internal static int PracticeStage(string hero, int key)
         {
             var order = PracticeKeys(hero);
-            return key >= 0 && key < order.Length ? order[key] : -1;
+            return key >= 0 && key < order.Length && order[key] > 0 ? order[key] : -1;
         }
 
+        // The trial's eight keys, each a stage of the picked route (1 middle A, 2 middle B, 3 ultimate) or 0 (empty). Saves
+        // from the three-key row (v1: three digits) keep their order on keys 1-3.
         static int[] PracticeKeys(string hero)
         {
             hero ??= "";
             if (practiceKeys.TryGetValue(hero, out var order)) return order;
             string saved = PlayerPrefs.GetString(PracticeKeysKey(hero), "");
-            order = saved.Length == RunSkillGrowth.Keys ? saved.Select(c => c - '0').ToArray() : null;
-            if (order == null || !order.OrderBy(stage => stage).SequenceEqual(Enumerable.Range(1, RunSkillGrowth.Keys)))
-                order = Enumerable.Range(1, RunSkillGrowth.Keys).ToArray();
+            order = saved.Length > 0 && saved.Length <= RunSkillGrowth.Keys && saved.All(c => c >= '0' && c <= '3')
+                ? saved.Select(c => c - '0').Concat(Enumerable.Repeat(0, RunSkillGrowth.Keys - saved.Length)).ToArray() : null;
+            if (order == null || !order.Where(stage => stage > 0).OrderBy(stage => stage).SequenceEqual(Enumerable.Range(1, RunSkillGrowth.Stages - 1)))
+                order = Enumerable.Range(0, RunSkillGrowth.Keys).Select(key => key + 1 < RunSkillGrowth.Stages ? key + 1 : 0).ToArray();
             practiceKeys[hero] = order;
             return order;
         }
@@ -99,7 +126,7 @@ namespace ScholayGame
             return true;
         }
 
-        /// 营地试炼: the route whose middle A, B and ultimate sit on keys 7-9, picked in 技能配置.
+        /// 营地试炼: the route whose middle A, B and ultimate sit on the quick slots, picked in 技能配置.
         internal static int PracticeRoute(string hero)
         {
             if (practiceRoutes.TryGetValue(hero, out int cached)) return cached;

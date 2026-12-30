@@ -1,0 +1,97 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7ffec6fe2e38344d0924be2d3a595c1b, type: 3}
+  m_Name: fsk
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.SceneArt
+  space:
+    width: 0
+    height: 0
+    front: 0
+    back: 0
+    ambient: 1
+  pieces: {fileID: 0}
+  standing: []
+  water: {fileID: 0}
+  waterAt: {x: 0, y: 0}
+  walkWidth: 0
+  walkHeight: 0
+  walk: 
+  outdoor: 0
+  backdrop:
+  - sprite: {fileID: 21300000, guid: 5b41251b645ff4fecbb8b6884977cf27, type: 3}
+    x: -9.6
+    y: -5.4
+    depth: 0
+    parallax: 1
+    anchor: 
+  - sprite: {fileID: 21300000, guid: a247cfeefe9dc4d26bd4b71eef845f19, type: 3}
+    x: 14.4
+    y: -5.4
+    depth: 0
+    parallax: 1
+    anchor: 
+  perspectiveFloor: {fileID: 21300000, guid: 9f847bd49521b49a6b6a4d7628f54973, type: 3}
+  floorTile: {fileID: 0}
+  floorTilePhase: 0
+  overlays: []
+  props: []
+  foreground:
+  - sprite: {fileID: 21300000, guid: 29936b22bfb3647539dd97cb33159faa, type: 3}
+    x: -5.13
+    y: -2.7
+    depth: 0
+    parallax: 1.3
+    anchor: 
+  - sprite: {fileID: 21300000, guid: 830778e3ca10f4f1a8a60ed18244f589, type: 3}
+    x: 2.95
+    y: -0.4
+    depth: 0
+    parallax: 1.3
+    anchor: 
+  - sprite: {fileID: 21300000, guid: 15f0adc77023244409adbc3edf9b628a, type: 3}
+    x: 33.26
+    y: -1.25
+    depth: 0
+    parallax: 1.3
+    anchor: 
+  foregroundFill: 0
+  floorColor: {r: 0.351, g: 0.299, b: 0.215, a: 1}
+  doorLamp: {x: 36.69, y: 1.33}
+  floorPeriod: 0
+  lights:
+  - pos: {x: 10.68, y: 3.76}
+    radius: 4.4
+    intensity: 1.08
+    color: {r: 1, g: 0.92, b: 0.74, a: 1}
+    spillEnd: {x: 10.68, y: -15.29}
+    spillWidths: {x: 0.5, y: 10.22}
+    spillGain: 0.3
+    blocker: {x: 0, y: 0, z: 0}
+    mode: steady
+    follow: 0
+  - pos: {x: 18.36, y: 3.76}
+    radius: 4.4
+    intensity: 1.08
+    color: {r: 1, g: 0.92, b: 0.74, a: 1}
+    spillEnd: {x: 18.36, y: -15.29}
+    spillWidths: {x: 0.5, y: 10.22}
+    spillGain: 0.3
+    blocker: {x: 0, y: 0, z: 0}
+    mode: steady
+    follow: 0
+  emitters:
+  - kind: dust
+    pos: {x: 0, y: 0}
+    size: {x: 1, y: 1}
+    order: 0
+  dressing: []
+  critters: []

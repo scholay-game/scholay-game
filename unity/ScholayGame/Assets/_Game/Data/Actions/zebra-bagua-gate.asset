@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: zebra-bagua-gate
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: zebra-bagua-gate
+  body:
+  - {fileID: 4995644334127877189, guid: 5d4a9052f24d14d99b427c63b6208a36, type: 3}
+  - {fileID: -6827732794325456139, guid: 5d4a9052f24d14d99b427c63b6208a36, type: 3}
+  - {fileID: 1026220961962178842, guid: 5d4a9052f24d14d99b427c63b6208a36, type: 3}
+  - {fileID: -663251816965786024, guid: 5d4a9052f24d14d99b427c63b6208a36, type: 3}
+  - {fileID: 8099485309918595740, guid: 5d4a9052f24d14d99b427c63b6208a36, type: 3}
+  - {fileID: 5083631589569688451, guid: 5d4a9052f24d14d99b427c63b6208a36, type: 3}
+  - {fileID: 5509620560371007344, guid: 5d4a9052f24d14d99b427c63b6208a36, type: 3}
+  - {fileID: 2115638836441384559, guid: 5d4a9052f24d14d99b427c63b6208a36, type: 3}
+  - {fileID: -2141939037693122197, guid: 5d4a9052f24d14d99b427c63b6208a36, type: 3}
+  - {fileID: -3668626607692471450, guid: 5d4a9052f24d14d99b427c63b6208a36, type: 3}
+  - {fileID: -7219560460921524278, guid: 5d4a9052f24d14d99b427c63b6208a36, type: 3}
+  over: []
+  frameSeconds:
+  - 0.12
+  - 0.42
+  - 0.18
+  - 0.26
+  - 0.26
+  - 0.38
+  - 0.3
+  - 0.12
+  - 0.13
+  - 0.12
+  - 0.09
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  bakedMuzzleLower: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: 7
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

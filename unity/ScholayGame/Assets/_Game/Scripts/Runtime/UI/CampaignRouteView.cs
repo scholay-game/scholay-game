@@ -21,13 +21,6 @@ namespace ScholayGame
             Next = next;
         }
 
-        internal string Status(int index)
-        {
-            if (index == Current) return "当前位置";
-            if (index == Next) return "下一站";
-            return index < Next ? "已通过" : "未到达";
-        }
-
         /// The stop's name (CampaignState.Route names each one: the camp or the room before, the chapter's rooms,
         /// then where the stretch leads: the next chapter, the final or the camp).
         internal string RoomName(int index)
@@ -41,14 +34,14 @@ namespace ScholayGame
     // host's snapshot on LAN guests. Rebuilt with the room, never every frame.
     internal static class CampaignRouteView
     {
-        static readonly Color Current = new Color32(246, 204, 88, 255);
+        internal static readonly Color Current = new Color32(246, 204, 88, 255);   // the stop the party stands on (SingleExitUiPlaytest)
         static readonly Color Passed = new Color32(99, 185, 142, 255);
         static readonly Color Ahead = new Color32(164, 155, 132, 255);
         static readonly Color Paper = new Color32(236, 225, 199, 255);
 
         internal static RectTransform Draw(RectTransform parent, CampaignRoute route)
         {
-            const float width = 916, height = 310;
+            const float width = 916, height = 260;   // no status line under the names any more
             var panel = Rect(parent, "战役路线", 0, 0, width, height);
             panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(.5f, .5f);
             panel.anchoredPosition = Vector2.zero;
@@ -77,8 +70,8 @@ namespace ScholayGame
                 if (i >= route.Next && i != route.Current)
                     Fill(node, "内圈", 2, 2, side - 4, side - 4, UiSkin.PanelFill);
 
+                // the node's colour says passed, here or ahead: no status words under it (第五张清单删字)
                 Caption(panel, route.RoomName(i), 23, x - cell / 2, y + 21, cell, 39, tone, TextAnchor.MiddleCenter);
-                Caption(panel, route.Status(i), 16, x - cell / 2, y + 66, cell, 29, tone, TextAnchor.MiddleCenter);
             }
             return panel;
         }

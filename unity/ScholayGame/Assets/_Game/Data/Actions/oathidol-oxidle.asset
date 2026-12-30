@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: oathidol-oxidle
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: oathidol-oxidle
+  body:
+  - {fileID: 4982535284016791477, guid: 0fd733535ac3e433da541e20314c32c5, type: 3}
+  - {fileID: 6015910119900031599, guid: 0fd733535ac3e433da541e20314c32c5, type: 3}
+  - {fileID: 8597150201284352985, guid: 0fd733535ac3e433da541e20314c32c5, type: 3}
+  - {fileID: -3413826758032188093, guid: 0fd733535ac3e433da541e20314c32c5, type: 3}
+  - {fileID: -7314576975623051621, guid: 0fd733535ac3e433da541e20314c32c5, type: 3}
+  - {fileID: 3991528831939497926, guid: 0fd733535ac3e433da541e20314c32c5, type: 3}
+  over: []
+  frameSeconds:
+  - 0.17
+  - 0.17
+  - 0.17
+  - 0.17
+  - 0.17
+  - 0.17
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

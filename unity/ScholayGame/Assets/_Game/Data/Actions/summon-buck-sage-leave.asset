@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: summon-buck-sage-leave
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: summon-buck-sage-leave
+  body:
+  - {fileID: -1524934347502493643, guid: e59e0e0149d194fd48395ac2f4f72ad9, type: 3}
+  - {fileID: 9183027530332316842, guid: e59e0e0149d194fd48395ac2f4f72ad9, type: 3}
+  - {fileID: -6329541686497103003, guid: e59e0e0149d194fd48395ac2f4f72ad9, type: 3}
+  - {fileID: 3471736308346117750, guid: e59e0e0149d194fd48395ac2f4f72ad9, type: 3}
+  - {fileID: -3763823028803235427, guid: e59e0e0149d194fd48395ac2f4f72ad9, type: 3}
+  over: []
+  frameSeconds:
+  - 0.06
+  - 0.07
+  - 0.09
+  - 0.06
+  - 0.06
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: 3
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

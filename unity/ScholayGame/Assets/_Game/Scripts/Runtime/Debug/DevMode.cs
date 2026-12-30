@@ -34,7 +34,7 @@ namespace ScholayGame
             // keep running while the panel window has focus (players' release builds still pause when unfocused)
             Application.runInBackground = true;
             // development builds open in a window so the panel window can sit next to the game (F10 toggles fullscreen)
-            if (!Application.isEditor && !Application.isBatchMode) Screen.SetResolution(1600, 900, FullScreenMode.Windowed);
+            if (!Application.isEditor && !Application.isBatchMode && !Application.isMobilePlatform && !GraphicsSettings.Kept) Screen.SetResolution(1600, 900, FullScreenMode.Windowed);
         }
 
         void OnDestroy()
@@ -212,10 +212,10 @@ namespace ScholayGame
 
                 if (p.State == PlayerState.Melee || p.InAirMelee)
                 {
-                    int stage = p.ActiveMeleeStage;
-                    float f = p.Facing, x0 = p.Body.x - .3f * f, x1 = p.Body.x + p.MeleeReach(stage) * f;
-                    float low = Mathf.Max(0f, p.Body.height - p.MeleeHeight(stage));
-                    overlay.Box(new Vector2(Mathf.Min(x0, x1), g.y + low), new Vector2(Mathf.Max(x0, x1), g.y + p.Body.height + p.MeleeHeight(stage)), ColMelee);
+                    var s = p.MeleeStrikeFor(p.ActiveMeleeStage, p.InAirMelee);
+                    float f = p.Facing, x0 = p.Body.x - s.behind * f, x1 = p.Body.x + s.reach * f;
+                    float low = Mathf.Max(0f, p.Body.height - s.height);
+                    overlay.Box(new Vector2(Mathf.Min(x0, x1), g.y + low), new Vector2(Mathf.Max(x0, x1), g.y + p.Body.height + s.height), ColMelee);
                 }
                 if (p.State == PlayerState.Air && p.AirShotsThisJump < PlayerController.MaxAirShots)
                 {   // where the next air shot would go
@@ -326,11 +326,12 @@ namespace ScholayGame
         void Styles()
         {
             if (badge != null) return;
-            badge = new GUIStyle(GUI.skin.label) { fontSize = 20, fontStyle = FontStyle.Bold, alignment = TextAnchor.UpperRight, normal = { textColor = new Color(1f, 0.8f, 0.45f) } };
-            hint = new GUIStyle(GUI.skin.label) { fontSize = 15, alignment = TextAnchor.LowerRight, normal = { textColor = new Color(0.75f, 0.85f, 0.8f, 0.85f) } };
+            var font = UiSkin.UiFont;   // the skin's own font falls back to the system's: on iOS a Japanese one, without 发 单 冻
+            badge = new GUIStyle(GUI.skin.label) { font = font, fontSize = 20, fontStyle = FontStyle.Bold, alignment = TextAnchor.UpperRight, normal = { textColor = new Color(1f, 0.8f, 0.45f) } };
+            hint = new GUIStyle(GUI.skin.label) { font = font, fontSize = 15, alignment = TextAnchor.LowerRight, normal = { textColor = new Color(0.75f, 0.85f, 0.8f, 0.85f) } };
             var on = new Texture2D(1, 1); on.SetPixel(0, 0, new Color(1f, 0.76f, 0.45f, 0.95f)); on.Apply();
             var off = new Texture2D(1, 1); off.SetPixel(0, 0, new Color(0.1f, 0.2f, 0.17f, 0.85f)); off.Apply();
-            keyOn = new GUIStyle(GUI.skin.box) { fontSize = 16, alignment = TextAnchor.MiddleCenter, normal = { background = on, textColor = Color.black } };
+            keyOn = new GUIStyle(GUI.skin.box) { font = font, fontSize = 16, alignment = TextAnchor.MiddleCenter, normal = { background = on, textColor = Color.black } };
             keyOff = new GUIStyle(keyOn) { normal = { background = off, textColor = new Color(0.8f, 0.9f, 0.85f) } };
         }
 
@@ -351,13 +352,18 @@ namespace ScholayGame
                 Screen.SetResolution(1600, 900, FullScreenMode.Windowed);
         }
 
+        /// The corner labels (DEV · 无敌, F1 开发者面板) are not drawn: films shown to the lead.
+        internal static bool HideLabels;
+
         void OnGUI()
         {
+            if (HideLabels) return;   // a film for the lead (DevApi devlabels)
             Styles();
             float scale = Mathf.Max(0.6f, Screen.height / 1080f);
             GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1));
             float sw = Screen.width / scale, sh = Screen.height / scale;
             if (Dev.ShowInput) DrawKeys(sw, sh);
+            if (WindupFilm.Current) return;   // a film shows the game alone
             Badges(sw);
             GUI.Label(new Rect(sw - 420, sh - 52, 410, 24), DevServer.Running ? "F1 开发者面板（单独窗口）" : "开发者面板未启动", hint);
         }
@@ -372,7 +378,7 @@ namespace ScholayGame
             if (Dev.ShowHitboxes) list.Add("判定框");
             if (Enemy.AiPaused) list.Add("怪物冻结");
             if (list.Count == 0) return;
-            GUI.Label(new Rect(sw - 520, 100, 500, 26), "DEV · " + string.Join(" · ", list), badge);
+            GUI.Label(new Rect(sw - 520, 124, 500, 26), "DEV · " + string.Join(" · ", list), badge);
         }
 
         static readonly (string label, Key[] keys)[] KeyMap =

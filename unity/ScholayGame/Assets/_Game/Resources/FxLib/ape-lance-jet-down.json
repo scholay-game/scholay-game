@@ -1,0 +1,42 @@
+{
+ "id": "ape-lance-jet-down",
+ "source": "scripts/last_bosses_art.py",
+ "credit": "Scholay Game (own)",
+ "frames": 5,
+ "rects": [
+  4,
+  148,
+  92,
+  68,
+  100,
+  148,
+  92,
+  68,
+  4,
+  76,
+  92,
+  68,
+  100,
+  76,
+  92,
+  68,
+  4,
+  4,
+  92,
+  68
+ ],
+ "pivot": [
+  0.9130434782608695,
+  0.5
+ ],
+ "ppu": 55.248618784530386,
+ "fps": 16,
+ "loop": false,
+ "contact": 0,
+ "blend": "alpha",
+ "pixel": true,
+ "light": [],
+ "light_range": 0.0,
+ "spawn_from": 0,
+ "spawn_life": 1.0
+}

@@ -19,6 +19,7 @@ namespace ScholayGame
             internal Vector2 at;
             internal readonly float facing,castDepth;
             internal int glyph;
+            internal bool bursts;   // 元素之门: its 30th shot is out
             internal GateState(Vector2 cast,float face)
             {
                 facing=face;
@@ -26,6 +27,7 @@ namespace ScholayGame
                 castDepth=Mathf.Clamp(cast.y,center-Span*.34f,center+Span*.34f);
                 at=new Vector2(cast.x+face*(1.65f-Skew*(castDepth-center)/Span),center);
             }
+            internal bool cut;   // she has left the room: no melting, it is gone at once
             internal Vector2 Mouth(float depth)
             {
                 depth=Mathf.Clamp(depth,at.y-Span*.5f,at.y+Span*.5f);
@@ -36,168 +38,211 @@ namespace ScholayGame
                 return Mouth(index%3==0?castDepth:at.y+(index%3==1?-.28f:.28f)*Span);
             }
         }
-        const string GateArt="spirit-gate";
+        /// One of her doors of light (主创 12-22/23: a sheet of light with no frame, soft on every side): its sheet, and
+        /// <sheet>-floor for the light at its foot, hold the rise, the shimmer, the melting and, for some, the bursting
+        /// (scripts/build_light_gate.py). <sheet>-dark is what the door takes away from the room behind it (八卦阵's ink).
+        sealed class LightDoor
+        {
+            internal readonly string art;
+            readonly int rise,loop,melt,burst; readonly float fps; readonly bool swings,spins; readonly Color tint;
+            internal LightDoor(string art,int rise,int loop,int melt,float fps,Color tint,bool swings=false,bool spins=false,int burst=0)
+            {
+                this.art=art;this.rise=rise;this.loop=loop;this.melt=melt;this.fps=fps;this.tint=tint;this.swings=swings;this.spins=spins;this.burst=burst;
+            }
+            internal string Floor=>art+"-floor";
+            internal string Dark=>art+"-dark";
+            internal bool Owns(string id)=>id.StartsWith(art,System.StringComparison.Ordinal) && (id==art || id==Floor || id==Dark);
+            internal float MeltSeconds=>melt/20f;
+            internal GateView View(Transform parent,GateState gate)=>new(parent,gate,Motion(art),Motion(Floor),Motion(Dark),tint);
+            /// The rise over the first .32 s (what it lets out leaves as it stands), then the shimmer: round and round, or
+            /// back and forth (swings) when its last frame does not lead back into its first.
+            internal int Pose(float time)
+            {
+                if(time<.32f) return Mathf.Min(rise-1,(int)(time/.32f*rise));
+                int k=(int)((time-.32f)*fps);
+                if(!swings) return rise+k%loop;
+                k%=2*loop-2;
+                return rise+(k<loop?k:2*loop-2-k);
+            }
+            /// Its end, from the moment `time` of its standing. A picture that turns or rolls (spins) first runs on, fast, to
+            /// where the melting takes it up, or the picture would jump. bursting: torn outward at once instead.
+            internal IEnumerable<int> End(float time,bool bursting)
+            {
+                if(bursting)
+                {
+                    for(float t=0f;t<burst/20f;t+=Time.deltaTime) yield return rise+loop+melt+Mathf.Min(burst-1,(int)(t*20f));
+                    yield break;
+                }
+                if(spins && time>=.32f && Pose(time)-rise>3) for(float k=Pose(time)-rise;k<loop;k+=Time.deltaTime*SpinOut) yield return rise+(int)k;
+                for(float t=0f;t<MeltSeconds;t+=Time.deltaTime) yield return rise+loop+Mathf.Min(melt-1,(int)(t*20f));
+            }
+            const float SpinOut=100f;   // frames a second: a whole turn of 八卦阵 in .6 s
+        }
+        // 符咒之门 (主创 12-22: a see-through sheet of light, standing on the floor in the room's own slant).
+        // 召唤之门: moss-green water light, the shadows of her dogs pressing on it from inside (concept approved 12-23)
+        // 木之灵's: sun through leaves, the hanging vines dark against it, swaying aside; it goes out and its leaves drift down.
+        // 火焰之门: a thin dark red sheet with burning cracks; at the end it burns down like paper, shedding ash and sparks.
+        // 元素之门: flames, frost and lightning painted on one sheet that rolls up, three rounds in its 15 s; torn outward by its
+        // 30th shot, or gone quietly. 八卦阵: ink and milk turning; at the end wound together and gone in a few wisps of smoke.
+        static readonly LightDoor TalismanDoor=new("talisman-light-gate",8,12,16,20f,new Color(1f,.92f,.75f,.43f),swings:true),
+            RecallDoor=new("recall-light-gate",8,24,16,13f,new Color(1f,.94f,.88f,.5f)),
+            WoodDoor=new("wood-light-gate",8,36,16,13f,new Color(.92f,1f,.8f,.30f)),
+            FireDoor=new("fire-light-gate",8,24,16,13f,new Color(1f,.95f,.9f,.62f)),
+            ElementDoor=new("element-light-gate",8,48,16,48f*3f/(UaSeconds-.32f),new Color(1f,1f,1f,.325f),spins:true,burst:8),
+            TrigramDoor=new("trigram-light-gate",8,60,16,14f,new Color(1f,.97f,.9f,.56f),spins:true);
+        static readonly LightDoor[] LightDoors={TalismanDoor,RecallDoor,WoodDoor,FireDoor,ElementDoor,TrigramDoor};
+        const float SheetHeight=3.5f;   // of a door of light, its picture's 287 of 512
+        /// A point of the sheet: u along the sill from its near end, v down from its top edge.
+        static Vector3 OnSheet(GateState g,float u,float v)
+        {
+            var at=g.Mouth(g.at.y+(u-.5f)*GateState.Span);
+            return Floor.Point(at.x,at.y,(1f-v)*SheetHeight);
+        }
+        /// What falls from a door while it goes (engine particles; each co-op guest rolls its own): `from`..`to` is the
+        /// part of the melting this frame covers, 0-1.
+        static void Shed(WizardSpell spell,GateState g,float from,float to)
+        {
+            int order=Floor.Order(g.at.y)+8;
+            bool wood=spell==WizardSpell.Wood; int beats=wood?9:10;
+            if(!wood && spell!=WizardSpell.FireGate) return;
+            for(int i=0;i<beats;i++)
+            {
+                float at=wood ? i*.028f : (i+.5f)/beats*.86f;
+                if(at<from || at>=to) continue;
+                if(wood) FxBurst.Play("gate-leaves",OnSheet(g,(i+.5f)/beats,Random.Range(.25f,.6f)),order,left:Random.value<.5f,share:true);
+                else FxBurst.Play("gate-ash",OnSheet(g,Mathf.Repeat(i*.382f+.1f,.84f)+.08f,Mathf.Clamp01(1.5f*at-.12f)),order,left:Random.value<.5f,share:true);
+            }
+        }
+        /// A picture of one of her doors, for a co-op guest looking it up by name (ResolveSprite).
+        static bool IsDoor(string id)
+        {
+            foreach(var door in LightDoors) if(door.Owns(id)) return true;
+            return false;
+        }
+        // 火焰之门 (zebra.ustadi.charge.ult, Ub's ultimate; 主创 12-21 「照旧」, damage raised): the gate walks forward 7 s and
+        // lays a strip of fire across its width every half second (14 strips); a strip burns 6 s, a tick every .6 s. An enemy
+        // standing in the path sits in about four strips (the gate moves .56 a beat, a strip catches 1.46 plus the enemy's
+        // width across): FireGateTick × about 38 ticks ≈ 720.
+        internal const int FireGateTick = 19, FireGateStrips = 14;
         readonly Dictionary<WizardSpell,GateState> gates=new();
         IEnumerator Gate(WizardSpell spell)
         {
             var g=new GateState(At,hero.Facing);
             gates[spell]=g;
-            Color color=spell switch {WizardSpell.FireGate=>Ember,WizardSpell.Wood=>Moss,
-                WizardSpell.TalismanGate=>new Color32(192,155,73,255),WizardSpell.TrigramGate=>Bone,
-                WizardSpell.ElementGate=>Tide,_=>Violet};
             var door=NewVisual(spell+" · 移动的门");
-            var art=new GateView(door.transform,g,Motion(GateArt),Color.Lerp(Color.white,color,.30f));
+            var light=spell switch {WizardSpell.Wood=>WoodDoor,WizardSpell.FireGate=>FireDoor,_=>RecallDoor};
+            var art=light.View(door.transform,g);
+            GameAudio.Action(GameAudio.Cue.LightGateOpen,g.at.x);
             float time=0f,beat=.32f;
             var recalled=spell==WizardSpell.Recall?RecallPets():null;
-            LanVisual.Track(door.transform);   // co-op guests draw the door too; they cut its strips by name (ResolveSprite)
+            float trail=spell==WizardSpell.FireGate?PowerOf(spell):1f;
+            LanVisual.Track(door.transform);   // co-op guests draw the door too, its pictures found by name (ResolveSprite)
             if(spell==WizardSpell.Wood) StartForm(spell,14f,g);
-            int released=0,volley=0;
-            bool driven=spell==WizardSpell.ElementGate;   // the element gate fires only while J is held or mashed
-            if(driven && !FireSupply.Begin(hero,skills[spell],"zebra.ustadi.rapid",38,"发",7f,.18f,
-                _=>Orb(g.Exit(volley++),g.facing,Tide),()=>{ if(gates.TryGetValue(spell,out var open) && open==g) gates.Remove(spell); }))
-            { gates.Remove(spell); RemoveVisual(door); yield break; }
-            while(Active && (time<7f || recalled!=null && released<recalled.Count) &&
+            int released=0, strips=0;
+            float stripX=float.NaN;
+            float stands=7f;   // seconds; 召唤之门 of light melts once its last summon is out
+            while(Active && (time<stands || recalled!=null && released<recalled.Count) &&
                 gates.TryGetValue(spell,out var current) && current==g)
             {
                 float dt=Time.deltaTime;time+=dt;
                 g.at.x=Mathf.Clamp(g.at.x+g.facing*1.12f*dt,hero.minX+GateState.Skew*.5f,hero.maxX-GateState.Skew*.5f);
                 door.transform.position=Floor.Point(g.at.x,g.at.y);
-                art.SetPose(time<.14f?0:time<.32f?1:2+((int)((time-.32f)*2f)%2));
+                art.SetPose(light.Pose(time));
                 if(time>=beat)
                 {
                     switch(spell)
                     {
-                        case WizardSpell.FireGate: StartCoroutine(BurningTrail(g.at,g.facing)); break;
+                        case WizardSpell.FireGate:
+                            if(strips==0) SkillMoments.Release(hero,IdOf(spell),g.at);   // 出手时刻: the gate stands, the first strip
+                            SkillMoments.Segment(hero,IdOf(spell),strips,FireGateStrips,g.at);   // 每段: each strip of fire
+                            strips++;
+                            // held up against the room's edge, it lays no more strips on top of the last one
+                            if(float.IsNaN(stripX) || Mathf.Abs(g.at.x-stripX)>.28f)
+                            {
+                                stripX=g.at.x;
+                                StartCoroutine(BurningTrail(g.at,g.facing,trail));
+                            }
+                            break;
                         case WizardSpell.Recall:
                             if(released<recalled.Count)
-                            { RestorePet(recalled[released],g.Exit(released),g.facing); released++; }
+                            {   // the gate's own summons now: 15 s (主创 12-21), then they leave
+                                var pet=recalled[released];
+                                pet.by=WizardSpell.Recall; pet.leaveAt=Time.time+SkillRules.SummonSeconds;
+                                RestorePet(pet,RecallExit(g,released),g.facing); released++;
+                                StartCoroutine(OutOfShadow(pet.body));
+                            }
+                            else stands=Mathf.Min(stands,Mathf.Max(2f,time+.6f));
                             break;
                     }
-                    beat+=spell==WizardSpell.Recall ? .09f : spell==WizardSpell.ElementGate ? .18f : .5f;
+                    beat+=spell==WizardSpell.Recall ? .09f : .5f;
                 }
                 yield return null;
             }
             if(gates.TryGetValue(spell,out var last) && last==g) gates.Remove(spell);
-            if(driven && hero.TryGetComponent<FireSupply>(out var supply) && supply.IsUsing(skills[spell])) supply.End();
+            if(g.cut) { RemoveVisual(door); yield break; }
+            if(Active) GameAudio.Action(GameAudio.Cue.LightGateMelt,g.at.x);
+            float gone=0f;
+            foreach(int pose in light.End(time,false))
+            {
+                if(!Active) break;
+                art.SetPose(pose);
+                Shed(spell,g,gone,gone+=Time.deltaTime/light.MeltSeconds);
+                yield return null;
+            }
             RemoveVisual(door);
         }
-        IEnumerator BurningTrail(Vector2 at,float facing)
+        static readonly int FlashId=Shader.PropertyToID("_Flash"), FlashColorId=Shader.PropertyToID("_FlashColor");
+        /// A summon leaves 召唤之门 in the colour of the shadows moving in it and takes on its own within half a second.
+        /// (Their material does not read the renderer's colour, only its flash.)
+        static IEnumerator OutOfShadow(SpriteRenderer body)
         {
+            var block=new MaterialPropertyBlock();
+            for(float t=0f;body;t+=Time.deltaTime)
+            {
+                float u=Mathf.Clamp01((t-.1f)/.4f);
+                body.GetPropertyBlock(block);
+                block.SetColor(FlashColorId,new Color(.27f,.23f,.13f).linear);
+                block.SetFloat(FlashId,.94f*(1f-u*u*(3f-2f*u)));
+                body.SetPropertyBlock(block);
+                if(u>=1f) yield break;
+                yield return null;
+            }
+        }
+        /// Where the summons come out: three abreast, each later row a little off the one before, so that no two share a spot
+        /// (and flicker in front of each other).
+        static readonly float[] RowShift={0f,.12f,-.12f,.2f};
+        static Vector2 RecallExit(GateState g,int index) =>
+            g.Mouth(g.Exit(index).y+RowShift[index/3%RowShift.Length]*GateState.Span);
+        IEnumerator BurningTrail(Vector2 at,float facing,float power)
+        {
+            int burn=Mathf.RoundToInt(FireGateTick*power);
             var zone=NewVisual("火门余烬");
             for(int i=0;i<5;i++)
             {
                 float u=i*.25f-.5f;
-                var scorch=DrawLoop(zone.transform,"灼痕","ground-fire","tele-ring",Color.white,1.5f,SpriteFactory.Kind.Ring);
-                Place(scorch,at+new Vector2(facing*GateState.Skew*u,GateState.Span*u),.04f,1);
+                float width=Random.Range(1.3f,1.7f);   // no two alike, or their tongues line up across the room (总台 12-24); what burns is the same strip
+                var scorch=DrawLoop(zone.transform,"灼痕","ground-fire","tele-ring",Color.white,width,SpriteFactory.Kind.Ring);
+                if(scorch.TryGetComponent(out FxLoop loop)) loop.Skip((i+Random.value*.8f)*.2f);
+                scorch.flipX=Random.value<.5f;
+                u=Mathf.Clamp(u+Random.Range(-.12f,.12f),-.52f,.52f);   // off its rung: the next strips would else burn in five straight rows
+                Place(scorch,at+new Vector2(facing*GateState.Skew*u+Random.Range(-.16f,.16f),GateState.Span*u),.04f,1);
             }
+            LanVisual.Track(zone.transform);   // co-op guests see the strip burn too (library frames, resolved by name)
             for(int i=0;i<10 && Active;i++)
             {
+                if(i%2==0) GameAudio.Action(GameAudio.Cue.FireStrip,at.x);
                 foreach(var enemy in Enemy.AttackTargets.ToArray())
                 {
                     if(!enemy || !enemy.Alive || enemy.Height>.40f) continue;
                     float u=(enemy.Depth-at.y)/GateState.Span;
                     if(Mathf.Abs(u)>.54f || Mathf.Abs(enemy.X-(at.x+facing*GateState.Skew*u))>.73f+enemy.halfWidth) continue;
-                    Hit(enemy,5,Element.Fire,status:StatusDef.Burn);
+                    Hit(enemy,burn,Element.Fire,status:StatusDef.Burn);
                 }
                 yield return new WaitForSeconds(.6f);
             }
             RemoveVisual(zone);
         }
-        IEnumerator Impact(Vector2 at,bool lava,float power)
-        {
-            const float top=5.2f;
-            Color color=lava?Ember:Violet;
-            var root=NewVisual(lava?"地火喷发":"天外陨石");
-            TargetMark(root.transform,color,2f,at,3);
-            if(lava) yield return new WaitForSeconds(.55f);
-            if(!Active) { RemoveVisual(root); yield break; }
-
-            var front=DrawLoop(root.transform,"弹道",lava?"geyser-loop":"meteor-loop",lava?"relie-geyser":"relie-meteor",Color.white,
-                lava?1.15f:1.05f,SpriteFactory.Kind.Star);
-            var struck=new HashSet<Enemy>();
-            var contacts=new List<Enemy>();
-            int damage=Mathf.RoundToInt((lava?48f:42f)*power);
-            float height=lava?0f:top;
-            if(lava) ResolveFront(0f,0f,true);
-            for(float elapsed=0; Active && elapsed<.48f;)
-            {
-                float previous=height;
-                elapsed+=Time.deltaTime;
-                float t=Mathf.Clamp01(elapsed/.48f);
-                height=top*(lava ? 1f-(1f-t)*(1f-t) : 1f-t*t);
-                if(lava)
-                    front.transform.localScale=new Vector3(front.transform.localScale.x,
-                        Mathf.Max(.01f,height)/front.sprite.bounds.size.y,1f);
-                Place(front,at,lava?0f:height,12);
-                ResolveFront(previous,height,false);
-                if(t>=1f) break;
-                yield return null;
-            }
-            if(Active)
-            {
-                if(!lava) { ResolveFront(0f,0f,true); front.enabled=false; }
-                Flash(at,color,2.4f,.06f);
-                yield return new WaitForSeconds(.13f);
-            }
-            RemoveVisual(root);
-
-            void ResolveFront(float previous,float next,bool ground)
-            {
-                float radius=ground?(lava?.95f:1.45f):(lava?.42f:.4f);
-                float lane=ground?.68f:.42f;
-                float low=ground?0f:Mathf.Min(previous,next);
-                float high=ground?.32f:Mathf.Max(previous,next);
-                contacts.Clear();
-                foreach(var e in Enemy.AttackTargets)
-                    if(e && e.Alive && !struck.Contains(e) && Mathf.Abs(e.X-at.x)<=radius+e.halfWidth &&
-                        Mathf.Abs(e.Depth-at.y)<=lane && e.Height<=high && e.Height+e.bodyHeight>=low)
-                        contacts.Add(e);
-                if(contacts.Count>1)
-                    contacts.Sort((one,two)=>lava ? one.Height.CompareTo(two.Height) :
-                        (two.Height+two.bodyHeight).CompareTo(one.Height+one.bodyHeight));
-                foreach(var e in contacts)
-                {
-                    struck.Add(e);
-                    float hitHeight=Mathf.Clamp(previous,e.Height,e.Height+e.bodyHeight);
-                    Hit(e,damage,Element.Fire,lava?HitType.Launch:HitType.Heavy,lava?StatusDef.Burn:null,
-                        contact:Floor.Point(Mathf.Clamp(at.x,e.X-e.halfWidth,e.X+e.halfWidth),e.Depth,hitHeight),power:power);
-                }
-            }
-        }
-        IEnumerator FallAt(Vector2 at,int damage,float radius,Color color)
-        {
-            var obj=NewVisual("坠落的法弹");
-            var art=DrawLoop(obj.transform,"弹体","orb-loop","shot-orb",color,.48f,SpriteFactory.Kind.Circle);
-            float t=0;
-            while(Active && t<.48f){t+=Time.deltaTime;Place(art,at,Mathf.Lerp(4.9f,.16f,t/.48f));yield return null;}
-            if(Active){Flash(at,color,radius*1.6f);Area(at,radius,radius*.55f,damage,Element.Shock);}
-            RemoveVisual(obj);
-        }
-        void FallPair()
-        {
-            if(!Active) return;
-            var e=Nearest(At,16f);
-            var point=e?AtEnemy(e):Clamp(At+Vector2.right*hero.Facing*3f);
-            StartCoroutine(FallAt(point,12,.9f,Tide));
-            StartCoroutine(FallAt(Clamp(point+new Vector2(Random.Range(-3f,3f),Random.Range(-1f,1f))),10,.8f,Bone));
-        }
-        IEnumerator RainWaves()
-        {
-            for(int wave=0;wave<3 && Active;wave++)
-            {
-                var camera=Camera.main;
-                float left=camera?camera.ViewportToWorldPoint(new Vector3(0,.5f,10)).x:hero.X-9f;
-                float right=camera?camera.ViewportToWorldPoint(new Vector3(1,.5f,10)).x:hero.X+9f;
-                for(int lane=0;lane<3;lane++)
-                    for(int col=0;col<10;col++)
-                    {
-                        float depth=Mathf.Lerp(DepthBody.MinDepth+.2f,DepthBody.MaxDepth-.2f,lane*.5f);
-                        var target=new Vector2(Mathf.Lerp(left,right,(col+.25f+.5f*(lane%2))/10f),depth);
-                        StartCoroutine(FallAt(target,14,Mathf.Max(.9f,(right-left)/17f),wave==1?Violet:Tide));
-                    }
-                yield return new WaitForSeconds(.85f);
-            }
-        }
+        // Ua's three moves (元素陨落, 元素狂涌, 元素之门) live in WizardPractice.Rapid.cs.
 
         // 爆炸符 (长按 K 接招·化, M3): let go untouched, she slaps a talisman on the one in front, steps back and it goes
         // off. 硬扛: the talisman took the blow and goes off bigger, catching those around the target. 精准: the
@@ -215,15 +260,14 @@ namespace ScholayGame
             if(!e) e=Nearest(At+Vector2.right*hero.Facing*.65f,1.9f);
             LastSealTarget=e;
             if(!e){Flash(At,Bone,.7f);yield break;}
-            LanVisual.Track(Fx.Spawn(SpriteFactory.Kind.Square,e.Center,Bone,.24f,.4f,angle:12,order:e.Body.SortingOrder+8));
-            if(caught==CatchResult.Precise) hero.Say("精准接招 · 符贴回去");
-            else if(caught==CatchResult.Tanked) hero.Say("攒劲 · 爆炸符");
-            float facing=hero.Facing;
-            var back=Clamp(At-Vector2.right*facing*.94f);
-            hero.Body.x=back.x;hero.Body.Sync();
+            StartCoroutine(SealOn(e));   // the yellow talisman she throws, slapped on flat
+            GameAudio.Action(GameAudio.Cue.PaperStick,e.X);
+            StartCoroutine(SealStepBack(-.94f*hero.Facing));
             yield return new WaitForSeconds(.12f);
             if(!e || !e.Alive) yield break;
             int damage=Mathf.RoundToInt(48*power);
+            GameAudio.Action(GameAudio.Cue.CharmBlast,e.X,caught==CatchResult.Tanked ? .88f : 1f,gain:caught==CatchResult.Tanked ? 1.25f : 1f);
+            FxBurst.Play("paper-scraps",e.Center,e.Body.SortingOrder+13,left:hero.Facing<0f,share:true);
             if(caught==CatchResult.Tanked)
             {   // the bigger blast: everyone around the talisman
                 Flash(AtEnemy(e),Ember,2.7f);
@@ -231,110 +275,41 @@ namespace ScholayGame
             }
             else {Flash(AtEnemy(e),Ember,1.6f);Hit(e,damage,Element.Fire,HitType.Heavy);}
         }
-        IEnumerator Gather()
+        IEnumerator SealOn(Enemy e)
         {
-            var at=At;var root=NewVisual("经文立柱");
-            var book=Draw(root.transform,"经书","book-open",Bone,1f,SpriteFactory.Kind.Square);
-            Place(book,at,1.65f);
-            WorldUtil.Rect(root.transform,"经柱",Floor.Point(at.x,at.y,1f),new Vector2(.22f,2f),Violet,Floor.Order(at.y)+5);
-            for(int tick=0;tick<16 && Active;tick++)
+            var obj=NewVisual("爆炸符");
+            var paper=Draw(obj.transform,"黄符","shot-talisman",Color.white,.52f,SpriteFactory.Kind.Square);
+            paper.transform.rotation=Quaternion.Euler(0f,0f,hero.Facing*Random.Range(58f,84f));   // hanging nearly upright
+            LanVisual.Track(obj.transform);
+            for(float t=0f;t<.12f && Active && e && e.Alive;t+=Time.deltaTime)
             {
-                foreach(var e in Enemy.AttackTargets.ToArray())
-                {
-                    if(!Within(e,at,3.1f,1.9f)) continue;
-                    if(!e.PracticeDummy) {var pos=Vector2.MoveTowards(AtEnemy(e),at,.26f);e.Teleport(pos.x,pos.y);}
-                    Hit(e,4);
-                }
-                Flash(at,Violet,2.3f,.1f);yield return new WaitForSeconds(.25f);
+                paper.transform.position=e.Center;paper.sortingOrder=e.Body.SortingOrder+8;
+                yield return null;
             }
-            RemoveVisual(root);
-        }
-        float paperUntil;
-        IEnumerator PaperCircle()
-        {
-            var obj=NewVisual("纸人法阵");var ring=DrawLoop(obj.transform,"法阵","summon-circle","tele-ring",Bone,6.5f,SpriteFactory.Kind.Ring,.42f);
-            float end=paperUntil;
-            while(Active && Time.time<end) {Place(ring,At,.035f,1);yield return null;}
             RemoveVisual(obj);
         }
+        // The step back is drawn in frames 5–7 of zebra-seal-slap, which plays from frame 2 at 60 ms a frame: she covers the
+        // ground while she takes it (12-25; before, she was there at once). A blow ends it where she is.
+        const float SealStepAt=.18f,SealStepTime=.18f;
+        IEnumerator SealStepBack(float way)
+        {
+            yield return new WaitForSeconds(SealStepAt);
+            float gone=0f;
+            for(float t=0f;t<SealStepTime;)
+            {
+                if(!Active || hero.State is PlayerState.Hurt or PlayerState.Down) yield break;
+                t+=Time.deltaTime;
+                float to=way*Mathf.SmoothStep(0f,1f,t/SealStepTime);
+                hero.Body.x=Clamp(At+Vector2.right*(to-gone)).x;hero.Body.Sync();gone=to;
+                yield return null;
+            }
+        }
+        // The Ta moves (经文立柱, 纸人阵, 符咒之门) live in WizardPractice.Talismans.cs, the Tb stances (少阳拳, 少阴拳,
+        // 八卦阵) in WizardPractice.Fists.cs.
         void OnAttack(AttackEvent a)
         {
             if(!Active || a.attacker!=(ICombatant)hero || hero.Companion != null) return;
-            bool melee=a.source==DamageSource.Melee;
-            if(melee && (form==WizardSpell.Earth || form==WizardSpell.Lava)) windupAt=Time.time;
-            if(!melee && a.source!=DamageSource.Weapon && a.source!=DamageSource.AirShot) return;
-            if(gates.TryGetValue(WizardSpell.TalismanGate,out var t))
-                for(int i=0;i<10;i++)
-                    StartCoroutine(FlyingSeal(t.Mouth(t.at.y+(i-4.5f)*.16f),t.facing,i,false));
-            if(!melee) return;
-            if(Time.time<paperUntil)
-                foreach(var e in Enemy.AttackTargets.ToArray())
-                    if(e && e.Alive && Distance(At,AtEnemy(e))<3.25f*3.25f)
-                        for(int n=0;n<2;n++) StartCoroutine(PaperPursuit(e,n));
-            if(gates.TryGetValue(WizardSpell.TrigramGate,out var g))
-            {
-                StartCoroutine(FlyingSeal(g.Mouth(g.castDepth),g.facing,g.glyph,true));
-                g.glyph=(g.glyph+1)%8;
-            }
-        }
-        IEnumerator FlyingSeal(Vector2 from,float face,int index,bool trigram)
-        {
-            var obj=NewVisual(trigram?"八卦飞符":"黄符纸");
-            if(trigram)
-            {
-                for(int row=0;row<3;row++)
-                {
-                    bool split=(index&(1<<row))!=0;
-                    for(int side=0;side<(split?2:1);side++)
-                    {
-                        var mark=WorldUtil.Rect(obj.transform,"爻",new Vector3(split?(side==0?-.16f:.16f):0,row*.12f),
-                            new Vector2(split?.22f:.53f,.07f),Bone,Floor.Order(from.y)+12);
-                    }
-                }
-            }
-            else
-            {
-                WorldUtil.Rect(obj.transform,"黄纸",Vector3.zero,new Vector2(.16f,.34f),new Color32(209,173,77,255),Floor.Order(from.y)+12);
-                WorldUtil.Rect(obj.transform,"朱砂",Vector3.zero,new Vector2(.05f,.20f),Ember,Floor.Order(from.y)+13);
-            }
-            float end=Time.time+1.45f;
-            while(Active && Time.time<end)
-            {
-                float before=from.x;from.x+=face*Time.deltaTime*(trigram?12f:9f);
-                obj.transform.position=Floor.Point(from.x,from.y,.65f+(trigram?0:(index%3)*.09f));
-                Enemy hit=null;
-                foreach(var e in Enemy.AttackTargets)
-                    if(e && e.Alive && e.X+e.halfWidth>=Mathf.Min(before,from.x) && e.X-e.halfWidth<=Mathf.Max(before,from.x) && Mathf.Abs(e.Depth-from.y)<.5f){hit=e;break;}
-                if(hit) {Flash(AtEnemy(hit),trigram?Violet:Ember,trigram?.75f:1f);
-                    if(trigram)Hit(hit,32);else Area(AtEnemy(hit),.72f,.4f,7,Element.Fire);break;}
-                yield return null;
-            }
-            RemoveVisual(obj);
-        }
-        IEnumerator PaperPursuit(Enemy target,int index)
-        {
-            var obj=NewVisual("自爆纸人");
-            var body=Draw(obj.transform,"折纸身体",null,Bone,.28f,SpriteFactory.Kind.Square);
-            var dot=Draw(obj.transform,"头",null,Bone,.16f,SpriteFactory.Kind.Circle);
-            Vector2 pos=At+new Vector2(index==0?-.3f:.3f,.12f);
-            float until=Time.time+5f;
-            while(Active && Time.time<until)
-            {
-                if(!target || !target.Alive) target=Nearest(pos,12);
-                if(!target) break;
-                pos=Vector2.MoveTowards(pos,AtEnemy(target),Time.deltaTime*6.3f);
-                Place(body,pos,.23f); Place(dot,pos,.44f);
-                if(Distance(pos,AtEnemy(target))<.1f)
-                {
-                    float explode=Time.time+2f;
-                    while(Active && target && target.Alive && Time.time<explode)
-                    {pos=AtEnemy(target)+new Vector2(index==0?-.16f:.16f,0);Place(body,pos,.56f);Place(dot,pos,.78f);yield return null;}
-                    if(Active){Flash(pos,Ember,1.15f);Area(pos,.77f,.40f,13,Element.Fire);}
-                    break;
-                }
-                yield return null;
-            }
-            RemoveVisual(obj);
+            if(a.source==DamageSource.Melee && (form==WizardSpell.Earth || form==WizardSpell.Lava)) DrawFist();
         }
     }
 }

@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: gorilla-twin-off
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: gorilla-twin-off
+  body:
+  - {fileID: 3742635361724960768, guid: 0b99db8cbe7bd4a6a9c69b6dcff2a60d, type: 3}
+  - {fileID: 6842458212202258862, guid: 0b99db8cbe7bd4a6a9c69b6dcff2a60d, type: 3}
+  - {fileID: 4033571834860727320, guid: 0b99db8cbe7bd4a6a9c69b6dcff2a60d, type: 3}
+  - {fileID: -465086499274763144, guid: 0b99db8cbe7bd4a6a9c69b6dcff2a60d, type: 3}
+  - {fileID: 7350949454667718876, guid: 0b99db8cbe7bd4a6a9c69b6dcff2a60d, type: 3}
+  - {fileID: 318480826620999466, guid: 0b99db8cbe7bd4a6a9c69b6dcff2a60d, type: 3}
+  - {fileID: 669711285, guid: 0b99db8cbe7bd4a6a9c69b6dcff2a60d, type: 3}
+  - {fileID: 258027552, guid: 0b99db8cbe7bd4a6a9c69b6dcff2a60d, type: 3}
+  over: []
+  frameSeconds:
+  - 0.06
+  - 0.065
+  - 0.08
+  - 0.055
+  - 0.06
+  - 0.065
+  - 0.065
+  - 0.055
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle:
+  - {x: 1.18, y: 0.88}
+  - {x: 1.18, y: 0.86}
+  - {x: 1.18, y: 0.84}
+  - {x: 1.18, y: 0.84}
+  - {x: 1.18, y: 0.84}
+  - {x: 1.18, y: 0.84}
+  - {x: 1.18, y: 0.84}
+  - {x: 1.18, y: 0.84}
+  bakedMuzzleLower:
+  - {x: 0.54, y: 0.88}
+  - {x: 0.54, y: 0.86}
+  - {x: 0.54, y: 0.84}
+  - {x: 0.54, y: 0.84}
+  - {x: 0.54, y: 0.84}
+  - {x: 0.54, y: 0.84}
+  - {x: 0.54, y: 0.84}
+  - {x: 0.54, y: 0.84}
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

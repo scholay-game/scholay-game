@@ -114,19 +114,19 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 995
-        width: 256
-        height: 199
+        y: 0
+        width: 233
+        height: 28
       alignment: 9
-      pivot: {x: 0.4140625, y: 0.03015075}
+      pivot: {x: 0.47148988, y: 0.035714286}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6bcb6a00eb6a40efba620e9fc4b92866
-      internalID: 7566636404293590778
+      spriteID: 4deabd806bbe5729a4b7eb6ad2b31a9a
+      internalID: 2645842150137469594
       vertices: []
       indices:
       edges: []
@@ -135,20 +135,20 @@ TextureImporter:
       name: relie-lava-beast-hd_01
       rect:
         serializedVersion: 2
-        x: 256
-        y: 995
-        width: 256
-        height: 199
+        x: 0
+        y: 0
+        width: 233
+        height: 28
       alignment: 9
-      pivot: {x: 0.4140625, y: 0.03015075}
+      pivot: {x: 0.47148988, y: 0.035714286}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 10d4e06d76704f4eb2fa20e9477e4e22
-      internalID: -8672261610034996541
+      spriteID: 69179693cbae594eb868884bb744338e
+      internalID: 4064648522480497550
       vertices: []
       indices:
       edges: []
@@ -157,20 +157,20 @@ TextureImporter:
       name: relie-lava-beast-hd_02
       rect:
         serializedVersion: 2
-        x: 512
-        y: 995
-        width: 256
-        height: 199
+        x: 598
+        y: 112
+        width: 303
+        height: 49
       alignment: 9
-      pivot: {x: 0.4140625, y: 0.03015075}
+      pivot: {x: 0.47147572, y: 0.020408163}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: baacd18b62bb4746a8d82dfaf99170e3
-      internalID: -5536763813892211802
+      spriteID: 07ef4c6825365d199107717194054160
+      internalID: 1227074156110365024
       vertices: []
       indices:
       edges: []
@@ -179,20 +179,20 @@ TextureImporter:
       name: relie-lava-beast-hd_03
       rect:
         serializedVersion: 2
-        x: 768
-        y: 995
-        width: 256
-        height: 199
+        x: 291
+        y: 76
+        width: 307
+        height: 85
       alignment: 9
-      pivot: {x: 0.4140625, y: 0.03015075}
+      pivot: {x: 0.46859004, y: 0.011764706}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7a7316ae8167461bb55feb07cc350ee7
-      internalID: 252073738990676815
+      spriteID: 70a196cdafd055ddb87e5628f4f47dba
+      internalID: 4070785847097851322
       vertices: []
       indices:
       edges: []
@@ -201,20 +201,20 @@ TextureImporter:
       name: relie-lava-beast-hd_04
       rect:
         serializedVersion: 2
-        x: 1024
-        y: 995
-        width: 256
-        height: 199
+        x: 0
+        y: 28
+        width: 291
+        height: 133
       alignment: 9
-      pivot: {x: 0.4140625, y: 0.03015075}
+      pivot: {x: 0.47373589, y: 0.007518797}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d725005369e04649b29cee42e6e1efd5
-      internalID: -6508542128446222734
+      spriteID: 8284d18549635fcaa24c2138388b8b5d
+      internalID: 2471386820870114141
       vertices: []
       indices:
       edges: []
@@ -223,20 +223,20 @@ TextureImporter:
       name: relie-lava-beast-hd_05
       rect:
         serializedVersion: 2
-        x: 1280
-        y: 995
-        width: 256
-        height: 199
+        x: 261
+        y: 989
+        width: 274
+        height: 169
       alignment: 9
-      pivot: {x: 0.4140625, y: 0.03015075}
+      pivot: {x: 0.48852972, y: 0.0059171598}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 31e32a7194254d9f87d2648bc86d8f0d
-      internalID: 6260247411471053106
+      spriteID: a08e6330b39c50ffa31f4c2bb7478570
+      internalID: 2530825266247730544
       vertices: []
       indices:
       edges: []
@@ -245,20 +245,20 @@ TextureImporter:
       name: relie-lava-beast-hd_06
       rect:
         serializedVersion: 2
-        x: 1536
-        y: 995
-        width: 256
-        height: 199
+        x: 0
+        y: 1158
+        width: 265
+        height: 171
       alignment: 9
-      pivot: {x: 0.4140625, y: 0.03015075}
+      pivot: {x: 0.47115903, y: 0.0058479532}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d3e2c70fa8dc47da850d992edb40976d
-      internalID: -1191841916756003064
+      spriteID: 99defe19a0695b459f6b6586ef3a49b7
+      internalID: 2264014867897403831
       vertices: []
       indices:
       edges: []
@@ -267,20 +267,20 @@ TextureImporter:
       name: relie-lava-beast-hd_07
       rect:
         serializedVersion: 2
-        x: 1792
-        y: 995
-        width: 256
-        height: 199
+        x: 0
+        y: 653
+        width: 264
+        height: 166
       alignment: 9
-      pivot: {x: 0.4140625, y: 0.03015075}
+      pivot: {x: 0.45400433, y: 0.0060240964}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 21156123ef7a403588646c2e5fdcb9ca
-      internalID: 664885428678133001
+      spriteID: c7776eeb3eba50f7958d17c75ad77f20
+      internalID: 1552923591502692128
       vertices: []
       indices:
       edges: []
@@ -289,20 +289,20 @@ TextureImporter:
       name: relie-lava-beast-hd_08
       rect:
         serializedVersion: 2
-        x: 0
-        y: 796
-        width: 256
-        height: 199
+        x: 264
+        y: 653
+        width: 264
+        height: 166
       alignment: 9
-      pivot: {x: 0.4140625, y: 0.03015075}
+      pivot: {x: 0.45400433, y: 0.0060240964}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7b22c8962c934876872971aeaf2195a4
-      internalID: 3104919579254312622
+      spriteID: c040d624d03e5d5b850881a080ca2e81
+      internalID: 362682296358809217
       vertices: []
       indices:
       edges: []
@@ -311,20 +311,20 @@ TextureImporter:
       name: relie-lava-beast-hd_09
       rect:
         serializedVersion: 2
-        x: 256
-        y: 796
-        width: 256
-        height: 199
+        x: 528
+        y: 653
+        width: 264
+        height: 166
       alignment: 9
-      pivot: {x: 0.4140625, y: 0.03015075}
+      pivot: {x: 0.45400433, y: 0.0060240964}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2c6673948a5742f5a100709619bd26b5
-      internalID: 6508605474914077270
+      spriteID: 1c4b9626ee2b5f9d8098461bd67a0362
+      internalID: 42861281836401506
       vertices: []
       indices:
       edges: []
@@ -333,20 +333,20 @@ TextureImporter:
       name: relie-lava-beast-hd_10
       rect:
         serializedVersion: 2
-        x: 512
-        y: 796
-        width: 256
-        height: 199
+        x: 535
+        y: 989
+        width: 263
+        height: 169
       alignment: 9
-      pivot: {x: 0.4140625, y: 0.03015075}
+      pivot: {x: 0.45573058, y: 0.0059171598}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 85efd019f62f44b49851b815a0bca3dc
-      internalID: 2371508052114376665
+      spriteID: ed9b9c5015d35be287a20f49fa21c958
+      internalID: 550018914896169304
       vertices: []
       indices:
       edges: []
@@ -355,20 +355,20 @@ TextureImporter:
       name: relie-lava-beast-hd_11
       rect:
         serializedVersion: 2
-        x: 768
-        y: 796
-        width: 256
-        height: 199
+        x: 265
+        y: 1158
+        width: 261
+        height: 171
       alignment: 9
-      pivot: {x: 0.4140625, y: 0.03015075}
+      pivot: {x: 0.45922277, y: 0.0058479532}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9724deaccbe143f6aecfc91818fd8ed6
-      internalID: -7389909306556205573
+      spriteID: b62d6f4358375dc38f4d239994b26bb0
+      internalID: 1102576626307328944
       vertices: []
       indices:
       edges: []
@@ -377,20 +377,20 @@ TextureImporter:
       name: relie-lava-beast-hd_12
       rect:
         serializedVersion: 2
-        x: 1024
-        y: 796
-        width: 256
-        height: 199
+        x: 489
+        y: 1330
+        width: 260
+        height: 174
       alignment: 9
-      pivot: {x: 0.4140625, y: 0.03015075}
+      pivot: {x: 0.46098901, y: 0.0057471264}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ab40e094723c46ddbcd8d992cffa2f94
-      internalID: 5077658159447006210
+      spriteID: bc15f71a19765a469953cefeeebcc736
+      internalID: 1825029868337547062
       vertices: []
       indices:
       edges: []
@@ -399,20 +399,20 @@ TextureImporter:
       name: relie-lava-beast-hd_13
       rect:
         serializedVersion: 2
-        x: 1280
-        y: 796
-        width: 256
-        height: 199
+        x: 707
+        y: 1525
+        width: 258
+        height: 178
       alignment: 9
-      pivot: {x: 0.4140625, y: 0.03015075}
+      pivot: {x: 0.46456257, y: 0.0056179775}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 993eaa379c0e4efbb0b8702edea7647c
-      internalID: -5827562289764120437
+      spriteID: 7750963f190456c4bc7e01ad4081d357
+      internalID: 4358923332964438871
       vertices: []
       indices:
       edges: []
@@ -421,20 +421,20 @@ TextureImporter:
       name: relie-lava-beast-hd_14
       rect:
         serializedVersion: 2
-        x: 1536
-        y: 796
-        width: 256
-        height: 199
+        x: 749
+        y: 1331
+        width: 260
+        height: 173
       alignment: 9
-      pivot: {x: 0.4140625, y: 0.03015075}
+      pivot: {x: 0.46098901, y: 0.0057803468}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6dd17b18a4854f1c92a011dc3f3837de
-      internalID: 4773477744229029938
+      spriteID: bb4623f4d3205ff9adda28f3950f2158
+      internalID: 3303998303272640856
       vertices: []
       indices:
       edges: []
@@ -443,20 +443,20 @@ TextureImporter:
       name: relie-lava-beast-hd_15
       rect:
         serializedVersion: 2
-        x: 1792
-        y: 796
-        width: 256
-        height: 199
+        x: 526
+        y: 1158
+        width: 261
+        height: 171
       alignment: 9
-      pivot: {x: 0.4140625, y: 0.03015075}
+      pivot: {x: 0.45922277, y: 0.0058479532}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 689c66a5847a4d32a6f776ac3386446b
-      internalID: -8070209716003788738
+      spriteID: d1a9237b136558088a7f0c4e4bc04a12
+      internalID: 756336792839408146
       vertices: []
       indices:
       edges: []
@@ -465,20 +465,20 @@ TextureImporter:
       name: relie-lava-beast-hd_16
       rect:
         serializedVersion: 2
-        x: 0
-        y: 597
-        width: 256
-        height: 199
+        x: 792
+        y: 653
+        width: 264
+        height: 166
       alignment: 9
-      pivot: {x: 0.4140625, y: 0.03015075}
+      pivot: {x: 0.45400433, y: 0.0060240964}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b2c461467008432481d75942533d3b6f
-      internalID: -2087179943174703416
+      spriteID: 89f1b5466190504f834cd1749865143e
+      internalID: 237795179046966334
       vertices: []
       indices:
       edges: []
@@ -487,20 +487,20 @@ TextureImporter:
       name: relie-lava-beast-hd_17
       rect:
         serializedVersion: 2
-        x: 256
-        y: 597
-        width: 256
-        height: 199
+        x: 528
+        y: 653
+        width: 264
+        height: 166
       alignment: 9
-      pivot: {x: 0.4140625, y: 0.03015075}
+      pivot: {x: 0.45400433, y: 0.0060240964}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ec893461ae774c5a9999394fa1ba2f96
-      internalID: 6856606792001297553
+      spriteID: 901d98f3336d57ae8509ec7c11bbc68d
+      internalID: 363081262597654157
       vertices: []
       indices:
       edges: []
@@ -509,20 +509,20 @@ TextureImporter:
       name: relie-lava-beast-hd_18
       rect:
         serializedVersion: 2
-        x: 512
-        y: 597
-        width: 256
-        height: 199
+        x: 0
+        y: 819
+        width: 257
+        height: 168
       alignment: 9
-      pivot: {x: 0.4140625, y: 0.03015075}
+      pivot: {x: 0.43913285, y: 0.005952381}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 48caff45bc1a4b299380f0f2b8f7059d
-      internalID: 5825446913350977162
+      spriteID: 77e972536fe75797964b422e454922f7
+      internalID: 1606450458586063607
       vertices: []
       indices:
       edges: []
@@ -531,20 +531,20 @@ TextureImporter:
       name: relie-lava-beast-hd_19
       rect:
         serializedVersion: 2
-        x: 768
-        y: 597
-        width: 256
-        height: 199
+        x: 257
+        y: 819
+        width: 241
+        height: 168
       alignment: 9
-      pivot: {x: 0.4140625, y: 0.03015075}
+      pivot: {x: 0.40189686, y: 0.005952381}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 958787218a8d4dcaaed7db337c3b9cf0
-      internalID: 2721980712815099932
+      spriteID: 2eea7729b3a1581db6ead0846dcac4dc
+      internalID: 3957204489794667740
       vertices: []
       indices:
       edges: []
@@ -553,20 +553,20 @@ TextureImporter:
       name: relie-lava-beast-hd_20
       rect:
         serializedVersion: 2
-        x: 1024
-        y: 597
-        width: 256
-        height: 199
+        x: 792
+        y: 488
+        width: 257
+        height: 165
       alignment: 9
-      pivot: {x: 0.4140625, y: 0.03015075}
+      pivot: {x: 0.43913285, y: 0.0060606061}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a5403ed111cc4403b29f6292de900f72
-      internalID: 6353994925852899485
+      spriteID: ba6bfed2424656209591528d9d37e6a6
+      internalID: 1554114114601084582
       vertices: []
       indices:
       edges: []
@@ -575,20 +575,20 @@ TextureImporter:
       name: relie-lava-beast-hd_21
       rect:
         serializedVersion: 2
-        x: 1280
-        y: 597
-        width: 256
-        height: 199
+        x: 259
+        y: 324
+        width: 267
+        height: 163
       alignment: 9
-      pivot: {x: 0.4140625, y: 0.03015075}
+      pivot: {x: 0.46013911, y: 0.0061349693}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a233a67893b0436b963c522dc94af177
-      internalID: -7946621978222708549
+      spriteID: 9b5a6bbac1d65fb195469ed479bafa7c
+      internalID: 1533087358578784892
       vertices: []
       indices:
       edges: []
@@ -597,20 +597,20 @@ TextureImporter:
       name: relie-lava-beast-hd_22
       rect:
         serializedVersion: 2
-        x: 1536
-        y: 597
-        width: 256
-        height: 199
+        x: 0
+        y: 322
+        width: 259
+        height: 165
       alignment: 9
-      pivot: {x: 0.4140625, y: 0.03015075}
+      pivot: {x: 0.44346387, y: 0.0060606061}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 71998563c9bd41f4bed7bdd701245e85
-      internalID: -8791141528888590666
+      spriteID: 50d369adfa8d5b6ca0dc96dc1f7a6c04
+      internalID: 2367933376255126532
       vertices: []
       indices:
       edges: []
@@ -619,20 +619,20 @@ TextureImporter:
       name: relie-lava-beast-hd_23
       rect:
         serializedVersion: 2
-        x: 1792
-        y: 597
-        width: 256
-        height: 199
+        x: 498
+        y: 819
+        width: 242
+        height: 168
       alignment: 9
-      pivot: {x: 0.4140625, y: 0.03015075}
+      pivot: {x: 0.40436836, y: 0.005952381}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9f11891dceda46e4bd49f66ebf7c101a
-      internalID: 6179774086624517246
+      spriteID: ace735be7fff5eea90eb1ca02c5b7e68
+      internalID: 1219099598398389864
       vertices: []
       indices:
       edges: []
@@ -641,20 +641,20 @@ TextureImporter:
       name: relie-lava-beast-hd_24
       rect:
         serializedVersion: 2
-        x: 0
-        y: 398
-        width: 256
-        height: 199
+        x: 798
+        y: 989
+        width: 248
+        height: 169
       alignment: 9
-      pivot: {x: 0.4140625, y: 0.03015075}
+      pivot: {x: 0.4187788, y: 0.0059171598}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ed56edc68df542d197800f746b1d8ff1
-      internalID: -387099477758461487
+      spriteID: bfe4e79529a658d09dce625b8e80940c
+      internalID: 2147762217674642444
       vertices: []
       indices:
       edges: []
@@ -663,20 +663,20 @@ TextureImporter:
       name: relie-lava-beast-hd_25
       rect:
         serializedVersion: 2
-        x: 256
-        y: 398
-        width: 256
-        height: 199
+        x: 528
+        y: 653
+        width: 264
+        height: 166
       alignment: 9
-      pivot: {x: 0.4140625, y: 0.03015075}
+      pivot: {x: 0.45400433, y: 0.0060240964}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 545a3ec5504048978aec1c708cb62258
-      internalID: 4999986197765943524
+      spriteID: a0b0a6460cf85b12a179fabd46dd1a58
+      internalID: 2412234766278269528
       vertices: []
       indices:
       edges: []
@@ -685,20 +685,20 @@ TextureImporter:
       name: relie-lava-beast-hd_26
       rect:
         serializedVersion: 2
-        x: 512
-        y: 398
-        width: 256
-        height: 199
+        x: 787
+        y: 1158
+        width: 257
+        height: 171
       alignment: 9
-      pivot: {x: 0.4140625, y: 0.03015075}
+      pivot: {x: 0.46637021, y: 0.0058479532}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6a852737ae2c474e97902a91ffbc5e65
-      internalID: 269194081705781531
+      spriteID: aeb3339e82565dff977cab9067503a50
+      internalID: 1692416196681415248
       vertices: []
       indices:
       edges: []
@@ -707,20 +707,20 @@ TextureImporter:
       name: relie-lava-beast-hd_27
       rect:
         serializedVersion: 2
-        x: 768
-        y: 398
-        width: 256
-        height: 199
+        x: 0
+        y: 1329
+        width: 248
+        height: 175
       alignment: 9
-      pivot: {x: 0.4140625, y: 0.03015075}
+      pivot: {x: 0.48732719, y: 0.0057142857}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f33036ff33ac4b8192dc6a16e18e8f10
-      internalID: 105883149829151465
+      spriteID: b3b40e4f68a15064aad5546ab9361750
+      internalID: 3086465936982939472
       vertices: []
       indices:
       edges: []
@@ -729,20 +729,20 @@ TextureImporter:
       name: relie-lava-beast-hd_28
       rect:
         serializedVersion: 2
-        x: 1024
-        y: 398
-        width: 256
-        height: 199
+        x: 0
+        y: 987
+        width: 261
+        height: 171
       alignment: 9
-      pivot: {x: 0.4140625, y: 0.03015075}
+      pivot: {x: 0.45922277, y: 0.0058479532}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 248ac326e27741d09008a55529978295
-      internalID: -2574321612976398573
+      spriteID: cfb5f605ed1b5a3c8769d78a40e7bf9b
+      internalID: 534195019614502811
       vertices: []
       indices:
       edges: []
@@ -751,20 +751,20 @@ TextureImporter:
       name: relie-lava-beast-hd_29
       rect:
         serializedVersion: 2
-        x: 1280
-        y: 398
-        width: 256
-        height: 199
+        x: 0
+        y: 161
+        width: 323
+        height: 161
       alignment: 9
-      pivot: {x: 0.4140625, y: 0.03015075}
+      pivot: {x: 0.3648828, y: 0.0062111801}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c91e47f6dac542319d43fee6185f83c5
-      internalID: -6736734723822139413
+      spriteID: 3f3dfb18c1db513db209d9f041d489fb
+      internalID: 3605652602606619131
       vertices: []
       indices:
       edges: []
@@ -773,20 +773,20 @@ TextureImporter:
       name: relie-lava-beast-hd_30
       rect:
         serializedVersion: 2
-        x: 1536
-        y: 398
-        width: 256
-        height: 199
+        x: 323
+        y: 161
+        width: 321
+        height: 161
       alignment: 9
-      pivot: {x: 0.4140625, y: 0.03015075}
+      pivot: {x: 0.37338674, y: 0.0062111801}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cf5e0aa3ba2c43ccb42d82181f8a7c82
-      internalID: 7417743009792069085
+      spriteID: 5c2da416d3f3518887a06692eb77a0b1
+      internalID: 549551935740944561
       vertices: []
       indices:
       edges: []
@@ -795,20 +795,20 @@ TextureImporter:
       name: relie-lava-beast-hd_31
       rect:
         serializedVersion: 2
-        x: 1792
-        y: 398
-        width: 256
-        height: 199
+        x: 644
+        y: 163
+        width: 301
+        height: 159
       alignment: 9
-      pivot: {x: 0.4140625, y: 0.03015075}
+      pivot: {x: 0.39819649, y: 0.0062893082}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2588b8648bb04d96912606cdaa0bd9d2
-      internalID: 6861679414331681918
+      spriteID: 2abd152e38f55c06b4d6071f2f85c375
+      internalID: 3807238365511009141
       vertices: []
       indices:
       edges: []
@@ -817,20 +817,20 @@ TextureImporter:
       name: relie-lava-beast-hd_32
       rect:
         serializedVersion: 2
-        x: 0
-        y: 199
-        width: 256
-        height: 199
+        x: 526
+        y: 324
+        width: 271
+        height: 163
       alignment: 9
-      pivot: {x: 0.4140625, y: 0.03015075}
+      pivot: {x: 0.44227728, y: 0.0061349693}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2536f8a1682a41ae82e7497078da80da
-      internalID: 8847478352050943452
+      spriteID: 0a46083748ab5f23a8be402a40f7e1f7
+      internalID: 2935854557314933239
       vertices: []
       indices:
       edges: []
@@ -839,20 +839,20 @@ TextureImporter:
       name: relie-lava-beast-hd_33
       rect:
         serializedVersion: 2
-        x: 256
-        y: 199
-        width: 256
-        height: 199
+        x: 0
+        y: 487
+        width: 264
+        height: 166
       alignment: 9
-      pivot: {x: 0.4140625, y: 0.03015075}
+      pivot: {x: 0.45400433, y: 0.0060240964}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0ff285a4a0f2499393c4edd2491f18b2
-      internalID: -1304712618875277386
+      spriteID: 337026573f9a503fba7a211ecd4be107
+      internalID: 4213716817535557895
       vertices: []
       indices:
       edges: []
@@ -861,20 +861,20 @@ TextureImporter:
       name: relie-lava-beast-hd_34
       rect:
         serializedVersion: 2
-        x: 512
-        y: 199
-        width: 256
-        height: 199
+        x: 528
+        y: 653
+        width: 264
+        height: 166
       alignment: 9
-      pivot: {x: 0.4140625, y: 0.03015075}
+      pivot: {x: 0.45400433, y: 0.0060240964}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: faf2900e720b45098a779d1d147f4e89
-      internalID: 2329970443758044831
+      spriteID: 833e0e6c583a5e938e6914929f044f41
+      internalID: 1038383809051250497
       vertices: []
       indices:
       edges: []
@@ -883,20 +883,20 @@ TextureImporter:
       name: relie-lava-beast-hd_35
       rect:
         serializedVersion: 2
-        x: 768
-        y: 199
-        width: 256
-        height: 199
+        x: 740
+        y: 819
+        width: 257
+        height: 168
       alignment: 9
-      pivot: {x: 0.4140625, y: 0.03015075}
+      pivot: {x: 0.46637021, y: 0.005952381}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c17ef881f4bb4794a428e97910c71d6b
-      internalID: 8463835677554991459
+      spriteID: 18cc3fc1c70a54f1a1586a719205db7c
+      internalID: 2402787437215865724
       vertices: []
       indices:
       edges: []
@@ -905,20 +905,20 @@ TextureImporter:
       name: relie-lava-beast-hd_36
       rect:
         serializedVersion: 2
-        x: 1024
-        y: 199
-        width: 256
-        height: 199
+        x: 470
+        y: 1511
+        width: 237
+        height: 192
       alignment: 9
-      pivot: {x: 0.4140625, y: 0.03015075}
+      pivot: {x: 0.54792043, y: 0.0052083333}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 41aec3487f0c4339aa4382d857066703
-      internalID: 6093463859035968279
+      spriteID: 85c09edd60b757e18019420d4e8db798
+      internalID: 7109499337684888
       vertices: []
       indices:
       edges: []
@@ -927,20 +927,20 @@ TextureImporter:
       name: relie-lava-beast-hd_37
       rect:
         serializedVersion: 2
-        x: 1280
-        y: 199
-        width: 256
+        x: 0
+        y: 1504
+        width: 235
         height: 199
       alignment: 9
-      pivot: {x: 0.4140625, y: 0.03015075}
+      pivot: {x: 0.58237082, y: 0.0050251256}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7c976bce140d45ebb4cb942c5c353f7e
-      internalID: 8294906407336571615
+      spriteID: e790ae634b5c51538f52d459b7eaa8cc
+      internalID: 1104178340461979852
       vertices: []
       indices:
       edges: []
@@ -949,20 +949,20 @@ TextureImporter:
       name: relie-lava-beast-hd_38
       rect:
         serializedVersion: 2
-        x: 1536
-        y: 199
-        width: 256
-        height: 199
+        x: 235
+        y: 1508
+        width: 235
+        height: 195
       alignment: 9
-      pivot: {x: 0.4140625, y: 0.03015075}
+      pivot: {x: 0.55683891, y: 0.0051282051}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6b4636cbc6594860b8f2243b84aaefd2
-      internalID: 9112853745997869025
+      spriteID: aef3ebe7589a511e875e3b56e1aa1d8d
+      internalID: 530927050415545741
       vertices: []
       indices:
       edges: []
@@ -971,20 +971,20 @@ TextureImporter:
       name: relie-lava-beast-hd_39
       rect:
         serializedVersion: 2
-        x: 1792
-        y: 199
-        width: 256
-        height: 199
+        x: 248
+        y: 1329
+        width: 241
+        height: 175
       alignment: 9
-      pivot: {x: 0.4140625, y: 0.03015075}
+      pivot: {x: 0.49733254, y: 0.0057142857}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bb0bf276358a4c1288a2e02085a4f122
-      internalID: 2294364372208384277
+      spriteID: 4188286c852759858f2af35e3d19c9e1
+      internalID: 1092953445668342241
       vertices: []
       indices:
       edges: []
@@ -993,20 +993,20 @@ TextureImporter:
       name: relie-lava-beast-hd_40
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 256
-        height: 199
+        x: 264
+        y: 487
+        width: 264
+        height: 166
       alignment: 9
-      pivot: {x: 0.4140625, y: 0.03015075}
+      pivot: {x: 0.45400433, y: 0.0060240964}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e91c06d338d04e33bc852e6cf29cd252
-      internalID: 6676504097331110431
+      spriteID: 8c19061223f156a8b8e414d7047def54
+      internalID: 4099424474539880276
       vertices: []
       indices:
       edges: []
@@ -1015,20 +1015,20 @@ TextureImporter:
       name: relie-lava-beast-hd_41
       rect:
         serializedVersion: 2
-        x: 256
-        y: 0
-        width: 256
-        height: 199
+        x: 264
+        y: 487
+        width: 264
+        height: 166
       alignment: 9
-      pivot: {x: 0.4140625, y: 0.03015075}
+      pivot: {x: 0.45400433, y: 0.0060240964}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 64e006fadab1437981ada5580dc9b2c1
-      internalID: -456945321719739311
+      spriteID: 7995c68eab5d5ab58e9e10c89f0052a9
+      internalID: 1053297816698376873
       vertices: []
       indices:
       edges: []
@@ -1037,20 +1037,20 @@ TextureImporter:
       name: relie-lava-beast-hd_42
       rect:
         serializedVersion: 2
-        x: 512
-        y: 0
-        width: 256
-        height: 199
+        x: 528
+        y: 487
+        width: 264
+        height: 166
       alignment: 9
-      pivot: {x: 0.4140625, y: 0.03015075}
+      pivot: {x: 0.45400433, y: 0.0060240964}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9890e6a4ba6d410bbb151c77d2d58895
-      internalID: -1162858202201771659
+      spriteID: 620ffab95a565e98ad412e3de10c39f7
+      internalID: 3260938448496507383
       vertices: []
       indices:
       edges: []
@@ -1069,49 +1069,49 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      relie-lava-beast-hd_00: 7566636404293590778
-      relie-lava-beast-hd_01: -8672261610034996541
-      relie-lava-beast-hd_02: -5536763813892211802
-      relie-lava-beast-hd_03: 252073738990676815
-      relie-lava-beast-hd_04: -6508542128446222734
-      relie-lava-beast-hd_05: 6260247411471053106
-      relie-lava-beast-hd_06: -1191841916756003064
-      relie-lava-beast-hd_07: 664885428678133001
-      relie-lava-beast-hd_08: 3104919579254312622
-      relie-lava-beast-hd_09: 6508605474914077270
-      relie-lava-beast-hd_10: 2371508052114376665
-      relie-lava-beast-hd_11: -7389909306556205573
-      relie-lava-beast-hd_12: 5077658159447006210
-      relie-lava-beast-hd_13: -5827562289764120437
-      relie-lava-beast-hd_14: 4773477744229029938
-      relie-lava-beast-hd_15: -8070209716003788738
-      relie-lava-beast-hd_16: -2087179943174703416
-      relie-lava-beast-hd_17: 6856606792001297553
-      relie-lava-beast-hd_18: 5825446913350977162
-      relie-lava-beast-hd_19: 2721980712815099932
-      relie-lava-beast-hd_20: 6353994925852899485
-      relie-lava-beast-hd_21: -7946621978222708549
-      relie-lava-beast-hd_22: -8791141528888590666
-      relie-lava-beast-hd_23: 6179774086624517246
-      relie-lava-beast-hd_24: -387099477758461487
-      relie-lava-beast-hd_25: 4999986197765943524
-      relie-lava-beast-hd_26: 269194081705781531
-      relie-lava-beast-hd_27: 105883149829151465
-      relie-lava-beast-hd_28: -2574321612976398573
-      relie-lava-beast-hd_29: -6736734723822139413
-      relie-lava-beast-hd_30: 7417743009792069085
-      relie-lava-beast-hd_31: 6861679414331681918
-      relie-lava-beast-hd_32: 8847478352050943452
-      relie-lava-beast-hd_33: -1304712618875277386
-      relie-lava-beast-hd_34: 2329970443758044831
-      relie-lava-beast-hd_35: 8463835677554991459
-      relie-lava-beast-hd_36: 6093463859035968279
-      relie-lava-beast-hd_37: 8294906407336571615
-      relie-lava-beast-hd_38: 9112853745997869025
-      relie-lava-beast-hd_39: 2294364372208384277
-      relie-lava-beast-hd_40: 6676504097331110431
-      relie-lava-beast-hd_41: -456945321719739311
-      relie-lava-beast-hd_42: -1162858202201771659
+      relie-lava-beast-hd_00: 2645842150137469594
+      relie-lava-beast-hd_01: 4064648522480497550
+      relie-lava-beast-hd_02: 1227074156110365024
+      relie-lava-beast-hd_03: 4070785847097851322
+      relie-lava-beast-hd_04: 2471386820870114141
+      relie-lava-beast-hd_05: 2530825266247730544
+      relie-lava-beast-hd_06: 2264014867897403831
+      relie-lava-beast-hd_07: 1552923591502692128
+      relie-lava-beast-hd_08: 362682296358809217
+      relie-lava-beast-hd_09: 42861281836401506
+      relie-lava-beast-hd_10: 550018914896169304
+      relie-lava-beast-hd_11: 1102576626307328944
+      relie-lava-beast-hd_12: 1825029868337547062
+      relie-lava-beast-hd_13: 4358923332964438871
+      relie-lava-beast-hd_14: 3303998303272640856
+      relie-lava-beast-hd_15: 756336792839408146
+      relie-lava-beast-hd_16: 237795179046966334
+      relie-lava-beast-hd_17: 363081262597654157
+      relie-lava-beast-hd_18: 1606450458586063607
+      relie-lava-beast-hd_19: 3957204489794667740
+      relie-lava-beast-hd_20: 1554114114601084582
+      relie-lava-beast-hd_21: 1533087358578784892
+      relie-lava-beast-hd_22: 2367933376255126532
+      relie-lava-beast-hd_23: 1219099598398389864
+      relie-lava-beast-hd_24: 2147762217674642444
+      relie-lava-beast-hd_25: 2412234766278269528
+      relie-lava-beast-hd_26: 1692416196681415248
+      relie-lava-beast-hd_27: 3086465936982939472
+      relie-lava-beast-hd_28: 534195019614502811
+      relie-lava-beast-hd_29: 3605652602606619131
+      relie-lava-beast-hd_30: 549551935740944561
+      relie-lava-beast-hd_31: 3807238365511009141
+      relie-lava-beast-hd_32: 2935854557314933239
+      relie-lava-beast-hd_33: 4213716817535557895
+      relie-lava-beast-hd_34: 1038383809051250497
+      relie-lava-beast-hd_35: 2402787437215865724
+      relie-lava-beast-hd_36: 7109499337684888
+      relie-lava-beast-hd_37: 1104178340461979852
+      relie-lava-beast-hd_38: 530927050415545741
+      relie-lava-beast-hd_39: 1092953445668342241
+      relie-lava-beast-hd_40: 4099424474539880276
+      relie-lava-beast-hd_41: 1053297816698376873
+      relie-lava-beast-hd_42: 3260938448496507383
   mipmapLimitGroupName:
   pSDRemoveMatte: 0
   userData:

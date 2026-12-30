@@ -11,23 +11,27 @@ namespace ScholayGame
         Vector3 from, to;
         float flight, apex, clock;
         int createdFrame;
+        bool turns;
 
-        internal static EnemyLob Throw(Transform parent, Vector3 from, Vector3 to, float flight, float apex, int order)
+        internal static EnemyLob Throw(Transform parent, Vector3 from, Vector3 to, float flight, float apex, int order,
+            string clip = "shot-acid", float width = .75f, bool turns = true)
         {
             var go = new GameObject("Enemy lob");
             go.transform.SetParent(parent, false);
             var l = go.AddComponent<EnemyLob>();
             l.from = from; l.to = to; l.flight = Mathf.Max(.05f, flight); l.apex = apex;
+            l.turns = turns;   // false: it tumbles in its own frames (狄罚's chips)
             l.createdFrame = Time.frameCount;
             l.Place(0f);
             // the glob faces right like every library projectile; it turns along its arc (Place)
-            FxClip.Play("shot-acid", go.transform.position, order, width: .75f, loop: true, follow: go.transform, share: true);
+            FxClip.Play(clip, go.transform.position, order, width: width, loop: true, follow: go.transform, share: true);
             return l;
         }
 
         void Place(float t)
         {
             transform.position = Vector3.Lerp(from, to, t) + Vector3.up * (4f * apex * t * (1f - t));
+            if (!turns) return;
             // the way it is going: along the line, rising at first and falling at the end
             var heading = (to - from) + Vector3.up * (4f * apex * (1f - 2f * t));
             transform.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(heading.y, heading.x) * Mathf.Rad2Deg);

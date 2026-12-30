@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: giraffe-call-porcupine
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: giraffe-call-porcupine
+  body:
+  - {fileID: 7608945272784473435, guid: 37cbe1e23c3394108861b02d81d4666b, type: 3}
+  - {fileID: -3982602817683261787, guid: 37cbe1e23c3394108861b02d81d4666b, type: 3}
+  - {fileID: 6561969008207310746, guid: 37cbe1e23c3394108861b02d81d4666b, type: 3}
+  - {fileID: 1839725866023332176, guid: 37cbe1e23c3394108861b02d81d4666b, type: 3}
+  - {fileID: -6150569914122729365, guid: 37cbe1e23c3394108861b02d81d4666b, type: 3}
+  - {fileID: 4331982089519774180, guid: 37cbe1e23c3394108861b02d81d4666b, type: 3}
+  - {fileID: 4590213923766642290, guid: 37cbe1e23c3394108861b02d81d4666b, type: 3}
+  - {fileID: -8562101851961235466, guid: 37cbe1e23c3394108861b02d81d4666b, type: 3}
+  over: []
+  frameSeconds:
+  - 0.11
+  - 0.08
+  - 0.09
+  - 0.12
+  - 0.13
+  - 0.13
+  - 0.09
+  - 0.09
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  bakedMuzzleLower: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: 3
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

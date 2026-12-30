@@ -19,12 +19,7 @@ MonoBehaviour:
   - {fileID: 980587018, guid: f0f04004a7a514bc1a31fc9795807c0c, type: 3}
   - {fileID: 439768783, guid: f0f04004a7a514bc1a31fc9795807c0c, type: 3}
   - {fileID: 1842706346, guid: f0f04004a7a514bc1a31fc9795807c0c, type: 3}
-  over:
-  - {fileID: 4447253507632192083, guid: 6780d93efc5f44f0789fde08191836f1, type: 3}
-  - {fileID: -583489564, guid: 6780d93efc5f44f0789fde08191836f1, type: 3}
-  - {fileID: -857923463, guid: 6780d93efc5f44f0789fde08191836f1, type: 3}
-  - {fileID: 315084718, guid: 6780d93efc5f44f0789fde08191836f1, type: 3}
-  - {fileID: -1803560114, guid: 6780d93efc5f44f0789fde08191836f1, type: 3}
+  over: []
   frameSeconds:
   - 0.04
   - 0.04

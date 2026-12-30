@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: concierge-calm-attack-beam
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: concierge-calm-attack-beam
+  body:
+  - {fileID: 4058122005168634371, guid: 934f30c79d95a465da38affcaa91530c, type: 3}
+  - {fileID: 6102116948449310822, guid: 934f30c79d95a465da38affcaa91530c, type: 3}
+  - {fileID: -204028609556657912, guid: 934f30c79d95a465da38affcaa91530c, type: 3}
+  - {fileID: 8993909555117859862, guid: 934f30c79d95a465da38affcaa91530c, type: 3}
+  - {fileID: -483543302126627884, guid: 934f30c79d95a465da38affcaa91530c, type: 3}
+  - {fileID: -5529692719386770715, guid: 934f30c79d95a465da38affcaa91530c, type: 3}
+  - {fileID: -6153370297528232034, guid: 934f30c79d95a465da38affcaa91530c, type: 3}
+  - {fileID: -6497775519349595059, guid: 934f30c79d95a465da38affcaa91530c, type: 3}
+  - {fileID: -8894977336781632219, guid: 934f30c79d95a465da38affcaa91530c, type: 3}
+  over: []
+  frameSeconds:
+  - 0.0533
+  - 0.0533
+  - 0.0533
+  - 0.0533
+  - 0.0533
+  - 0.0533
+  - 0.0533
+  - 0.0533
+  - 0.0533
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: 6
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

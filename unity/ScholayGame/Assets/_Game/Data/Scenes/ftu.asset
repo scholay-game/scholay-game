@@ -1,0 +1,131 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7ffec6fe2e38344d0924be2d3a595c1b, type: 3}
+  m_Name: ftu
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.SceneArt
+  space:
+    width: 0
+    height: 0
+    front: 0
+    back: 0
+    ambient: 1
+  pieces: {fileID: 0}
+  standing: []
+  water: {fileID: 0}
+  waterAt: {x: 0, y: 0}
+  walkWidth: 0
+  walkHeight: 0
+  walk: 
+  outdoor: 0
+  backdrop:
+  - sprite: {fileID: 21300000, guid: 6e0f08076d218414aafe170295a677a4, type: 3}
+    x: -9.6
+    y: -5.4
+    depth: 0
+    parallax: 1
+    anchor: 
+  - sprite: {fileID: 21300000, guid: 0e22e48266b504648877448db648f4f6, type: 3}
+    x: 14.4
+    y: -5.4
+    depth: 0
+    parallax: 1
+    anchor: 
+  perspectiveFloor: {fileID: 21300000, guid: 77e9068a4c1604b4192a56f238f047fa, type: 3}
+  floorTile: {fileID: 0}
+  floorTilePhase: 0
+  overlays: []
+  props: []
+  foreground:
+  - sprite: {fileID: 21300000, guid: 992e002f3d83141f1a0050b865e70e35, type: 3}
+    x: -4.33
+    y: -1.65
+    depth: 0
+    parallax: 1.3
+    anchor: 
+  - sprite: {fileID: 21300000, guid: a9040bccbc7cd4c79bbd88fd5fc42ba7, type: 3}
+    x: 2.7
+    y: -0.4
+    depth: 0
+    parallax: 1.3
+    anchor: 
+  - sprite: {fileID: 21300000, guid: b322986cf413e4d8080ee4fb07959813, type: 3}
+    x: 7.7
+    y: -0.55
+    depth: 0
+    parallax: 1.3
+    anchor: 
+  - sprite: {fileID: 21300000, guid: b668f759e07b04052826795b313a4755, type: 3}
+    x: 21.6
+    y: 0
+    depth: 0
+    parallax: 1.3
+    anchor: 
+  - sprite: {fileID: 21300000, guid: c4bfaf397864b4e468a3a09662a6eed7, type: 3}
+    x: 26.3
+    y: -0.75
+    depth: 0
+    parallax: 1.3
+    anchor: 
+  - sprite: {fileID: 21300000, guid: af6b56af2517e4e6e83cf4329011ebbd, type: 3}
+    x: 33.13
+    y: -1.55
+    depth: 0
+    parallax: 1.3
+    anchor: 
+  - sprite: {fileID: 21300000, guid: 140c2f9ea8b854165bdcf782511b4d5c, type: 3}
+    x: 33.15
+    y: 0
+    depth: 0
+    parallax: 1.3
+    anchor: top
+  foregroundFill: 0
+  floorColor: {r: 0.145, g: 0.219, b: 0.256, a: 1}
+  doorLamp: {x: 36.69, y: 1.33}
+  floorPeriod: 0
+  lights:
+  - pos: {x: 11.37, y: 3.67}
+    radius: 4.2
+    intensity: 1
+    color: {r: 0.78, g: 0.92, b: 1, a: 1}
+    spillEnd: {x: 11.37, y: -15.29}
+    spillWidths: {x: 0.5, y: 10.22}
+    spillGain: 0.3
+    blocker: {x: 0, y: 0, z: 0}
+    mode: steady
+    follow: 0
+  - pos: {x: 17.46, y: 3.67}
+    radius: 4.2
+    intensity: 1
+    color: {r: 0.78, g: 0.92, b: 1, a: 1}
+    spillEnd: {x: 17.46, y: -15.29}
+    spillWidths: {x: 0.5, y: 10.22}
+    spillGain: 0.3
+    blocker: {x: 0, y: 0, z: 0}
+    mode: steady
+    follow: -1
+  - pos: {x: 24.7, y: 2.75}
+    radius: 2.6
+    intensity: 0.72
+    color: {r: 1, g: 0.9, b: 0.72, a: 1}
+    spillEnd: {x: 0, y: 0}
+    spillWidths: {x: 0, y: 0}
+    spillGain: 0
+    blocker: {x: 0, y: 0, z: 0}
+    mode: steady
+    follow: 0
+  emitters:
+  - kind: dust
+    pos: {x: 0, y: 0}
+    size: {x: 1, y: 1}
+    order: 0
+  dressing: []
+  critters: []

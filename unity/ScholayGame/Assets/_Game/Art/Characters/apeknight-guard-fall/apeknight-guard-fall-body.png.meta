@@ -1,0 +1,546 @@
+fileFormatVersion: 2
+guid: dc441b67c64424b658e725424c96a67e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5023320945225635267
+    second: apeknight-guard-fall-body_0
+  - first:
+      213: -8728360720656650717
+    second: apeknight-guard-fall-body_1
+  - first:
+      213: -1063603972024742057
+    second: apeknight-guard-fall-body_2
+  - first:
+      213: -1627403308652200743
+    second: apeknight-guard-fall-body_3
+  - first:
+      213: -4812593474570816630
+    second: apeknight-guard-fall-body_4
+  - first:
+      213: 9186466667230319399
+    second: apeknight-guard-fall-body_5
+  - first:
+      213: 5619671986123952439
+    second: apeknight-guard-fall-body_6
+  - first:
+      213: 2491339127454811435
+    second: apeknight-guard-fall-body_7
+  - first:
+      213: -3048592514478895653
+    second: apeknight-guard-fall-body_8
+  - first:
+      213: 152475628705915369
+    second: apeknight-guard-fall-body_9
+  - first:
+      213: -3446237040932715790
+    second: apeknight-guard-fall-body_10
+  - first:
+      213: -2869267273041393618
+    second: apeknight-guard-fall-body_11
+  - first:
+      213: -528803276212685132
+    second: apeknight-guard-fall-body_12
+  - first:
+      213: 8916586300120752461
+    second: apeknight-guard-fall-body_13
+  - first:
+      213: -473184737326388730
+    second: apeknight-guard-fall-body_14
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: apeknight-guard-fall-body_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 364
+        height: 315
+      alignment: 9
+      pivot: {x: 0.44752747, y: 0.028571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3aeb0b0734994ab0800000000000000
+      internalID: -5023320945225635267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: apeknight-guard-fall-body_1
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 0
+        width: 364
+        height: 315
+      alignment: 9
+      pivot: {x: 0.44752747, y: 0.028571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32ea9cd5b22aed680800000000000000
+      internalID: -8728360720656650717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: apeknight-guard-fall-body_2
+      rect:
+        serializedVersion: 2
+        x: 728
+        y: 0
+        width: 364
+        height: 315
+      alignment: 9
+      pivot: {x: 0.44752747, y: 0.028571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75f45c992d15d31f0800000000000000
+      internalID: -1063603972024742057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: apeknight-guard-fall-body_3
+      rect:
+        serializedVersion: 2
+        x: 1092
+        y: 0
+        width: 364
+        height: 315
+      alignment: 9
+      pivot: {x: 0.44752747, y: 0.028571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9dc7d79205d4a69e0800000000000000
+      internalID: -1627403308652200743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: apeknight-guard-fall-body_4
+      rect:
+        serializedVersion: 2
+        x: 1456
+        y: 0
+        width: 364
+        height: 315
+      alignment: 9
+      pivot: {x: 0.44752747, y: 0.028571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a83f7dbabbb363db0800000000000000
+      internalID: -4812593474570816630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: apeknight-guard-fall-body_5
+      rect:
+        serializedVersion: 2
+        x: 1820
+        y: 0
+        width: 364
+        height: 315
+      alignment: 9
+      pivot: {x: 0.44752747, y: 0.028571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 723da3903c2ec7f70800000000000000
+      internalID: 9186466667230319399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: apeknight-guard-fall-body_6
+      rect:
+        serializedVersion: 2
+        x: 2184
+        y: 0
+        width: 364
+        height: 315
+      alignment: 9
+      pivot: {x: 0.44752747, y: 0.028571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 731d127a5e51dfd40800000000000000
+      internalID: 5619671986123952439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: apeknight-guard-fall-body_7
+      rect:
+        serializedVersion: 2
+        x: 2548
+        y: 0
+        width: 364
+        height: 315
+      alignment: 9
+      pivot: {x: 0.44752747, y: 0.028571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b25c9fa9cb3039220800000000000000
+      internalID: 2491339127454811435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: apeknight-guard-fall-body_8
+      rect:
+        serializedVersion: 2
+        x: 2912
+        y: 0
+        width: 364
+        height: 315
+      alignment: 9
+      pivot: {x: 0.44752747, y: 0.028571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdd029d924931b5d0800000000000000
+      internalID: -3048592514478895653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: apeknight-guard-fall-body_9
+      rect:
+        serializedVersion: 2
+        x: 3276
+        y: 0
+        width: 364
+        height: 315
+      alignment: 9
+      pivot: {x: 0.44752747, y: 0.028571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e1abe5c6c3bd1200800000000000000
+      internalID: 152475628705915369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: apeknight-guard-fall-body_10
+      rect:
+        serializedVersion: 2
+        x: 3640
+        y: 0
+        width: 364
+        height: 315
+      alignment: 9
+      pivot: {x: 0.44752747, y: 0.028571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f289639ba18c20d0800000000000000
+      internalID: -3446237040932715790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: apeknight-guard-fall-body_11
+      rect:
+        serializedVersion: 2
+        x: 4004
+        y: 0
+        width: 364
+        height: 315
+      alignment: 9
+      pivot: {x: 0.44752747, y: 0.028571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e28c6b00e905e28d0800000000000000
+      internalID: -2869267273041393618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: apeknight-guard-fall-body_12
+      rect:
+        serializedVersion: 2
+        x: 4368
+        y: 0
+        width: 364
+        height: 315
+      alignment: 9
+      pivot: {x: 0.44752747, y: 0.028571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b6b745d83059a8f0800000000000000
+      internalID: -528803276212685132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: apeknight-guard-fall-body_13
+      rect:
+        serializedVersion: 2
+        x: 4732
+        y: 0
+        width: 364
+        height: 315
+      alignment: 9
+      pivot: {x: 0.44752747, y: 0.028571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d41efc37ff31ebb70800000000000000
+      internalID: 8916586300120752461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: apeknight-guard-fall-body_14
+      rect:
+        serializedVersion: 2
+        x: 5096
+        y: 0
+        width: 364
+        height: 315
+      alignment: 9
+      pivot: {x: 0.44752747, y: 0.028571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60a268a0df8ee69f0800000000000000
+      internalID: -473184737326388730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 12de70b4b2de947d5a4014f24fe8f8f8
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      apeknight-guard-fall-body_0: -5023320945225635267
+      apeknight-guard-fall-body_1: -8728360720656650717
+      apeknight-guard-fall-body_10: -3446237040932715790
+      apeknight-guard-fall-body_11: -2869267273041393618
+      apeknight-guard-fall-body_12: -528803276212685132
+      apeknight-guard-fall-body_13: 8916586300120752461
+      apeknight-guard-fall-body_14: -473184737326388730
+      apeknight-guard-fall-body_2: -1063603972024742057
+      apeknight-guard-fall-body_3: -1627403308652200743
+      apeknight-guard-fall-body_4: -4812593474570816630
+      apeknight-guard-fall-body_5: 9186466667230319399
+      apeknight-guard-fall-body_6: 5619671986123952439
+      apeknight-guard-fall-body_7: 2491339127454811435
+      apeknight-guard-fall-body_8: -3048592514478895653
+      apeknight-guard-fall-body_9: 152475628705915369
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

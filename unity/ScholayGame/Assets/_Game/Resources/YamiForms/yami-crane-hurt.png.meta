@@ -1,0 +1,337 @@
+fileFormatVersion: 2
+guid: ff5cfabec894416193a0414384ce44f2
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 80
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: yami-crane-hurt_00
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 6
+        width: 134
+        height: 146
+      alignment: 9
+      pivot: {x: 0.55970149, y: 0.0068493151}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b568c5f7f25450f982bf062f99e4ea95
+      internalID: 197883710142737045
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-crane-hurt_01
+      rect:
+        serializedVersion: 2
+        x: 511
+        y: 10
+        width: 135
+        height: 142
+      alignment: 9
+      pivot: {x: 0.73333333, y: 0.0070422535}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d893f64f2fd45a10968b75aeed14f300
+      internalID: 1624521484759528192
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-crane-hurt_02
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 114
+        height: 152
+      alignment: 9
+      pivot: {x: 1.0087719, y: 0.0065789474}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0310f2aaf92e50b5bb57229729196eef
+      internalID: 4275924403836514031
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-crane-hurt_03
+      rect:
+        serializedVersion: 2
+        x: 753
+        y: 13
+        width: 126
+        height: 139
+      alignment: 9
+      pivot: {x: 0.91269841, y: 0.0071942446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c8fc153a896c5800b77039f43ae521ed
+      internalID: 3994756590600528365
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-crane-hurt_04
+      rect:
+        serializedVersion: 2
+        x: 879
+        y: 13
+        width: 139
+        height: 139
+      alignment: 9
+      pivot: {x: 0.82014388, y: 0.0071942446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c9363ee4e43a5df5aeaf2c11aa753c81
+      internalID: 3363955901054925953
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-crane-hurt_05
+      rect:
+        serializedVersion: 2
+        x: 1018
+        y: 13
+        width: 137
+        height: 139
+      alignment: 9
+      pivot: {x: 0.78832117, y: 0.0071942446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 51b3f6f1bf7d5d19bbc016dbe640983c
+      internalID: 4305466377482836028
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-crane-hurt_06
+      rect:
+        serializedVersion: 2
+        x: 646
+        y: 11
+        width: 107
+        height: 141
+      alignment: 9
+      pivot: {x: 0.74766355, y: 0.0070921986}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ab7a594911d568a893d53012e89255a
+      internalID: 665779584461514074
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-crane-hurt_07
+      rect:
+        serializedVersion: 2
+        x: 382
+        y: 9
+        width: 129
+        height: 143
+      alignment: 9
+      pivot: {x: 0.55813953, y: 0.006993007}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 92a29727d1ae5f6da5056c8a9e5428f6
+      internalID: 2667657696904489206
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-crane-hurt_08
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 6
+        width: 134
+        height: 146
+      alignment: 9
+      pivot: {x: 0.55970149, y: 0.0068493151}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: db8d71f8081d50af9d7280d45168477c
+      internalID: 2121900023832135548
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 7ab6b8b4072d47d4af8af54bb94e297e
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      yami-crane-hurt_00: 197883710142737045
+      yami-crane-hurt_01: 1624521484759528192
+      yami-crane-hurt_02: 4275924403836514031
+      yami-crane-hurt_03: 3994756590600528365
+      yami-crane-hurt_04: 3363955901054925953
+      yami-crane-hurt_05: 4305466377482836028
+      yami-crane-hurt_06: 665779584461514074
+      yami-crane-hurt_07: 2667657696904489206
+      yami-crane-hurt_08: 2121900023832135548
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

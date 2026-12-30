@@ -3,32 +3,19 @@ using UnityEngine;
 
 namespace ScholayGame
 {
-    /// 巴克 (SYSTEMS.md 六). Hitting and getting hit build rage. Starting skills:
-    ///   1 变身 (full rage): shock wave, then 金刚 for VajraSeconds: a bigger look, bare fists instead of the gun
-    ///     (PlayerController brawler mode), super armor, damage reduction, slower, no dodge; then back to normal.
-    ///   2 跳跃砸: leap forward and slam down, knocking enemies down around the landing point.
-    ///   3 护盾: absorbs damage for a few seconds.
+    /// 巴克 (SYSTEMS.md 六). Hitting and getting hit build rage (shown on the bar; nothing spends it since the 金刚
+    /// transformation was dropped, 主创 12-18). Starting skills of the old kit, used only without a route:
+    ///   跳跃砸: leap forward and slam down, knocking enemies down around the landing point.
+    ///   护盾: absorbs damage for a few seconds.
     public class BuckKit : CharacterKit
     {
-        public enum Phase { Normal, Vajra }
-
-        public static float GainPerHit = 2.5f, GainPerDamage = 1.2f, VajraSeconds = 10f;
+        public static float GainPerHit = 2.5f, GainPerDamage = 1.2f;
         public static float ShieldHp = 45f, ShieldSeconds = 6f;
-        /// Clip prefix of the 金刚 look (gorilla-vajra-idle, ...); actions without their own clip keep the normal one.
-        public const string VajraSkin = "gorilla-vajra";
-
-        public static readonly FormDef Vajra = new FormDef
-        {
-            id = "buck-vajra", name = "金刚", aura = new Color32(255, 214, 90, 255), switchCooldown = 0f, switchStagger = 0f,
-            flags = ActorFlag.SuperArmor | ActorFlag.NoDodge,
-            mods = new[] { StatMod.Pct(Stat.DamageTaken, -0.45f), StatMod.Pct(Stat.MoveSpeed, -0.3f), StatMod.Pct(Stat.Damage, 0.2f) },
-        };
+        /// The body under 猿之重械's art (BuckFumboCombat): the big ape's clips (gorilla-vajra-idle, -punch-1, ...) time
+        /// its fists; actions without their own clip keep the normal one.
+        public const string RigSkin = "gorilla-vajra";
 
         public readonly Gauge Rage = new Gauge("rage", 100f) { name = "怒气", decayPerSecond = 4f, decayDelay = 3f };
-        public Phase State { get; private set; }
-        public float PhaseTime { get; private set; }
-        public int HumanHp { get; private set; }
-        public const float ExtraSecondsPerStrike = .6f;
         public int Slams { get; private set; }
         public int LastSlamHits { get; private set; }
         readonly List<Skill> skills;
@@ -41,11 +28,19 @@ namespace ScholayGame
             PracticeSkillBook.TryFind("gorilla", id, out int route, out int stage) ? Resolve(route, stage) : null;
         internal override bool AddFollower(Enemy victim) => Combat && Combat.AddFollower(victim);
         internal override int Followers => Combat ? Combat.Followers : 0;
+        internal override GameObject LastFollower => Combat ? Combat.LastFollower : null;
+        internal override void DropFollower(GameObject follower) { if (Combat) Combat.DropFollower(follower); }
+        internal override (LayeredClip clip, int frame)? CatchPose(float held) => Combat ? Combat.ShoulderGuard(held) : null;
+        internal override void LeaveRoom()
+        {
+            if (Combat) Combat.SendTroopAway();
+            foreach (var id in new[] { "recorder", "leaf-flute", "golden-hair" }) Made(id)?.Refund();
+        }
         internal override void ClearFollowers() { if (Combat) Combat.ClearFollowers(); }
 
         internal float DoubleBarrelCritMultiplier(float power)
         {
-            if (power <= 1f || State != Phase.Normal || !Combat) return 1f;
+            if (power <= 1f || !Combat) return 1f;
             // 双管齐下 modifies a charged shot only when its route core is available.
             if (!KnowsGuide("gorilla.ustadi.charge.core")) return 1f;
             return Mathf.Lerp(1.5f, 2f, Mathf.InverseLerp(1.35f, 2f, power));
@@ -59,7 +54,13 @@ namespace ScholayGame
             Specialization = choice;
         }
 
-        internal static float BaseCooldown(int route, int stage) => SkillCooldowns[route, stage];
+        internal static float BaseCooldown(int route, int stage) => route == 0 && stage > 0 ? ArmorCooldowns[stage]
+            : route == 2 && stage > 0 ? GunCooldowns[stage]
+            : SkillRules.Cooldown(route, stage, SkillCooldowns[route, stage]);
+        // 猿骑重铠, 大圣重铠, 猿之重械 (主创 12-23): long, from the moment the armour is broken
+        static readonly float[] ArmorCooldowns = { 0f, 60f, 60f, 90f };
+        // 乌斯塔 I's three guns have their own (主创 12-22 尺子): Origin-12, TS-12, 双乌兹
+        static readonly float[] GunCooldowns = { 0f, 10f, 6.4f, 15f };
 
         // Core, middle A, middle B, ultimate. Passive slots have no cooldown. 0.2.0 M3: 机械翅膀 about 8 s
         // (planning/0.2.0版本计划.md), 勃朗宁小猴 passive with 竖笛 under it keeping its 5 s, 撼地锤 6 s, 破城拳 5 s.
@@ -74,21 +75,56 @@ namespace ScholayGame
             var entry = BuckSpecialization.Get(route, stage);
             if (catalog.TryGetValue(entry.id, out var found)) return found;
             var skill = new Skill { id = "buck." + entry.id, name = entry.name, desc = BuckSpecialization.Instructions(entry),
-                cooldown = SkillCooldowns[route, stage], castAnim = false,
-                allowAir = entry.id is "ts-12" or "origin-12" or "twin-uzi" or "flamethrower",
+                cooldown = BaseCooldown(route, stage), castAnim = false,
+                allowAir = entry.id is "ts-12" or "origin-12" or "twin-uzi",   // 喷火器 is a standing Ub move since 12-21
                 cooldownOnEnd = entry.id is "ts-12" or "origin-12" or "twin-uzi",   // supplies: the cooldown starts when they run out
                 passive = entry.id is "double-barrel" or "browning" };
             if (!skill.passive) skill.activate = () => Combat && Combat.Cast(route, entry.id);
-            if (entry.id is "thomas-flare" or "giant-circle")
-            {   // spin stances: the skill enters the stance, K held or mashed keeps the spin going round after round
+            // 主创 12-23: no guns in 猿骑重铠 and 大圣重铠; J and J+L are the armour's own there (BuckArmorCombat)
+            if (route is 2 or 3) skill.blocked = () => Combat && Combat.WornArmor ? "重铠" : null;
+            // 主创 12-21: a lasting effect starts its cooldown when it ends; no second cast while it is on (that would keep
+            // it up for ever). Ta's moves start theirs on cast; Tb's stances when they close (ComboStance); the supply guns
+        // start theirs themselves (BeginCooldownOf).
+            System.Func<bool> on = entry.id switch {
+                "mech-wings" => () => Combat && Combat.WingsOut,
+                "ape-knight" or "cudgel-king" or "ape-rig" => () => Combat && Combat.FumboArmor == entry.id,
+                "leaf-flute" or "golden-hair" => () => Combat && Combat.Summoned(entry.id),
+                "flamethrower" => () => Combat && Combat.RangedSkillId == "flamethrower",
+                _ => null };
+            if (on != null)
+            {
+                skill.Lasting(on);
+                if (route == 0) skill.turnBack = () => Combat && Combat.TakeArmorOff(entry.id);
+                skill.activate = () => !skill.WaitingForEnd && Combat && Combat.FumboArmor != entry.id && Combat.Cast(route, entry.id);
+            }
+            if (entry.id is "thomas-flare" or "giant-circle" or "inch-punch")
+            {   // Tb (主创 12-21): the skill opens a stance of N segments for 15 s; each tap of K plays the next one (a whiff
+                // spends it too); the cooldown starts when they or the time run out. 寸拳's last segment is the finisher (gold).
                 skill.cooldownOnEnd = true;
-                skill.activate = () => Combat && ComboStance.Begin(P, skill, "gorilla.tajriba.combo", 4, 15f,
-                    () => Combat.CanCastSkill && Combat.TryStartMelee(entry.id), () => Combat.MeleeActive);
+                int segments = entry.id switch {
+                    "thomas-flare" => BuckSkillCombat.FlareSegments, "giant-circle" => BuckSkillCombat.CircleSegments,
+                    _ => BuckSkillCombat.InchSegments };
+                int gold = entry.id == "inch-punch" ? 1 << (segments - 1) : 0;
+                skill.activate = () =>
+                {
+                    if (!Combat) return false;
+                    float power = Combat.ComboPower(entry.id);   // the skill level's power, taken when the stance opens
+                    int next = 0;
+                    return ComboStance.Begin(P, skill, "gorilla.tajriba.combo", segments, 15f, () =>
+                    {
+                        if (!Combat.CanCastSkill || !Combat.TryStartMelee(entry.id, next, power)) return false;
+                        next++;
+                        return true;
+                    }, () => Combat.MeleeActive, gold);
+                };
             }
             catalog.Add(entry.id, skill);
             return skill;
         }
         bool slamPending;
+
+        /// The skill `id` if it has been made, else null.
+        internal Skill Made(string id) => catalog.TryGetValue(id, out var skill) ? skill : null;
 
         /// A supply gun ran dry, timed out or was replaced: its cooldown starts now.
         internal void BeginCooldownOf(string id)
@@ -100,9 +136,6 @@ namespace ScholayGame
         {
             skills = new List<Skill>
             {
-                new Skill { id = "buck-transform", name = "变身", desc = "怒气满时：震开身边的敌人，变身金刚：体型变大、霸体、减伤，收起枪改用拳头（J 连拳，空中 J 俯冲砸地）", cooldown = 1f, castAnim = false,
-                            blocked = () => State != Phase.Normal ? "已经在变身中" : Rage.Value < Rage.max ? $"怒气不足（{Rage.Value:0}/{Rage.max:0}）" : null,
-                            run = Transform },
                 new Skill { id = "buck-slam", name = "跳跃砸", desc = "向前跃起砸地，击倒落点周围的敌人", cooldown = 6f, castAnim = false,
                             run = () => { if (P.Leap(6.5f, 9.5f)) slamPending = true; } },
                 new Skill { id = "buck-shield", name = "护盾", desc = $"获得 {ShieldHp:0} 点护盾，持续 {ShieldSeconds:0} 秒", cooldown = 12f, castTime = 0.35f,
@@ -118,9 +151,6 @@ namespace ScholayGame
             CombatEvents.Hit += OnHit;
             CombatEvents.Hurt += OnHurt;
             P.Landed += OnLanded;
-            if (State == Phase.Vajra) P.Forms.TryEnter(Vajra, true);
-            P.SetSkin(State == Phase.Vajra ? VajraSkin : null);
-            P.SetBrawler(State == Phase.Vajra);
         }
 
         public override void Exit()
@@ -130,25 +160,18 @@ namespace ScholayGame
             CombatEvents.Hurt -= OnHurt;
             P.Landed -= OnLanded;
             P.RemoveGauge(Rage.id);
-            if (State == Phase.Vajra) EndVajra();
-            else
-            {
-                P.Forms.Exit();
-                P.SetSkin(null);
-                P.SetBrawler(false);
-            }
             slamPending = false;
         }
 
         void OnHit(HitEvent e)
         {
             // a pellet counts for part of a hit (9 pellets of a full blast ≈ 5 hits of rage)
-            if (ReferenceEquals(e.owner, P) && e.procCoef > 0 && State != Phase.Vajra) Rage.Add(GainPerHit * Mathf.Clamp(e.procCoef * 2.2f, 0.3f, 1f));
+            if (ReferenceEquals(e.owner, P) && e.procCoef > 0) Rage.Add(GainPerHit * Mathf.Clamp(e.procCoef * 2.2f, 0.3f, 1f));
         }
 
         void OnHurt(HurtEvent e)
         {
-            if (ReferenceEquals(e.victim, P) && State != Phase.Vajra) Rage.Add(e.damage * GainPerDamage);
+            if (ReferenceEquals(e.victim, P)) Rage.Add(e.damage * GainPerDamage);
         }
 
         void OnLanded()
@@ -161,100 +184,21 @@ namespace ScholayGame
             FxClip.Play("ground-slam", g, P.Body.SortingOrder + 9, width: 3.6f, share: true);
             GameFeel.Blur(0.1f);
             GameFeel.Shake(0.28f, 0.22f);
-            LastSlamHits = Floor.HitArea(P, P.X, P.Depth, 2.0f, 0.7f, 34, 44, HitType.Down, 7f, 0.5f,
-                onDamage: ExtendFromStrike);
+            LastSlamHits = Floor.HitArea(P, P.X, P.Depth, 2.0f, 0.7f, 34, 44, HitType.Down, 7f, 0.5f);
         }
-
-        /// 变身 goes straight into 金刚 (bare fists); the bar drains over VajraSeconds as its timer.
-        void Transform()
-        {
-            Rage.Set(Rage.max);
-            Rage.decayPerSecond = 0f;
-            Enter(Phase.Vajra);
-            var c = P.Center;
-            FxClip.Play("power-burst", c, P.Body.SortingOrder + 10, width: 2.4f, seconds: .7f, fade: .15f, share: true);
-            GameFeel.Blur(0.2f);
-            GameFeel.Shake(0.3f, 0.25f);
-            Floor.HitArea(P, P.X, P.Depth, 2.6f, 0.8f, 18, 24, HitType.Down, 8f, 0.5f);
-        }
-
-        void Enter(Phase ph)
-        {
-            if (ph == Phase.Vajra)
-            {
-                HumanHp = P.Hp;
-                P.SetFormHealth(P.maxHp);
-            }
-            else
-            {
-                P.SetFormHealth(HumanHp);
-                HumanHp = 0;
-            }
-            State = ph;
-            PhaseTime = 0f;
-            P.Forms.TryEnter(ph == Phase.Vajra ? Vajra : null, true);
-            P.SetSkin(ph == Phase.Vajra ? VajraSkin : null);
-            P.SetBrawler(ph == Phase.Vajra);   // 金刚 fights with bare fists: J punches, no gun, no reload
-        }
-
-        internal void EndVajra()
-        {
-            if (State != Phase.Vajra) return;
-            waitingForPracticeAction = false;
-            Rage.Set(0f);
-            Rage.decayPerSecond = 4f;
-            Enter(Phase.Normal);
-        }
-
-        internal void ExtendFromStrike()
-        {
-            if (State != Phase.Vajra) return;
-            PhaseTime = Mathf.Max(0f, PhaseTime - ExtraSecondsPerStrike);
-            UpdateClock();
-        }
-
-        bool waitingForPracticeAction;
-
-        internal void PrepareVajraPractice()
-        {
-            DevVajra();
-            waitingForPracticeAction = State == Phase.Vajra;
-        }
-
-        void UpdateClock() => Rage.Set(Rage.max * Mathf.Clamp01(1f - PhaseTime / Mathf.Max(.001f, VajraSeconds)));
 
         /// Dev panel: fill the bar now.
         public void DevFillRage() { Rage.Set(Rage.max); }
 
-        /// Dev panel: skip frenzy and go straight into 金刚.
-        public void DevVajra()
-        {
-            if (State == Phase.Vajra || !P.IsAlive || P.Hp <= 0) return;
-            Rage.Set(Rage.max);
-            Rage.decayPerSecond = 0f;
-            Enter(Phase.Vajra);
-        }
-
         public override void Tick(float dt)
         {
-            if (State == Phase.Normal && (Dev.RageLock || LanMenu.CampPractice != null)) Rage.Add(Rage.max);
-            if (State == Phase.Normal) return;
-            if (waitingForPracticeAction && P.State == PlayerState.Free && !P.IsChargingRanged) return;
-            waitingForPracticeAction = false;
-            PhaseTime += dt;
-            UpdateClock();
-            if (PhaseTime >= VajraSeconds) EndVajra();
+            if (Dev.RageLock || LanMenu.CampPractice != null) Rage.Add(Rage.max);
         }
 
-        public override string Title => State switch
-        {
-            Phase.Vajra => $"金刚 {VajraSeconds - PhaseTime:0.0} 秒 · K 三连，空中 K 横拳 · 空中 J 砸地",
-            _ when P.UsesRunSkills => "近战技",
-            _ when Specialization >= 0 => $"巴克 · 六线专精    怒气 {Rage.Value:0}/{Rage.max:0}",
-            _ => Rage.Value >= Rage.max ? "怒气满了！技能 1「变身」金刚" : $"怒气 {Rage.Value:0}/{Rage.max:0}（满了用技能 1 变身金刚）",
-        };
+        public override string Title => P.UsesRunSkills ? PracticeSkillBook.Codes[4]
+            : Specialization >= 0 ? $"巴克 · 六线专精    怒气 {Rage.Value:0}/{Rage.max:0}" : $"怒气 {Rage.Value:0}/{Rage.max:0}";
 
         public override float GaugeFraction => Rage.Fraction;
-        public override Color GaugeColor => State == Phase.Vajra ? Vajra.aura : new Color32(230, 120, 90, 255);
+        public override Color GaugeColor => new Color32(230, 120, 90, 255);
     }
 }

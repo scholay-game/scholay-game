@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: summon-yami-hyena-spot-appear
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: summon-yami-hyena-spot-appear
+  body:
+  - {fileID: 4751569277777965169, guid: 828bb4f60f67f418f9cf8049c639fc5d, type: 3}
+  - {fileID: -6884759459501090964, guid: 828bb4f60f67f418f9cf8049c639fc5d, type: 3}
+  - {fileID: -6339594917864384477, guid: 828bb4f60f67f418f9cf8049c639fc5d, type: 3}
+  - {fileID: -4196960691344385233, guid: 828bb4f60f67f418f9cf8049c639fc5d, type: 3}
+  - {fileID: 624302623889535897, guid: 828bb4f60f67f418f9cf8049c639fc5d, type: 3}
+  over: []
+  frameSeconds:
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.08
+  - 0.07
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: 2
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

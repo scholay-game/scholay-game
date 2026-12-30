@@ -1,0 +1,7154 @@
+{
+  "note": "由 node tools/design-desk/export.js 生成，不要手改；在设计台改了设计再导出。",
+  "sources": [
+    {
+      "file": "planning/design/maze.json",
+      "version": "1",
+      "updated": "2026-12-17"
+    },
+    {
+      "file": "planning/design/gear.json",
+      "version": "2",
+      "updated": "2026-12-28"
+    },
+    {
+      "file": "planning/design/economy.json",
+      "version": "2",
+      "updated": "2026-12-17"
+    },
+    {
+      "file": "planning/design/camp.json",
+      "version": "1",
+      "updated": "2026-12-20"
+    },
+    {
+      "file": "planning/design/loading.json",
+      "version": "1",
+      "updated": "2026-12-20"
+    }
+  ],
+  "maze": {
+    "transforms": [
+      {
+        "id": "open",
+        "name": "开合",
+        "tier": "stable",
+        "v1": true
+      },
+      {
+        "id": "seal",
+        "name": "封锁",
+        "tier": "stable",
+        "v1": true
+      },
+      {
+        "id": "spawn",
+        "name": "刷出",
+        "tier": "stable",
+        "v1": true
+      },
+      {
+        "id": "retype",
+        "name": "换类型",
+        "tier": "stable",
+        "v1": true
+      },
+      {
+        "id": "rotate",
+        "name": "旋转",
+        "tier": "fair",
+        "v1": true
+      },
+      {
+        "id": "reshape",
+        "name": "换型",
+        "tier": "fair",
+        "v1": true
+      },
+      {
+        "id": "oneway",
+        "name": "单向",
+        "tier": "risky",
+        "v1": false
+      },
+      {
+        "id": "swap",
+        "name": "对调",
+        "tier": "risky",
+        "v1": false
+      },
+      {
+        "id": "slide",
+        "name": "平移",
+        "tier": "risky",
+        "v1": false
+      }
+    ],
+    "chapters": [
+      {
+        "id": "ch1",
+        "chapter": 1,
+        "name": "斯科拉学校",
+        "roomsMin": 9,
+        "roomsMax": 11,
+        "grid": [
+          "b....#B",
+          "#.FE...",
+          "b..?..b"
+        ],
+        "edges": [
+          {
+            "a": {
+              "r": 1,
+              "c": 3
+            },
+            "b": {
+              "r": 1,
+              "c": 4
+            },
+            "kind": "main"
+          },
+          {
+            "a": {
+              "r": 1,
+              "c": 4
+            },
+            "b": {
+              "r": 1,
+              "c": 5
+            },
+            "kind": "main"
+          },
+          {
+            "a": {
+              "r": 1,
+              "c": 5
+            },
+            "b": {
+              "r": 1,
+              "c": 6
+            },
+            "kind": "main"
+          },
+          {
+            "a": {
+              "r": 1,
+              "c": 6
+            },
+            "b": {
+              "r": 0,
+              "c": 6
+            },
+            "kind": "main"
+          },
+          {
+            "a": {
+              "r": 1,
+              "c": 3
+            },
+            "b": {
+              "r": 1,
+              "c": 2
+            },
+            "kind": "side"
+          },
+          {
+            "a": {
+              "r": 1,
+              "c": 2
+            },
+            "b": {
+              "r": 1,
+              "c": 1
+            },
+            "kind": "side"
+          },
+          {
+            "a": {
+              "r": 1,
+              "c": 1
+            },
+            "b": {
+              "r": 2,
+              "c": 1
+            },
+            "kind": "side"
+          },
+          {
+            "a": {
+              "r": 2,
+              "c": 1
+            },
+            "b": {
+              "r": 2,
+              "c": 0
+            },
+            "kind": "side"
+          },
+          {
+            "a": {
+              "r": 1,
+              "c": 4
+            },
+            "b": {
+              "r": 0,
+              "c": 4
+            },
+            "kind": "side"
+          },
+          {
+            "a": {
+              "r": 0,
+              "c": 4
+            },
+            "b": {
+              "r": 0,
+              "c": 3
+            },
+            "kind": "side"
+          },
+          {
+            "a": {
+              "r": 0,
+              "c": 3
+            },
+            "b": {
+              "r": 0,
+              "c": 2
+            },
+            "kind": "side"
+          },
+          {
+            "a": {
+              "r": 1,
+              "c": 5
+            },
+            "b": {
+              "r": 2,
+              "c": 5
+            },
+            "kind": "side"
+          },
+          {
+            "a": {
+              "r": 2,
+              "c": 5
+            },
+            "b": {
+              "r": 2,
+              "c": 6
+            },
+            "kind": "side"
+          },
+          {
+            "a": {
+              "r": 0,
+              "c": 2
+            },
+            "b": {
+              "r": 0,
+              "c": 1
+            },
+            "kind": "side"
+          },
+          {
+            "a": {
+              "r": 0,
+              "c": 1
+            },
+            "b": {
+              "r": 0,
+              "c": 0
+            },
+            "kind": "side"
+          }
+        ],
+        "zones": [
+          {
+            "r": 0,
+            "c": 1
+          },
+          {
+            "r": 0,
+            "c": 2
+          },
+          {
+            "r": 0,
+            "c": 3
+          },
+          {
+            "r": 2,
+            "c": 2
+          },
+          {
+            "r": 2,
+            "c": 3
+          },
+          {
+            "r": 2,
+            "c": 4
+          }
+        ],
+        "transforms": [
+          "open"
+        ],
+        "decider": "player",
+        "skin": "楼层",
+        "bag": [
+          {
+            "key": "challenge",
+            "count": 2
+          },
+          {
+            "key": "fun",
+            "count": 2
+          },
+          {
+            "key": "shop",
+            "count": 1
+          },
+          {
+            "key": "chest",
+            "count": 2
+          },
+          {
+            "key": "story",
+            "count": 1
+          },
+          {
+            "key": "supply",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "ch2",
+        "chapter": 2,
+        "name": "卢德萨娱乐城",
+        "roomsMin": 11,
+        "roomsMax": 13,
+        "grid": [
+          "b#..B",
+          ".#...",
+          "..E..",
+          "##.#.",
+          "b..?b"
+        ],
+        "edges": [
+          {
+            "a": {
+              "r": 2,
+              "c": 2
+            },
+            "b": {
+              "r": 1,
+              "c": 2
+            },
+            "kind": "main"
+          },
+          {
+            "a": {
+              "r": 1,
+              "c": 2
+            },
+            "b": {
+              "r": 0,
+              "c": 2
+            },
+            "kind": "main"
+          },
+          {
+            "a": {
+              "r": 0,
+              "c": 2
+            },
+            "b": {
+              "r": 0,
+              "c": 3
+            },
+            "kind": "main"
+          },
+          {
+            "a": {
+              "r": 0,
+              "c": 3
+            },
+            "b": {
+              "r": 0,
+              "c": 4
+            },
+            "kind": "main"
+          },
+          {
+            "a": {
+              "r": 2,
+              "c": 2
+            },
+            "b": {
+              "r": 2,
+              "c": 1
+            },
+            "kind": "side"
+          },
+          {
+            "a": {
+              "r": 2,
+              "c": 1
+            },
+            "b": {
+              "r": 2,
+              "c": 0
+            },
+            "kind": "side"
+          },
+          {
+            "a": {
+              "r": 2,
+              "c": 0
+            },
+            "b": {
+              "r": 1,
+              "c": 0
+            },
+            "kind": "side"
+          },
+          {
+            "a": {
+              "r": 1,
+              "c": 0
+            },
+            "b": {
+              "r": 0,
+              "c": 0
+            },
+            "kind": "side"
+          },
+          {
+            "a": {
+              "r": 2,
+              "c": 2
+            },
+            "b": {
+              "r": 2,
+              "c": 3
+            },
+            "kind": "side"
+          },
+          {
+            "a": {
+              "r": 2,
+              "c": 3
+            },
+            "b": {
+              "r": 2,
+              "c": 4
+            },
+            "kind": "side"
+          },
+          {
+            "a": {
+              "r": 2,
+              "c": 4
+            },
+            "b": {
+              "r": 3,
+              "c": 4
+            },
+            "kind": "side"
+          },
+          {
+            "a": {
+              "r": 3,
+              "c": 4
+            },
+            "b": {
+              "r": 4,
+              "c": 4
+            },
+            "kind": "side"
+          },
+          {
+            "a": {
+              "r": 2,
+              "c": 2
+            },
+            "b": {
+              "r": 3,
+              "c": 2
+            },
+            "kind": "side"
+          },
+          {
+            "a": {
+              "r": 3,
+              "c": 2
+            },
+            "b": {
+              "r": 4,
+              "c": 2
+            },
+            "kind": "side"
+          },
+          {
+            "a": {
+              "r": 4,
+              "c": 2
+            },
+            "b": {
+              "r": 4,
+              "c": 1
+            },
+            "kind": "side"
+          },
+          {
+            "a": {
+              "r": 4,
+              "c": 1
+            },
+            "b": {
+              "r": 4,
+              "c": 0
+            },
+            "kind": "side"
+          }
+        ],
+        "zones": [
+          {
+            "r": 4,
+            "c": 1
+          },
+          {
+            "r": 4,
+            "c": 2
+          },
+          {
+            "r": 4,
+            "c": 3
+          },
+          {
+            "r": 3,
+            "c": 4
+          },
+          {
+            "r": 2,
+            "c": 4
+          },
+          {
+            "r": 1,
+            "c": 4
+          }
+        ],
+        "transforms": [
+          "rotate"
+        ],
+        "decider": "chance",
+        "skin": "卷轴",
+        "bag": [
+          {
+            "key": "challenge",
+            "count": 2
+          },
+          {
+            "key": "fun",
+            "count": 2
+          },
+          {
+            "key": "shop",
+            "count": 1
+          },
+          {
+            "key": "chest",
+            "count": 2
+          },
+          {
+            "key": "story",
+            "count": 1
+          },
+          {
+            "key": "supply",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "ch3",
+        "chapter": 3,
+        "name": "拉科拉水族研究所",
+        "roomsMin": 12,
+        "roomsMax": 14,
+        "grid": [
+          "?..##",
+          "##...",
+          "..E..",
+          ".....",
+          "b.b.B"
+        ],
+        "edges": [
+          {
+            "a": {
+              "r": 2,
+              "c": 2
+            },
+            "b": {
+              "r": 3,
+              "c": 2
+            },
+            "kind": "main"
+          },
+          {
+            "a": {
+              "r": 3,
+              "c": 2
+            },
+            "b": {
+              "r": 3,
+              "c": 3
+            },
+            "kind": "main"
+          },
+          {
+            "a": {
+              "r": 3,
+              "c": 3
+            },
+            "b": {
+              "r": 4,
+              "c": 3
+            },
+            "kind": "main"
+          },
+          {
+            "a": {
+              "r": 4,
+              "c": 3
+            },
+            "b": {
+              "r": 4,
+              "c": 4
+            },
+            "kind": "main"
+          },
+          {
+            "a": {
+              "r": 2,
+              "c": 2
+            },
+            "b": {
+              "r": 2,
+              "c": 1
+            },
+            "kind": "side"
+          },
+          {
+            "a": {
+              "r": 2,
+              "c": 1
+            },
+            "b": {
+              "r": 3,
+              "c": 1
+            },
+            "kind": "side"
+          },
+          {
+            "a": {
+              "r": 3,
+              "c": 1
+            },
+            "b": {
+              "r": 3,
+              "c": 0
+            },
+            "kind": "side"
+          },
+          {
+            "a": {
+              "r": 2,
+              "c": 2
+            },
+            "b": {
+              "r": 1,
+              "c": 2
+            },
+            "kind": "side"
+          },
+          {
+            "a": {
+              "r": 1,
+              "c": 2
+            },
+            "b": {
+              "r": 0,
+              "c": 2
+            },
+            "kind": "side"
+          },
+          {
+            "a": {
+              "r": 0,
+              "c": 2
+            },
+            "b": {
+              "r": 0,
+              "c": 1
+            },
+            "kind": "side"
+          },
+          {
+            "a": {
+              "r": 2,
+              "c": 2
+            },
+            "b": {
+              "r": 2,
+              "c": 3
+            },
+            "kind": "side"
+          },
+          {
+            "a": {
+              "r": 2,
+              "c": 3
+            },
+            "b": {
+              "r": 1,
+              "c": 3
+            },
+            "kind": "side"
+          },
+          {
+            "a": {
+              "r": 1,
+              "c": 3
+            },
+            "b": {
+              "r": 1,
+              "c": 4
+            },
+            "kind": "side"
+          },
+          {
+            "a": {
+              "r": 3,
+              "c": 0
+            },
+            "b": {
+              "r": 4,
+              "c": 0
+            },
+            "kind": "side"
+          },
+          {
+            "a": {
+              "r": 3,
+              "c": 2
+            },
+            "b": {
+              "r": 4,
+              "c": 2
+            },
+            "kind": "side"
+          }
+        ],
+        "zones": [
+          {
+            "r": 3,
+            "c": 0
+          },
+          {
+            "r": 3,
+            "c": 1
+          },
+          {
+            "r": 3,
+            "c": 2
+          },
+          {
+            "r": 3,
+            "c": 3
+          },
+          {
+            "r": 3,
+            "c": 4
+          }
+        ],
+        "transforms": [
+          "open",
+          "seal"
+        ],
+        "decider": "partial",
+        "skin": "地下室",
+        "bag": [
+          {
+            "key": "challenge",
+            "count": 2
+          },
+          {
+            "key": "fun",
+            "count": 2
+          },
+          {
+            "key": "shop",
+            "count": 1
+          },
+          {
+            "key": "chest",
+            "count": 2
+          },
+          {
+            "key": "story",
+            "count": 1
+          },
+          {
+            "key": "supply",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "ch4",
+        "chapter": 4,
+        "name": "卡尔肯算力中心",
+        "roomsMin": 14,
+        "roomsMax": 16,
+        "grid": [
+          "b..~~",
+          "...~~",
+          "..E.?",
+          "#....",
+          "B...b"
+        ],
+        "edges": [
+          {
+            "a": {
+              "r": 2,
+              "c": 2
+            },
+            "b": {
+              "r": 2,
+              "c": 1
+            },
+            "kind": "main"
+          },
+          {
+            "a": {
+              "r": 2,
+              "c": 1
+            },
+            "b": {
+              "r": 3,
+              "c": 1
+            },
+            "kind": "main"
+          },
+          {
+            "a": {
+              "r": 3,
+              "c": 1
+            },
+            "b": {
+              "r": 4,
+              "c": 1
+            },
+            "kind": "main"
+          },
+          {
+            "a": {
+              "r": 4,
+              "c": 1
+            },
+            "b": {
+              "r": 4,
+              "c": 0
+            },
+            "kind": "main"
+          },
+          {
+            "a": {
+              "r": 2,
+              "c": 2
+            },
+            "b": {
+              "r": 1,
+              "c": 2
+            },
+            "kind": "side"
+          },
+          {
+            "a": {
+              "r": 1,
+              "c": 2
+            },
+            "b": {
+              "r": 0,
+              "c": 2
+            },
+            "kind": "side"
+          },
+          {
+            "a": {
+              "r": 0,
+              "c": 2
+            },
+            "b": {
+              "r": 0,
+              "c": 1
+            },
+            "kind": "side"
+          },
+          {
+            "a": {
+              "r": 0,
+              "c": 1
+            },
+            "b": {
+              "r": 0,
+              "c": 0
+            },
+            "kind": "side"
+          },
+          {
+            "a": {
+              "r": 2,
+              "c": 2
+            },
+            "b": {
+              "r": 2,
+              "c": 3
+            },
+            "kind": "side"
+          },
+          {
+            "a": {
+              "r": 2,
+              "c": 3
+            },
+            "b": {
+              "r": 3,
+              "c": 3
+            },
+            "kind": "side"
+          },
+          {
+            "a": {
+              "r": 3,
+              "c": 3
+            },
+            "b": {
+              "r": 4,
+              "c": 3
+            },
+            "kind": "side"
+          },
+          {
+            "a": {
+              "r": 4,
+              "c": 3
+            },
+            "b": {
+              "r": 4,
+              "c": 4
+            },
+            "kind": "side"
+          },
+          {
+            "a": {
+              "r": 3,
+              "c": 1
+            },
+            "b": {
+              "r": 3,
+              "c": 2
+            },
+            "kind": "side"
+          },
+          {
+            "a": {
+              "r": 3,
+              "c": 2
+            },
+            "b": {
+              "r": 3,
+              "c": 3
+            },
+            "kind": "side"
+          }
+        ],
+        "zones": [
+          {
+            "r": 1,
+            "c": 0
+          },
+          {
+            "r": 1,
+            "c": 1
+          },
+          {
+            "r": 3,
+            "c": 2
+          },
+          {
+            "r": 3,
+            "c": 3
+          },
+          {
+            "r": 4,
+            "c": 2
+          },
+          {
+            "r": 2,
+            "c": 3
+          }
+        ],
+        "transforms": [
+          "reshape",
+          "rotate"
+        ],
+        "decider": "ai",
+        "skin": "机房平面",
+        "bag": [
+          {
+            "key": "challenge",
+            "count": 2
+          },
+          {
+            "key": "fun",
+            "count": 2
+          },
+          {
+            "key": "shop",
+            "count": 1
+          },
+          {
+            "key": "chest",
+            "count": 2
+          },
+          {
+            "key": "story",
+            "count": 1
+          },
+          {
+            "key": "supply",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "ch5",
+        "chapter": 5,
+        "name": "库里恩会堂",
+        "roomsMin": 14,
+        "roomsMax": 16,
+        "grid": [
+          "b#B.b",
+          "..|.#",
+          "..|.#",
+          "..E..",
+          "..|..",
+          "..|..",
+          "b#?#b"
+        ],
+        "edges": [
+          {
+            "a": {
+              "r": 3,
+              "c": 2
+            },
+            "b": {
+              "r": 2,
+              "c": 2
+            },
+            "kind": "main"
+          },
+          {
+            "a": {
+              "r": 2,
+              "c": 2
+            },
+            "b": {
+              "r": 1,
+              "c": 2
+            },
+            "kind": "main"
+          },
+          {
+            "a": {
+              "r": 1,
+              "c": 2
+            },
+            "b": {
+              "r": 0,
+              "c": 2
+            },
+            "kind": "main"
+          },
+          {
+            "a": {
+              "r": 3,
+              "c": 2
+            },
+            "b": {
+              "r": 3,
+              "c": 1
+            },
+            "kind": "side"
+          },
+          {
+            "a": {
+              "r": 3,
+              "c": 1
+            },
+            "b": {
+              "r": 3,
+              "c": 0
+            },
+            "kind": "side"
+          },
+          {
+            "a": {
+              "r": 3,
+              "c": 0
+            },
+            "b": {
+              "r": 2,
+              "c": 0
+            },
+            "kind": "side"
+          },
+          {
+            "a": {
+              "r": 2,
+              "c": 0
+            },
+            "b": {
+              "r": 1,
+              "c": 0
+            },
+            "kind": "side"
+          },
+          {
+            "a": {
+              "r": 1,
+              "c": 0
+            },
+            "b": {
+              "r": 0,
+              "c": 0
+            },
+            "kind": "side"
+          },
+          {
+            "a": {
+              "r": 3,
+              "c": 2
+            },
+            "b": {
+              "r": 3,
+              "c": 3
+            },
+            "kind": "side"
+          },
+          {
+            "a": {
+              "r": 3,
+              "c": 3
+            },
+            "b": {
+              "r": 3,
+              "c": 4
+            },
+            "kind": "side"
+          },
+          {
+            "a": {
+              "r": 3,
+              "c": 4
+            },
+            "b": {
+              "r": 4,
+              "c": 4
+            },
+            "kind": "side"
+          },
+          {
+            "a": {
+              "r": 4,
+              "c": 4
+            },
+            "b": {
+              "r": 5,
+              "c": 4
+            },
+            "kind": "side"
+          },
+          {
+            "a": {
+              "r": 5,
+              "c": 4
+            },
+            "b": {
+              "r": 6,
+              "c": 4
+            },
+            "kind": "side"
+          },
+          {
+            "a": {
+              "r": 3,
+              "c": 2
+            },
+            "b": {
+              "r": 4,
+              "c": 2
+            },
+            "kind": "side"
+          },
+          {
+            "a": {
+              "r": 4,
+              "c": 2
+            },
+            "b": {
+              "r": 5,
+              "c": 2
+            },
+            "kind": "side"
+          },
+          {
+            "a": {
+              "r": 0,
+              "c": 2
+            },
+            "b": {
+              "r": 0,
+              "c": 3
+            },
+            "kind": "side"
+          },
+          {
+            "a": {
+              "r": 0,
+              "c": 3
+            },
+            "b": {
+              "r": 0,
+              "c": 4
+            },
+            "kind": "side"
+          },
+          {
+            "a": {
+              "r": 3,
+              "c": 0
+            },
+            "b": {
+              "r": 4,
+              "c": 0
+            },
+            "kind": "side"
+          },
+          {
+            "a": {
+              "r": 4,
+              "c": 0
+            },
+            "b": {
+              "r": 5,
+              "c": 0
+            },
+            "kind": "side"
+          },
+          {
+            "a": {
+              "r": 5,
+              "c": 0
+            },
+            "b": {
+              "r": 6,
+              "c": 0
+            },
+            "kind": "side"
+          }
+        ],
+        "zones": [
+          {
+            "r": 1,
+            "c": 2
+          },
+          {
+            "r": 2,
+            "c": 2
+          },
+          {
+            "r": 4,
+            "c": 2
+          },
+          {
+            "r": 5,
+            "c": 2
+          }
+        ],
+        "transforms": [
+          "seal",
+          "open"
+        ],
+        "decider": "vote",
+        "skin": "城堡",
+        "bag": [
+          {
+            "key": "challenge",
+            "count": 2
+          },
+          {
+            "key": "fun",
+            "count": 2
+          },
+          {
+            "key": "shop",
+            "count": 1
+          },
+          {
+            "key": "chest",
+            "count": 2
+          },
+          {
+            "key": "story",
+            "count": 1
+          },
+          {
+            "key": "supply",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "ch6",
+        "chapter": 6,
+        "name": "特莫拉教堂",
+        "roomsMin": 15,
+        "roomsMax": 17,
+        "grid": [
+          "###b.##",
+          "##.|.##",
+          "###|..#",
+          "b||E||B",
+          "...|#.#",
+          "##.|.##",
+          "###?###"
+        ],
+        "edges": [
+          {
+            "a": {
+              "r": 3,
+              "c": 3
+            },
+            "b": {
+              "r": 3,
+              "c": 4
+            },
+            "kind": "main"
+          },
+          {
+            "a": {
+              "r": 3,
+              "c": 4
+            },
+            "b": {
+              "r": 3,
+              "c": 5
+            },
+            "kind": "main"
+          },
+          {
+            "a": {
+              "r": 3,
+              "c": 5
+            },
+            "b": {
+              "r": 3,
+              "c": 6
+            },
+            "kind": "main"
+          },
+          {
+            "a": {
+              "r": 3,
+              "c": 3
+            },
+            "b": {
+              "r": 2,
+              "c": 3
+            },
+            "kind": "side"
+          },
+          {
+            "a": {
+              "r": 2,
+              "c": 3
+            },
+            "b": {
+              "r": 1,
+              "c": 3
+            },
+            "kind": "side"
+          },
+          {
+            "a": {
+              "r": 1,
+              "c": 3
+            },
+            "b": {
+              "r": 0,
+              "c": 3
+            },
+            "kind": "side"
+          },
+          {
+            "a": {
+              "r": 0,
+              "c": 3
+            },
+            "b": {
+              "r": 0,
+              "c": 4
+            },
+            "kind": "side"
+          },
+          {
+            "a": {
+              "r": 3,
+              "c": 3
+            },
+            "b": {
+              "r": 3,
+              "c": 2
+            },
+            "kind": "side"
+          },
+          {
+            "a": {
+              "r": 3,
+              "c": 2
+            },
+            "b": {
+              "r": 3,
+              "c": 1
+            },
+            "kind": "side"
+          },
+          {
+            "a": {
+              "r": 3,
+              "c": 1
+            },
+            "b": {
+              "r": 3,
+              "c": 0
+            },
+            "kind": "side"
+          },
+          {
+            "a": {
+              "r": 3,
+              "c": 0
+            },
+            "b": {
+              "r": 4,
+              "c": 0
+            },
+            "kind": "side"
+          },
+          {
+            "a": {
+              "r": 3,
+              "c": 3
+            },
+            "b": {
+              "r": 4,
+              "c": 3
+            },
+            "kind": "side"
+          },
+          {
+            "a": {
+              "r": 4,
+              "c": 3
+            },
+            "b": {
+              "r": 5,
+              "c": 3
+            },
+            "kind": "side"
+          },
+          {
+            "a": {
+              "r": 5,
+              "c": 3
+            },
+            "b": {
+              "r": 5,
+              "c": 2
+            },
+            "kind": "side"
+          }
+        ],
+        "zones": [
+          {
+            "r": 1,
+            "c": 3
+          },
+          {
+            "r": 5,
+            "c": 3
+          },
+          {
+            "r": 2,
+            "c": 4
+          },
+          {
+            "r": 4,
+            "c": 2
+          },
+          {
+            "r": 3,
+            "c": 5
+          }
+        ],
+        "transforms": [
+          "retype",
+          "spawn",
+          "rotate"
+        ],
+        "decider": "oracle",
+        "skin": "城堡加地下",
+        "bag": [
+          {
+            "key": "challenge",
+            "count": 3
+          },
+          {
+            "key": "fun",
+            "count": 3
+          },
+          {
+            "key": "shop",
+            "count": 1
+          },
+          {
+            "key": "chest",
+            "count": 2
+          },
+          {
+            "key": "story",
+            "count": 1
+          },
+          {
+            "key": "supply",
+            "count": 1
+          }
+        ]
+      }
+    ]
+  },
+  "gear": {
+    "slots": [
+      {
+        "id": "head",
+        "name": "头",
+        "kind": "wear",
+        "count": 1
+      },
+      {
+        "id": "body",
+        "name": "身",
+        "kind": "wear",
+        "count": 1
+      },
+      {
+        "id": "belt",
+        "name": "腰",
+        "kind": "wear",
+        "count": 1
+      },
+      {
+        "id": "legs",
+        "name": "腿",
+        "kind": "wear",
+        "count": 1
+      },
+      {
+        "id": "feet",
+        "name": "脚",
+        "kind": "wear",
+        "count": 1
+      },
+      {
+        "id": "trinket",
+        "name": "饰品",
+        "kind": "trinket",
+        "count": 4
+      },
+      {
+        "id": "mod",
+        "name": "改装件",
+        "kind": "mod",
+        "count": 6
+      }
+    ],
+    "qualities": [
+      {
+        "id": "common",
+        "name": "普通",
+        "points": 3
+      },
+      {
+        "id": "elite",
+        "name": "精英",
+        "points": 5
+      },
+      {
+        "id": "epic",
+        "name": "史诗",
+        "points": 7
+      },
+      {
+        "id": "legend",
+        "name": "传奇",
+        "points": 5
+      },
+      {
+        "id": "holy",
+        "name": "圣堂",
+        "points": 7
+      },
+      {
+        "id": "fallen",
+        "name": "堕落",
+        "points": 7
+      }
+    ],
+    "attrs": [
+      {
+        "id": "int",
+        "name": "智力"
+      },
+      {
+        "id": "tech",
+        "name": "技艺"
+      },
+      {
+        "id": "phys",
+        "name": "体能"
+      }
+    ],
+    "derived": [
+      {
+        "id": "d.aspd",
+        "name": "攻速",
+        "attr": "int",
+        "max": 60,
+        "unit": "%",
+        "sign": "+"
+      },
+      {
+        "id": "d.cdr",
+        "name": "冷却缩短",
+        "attr": "int",
+        "max": 40,
+        "unit": "%",
+        "sign": "−"
+      },
+      {
+        "id": "d.status",
+        "name": "状态强度",
+        "attr": "int",
+        "max": 100,
+        "unit": "%",
+        "sign": "+"
+      },
+      {
+        "id": "d.atk",
+        "name": "攻击力",
+        "attr": "tech",
+        "max": 60,
+        "unit": "%",
+        "sign": "+"
+      },
+      {
+        "id": "d.crit",
+        "name": "暴击率",
+        "attr": "tech",
+        "max": 25,
+        "unit": "%",
+        "sign": "+"
+      },
+      {
+        "id": "d.critdmg",
+        "name": "暴击伤害",
+        "attr": "tech",
+        "max": 60,
+        "unit": "%",
+        "sign": "+"
+      },
+      {
+        "id": "d.hp",
+        "name": "生命上限",
+        "attr": "phys",
+        "max": 100,
+        "unit": "%",
+        "sign": "+"
+      },
+      {
+        "id": "d.def",
+        "name": "受伤减少",
+        "attr": "phys",
+        "max": 40,
+        "unit": "%",
+        "sign": "−"
+      },
+      {
+        "id": "d.revive",
+        "name": "扶人速度",
+        "attr": "phys",
+        "max": 100,
+        "unit": "%",
+        "sign": "+"
+      },
+      {
+        "id": "d.move",
+        "name": "移速",
+        "attr": "phys",
+        "max": 15,
+        "unit": "%",
+        "sign": "+"
+      }
+    ],
+    "half": 30,
+    "armours": [
+      {
+        "id": "cloth",
+        "name": "布甲",
+        "attr": "int",
+        "hooks": [
+          {
+            "key": "cdr",
+            "value": 2
+          },
+          {
+            "key": "hp",
+            "value": -2
+          }
+        ]
+      },
+      {
+        "id": "light",
+        "name": "轻甲",
+        "attr": "tech",
+        "hooks": [
+          {
+            "key": "move",
+            "value": 1
+          },
+          {
+            "key": "def",
+            "value": -1
+          }
+        ]
+      },
+      {
+        "id": "heavy",
+        "name": "重甲",
+        "attr": "phys",
+        "hooks": [
+          {
+            "key": "def",
+            "value": 2
+          },
+          {
+            "key": "move",
+            "value": -1
+          }
+        ]
+      }
+    ],
+    "hookText": [
+      {
+        "key": "aspd",
+        "text": "攻速 +{n}%"
+      },
+      {
+        "key": "cdr",
+        "text": "冷却 −{n}%"
+      },
+      {
+        "key": "status",
+        "text": "状态强度 +{n}%"
+      },
+      {
+        "key": "atk",
+        "text": "攻击力 +{n}%"
+      },
+      {
+        "key": "crit",
+        "text": "暴击率 +{n}%"
+      },
+      {
+        "key": "critdmg",
+        "text": "暴击伤害 +{n}%"
+      },
+      {
+        "key": "hp",
+        "text": "生命上限 +{n}%"
+      },
+      {
+        "key": "def",
+        "text": "受伤 −{n}%"
+      },
+      {
+        "key": "revive",
+        "text": "扶人速度 +{n}%"
+      },
+      {
+        "key": "move",
+        "text": "移速 +{n}%"
+      },
+      {
+        "key": "fumbo",
+        "text": "符巫姆招式伤害 +{n}%"
+      },
+      {
+        "key": "ustadi",
+        "text": "乌斯塔招式伤害 +{n}%"
+      },
+      {
+        "key": "tajriba",
+        "text": "塔吉巴招式伤害 +{n}%"
+      },
+      {
+        "key": "melee",
+        "text": "近战伤害 +{n}%"
+      },
+      {
+        "key": "trigger",
+        "text": "子弹属性触发 +{n}%"
+      },
+      {
+        "key": "fire",
+        "text": "子弹带火"
+      },
+      {
+        "key": "ice",
+        "text": "子弹带冰"
+      },
+      {
+        "key": "shock",
+        "text": "子弹带电"
+      },
+      {
+        "key": "burnStack",
+        "text": "灼烧多 {n} 层"
+      },
+      {
+        "key": "chillStack",
+        "text": "冰寒多 {n} 层"
+      },
+      {
+        "key": "shockStack",
+        "text": "感电多 {n} 层"
+      },
+      {
+        "key": "pierce",
+        "text": "子弹多穿 {n} 个"
+      },
+      {
+        "key": "home",
+        "text": "子弹会追敌人"
+      },
+      {
+        "key": "follow",
+        "text": "出随从的机会 +{n}%"
+      },
+      {
+        "key": "evade",
+        "text": "空中规避间隔 −{n}%"
+      }
+    ],
+    "modTypes": [
+      {
+        "id": "ammo",
+        "name": "弹药",
+        "attr": "int",
+        "open": 5
+      },
+      {
+        "id": "tip",
+        "name": "弹头",
+        "attr": "tech",
+        "open": 3
+      },
+      {
+        "id": "part",
+        "name": "机件",
+        "attr": "phys",
+        "open": 4
+      }
+    ],
+    "steps": [
+      {
+        "attr": "phys",
+        "at": 15
+      },
+      {
+        "attr": "phys",
+        "at": 30
+      },
+      {
+        "attr": "tech",
+        "at": 25
+      }
+    ],
+    "rules": [
+      {
+        "id": "rule.1",
+        "chapter": 1,
+        "name": "飞轮",
+        "worth": 16,
+        "text": "近战每打中一下攻速 +5%，最多 +30%，停手 2 秒清零",
+        "fx": [
+          {
+            "key": "step",
+            "value": 5
+          },
+          {
+            "key": "cap",
+            "value": 30
+          },
+          {
+            "key": "hold",
+            "value": 2
+          }
+        ],
+        "t1": {
+          "text": "近战每打中一下攻速 +2%，最多 +10%",
+          "worth": 4,
+          "fx": [
+            {
+              "key": "step",
+              "value": 2
+            },
+            {
+              "key": "cap",
+              "value": 10
+            },
+            {
+              "key": "hold",
+              "value": 2
+            }
+          ]
+        },
+        "t5": {
+          "text": "停手不清零，慢慢掉；转满时近战伤害 +25%",
+          "worth": 48,
+          "fx": [
+            {
+              "key": "decay",
+              "value": 5
+            },
+            {
+              "key": "melee",
+              "value": 25
+            }
+          ]
+        }
+      },
+      {
+        "id": "rule.2",
+        "chapter": 2,
+        "name": "混调",
+        "worth": 16,
+        "text": "子弹再带上冰，火和冰碰上就炸",
+        "fx": [
+          {
+            "key": "fire",
+            "value": 1
+          },
+          {
+            "key": "ice",
+            "value": 1
+          },
+          {
+            "key": "gap",
+            "value": 0.8
+          },
+          {
+            "key": "blast",
+            "value": 60
+          },
+          {
+            "key": "radius",
+            "value": 0
+          }
+        ],
+        "t1": {
+          "text": "子弹带火",
+          "worth": 4,
+          "fx": [
+            {
+              "key": "fire",
+              "value": 1
+            }
+          ]
+        },
+        "t5": {
+          "text": "炸开会溅到旁边的敌人",
+          "worth": 48,
+          "fx": [
+            {
+              "key": "radius",
+              "value": 1.6
+            }
+          ]
+        }
+      },
+      {
+        "id": "rule.3",
+        "chapter": 3,
+        "name": "随从",
+        "worth": 16,
+        "text": "杀小怪 30% 出随从，最多同时 4 只；领主每掉四分之一血出一只",
+        "fx": [
+          {
+            "key": "follow",
+            "value": 15
+          },
+          {
+            "key": "followers",
+            "value": 1
+          },
+          {
+            "key": "boss",
+            "value": 25
+          }
+        ],
+        "t1": {
+          "text": "杀小怪 20% 出随从",
+          "worth": 4,
+          "fx": [
+            {
+              "key": "follow",
+              "value": 5
+            }
+          ]
+        },
+        "t5": {
+          "text": "随从最后那一炸，范围大一半",
+          "worth": 48,
+          "fx": [
+            {
+              "key": "burst",
+              "value": 50
+            }
+          ]
+        }
+      },
+      {
+        "id": "rule.4",
+        "chapter": 4,
+        "name": "超频",
+        "worth": 16,
+        "text": "移速 +12%，攻速 +15%；生命上限 −20%",
+        "fx": [
+          {
+            "key": "move",
+            "value": 12
+          },
+          {
+            "key": "aspd",
+            "value": 15
+          },
+          {
+            "key": "hp",
+            "value": -20
+          }
+        ],
+        "t1": {
+          "text": "移速 +5%",
+          "worth": 4,
+          "fx": [
+            {
+              "key": "move",
+              "value": 5
+            }
+          ]
+        },
+        "t5": {
+          "text": "移速 +20%，攻速 +30%；生命上限 −35%",
+          "worth": 48,
+          "fx": [
+            {
+              "key": "move",
+              "value": 20
+            },
+            {
+              "key": "aspd",
+              "value": 30
+            },
+            {
+              "key": "hp",
+              "value": -35
+            }
+          ]
+        }
+      },
+      {
+        "id": "rule.5",
+        "chapter": 5,
+        "name": "架挡",
+        "worth": 16,
+        "text": "长按 K 架住一下，下一枪直接是蓄满的；生命上限 +8%",
+        "fx": [
+          {
+            "key": "hp",
+            "value": 8
+          }
+        ],
+        "t1": {
+          "text": "生命上限 +8%",
+          "worth": 4,
+          "fx": [
+            {
+              "key": "hp",
+              "value": 8
+            }
+          ]
+        },
+        "t5": {
+          "text": "精准接住的话，那一枪必定暴击",
+          "worth": 48,
+          "fx": []
+        }
+      }
+    ],
+    "setTiers": [
+      1,
+      3,
+      5
+    ],
+    "boxes": [
+      {
+        "room": "battle",
+        "odds": [
+          55,
+          35,
+          9,
+          1
+        ]
+      },
+      {
+        "room": "challenge",
+        "odds": [
+          10,
+          50,
+          32,
+          8
+        ]
+      },
+      {
+        "room": "chest",
+        "odds": [
+          0,
+          40,
+          45,
+          15
+        ]
+      },
+      {
+        "room": "boss",
+        "odds": [
+          0,
+          0,
+          60,
+          40
+        ]
+      }
+    ],
+    "ascend": [
+      {
+        "quality": "holy",
+        "worth": 1.5
+      },
+      {
+        "quality": "fallen",
+        "worth": 2
+      }
+    ],
+    "funRooms": [
+      {
+        "id": "c1.lab",
+        "chapter": 1,
+        "kind": "lab",
+        "name": "物理实验室"
+      },
+      {
+        "id": "c1.fish",
+        "chapter": 1,
+        "kind": "fish",
+        "name": "校园喷泉"
+      },
+      {
+        "id": "c1.skinner",
+        "chapter": 1,
+        "kind": "skinner",
+        "name": "斯金纳箱"
+      },
+      {
+        "id": "c1.db",
+        "chapter": 1,
+        "kind": "db",
+        "name": "D.B. 柜台"
+      },
+      {
+        "id": "c2.skinner",
+        "chapter": 2,
+        "kind": "skinner",
+        "name": "斯金纳箱"
+      },
+      {
+        "id": "c2.table",
+        "chapter": 2,
+        "kind": "table",
+        "name": "三门牌桌"
+      },
+      {
+        "id": "c2.fish",
+        "chapter": 2,
+        "kind": "fish",
+        "name": "夜市捞金鱼"
+      },
+      {
+        "id": "c2.db",
+        "chapter": 2,
+        "kind": "db",
+        "name": "D.B. 柜台"
+      },
+      {
+        "id": "c3.mendel",
+        "chapter": 3,
+        "kind": "mendel",
+        "name": "孟德尔锻台"
+      },
+      {
+        "id": "c3.fish",
+        "chapter": 3,
+        "kind": "fish",
+        "name": "能源池钓鱼"
+      },
+      {
+        "id": "c3.table",
+        "chapter": 3,
+        "kind": "table",
+        "name": "三门牌桌"
+      },
+      {
+        "id": "c3.db",
+        "chapter": 3,
+        "kind": "db",
+        "name": "D.B. 柜台"
+      },
+      {
+        "id": "c4.fish",
+        "chapter": 4,
+        "kind": "fish",
+        "name": "冷却水槽"
+      },
+      {
+        "id": "c4.mendel",
+        "chapter": 4,
+        "kind": "mendel",
+        "name": "孟德尔锻台"
+      },
+      {
+        "id": "c4.skinner",
+        "chapter": 4,
+        "kind": "skinner",
+        "name": "斯金纳箱"
+      },
+      {
+        "id": "c4.db",
+        "chapter": 4,
+        "kind": "db",
+        "name": "D.B. 柜台"
+      },
+      {
+        "id": "c5.table",
+        "chapter": 5,
+        "kind": "table",
+        "name": "三门牌桌"
+      },
+      {
+        "id": "c5.mendel",
+        "chapter": 5,
+        "kind": "mendel",
+        "name": "孟德尔锻台"
+      },
+      {
+        "id": "c5.fish",
+        "chapter": 5,
+        "kind": "fish",
+        "name": "会堂喷泉"
+      },
+      {
+        "id": "c5.db",
+        "chapter": 5,
+        "kind": "db",
+        "name": "D.B. 柜台"
+      },
+      {
+        "id": "c6.trolley",
+        "chapter": 6,
+        "kind": "trolley",
+        "name": "电车难题"
+      },
+      {
+        "id": "c6.fish",
+        "chapter": 6,
+        "kind": "fish",
+        "name": "许愿池"
+      },
+      {
+        "id": "c6.mendel",
+        "chapter": 6,
+        "kind": "mendel",
+        "name": "孟德尔锻台"
+      },
+      {
+        "id": "c6.db",
+        "chapter": 6,
+        "kind": "db",
+        "name": "D.B. 柜台"
+      }
+    ],
+    "sim": [
+      {
+        "key": "runs",
+        "value": 1000
+      },
+      {
+        "key": "cycle",
+        "value": 1
+      },
+      {
+        "key": "storyVisit",
+        "value": 0.7
+      },
+      {
+        "key": "funVisit",
+        "value": 0.6
+      },
+      {
+        "key": "shopVisit",
+        "value": 0.8
+      },
+      {
+        "key": "shelf",
+        "value": 5
+      },
+      {
+        "key": "funds",
+        "value": 60
+      },
+      {
+        "key": "refresh",
+        "value": 10
+      },
+      {
+        "key": "slotPulls",
+        "value": 2
+      },
+      {
+        "key": "slotCost",
+        "value": 10
+      },
+      {
+        "key": "slotHit",
+        "value": 0.33
+      },
+      {
+        "key": "devilAccept",
+        "value": 0.5
+      },
+      {
+        "key": "giftAccept",
+        "value": 1
+      },
+      {
+        "key": "bossUnlocked",
+        "value": 1
+      },
+      {
+        "key": "ruleWorth",
+        "value": 16
+      },
+      {
+        "key": "setUse",
+        "value": 3
+      },
+      {
+        "key": "soloWorth",
+        "value": 18
+      },
+      {
+        "key": "devilCost",
+        "value": 6
+      },
+      {
+        "key": "thresholdA",
+        "value": 10
+      },
+      {
+        "key": "thresholdB",
+        "value": 25
+      },
+      {
+        "key": "thresholdC",
+        "value": 40
+      },
+      {
+        "key": "prevChapterWeight",
+        "value": 0.4
+      },
+      {
+        "key": "priceCommon",
+        "value": 10
+      },
+      {
+        "key": "priceElite",
+        "value": 20
+      },
+      {
+        "key": "priceEpic",
+        "value": 35
+      },
+      {
+        "key": "holyChance",
+        "value": 0.5
+      },
+      {
+        "key": "fallenChance",
+        "value": 0.5
+      },
+      {
+        "key": "refuseHoly",
+        "value": 2
+      },
+      {
+        "key": "priceLegend",
+        "value": 50
+      },
+      {
+        "key": "battleVisit",
+        "value": 0.7
+      },
+      {
+        "key": "challengeVisit",
+        "value": 0.7
+      },
+      {
+        "key": "chestVisit",
+        "value": 0.8
+      },
+      {
+        "key": "smartShare",
+        "value": 1
+      },
+      {
+        "key": "smartMax",
+        "value": 10
+      },
+      {
+        "key": "gapScale",
+        "value": 1
+      },
+      {
+        "key": "prdC",
+        "value": 0.25
+      },
+      {
+        "key": "prdMax",
+        "value": 0.7
+      },
+      {
+        "key": "boxShift",
+        "value": 3
+      },
+      {
+        "key": "whiteFunds",
+        "value": 10
+      },
+      {
+        "key": "whiteItem",
+        "value": 0.5
+      },
+      {
+        "key": "keepSkill",
+        "value": 6
+      },
+      {
+        "key": "coinPerChapter",
+        "value": 6
+      },
+      {
+        "key": "coinBoss",
+        "value": 15
+      },
+      {
+        "key": "coinFirstKill",
+        "value": 30
+      },
+      {
+        "key": "sellShare",
+        "value": 0.5
+      },
+      {
+        "key": "affixWeight",
+        "value": 0.5
+      },
+      {
+        "key": "affixWorth",
+        "value": 8
+      },
+      {
+        "key": "setWeight",
+        "value": 0.3
+      }
+    ],
+    "simHero": "giraffe",
+    "items": [
+      {
+        "id": "set.1.head",
+        "name": "飞轮头盔",
+        "type": "set",
+        "slot": "head",
+        "armour": "heavy",
+        "chapter": 1,
+        "attr": "phys",
+        "tier": "epic",
+        "source": "box",
+        "room": "",
+        "general": true,
+        "use": "",
+        "cost": "",
+        "points": 7,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [],
+        "hooks": [
+          {
+            "key": "aspd",
+            "value": 8
+          }
+        ],
+        "icon": "gear-set-flywheel-head"
+      },
+      {
+        "id": "set.1.body",
+        "name": "飞轮胸甲",
+        "type": "set",
+        "slot": "body",
+        "armour": "heavy",
+        "chapter": 1,
+        "attr": "phys",
+        "tier": "epic",
+        "source": "box",
+        "room": "",
+        "general": true,
+        "use": "",
+        "cost": "",
+        "points": 7,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [],
+        "hooks": [
+          {
+            "key": "tajriba",
+            "value": 8
+          }
+        ],
+        "icon": "gear-set-flywheel-body"
+      },
+      {
+        "id": "set.1.belt",
+        "name": "配重腰带",
+        "type": "set",
+        "slot": "belt",
+        "armour": "heavy",
+        "chapter": 1,
+        "attr": "phys",
+        "tier": "epic",
+        "source": "box",
+        "room": "",
+        "general": true,
+        "use": "",
+        "cost": "",
+        "points": 7,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [],
+        "hooks": [
+          {
+            "key": "atk",
+            "value": 5
+          }
+        ],
+        "icon": "gear-set-flywheel-belt"
+      },
+      {
+        "id": "set.1.legs",
+        "name": "弹簧护腿",
+        "type": "set",
+        "slot": "legs",
+        "armour": "heavy",
+        "chapter": 1,
+        "attr": "phys",
+        "tier": "epic",
+        "source": "box",
+        "room": "",
+        "general": true,
+        "use": "",
+        "cost": "",
+        "points": 7,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [],
+        "hooks": [
+          {
+            "key": "aspd",
+            "value": 8
+          }
+        ],
+        "icon": "gear-set-flywheel-legs"
+      },
+      {
+        "id": "set.1.feet",
+        "name": "钉爪靴",
+        "type": "set",
+        "slot": "feet",
+        "armour": "heavy",
+        "chapter": 1,
+        "attr": "phys",
+        "tier": "epic",
+        "source": "box",
+        "room": "",
+        "general": true,
+        "use": "",
+        "cost": "",
+        "points": 7,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [],
+        "hooks": [
+          {
+            "key": "crit",
+            "value": 4
+          }
+        ],
+        "icon": "gear-set-flywheel-feet"
+      },
+      {
+        "id": "set.2.head",
+        "name": "双色护目镜",
+        "type": "set",
+        "slot": "head",
+        "armour": "light",
+        "chapter": 2,
+        "attr": "tech",
+        "tier": "epic",
+        "source": "box",
+        "room": "",
+        "general": true,
+        "use": "",
+        "cost": "",
+        "points": 7,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [],
+        "hooks": [
+          {
+            "key": "trigger",
+            "value": 15
+          }
+        ],
+        "icon": "gear-set-mixing-head"
+      },
+      {
+        "id": "set.2.body",
+        "name": "双罐背架",
+        "type": "set",
+        "slot": "body",
+        "armour": "light",
+        "chapter": 2,
+        "attr": "tech",
+        "tier": "epic",
+        "source": "box",
+        "room": "",
+        "general": true,
+        "use": "",
+        "cost": "",
+        "points": 7,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [],
+        "hooks": [
+          {
+            "key": "status",
+            "value": 7
+          }
+        ],
+        "icon": "gear-set-mixing-body"
+      },
+      {
+        "id": "set.2.belt",
+        "name": "火油腰带",
+        "type": "set",
+        "slot": "belt",
+        "armour": "light",
+        "chapter": 2,
+        "attr": "tech",
+        "tier": "epic",
+        "source": "box",
+        "room": "",
+        "general": true,
+        "use": "",
+        "cost": "",
+        "points": 7,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [],
+        "hooks": [
+          {
+            "key": "fire",
+            "value": 1
+          }
+        ],
+        "icon": "gear-set-mixing-belt"
+      },
+      {
+        "id": "set.2.legs",
+        "name": "铜圈护腿",
+        "type": "set",
+        "slot": "legs",
+        "armour": "light",
+        "chapter": 2,
+        "attr": "tech",
+        "tier": "epic",
+        "source": "box",
+        "room": "",
+        "general": true,
+        "use": "",
+        "cost": "",
+        "points": 7,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [],
+        "hooks": [
+          {
+            "key": "shock",
+            "value": 1
+          }
+        ],
+        "icon": "gear-set-mixing-legs"
+      },
+      {
+        "id": "set.2.feet",
+        "name": "冰桶靴",
+        "type": "set",
+        "slot": "feet",
+        "armour": "light",
+        "chapter": 2,
+        "attr": "tech",
+        "tier": "epic",
+        "source": "box",
+        "room": "",
+        "general": true,
+        "use": "",
+        "cost": "",
+        "points": 7,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [],
+        "hooks": [
+          {
+            "key": "ice",
+            "value": 1
+          }
+        ],
+        "icon": "gear-set-mixing-feet"
+      },
+      {
+        "id": "set.3.head",
+        "name": "水母兜帽",
+        "type": "set",
+        "slot": "head",
+        "armour": "cloth",
+        "chapter": 3,
+        "attr": "int",
+        "tier": "epic",
+        "source": "box",
+        "room": "",
+        "general": true,
+        "use": "",
+        "cost": "",
+        "points": 7,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [],
+        "hooks": [
+          {
+            "key": "fumbo",
+            "value": 8
+          }
+        ],
+        "icon": "gear-set-symbiosis-head"
+      },
+      {
+        "id": "set.3.body",
+        "name": "海马背甲",
+        "type": "set",
+        "slot": "body",
+        "armour": "cloth",
+        "chapter": 3,
+        "attr": "int",
+        "tier": "epic",
+        "source": "box",
+        "room": "",
+        "general": true,
+        "use": "",
+        "cost": "",
+        "points": 7,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [],
+        "hooks": [
+          {
+            "key": "follow",
+            "value": 3
+          }
+        ],
+        "icon": "gear-set-symbiosis-body"
+      },
+      {
+        "id": "set.3.belt",
+        "name": "电鳗腰带",
+        "type": "set",
+        "slot": "belt",
+        "armour": "cloth",
+        "chapter": 3,
+        "attr": "int",
+        "tier": "epic",
+        "source": "box",
+        "room": "",
+        "general": true,
+        "use": "",
+        "cost": "",
+        "points": 7,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [],
+        "hooks": [
+          {
+            "key": "fumbo",
+            "value": 8
+          }
+        ],
+        "icon": "gear-set-symbiosis-belt"
+      },
+      {
+        "id": "set.3.legs",
+        "name": "海星护腿",
+        "type": "set",
+        "slot": "legs",
+        "armour": "cloth",
+        "chapter": 3,
+        "attr": "int",
+        "tier": "epic",
+        "source": "box",
+        "room": "",
+        "general": true,
+        "use": "",
+        "cost": "",
+        "points": 7,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [],
+        "hooks": [
+          {
+            "key": "follow",
+            "value": 3
+          }
+        ],
+        "icon": "gear-set-symbiosis-legs"
+      },
+      {
+        "id": "set.3.feet",
+        "name": "章鱼靴",
+        "type": "set",
+        "slot": "feet",
+        "armour": "cloth",
+        "chapter": 3,
+        "attr": "int",
+        "tier": "epic",
+        "source": "box",
+        "room": "",
+        "general": true,
+        "use": "",
+        "cost": "",
+        "points": 7,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [],
+        "hooks": [
+          {
+            "key": "fumbo",
+            "value": 8
+          }
+        ],
+        "icon": "gear-set-symbiosis-feet"
+      },
+      {
+        "id": "set.4.head",
+        "name": "电极帽",
+        "type": "set",
+        "slot": "head",
+        "armour": "light",
+        "chapter": 4,
+        "attr": "tech",
+        "tier": "epic",
+        "source": "box",
+        "room": "",
+        "general": true,
+        "use": "",
+        "cost": "",
+        "points": 7,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [],
+        "hooks": [
+          {
+            "key": "cdr",
+            "value": 6
+          }
+        ],
+        "icon": "gear-set-overclock-head"
+      },
+      {
+        "id": "set.4.body",
+        "name": "散热骨架",
+        "type": "set",
+        "slot": "body",
+        "armour": "light",
+        "chapter": 4,
+        "attr": "tech",
+        "tier": "epic",
+        "source": "box",
+        "room": "",
+        "general": true,
+        "use": "",
+        "cost": "",
+        "points": 7,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [],
+        "hooks": [
+          {
+            "key": "aspd",
+            "value": 8
+          }
+        ],
+        "icon": "gear-set-overclock-body"
+      },
+      {
+        "id": "set.4.belt",
+        "name": "排线腰带",
+        "type": "set",
+        "slot": "belt",
+        "armour": "light",
+        "chapter": 4,
+        "attr": "tech",
+        "tier": "epic",
+        "source": "box",
+        "room": "",
+        "general": true,
+        "use": "",
+        "cost": "",
+        "points": 7,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [],
+        "hooks": [
+          {
+            "key": "aspd",
+            "value": 8
+          }
+        ],
+        "icon": "gear-set-overclock-belt"
+      },
+      {
+        "id": "set.4.legs",
+        "name": "导轨护腿",
+        "type": "set",
+        "slot": "legs",
+        "armour": "light",
+        "chapter": 4,
+        "attr": "tech",
+        "tier": "epic",
+        "source": "box",
+        "room": "",
+        "general": true,
+        "use": "",
+        "cost": "",
+        "points": 7,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [],
+        "hooks": [
+          {
+            "key": "move",
+            "value": 3
+          }
+        ],
+        "icon": "gear-set-overclock-legs"
+      },
+      {
+        "id": "set.4.feet",
+        "name": "滑轨靴",
+        "type": "set",
+        "slot": "feet",
+        "armour": "light",
+        "chapter": 4,
+        "attr": "tech",
+        "tier": "epic",
+        "source": "box",
+        "room": "",
+        "general": true,
+        "use": "",
+        "cost": "",
+        "points": 7,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [],
+        "hooks": [
+          {
+            "key": "move",
+            "value": 3
+          }
+        ],
+        "icon": "gear-set-overclock-feet"
+      },
+      {
+        "id": "set.5.head",
+        "name": "闸门盔",
+        "type": "set",
+        "slot": "head",
+        "armour": "heavy",
+        "chapter": 5,
+        "attr": "phys",
+        "tier": "epic",
+        "source": "box",
+        "room": "",
+        "general": true,
+        "use": "",
+        "cost": "",
+        "points": 7,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [],
+        "hooks": [
+          {
+            "key": "def",
+            "value": 3
+          }
+        ],
+        "icon": "gear-set-irongate-head"
+      },
+      {
+        "id": "set.5.body",
+        "name": "闸片胸甲",
+        "type": "set",
+        "slot": "body",
+        "armour": "heavy",
+        "chapter": 5,
+        "attr": "phys",
+        "tier": "epic",
+        "source": "box",
+        "room": "",
+        "general": true,
+        "use": "",
+        "cost": "",
+        "points": 7,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [],
+        "hooks": [
+          {
+            "key": "hp",
+            "value": 7
+          }
+        ],
+        "icon": "gear-set-irongate-body"
+      },
+      {
+        "id": "set.5.belt",
+        "name": "门闩腰带",
+        "type": "set",
+        "slot": "belt",
+        "armour": "heavy",
+        "chapter": 5,
+        "attr": "phys",
+        "tier": "epic",
+        "source": "box",
+        "room": "",
+        "general": true,
+        "use": "",
+        "cost": "",
+        "points": 7,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [],
+        "hooks": [
+          {
+            "key": "def",
+            "value": 3
+          }
+        ],
+        "icon": "gear-set-irongate-belt"
+      },
+      {
+        "id": "set.5.legs",
+        "name": "闸片护腿",
+        "type": "set",
+        "slot": "legs",
+        "armour": "heavy",
+        "chapter": 5,
+        "attr": "phys",
+        "tier": "epic",
+        "source": "box",
+        "room": "",
+        "general": true,
+        "use": "",
+        "cost": "",
+        "points": 7,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [],
+        "hooks": [
+          {
+            "key": "hp",
+            "value": 7
+          }
+        ],
+        "icon": "gear-set-irongate-legs"
+      },
+      {
+        "id": "set.5.feet",
+        "name": "压舱靴",
+        "type": "set",
+        "slot": "feet",
+        "armour": "heavy",
+        "chapter": 5,
+        "attr": "phys",
+        "tier": "epic",
+        "source": "box",
+        "room": "",
+        "general": true,
+        "use": "",
+        "cost": "",
+        "points": 7,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [],
+        "hooks": [
+          {
+            "key": "def",
+            "value": 3
+          }
+        ],
+        "icon": "gear-set-irongate-feet"
+      },
+      {
+        "id": "c1.badge",
+        "name": "天才班校徽",
+        "type": "solo",
+        "slot": "trinket",
+        "armour": "",
+        "chapter": 1,
+        "attr": "tech",
+        "tier": "elite",
+        "source": "battle",
+        "room": "",
+        "general": true,
+        "use": "",
+        "cost": "",
+        "points": -1,
+        "worth": 3,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [],
+        "hooks": [
+          {
+            "key": "aspd",
+            "value": 8
+          }
+        ],
+        "icon": "gear-c1-badge"
+      },
+      {
+        "id": "c1.ruler",
+        "name": "评分尺",
+        "type": "solo",
+        "slot": "belt",
+        "armour": "light",
+        "chapter": 1,
+        "attr": "tech",
+        "tier": "elite",
+        "source": "fun",
+        "room": "c1.lab",
+        "general": true,
+        "use": "",
+        "cost": "",
+        "points": -1,
+        "worth": 3,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [],
+        "hooks": [
+          {
+            "key": "crit",
+            "value": 4
+          }
+        ],
+        "icon": "gear-c1-ruler"
+      },
+      {
+        "id": "c1.whistle",
+        "name": "狐獴哨子",
+        "type": "solo",
+        "slot": "trinket",
+        "armour": "",
+        "chapter": 1,
+        "attr": "tech",
+        "tier": "elite",
+        "source": "story",
+        "room": "",
+        "general": true,
+        "use": "",
+        "cost": "",
+        "points": -1,
+        "worth": 3,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [],
+        "hooks": [
+          {
+            "key": "crit",
+            "value": 4
+          }
+        ],
+        "icon": "gear-c1-whistle"
+      },
+      {
+        "id": "c1.winch",
+        "name": "獾爪绞盘",
+        "type": "solo",
+        "slot": "mod",
+        "armour": "",
+        "chapter": 1,
+        "attr": "phys",
+        "tier": "elite",
+        "source": "box",
+        "room": "",
+        "general": true,
+        "use": "",
+        "cost": "",
+        "points": -1,
+        "worth": 3,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "part",
+        "later": false,
+        "fx": [],
+        "hooks": [
+          {
+            "key": "melee",
+            "value": 15
+          }
+        ],
+        "icon": "gear-c1-winch"
+      },
+      {
+        "id": "c2.electrolyte",
+        "name": "电解液罐",
+        "type": "solo",
+        "slot": "trinket",
+        "armour": "",
+        "chapter": 2,
+        "attr": "int",
+        "tier": "elite",
+        "source": "story",
+        "room": "",
+        "general": true,
+        "use": "",
+        "cost": "",
+        "points": -1,
+        "worth": 3,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [],
+        "hooks": [
+          {
+            "key": "shock",
+            "value": 1
+          }
+        ],
+        "icon": "gear-c2-electrolyte"
+      },
+      {
+        "id": "c2.dice",
+        "name": "灌铅骰子",
+        "type": "solo",
+        "slot": "trinket",
+        "armour": "",
+        "chapter": 2,
+        "attr": "tech",
+        "tier": "elite",
+        "source": "fun",
+        "room": "c2.table",
+        "general": true,
+        "use": "",
+        "cost": "",
+        "points": -1,
+        "worth": 3,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [],
+        "hooks": [
+          {
+            "key": "follow",
+            "value": 5
+          }
+        ],
+        "icon": "gear-c2-dice"
+      },
+      {
+        "id": "c2.mixer",
+        "name": "混合罐",
+        "type": "solo",
+        "slot": "mod",
+        "armour": "",
+        "chapter": 2,
+        "attr": "int",
+        "tier": "elite",
+        "source": "box",
+        "room": "",
+        "general": true,
+        "use": "",
+        "cost": "",
+        "points": -1,
+        "worth": 3,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "ammo",
+        "later": false,
+        "fx": [],
+        "hooks": [
+          {
+            "key": "fire",
+            "value": 1
+          },
+          {
+            "key": "ice",
+            "value": 1
+          }
+        ],
+        "icon": "gear-c2-mixer"
+      },
+      {
+        "id": "c2.nutrient",
+        "name": "营养液",
+        "type": "solo",
+        "slot": "trinket",
+        "armour": "",
+        "chapter": 2,
+        "attr": "phys",
+        "tier": "epic",
+        "source": "story",
+        "room": "",
+        "general": false,
+        "use": "",
+        "cost": "",
+        "points": -1,
+        "worth": 3,
+        "hero": "",
+        "minCycle": 3,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [],
+        "hooks": [
+          {
+            "key": "hp",
+            "value": 12
+          },
+          {
+            "key": "revive",
+            "value": 10
+          }
+        ],
+        "icon": "gear-c2-nutrient"
+      },
+      {
+        "id": "c3.eel",
+        "name": "活体电池",
+        "type": "solo",
+        "slot": "trinket",
+        "armour": "",
+        "chapter": 3,
+        "attr": "tech",
+        "tier": "elite",
+        "source": "fun",
+        "room": "c3.fish",
+        "general": true,
+        "use": "",
+        "cost": "",
+        "points": -1,
+        "worth": 3,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [],
+        "hooks": [
+          {
+            "key": "evade",
+            "value": 20
+          }
+        ],
+        "icon": "gear-c3-eel"
+      },
+      {
+        "id": "c3.dish",
+        "name": "培养皿",
+        "type": "solo",
+        "slot": "trinket",
+        "armour": "",
+        "chapter": 3,
+        "attr": "phys",
+        "tier": "elite",
+        "source": "chest",
+        "room": "",
+        "general": true,
+        "use": "",
+        "cost": "",
+        "points": -1,
+        "worth": 3,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [],
+        "hooks": [
+          {
+            "key": "hp",
+            "value": 7
+          }
+        ],
+        "icon": "gear-c3-dish"
+      },
+      {
+        "id": "c3.band",
+        "name": "编号手环",
+        "type": "solo",
+        "slot": "trinket",
+        "armour": "",
+        "chapter": 3,
+        "attr": "phys",
+        "tier": "epic",
+        "source": "story",
+        "room": "",
+        "general": false,
+        "use": "",
+        "cost": "",
+        "points": -1,
+        "worth": 0,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [],
+        "hooks": [
+          {
+            "key": "def",
+            "value": 5
+          }
+        ],
+        "icon": "gear-c3-band-rhino"
+      },
+      {
+        "id": "c4.gpu",
+        "name": "显卡",
+        "type": "solo",
+        "slot": "trinket",
+        "armour": "",
+        "chapter": 4,
+        "attr": "tech",
+        "tier": "elite",
+        "source": "battle",
+        "room": "",
+        "general": true,
+        "use": "",
+        "cost": "",
+        "points": -1,
+        "worth": 3,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [],
+        "hooks": [
+          {
+            "key": "ustadi",
+            "value": 8
+          }
+        ],
+        "icon": "gear-c4-gpu"
+      },
+      {
+        "id": "c4.thermo",
+        "name": "温度计",
+        "type": "solo",
+        "slot": "trinket",
+        "armour": "",
+        "chapter": 4,
+        "attr": "int",
+        "tier": "elite",
+        "source": "story",
+        "room": "",
+        "general": true,
+        "use": "",
+        "cost": "",
+        "points": -1,
+        "worth": 3,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [],
+        "hooks": [
+          {
+            "key": "ice",
+            "value": 1
+          }
+        ],
+        "icon": "gear-c4-thermo"
+      },
+      {
+        "id": "c4.memory",
+        "name": "狐猴眼",
+        "type": "solo",
+        "slot": "mod",
+        "armour": "",
+        "chapter": 4,
+        "attr": "tech",
+        "tier": "elite",
+        "source": "box",
+        "room": "",
+        "general": true,
+        "use": "",
+        "cost": "",
+        "points": -1,
+        "worth": 3,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "tip",
+        "later": false,
+        "fx": [],
+        "hooks": [
+          {
+            "key": "crit",
+            "value": 4
+          }
+        ],
+        "icon": "gear-c4-memory"
+      },
+      {
+        "id": "c5.gavel",
+        "name": "议事槌",
+        "type": "solo",
+        "slot": "belt",
+        "armour": "heavy",
+        "chapter": 5,
+        "attr": "phys",
+        "tier": "elite",
+        "source": "fun",
+        "room": "c5.table",
+        "general": true,
+        "use": "",
+        "cost": "",
+        "points": -1,
+        "worth": 3,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [],
+        "hooks": [
+          {
+            "key": "tajriba",
+            "value": 8
+          }
+        ],
+        "icon": "gear-c5-gavel"
+      },
+      {
+        "id": "c5.grant",
+        "name": "红头文件",
+        "type": "solo",
+        "slot": "trinket",
+        "armour": "",
+        "chapter": 5,
+        "attr": "int",
+        "tier": "elite",
+        "source": "fun",
+        "room": "c5.db",
+        "general": true,
+        "use": "",
+        "cost": "",
+        "points": -1,
+        "worth": 3,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [],
+        "hooks": [
+          {
+            "key": "cdr",
+            "value": 6
+          }
+        ],
+        "icon": "gear-c5-grant"
+      },
+      {
+        "id": "c5.jammer",
+        "name": "剪线钳",
+        "type": "solo",
+        "slot": "mod",
+        "armour": "",
+        "chapter": 5,
+        "attr": "phys",
+        "tier": "elite",
+        "source": "box",
+        "room": "",
+        "general": true,
+        "use": "",
+        "cost": "",
+        "points": -1,
+        "worth": 3,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "part",
+        "later": false,
+        "fx": [],
+        "hooks": [
+          {
+            "key": "crit",
+            "value": 4
+          }
+        ],
+        "icon": "gear-c5-jammer"
+      },
+      {
+        "id": "c5.catch",
+        "name": "接招衣",
+        "type": "solo",
+        "slot": "body",
+        "armour": "heavy",
+        "chapter": 5,
+        "attr": "phys",
+        "tier": "epic",
+        "source": "story",
+        "room": "",
+        "general": false,
+        "use": "精准接招的空当放宽到 {window} 秒",
+        "cost": "",
+        "points": -1,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": true,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [
+          {
+            "key": "window",
+            "value": 0.2
+          }
+        ],
+        "hooks": [],
+        "icon": "gear-set-vow-body"
+      },
+      {
+        "id": "c6.seal",
+        "name": "誓约戒指",
+        "type": "solo",
+        "slot": "trinket",
+        "armour": "",
+        "chapter": 6,
+        "attr": "phys",
+        "tier": "elite",
+        "source": "fun",
+        "room": "c6.trolley",
+        "general": true,
+        "use": "",
+        "cost": "",
+        "points": -1,
+        "worth": 3,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": true,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [],
+        "hooks": [
+          {
+            "key": "atk",
+            "value": 5
+          }
+        ],
+        "icon": "gear-c6-seal"
+      },
+      {
+        "id": "c6.twin",
+        "name": "双面印章",
+        "type": "solo",
+        "slot": "mod",
+        "armour": "",
+        "chapter": 6,
+        "attr": "phys",
+        "tier": "elite",
+        "source": "box",
+        "room": "",
+        "general": true,
+        "use": "",
+        "cost": "",
+        "points": -1,
+        "worth": 3,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "part",
+        "later": false,
+        "fx": [],
+        "hooks": [
+          {
+            "key": "critdmg",
+            "value": 10
+          }
+        ],
+        "icon": "gear-c6-twin"
+      },
+      {
+        "id": "c6.rapid",
+        "name": "速射靴",
+        "type": "solo",
+        "slot": "feet",
+        "armour": "light",
+        "chapter": 6,
+        "attr": "tech",
+        "tier": "epic",
+        "source": "story",
+        "room": "",
+        "general": false,
+        "use": "速射多 {rapid}% 发数",
+        "cost": "",
+        "points": -1,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": true,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [
+          {
+            "key": "rapid",
+            "value": 20
+          }
+        ],
+        "hooks": [],
+        "icon": "gear-c3-label"
+      },
+      {
+        "id": "boss.1.纸王冠",
+        "name": "纸王冠",
+        "type": "solo",
+        "slot": "head",
+        "armour": "cloth",
+        "chapter": 1,
+        "attr": "int",
+        "tier": "legend",
+        "source": "boss",
+        "room": "",
+        "general": false,
+        "use": "击杀 {chance}% 掉粉笔头，捡到早 {sooner} 枪触发",
+        "cost": "",
+        "points": -1,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "王子",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [
+          "holy",
+          "fallen"
+        ],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [
+          {
+            "key": "chance",
+            "value": 20
+          },
+          {
+            "key": "keep",
+            "value": 15
+          },
+          {
+            "key": "sooner",
+            "value": 3
+          }
+        ],
+        "hooks": [],
+        "icon": "gear-boss-1-paper-crown"
+      },
+      {
+        "id": "boss.1.咒茧斗篷",
+        "name": "咒茧斗篷",
+        "type": "solo",
+        "slot": "body",
+        "armour": "cloth",
+        "chapter": 1,
+        "attr": "int",
+        "tier": "legend",
+        "source": "boss",
+        "room": "",
+        "general": false,
+        "use": "生命低于 {below}% 时无敌 {seconds} 秒，每房 1 次",
+        "cost": "",
+        "points": -1,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "咒之蛹",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [
+          "holy",
+          "fallen"
+        ],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [
+          {
+            "key": "below",
+            "value": 30
+          },
+          {
+            "key": "seconds",
+            "value": 1
+          }
+        ],
+        "hooks": [],
+        "icon": "gear-boss-1-cocoon-cloak"
+      },
+      {
+        "id": "boss.1.复眼护目镜",
+        "name": "复眼护目镜",
+        "type": "solo",
+        "slot": "head",
+        "armour": "light",
+        "chapter": 1,
+        "attr": "tech",
+        "tier": "legend",
+        "source": "boss",
+        "room": "",
+        "general": false,
+        "use": "击杀放出小虫，咬附近敌人 {bite}% 伤害",
+        "cost": "",
+        "points": -1,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "虫之蛹",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [
+          "holy",
+          "fallen"
+        ],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [
+          {
+            "key": "bite",
+            "value": 60
+          },
+          {
+            "key": "reach",
+            "value": 6
+          }
+        ],
+        "hooks": [],
+        "icon": "gear-boss-1-compound-goggles"
+      },
+      {
+        "id": "boss.2.庄家马甲",
+        "name": "庄家马甲",
+        "type": "solo",
+        "slot": "body",
+        "armour": "light",
+        "chapter": 2,
+        "attr": "tech",
+        "tier": "legend",
+        "source": "boss",
+        "room": "",
+        "general": false,
+        "use": "每房开打掷骰，攻速 +{lo}% 到 +{hi}%",
+        "cost": "",
+        "points": -1,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "狄罚",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [
+          "holy",
+          "fallen"
+        ],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [
+          {
+            "key": "lo",
+            "value": 20
+          },
+          {
+            "key": "hi",
+            "value": 40
+          }
+        ],
+        "hooks": [],
+        "icon": "gear-boss-2-dealer-vest"
+      },
+      {
+        "id": "boss.2.遮光墨镜",
+        "name": "墨镜",
+        "type": "solo",
+        "slot": "head",
+        "armour": "light",
+        "chapter": 2,
+        "attr": "tech",
+        "tier": "legend",
+        "source": "boss",
+        "room": "",
+        "general": false,
+        "use": "静止 {still} 秒后，下一击伤害 +{bonus}%",
+        "cost": "",
+        "points": -1,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "白昼",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [
+          "holy",
+          "fallen"
+        ],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [
+          {
+            "key": "still",
+            "value": 1
+          },
+          {
+            "key": "bonus",
+            "value": 30
+          }
+        ],
+        "hooks": [],
+        "icon": "gear-boss-2-sunglasses"
+      },
+      {
+        "id": "boss.3.鳗皮电容",
+        "name": "鳗鳞",
+        "type": "solo",
+        "slot": "trinket",
+        "armour": "",
+        "chapter": 3,
+        "attr": "int",
+        "tier": "legend",
+        "source": "boss",
+        "room": "",
+        "general": false,
+        "use": "翻滚穿过敌人，附加 {stacks} 层感电",
+        "cost": "",
+        "points": -1,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "电鳗电池",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [
+          "holy",
+          "fallen"
+        ],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [
+          {
+            "key": "stacks",
+            "value": 2
+          }
+        ],
+        "hooks": [
+          {
+            "key": "shock",
+            "value": 1
+          },
+          {
+            "key": "shockStack",
+            "value": 1
+          }
+        ],
+        "icon": "gear-boss-3-eel-scale"
+      },
+      {
+        "id": "boss.4.讲解员胸牌",
+        "name": "导览旗",
+        "type": "solo",
+        "slot": "trinket",
+        "armour": "",
+        "chapter": 4,
+        "attr": "tech",
+        "tier": "legend",
+        "source": "boss",
+        "room": "",
+        "general": false,
+        "use": "属性触发快 {faster}%",
+        "cost": "",
+        "points": -1,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "讲解员机甲",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [
+          "holy",
+          "fallen"
+        ],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [
+          {
+            "key": "faster",
+            "value": 50
+          }
+        ],
+        "hooks": [],
+        "icon": "gear-boss-4-guide-flag"
+      },
+      {
+        "id": "boss.5.议长法袍",
+        "name": "议长法袍",
+        "type": "solo",
+        "slot": "body",
+        "armour": "cloth",
+        "chapter": 5,
+        "attr": "int",
+        "tier": "legend",
+        "source": "boss",
+        "room": "",
+        "general": false,
+        "use": "打倒在地的敌人，{chance}% 当场认输",
+        "cost": "",
+        "points": -1,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "议长",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [
+          "holy",
+          "fallen"
+        ],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [
+          {
+            "key": "chance",
+            "value": 30
+          }
+        ],
+        "hooks": [],
+        "icon": "gear-boss-5-speaker-robe"
+      },
+      {
+        "id": "boss.6.石像护腕",
+        "name": "石像护膝",
+        "type": "solo",
+        "slot": "legs",
+        "armour": "heavy",
+        "chapter": 6,
+        "attr": "phys",
+        "tier": "legend",
+        "source": "boss",
+        "room": "",
+        "general": false,
+        "use": "站着不移动时，受到的伤害 −{cut}%",
+        "cost": "",
+        "points": -1,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "誓约圣像",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [
+          "holy",
+          "fallen"
+        ],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [
+          {
+            "key": "cut",
+            "value": 25
+          },
+          {
+            "key": "still",
+            "value": 0.3
+          }
+        ],
+        "hooks": [],
+        "icon": "gear-boss-6-stone-kneepads"
+      },
+      {
+        "id": "gift.1",
+        "name": "听诊器",
+        "type": "solo",
+        "slot": "head",
+        "armour": "cloth",
+        "chapter": 1,
+        "attr": "int",
+        "tier": "legend",
+        "source": "transition",
+        "room": "",
+        "general": false,
+        "use": "精英和领主的大招，起手多 {early} 秒",
+        "cost": "隐藏战：他也听你的心跳，预判你闪避",
+        "points": -1,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [
+          "holy",
+          "fallen"
+        ],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [
+          {
+            "key": "early",
+            "value": 0.5
+          }
+        ],
+        "hooks": [],
+        "icon": "gear-gift-1"
+      },
+      {
+        "id": "gift.2",
+        "name": "白大褂",
+        "type": "solo",
+        "slot": "body",
+        "armour": "cloth",
+        "chapter": 2,
+        "attr": "int",
+        "tier": "legend",
+        "source": "transition",
+        "room": "",
+        "general": false,
+        "use": "灼烧、中毒、液体伤害 −{cut}%",
+        "cost": "隐藏战：他的攻击专打它的空当",
+        "points": -1,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [
+          "holy",
+          "fallen"
+        ],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [
+          {
+            "key": "cut",
+            "value": 50
+          }
+        ],
+        "hooks": [],
+        "icon": "gear-gift-2"
+      },
+      {
+        "id": "gift.6",
+        "name": "随从腰带",
+        "type": "solo",
+        "slot": "belt",
+        "armour": "cloth",
+        "chapter": 3,
+        "attr": "int",
+        "tier": "legend",
+        "source": "transition",
+        "room": "",
+        "general": false,
+        "use": "随从最多多 {followers} 只",
+        "cost": "",
+        "points": -1,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": true,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [
+          "holy",
+          "fallen"
+        ],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [
+          {
+            "key": "followers",
+            "value": 1
+          }
+        ],
+        "hooks": [],
+        "icon": "gear-set-vow-belt"
+      },
+      {
+        "id": "gift.7",
+        "name": "变身靴",
+        "type": "solo",
+        "slot": "feet",
+        "armour": "cloth",
+        "chapter": 4,
+        "attr": "int",
+        "tier": "legend",
+        "source": "transition",
+        "room": "",
+        "general": false,
+        "use": "变身、载具、重铠多撑 {form}%",
+        "cost": "",
+        "points": -1,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": true,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [
+          "holy",
+          "fallen"
+        ],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [
+          {
+            "key": "form",
+            "value": 30
+          }
+        ],
+        "hooks": [],
+        "icon": "gear-set-vow-feet"
+      },
+      {
+        "id": "gift.5",
+        "name": "麻醉针",
+        "type": "solo",
+        "slot": "mod",
+        "armour": "",
+        "chapter": 5,
+        "attr": "tech",
+        "tier": "legend",
+        "source": "transition",
+        "room": "",
+        "general": false,
+        "use": "命中的敌人昏睡 {sleep} 秒，领主除外",
+        "cost": "隐藏战：对你自己生效",
+        "points": -1,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [
+          "holy",
+          "fallen"
+        ],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "tip",
+        "later": false,
+        "fx": [
+          {
+            "key": "sleep",
+            "value": 1
+          },
+          {
+            "key": "again",
+            "value": 4
+          }
+        ],
+        "hooks": [],
+        "icon": "gear-gift-5"
+      },
+      {
+        "id": "devil.1",
+        "name": "能量饮料",
+        "type": "solo",
+        "slot": "trinket",
+        "armour": "",
+        "chapter": 1,
+        "attr": "phys",
+        "tier": "legend",
+        "source": "devil",
+        "room": "c1.db",
+        "general": false,
+        "use": "攻速 +{aspd}%，移速 +{move}%；生命上限 {hp}%",
+        "cost": "生命上限 −20%",
+        "points": -1,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": true,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [
+          "holy",
+          "fallen"
+        ],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [
+          {
+            "key": "aspd",
+            "value": 20
+          },
+          {
+            "key": "move",
+            "value": 20
+          },
+          {
+            "key": "hp",
+            "value": -20
+          }
+        ],
+        "hooks": [],
+        "icon": "gear-devil-1"
+      },
+      {
+        "id": "devil.2",
+        "name": "金怀表",
+        "type": "solo",
+        "slot": "trinket",
+        "armour": "",
+        "chapter": 2,
+        "attr": "int",
+        "tier": "legend",
+        "source": "devil",
+        "room": "c2.db",
+        "general": false,
+        "use": "单人时，每房开打慢动作 {seconds} 秒",
+        "cost": "在 D.B. 柜台押的生命上限",
+        "points": -1,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": true,
+        "hold": false,
+        "coop": false,
+        "solo": true,
+        "locksTrinket": false,
+        "ascend": [
+          "holy",
+          "fallen"
+        ],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [
+          {
+            "key": "seconds",
+            "value": 1
+          },
+          {
+            "key": "scale",
+            "value": 0.3
+          }
+        ],
+        "hooks": [],
+        "icon": "gear-devil-2"
+      },
+      {
+        "id": "devil.3",
+        "name": "蓄力靴",
+        "type": "solo",
+        "slot": "feet",
+        "armour": "light",
+        "chapter": 3,
+        "attr": "tech",
+        "tier": "legend",
+        "source": "devil",
+        "room": "c3.db",
+        "general": false,
+        "use": "蓄满快 {charge}%；蓄力时多挨 {hurt}%",
+        "cost": "蓄力时多挨 20%",
+        "points": -1,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": true,
+        "hold": true,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [
+          "holy",
+          "fallen"
+        ],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [
+          {
+            "key": "charge",
+            "value": 30
+          },
+          {
+            "key": "hurt",
+            "value": 20
+          }
+        ],
+        "hooks": [],
+        "icon": "gear-set-vow-legs"
+      },
+      {
+        "id": "devil.4",
+        "name": "体术腰带",
+        "type": "solo",
+        "slot": "belt",
+        "armour": "heavy",
+        "chapter": 4,
+        "attr": "phys",
+        "tier": "legend",
+        "source": "devil",
+        "room": "c4.db",
+        "general": false,
+        "use": "体术伤害 +{body}%；生命上限 {hp}%",
+        "cost": "生命上限 −15%",
+        "points": -1,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": true,
+        "hold": true,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [
+          "holy",
+          "fallen"
+        ],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [
+          {
+            "key": "body",
+            "value": 25
+          },
+          {
+            "key": "hp",
+            "value": -15
+          }
+        ],
+        "hooks": [],
+        "icon": "gear-c6-shard"
+      },
+      {
+        "id": "devil.5",
+        "name": "空白支票",
+        "type": "solo",
+        "slot": "trinket",
+        "armour": "",
+        "chapter": 5,
+        "attr": "int",
+        "tier": "legend",
+        "source": "devil",
+        "room": "c5.db",
+        "general": false,
+        "use": "每章 1 次，朝隔壁一间房多开一扇门",
+        "cost": "",
+        "points": -1,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": true,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [
+          "holy",
+          "fallen"
+        ],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [],
+        "hooks": [],
+        "icon": "gear-devil-5"
+      },
+      {
+        "id": "devil.6",
+        "name": "赎罪券",
+        "type": "solo",
+        "slot": "trinket",
+        "armour": "",
+        "chapter": 6,
+        "attr": "phys",
+        "tier": "legend",
+        "source": "devil",
+        "room": "c6.db",
+        "general": false,
+        "use": "每局倒地复活 1 次；生命上限 {hp}%",
+        "cost": "生命上限 −20%",
+        "points": -1,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": true,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [
+          "holy",
+          "fallen"
+        ],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [
+          {
+            "key": "hp",
+            "value": -20
+          },
+          {
+            "key": "rise",
+            "value": 30
+          }
+        ],
+        "hooks": [],
+        "icon": "gear-devil-6"
+      },
+      {
+        "id": "stat.整套百科全书",
+        "name": "百科全书",
+        "type": "stat",
+        "slot": "body",
+        "armour": "cloth",
+        "chapter": 1,
+        "attr": "int",
+        "tier": "legend",
+        "source": "chest",
+        "room": "",
+        "general": true,
+        "use": "",
+        "cost": "占一格，凑不了套",
+        "points": 13,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [],
+        "hooks": [],
+        "icon": "gear-stat-encyclopedia"
+      },
+      {
+        "id": "stat.天才班的旧笔记",
+        "name": "学霸笔记",
+        "type": "stat",
+        "slot": "head",
+        "armour": "cloth",
+        "chapter": 1,
+        "attr": "int",
+        "tier": "epic",
+        "source": "chest",
+        "room": "",
+        "general": true,
+        "use": "",
+        "cost": "占一格，凑不了套",
+        "points": 9,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [],
+        "hooks": [],
+        "icon": "gear-stat-notes"
+      },
+      {
+        "id": "stat.老工匠的围裙",
+        "name": "工匠围裙",
+        "type": "stat",
+        "slot": "body",
+        "armour": "light",
+        "chapter": 2,
+        "attr": "tech",
+        "tier": "legend",
+        "source": "chest",
+        "room": "",
+        "general": true,
+        "use": "",
+        "cost": "占一格，凑不了套",
+        "points": 13,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [],
+        "hooks": [],
+        "icon": "gear-stat-apron"
+      },
+      {
+        "id": "stat.赌场的计数器",
+        "name": "算牌器",
+        "type": "stat",
+        "slot": "belt",
+        "armour": "light",
+        "chapter": 2,
+        "attr": "tech",
+        "tier": "epic",
+        "source": "chest",
+        "room": "",
+        "general": true,
+        "use": "",
+        "cost": "占一格，凑不了套",
+        "points": 9,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [],
+        "hooks": [],
+        "icon": "gear-stat-counter"
+      },
+      {
+        "id": "stat.负重背心",
+        "name": "负重背心",
+        "type": "stat",
+        "slot": "body",
+        "armour": "heavy",
+        "chapter": 3,
+        "attr": "phys",
+        "tier": "legend",
+        "source": "chest",
+        "room": "",
+        "general": true,
+        "use": "",
+        "cost": "占一格，凑不了套",
+        "points": 13,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [],
+        "hooks": [],
+        "icon": "gear-stat-weighted-vest"
+      },
+      {
+        "id": "stat.潜水配重带",
+        "name": "铅腰带",
+        "type": "stat",
+        "slot": "belt",
+        "armour": "heavy",
+        "chapter": 3,
+        "attr": "phys",
+        "tier": "epic",
+        "source": "chest",
+        "room": "",
+        "general": true,
+        "use": "",
+        "cost": "占一格，凑不了套",
+        "points": 9,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [],
+        "hooks": [],
+        "icon": "gear-stat-lead-belt"
+      },
+      {
+        "id": "stat.单词卡",
+        "name": "单词卡",
+        "type": "stat",
+        "slot": "trinket",
+        "armour": "",
+        "chapter": 1,
+        "attr": "int",
+        "tier": "elite",
+        "source": "chest",
+        "room": "",
+        "general": true,
+        "use": "",
+        "cost": "占一格，凑不了套",
+        "points": 7,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [],
+        "hooks": [],
+        "icon": "gear-stat-flashcards"
+      },
+      {
+        "id": "stat.磨刀石",
+        "name": "磨刀石",
+        "type": "stat",
+        "slot": "trinket",
+        "armour": "",
+        "chapter": 2,
+        "attr": "tech",
+        "tier": "elite",
+        "source": "chest",
+        "room": "",
+        "general": true,
+        "use": "",
+        "cost": "占一格，凑不了套",
+        "points": 7,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [],
+        "hooks": [],
+        "icon": "gear-stat-whetstone"
+      },
+      {
+        "id": "stat.护膝",
+        "name": "护膝",
+        "type": "stat",
+        "slot": "legs",
+        "armour": "heavy",
+        "chapter": 1,
+        "attr": "phys",
+        "tier": "elite",
+        "source": "chest",
+        "room": "",
+        "general": true,
+        "use": "",
+        "cost": "占一格，凑不了套",
+        "points": 7,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [],
+        "hooks": [],
+        "icon": "gear-stat-kneepad"
+      },
+      {
+        "id": "filler.1.head",
+        "name": "专注头箍",
+        "type": "filler",
+        "slot": "head",
+        "armour": "cloth",
+        "chapter": 1,
+        "attr": "int",
+        "tier": "common",
+        "source": "battle",
+        "room": "",
+        "general": true,
+        "use": "",
+        "cost": "",
+        "points": -1,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [],
+        "hooks": [],
+        "icon": "gear-filler-1-head"
+      },
+      {
+        "id": "filler.1.hands",
+        "name": "运动护腰",
+        "type": "filler",
+        "slot": "belt",
+        "armour": "heavy",
+        "chapter": 1,
+        "attr": "phys",
+        "tier": "common",
+        "source": "battle",
+        "room": "",
+        "general": true,
+        "use": "",
+        "cost": "",
+        "points": -1,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [],
+        "hooks": [],
+        "icon": "gear-filler-1-belt"
+      },
+      {
+        "id": "filler.2.body",
+        "name": "酒保马甲",
+        "type": "filler",
+        "slot": "body",
+        "armour": "light",
+        "chapter": 2,
+        "attr": "tech",
+        "tier": "common",
+        "source": "battle",
+        "room": "",
+        "general": true,
+        "use": "",
+        "cost": "",
+        "points": -1,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [],
+        "hooks": [],
+        "icon": "gear-filler-2-body"
+      },
+      {
+        "id": "filler.2.hands",
+        "name": "围裙",
+        "type": "filler",
+        "slot": "legs",
+        "armour": "cloth",
+        "chapter": 2,
+        "attr": "int",
+        "tier": "common",
+        "source": "battle",
+        "room": "",
+        "general": true,
+        "use": "",
+        "cost": "",
+        "points": -1,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [],
+        "hooks": [],
+        "icon": "gear-filler-2-legs"
+      },
+      {
+        "id": "filler.2.feet",
+        "name": "防滑鞋",
+        "type": "filler",
+        "slot": "feet",
+        "armour": "heavy",
+        "chapter": 2,
+        "attr": "phys",
+        "tier": "common",
+        "source": "battle",
+        "room": "",
+        "general": true,
+        "use": "",
+        "cost": "",
+        "points": -1,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [],
+        "hooks": [],
+        "icon": "gear-filler-2-feet"
+      },
+      {
+        "id": "filler.3.body",
+        "name": "潜水服",
+        "type": "filler",
+        "slot": "body",
+        "armour": "heavy",
+        "chapter": 3,
+        "attr": "phys",
+        "tier": "common",
+        "source": "battle",
+        "room": "",
+        "general": true,
+        "use": "",
+        "cost": "",
+        "points": -1,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [],
+        "hooks": [],
+        "icon": "gear-filler-3-body"
+      },
+      {
+        "id": "filler.3.hands",
+        "name": "潜水短裤",
+        "type": "filler",
+        "slot": "legs",
+        "armour": "light",
+        "chapter": 3,
+        "attr": "tech",
+        "tier": "common",
+        "source": "battle",
+        "room": "",
+        "general": true,
+        "use": "",
+        "cost": "",
+        "points": -1,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [],
+        "hooks": [],
+        "icon": "gear-filler-3-legs"
+      },
+      {
+        "id": "filler.4.head",
+        "name": "脑电帽",
+        "type": "filler",
+        "slot": "head",
+        "armour": "light",
+        "chapter": 4,
+        "attr": "tech",
+        "tier": "elite",
+        "source": "battle",
+        "room": "",
+        "general": true,
+        "use": "",
+        "cost": "",
+        "points": -1,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [],
+        "hooks": [
+          {
+            "key": "shock",
+            "value": 1
+          }
+        ],
+        "icon": "gear-filler-4-head"
+      },
+      {
+        "id": "filler.4.hands",
+        "name": "防静电工装裤",
+        "type": "filler",
+        "slot": "legs",
+        "armour": "light",
+        "chapter": 4,
+        "attr": "tech",
+        "tier": "elite",
+        "source": "battle",
+        "room": "",
+        "general": true,
+        "use": "",
+        "cost": "",
+        "points": -1,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [],
+        "hooks": [
+          {
+            "key": "def",
+            "value": 3
+          }
+        ],
+        "icon": "gear-filler-4-legs"
+      },
+      {
+        "id": "filler.5.head",
+        "name": "礼帽",
+        "type": "filler",
+        "slot": "head",
+        "armour": "cloth",
+        "chapter": 5,
+        "attr": "int",
+        "tier": "elite",
+        "source": "battle",
+        "room": "",
+        "general": true,
+        "use": "",
+        "cost": "",
+        "points": -1,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [],
+        "hooks": [
+          {
+            "key": "fumbo",
+            "value": 8
+          }
+        ],
+        "icon": "gear-filler-5-head"
+      },
+      {
+        "id": "filler.5.hands",
+        "name": "西装皮带",
+        "type": "filler",
+        "slot": "belt",
+        "armour": "light",
+        "chapter": 5,
+        "attr": "tech",
+        "tier": "elite",
+        "source": "battle",
+        "room": "",
+        "general": true,
+        "use": "",
+        "cost": "",
+        "points": -1,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [],
+        "hooks": [
+          {
+            "key": "aspd",
+            "value": 8
+          }
+        ],
+        "icon": "gear-filler-5-belt"
+      },
+      {
+        "id": "filler.6.head",
+        "name": "兜帽",
+        "type": "filler",
+        "slot": "head",
+        "armour": "cloth",
+        "chapter": 6,
+        "attr": "int",
+        "tier": "elite",
+        "source": "battle",
+        "room": "",
+        "general": true,
+        "use": "",
+        "cost": "",
+        "points": -1,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [],
+        "hooks": [
+          {
+            "key": "status",
+            "value": 7
+          }
+        ],
+        "icon": "gear-filler-6-head"
+      },
+      {
+        "id": "filler.6.hands",
+        "name": "念珠腰带",
+        "type": "filler",
+        "slot": "belt",
+        "armour": "cloth",
+        "chapter": 6,
+        "attr": "int",
+        "tier": "elite",
+        "source": "battle",
+        "room": "",
+        "general": true,
+        "use": "",
+        "cost": "",
+        "points": -1,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "",
+        "later": false,
+        "fx": [],
+        "hooks": [
+          {
+            "key": "cdr",
+            "value": 6
+          }
+        ],
+        "icon": "gear-filler-6-belt"
+      },
+      {
+        "id": "mod.drill",
+        "name": "钻头弹尖",
+        "type": "affix",
+        "slot": "mod",
+        "armour": "",
+        "chapter": 0,
+        "attr": "tech",
+        "tier": "elite",
+        "source": "box",
+        "room": "",
+        "general": false,
+        "use": "触发时，子弹多穿透 {lv} 个敌人",
+        "cost": "",
+        "points": -1,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "pierce",
+        "maxLv": 3,
+        "mod": "tip",
+        "later": false,
+        "fx": [],
+        "hooks": [],
+        "icon": "gear-mod-drill"
+      },
+      {
+        "id": "mod.nav",
+        "name": "导航芯片",
+        "type": "affix",
+        "slot": "mod",
+        "armour": "",
+        "chapter": 0,
+        "attr": "tech",
+        "tier": "elite",
+        "source": "box",
+        "room": "",
+        "general": false,
+        "use": "触发时，子弹拐向附近敌人",
+        "cost": "",
+        "points": -1,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "home",
+        "maxLv": 3,
+        "mod": "tip",
+        "later": false,
+        "fx": [],
+        "hooks": [],
+        "icon": "gear-mod-nav"
+      },
+      {
+        "id": "mod.rubber",
+        "name": "橡胶弹壳",
+        "type": "affix",
+        "slot": "mod",
+        "armour": "",
+        "chapter": 0,
+        "attr": "tech",
+        "tier": "elite",
+        "source": "box",
+        "room": "",
+        "general": false,
+        "use": "触发时，子弹命中后再弹 {lv} 次",
+        "cost": "",
+        "points": -1,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "bounce",
+        "maxLv": 3,
+        "mod": "tip",
+        "later": false,
+        "fx": [],
+        "hooks": [],
+        "icon": "gear-mod-rubber"
+      },
+      {
+        "id": "mod.split",
+        "name": "碎片弹膛",
+        "type": "affix",
+        "slot": "mod",
+        "armour": "",
+        "chapter": 0,
+        "attr": "tech",
+        "tier": "elite",
+        "source": "box",
+        "room": "",
+        "general": false,
+        "use": "触发时，命中裂出 2 颗 {split}% 伤害小弹",
+        "cost": "",
+        "points": -1,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "split",
+        "maxLv": 3,
+        "mod": "tip",
+        "later": false,
+        "fx": [],
+        "hooks": [],
+        "icon": "gear-mod-split"
+      },
+      {
+        "id": "mod.powder",
+        "name": "火药囊",
+        "type": "affix",
+        "slot": "mod",
+        "armour": "",
+        "chapter": 0,
+        "attr": "int",
+        "tier": "elite",
+        "source": "box",
+        "room": "",
+        "general": false,
+        "use": "触发时，命中处爆炸，范围伤害 {blast}%",
+        "cost": "",
+        "points": -1,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "blast",
+        "maxLv": 3,
+        "mod": "ammo",
+        "later": false,
+        "fx": [],
+        "hooks": [],
+        "icon": "gear-mod-powder"
+      },
+      {
+        "id": "mod.ember",
+        "name": "火种",
+        "type": "affix",
+        "slot": "mod",
+        "armour": "",
+        "chapter": 0,
+        "attr": "int",
+        "tier": "elite",
+        "source": "box",
+        "room": "",
+        "general": false,
+        "use": "触发时，命中叠 {lv} 层灼烧",
+        "cost": "",
+        "points": -1,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "fire",
+        "maxLv": 3,
+        "mod": "ammo",
+        "later": false,
+        "fx": [],
+        "hooks": [],
+        "icon": "gear-mod-ember"
+      },
+      {
+        "id": "mod.frost",
+        "name": "寒霜线圈",
+        "type": "affix",
+        "slot": "mod",
+        "armour": "",
+        "chapter": 0,
+        "attr": "int",
+        "tier": "elite",
+        "source": "box",
+        "room": "",
+        "general": false,
+        "use": "触发时，命中叠 {lv} 层冰寒",
+        "cost": "",
+        "points": -1,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "ice",
+        "maxLv": 3,
+        "mod": "ammo",
+        "later": false,
+        "fx": [],
+        "hooks": [],
+        "icon": "gear-mod-frost"
+      },
+      {
+        "id": "mod.arc",
+        "name": "电弧针",
+        "type": "affix",
+        "slot": "mod",
+        "armour": "",
+        "chapter": 0,
+        "attr": "int",
+        "tier": "elite",
+        "source": "box",
+        "room": "",
+        "general": false,
+        "use": "触发时，命中叠 {lv} 层感电",
+        "cost": "",
+        "points": -1,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "shock",
+        "maxLv": 3,
+        "mod": "ammo",
+        "later": false,
+        "fx": [],
+        "hooks": [],
+        "icon": "gear-mod-arc"
+      },
+      {
+        "id": "c1.burner",
+        "name": "酒精灯",
+        "type": "solo",
+        "slot": "mod",
+        "armour": "",
+        "chapter": 1,
+        "attr": "int",
+        "tier": "elite",
+        "source": "box",
+        "room": "",
+        "general": true,
+        "use": "",
+        "cost": "",
+        "points": -1,
+        "worth": 3,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "ammo",
+        "later": false,
+        "fx": [],
+        "hooks": [
+          {
+            "key": "fire",
+            "value": 1
+          },
+          {
+            "key": "burnStack",
+            "value": 1
+          }
+        ],
+        "icon": "gear-c1-burner"
+      },
+      {
+        "id": "c2.fuse",
+        "name": "导火索",
+        "type": "solo",
+        "slot": "mod",
+        "armour": "",
+        "chapter": 2,
+        "attr": "int",
+        "tier": "legend",
+        "source": "box",
+        "room": "",
+        "general": false,
+        "use": "带火冰电倒下的敌人，传给旁边的",
+        "cost": "",
+        "points": -1,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "ammo",
+        "later": true,
+        "fx": [
+          {
+            "key": "reach",
+            "value": 2.5
+          },
+          {
+            "key": "stacks",
+            "value": 2
+          }
+        ],
+        "hooks": [
+          {
+            "key": "fire",
+            "value": 1
+          }
+        ],
+        "icon": "gear-c2-fuse"
+      },
+      {
+        "id": "c3.post",
+        "name": "铜接线柱",
+        "type": "solo",
+        "slot": "mod",
+        "armour": "",
+        "chapter": 3,
+        "attr": "int",
+        "tier": "elite",
+        "source": "box",
+        "room": "",
+        "general": true,
+        "use": "",
+        "cost": "",
+        "points": -1,
+        "worth": 3,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "ammo",
+        "later": false,
+        "fx": [],
+        "hooks": [
+          {
+            "key": "shock",
+            "value": 1
+          },
+          {
+            "key": "shockStack",
+            "value": 1
+          }
+        ],
+        "icon": "gear-c3-post"
+      },
+      {
+        "id": "c4.nitrogen",
+        "name": "液氮罐",
+        "type": "solo",
+        "slot": "mod",
+        "armour": "",
+        "chapter": 4,
+        "attr": "int",
+        "tier": "elite",
+        "source": "box",
+        "room": "",
+        "general": true,
+        "use": "",
+        "cost": "",
+        "points": -1,
+        "worth": 3,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "ammo",
+        "later": false,
+        "fx": [],
+        "hooks": [
+          {
+            "key": "ice",
+            "value": 1
+          },
+          {
+            "key": "chillStack",
+            "value": 1
+          }
+        ],
+        "icon": "gear-c4-nitrogen"
+      },
+      {
+        "id": "c2.chipshot",
+        "name": "筹码弹头",
+        "type": "solo",
+        "slot": "mod",
+        "armour": "",
+        "chapter": 2,
+        "attr": "tech",
+        "tier": "elite",
+        "source": "box",
+        "room": "",
+        "general": true,
+        "use": "",
+        "cost": "",
+        "points": -1,
+        "worth": 3,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "tip",
+        "later": false,
+        "fx": [],
+        "hooks": [
+          {
+            "key": "critdmg",
+            "value": 10
+          }
+        ],
+        "icon": "gear-c2-chipshot"
+      },
+      {
+        "id": "c3.fin",
+        "name": "鱼鳍尾翼",
+        "type": "solo",
+        "slot": "mod",
+        "armour": "",
+        "chapter": 3,
+        "attr": "tech",
+        "tier": "elite",
+        "source": "box",
+        "room": "",
+        "general": true,
+        "use": "",
+        "cost": "",
+        "points": -1,
+        "worth": 3,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "tip",
+        "later": false,
+        "fx": [],
+        "hooks": [
+          {
+            "key": "pierce",
+            "value": 1
+          },
+          {
+            "key": "home",
+            "value": 1
+          }
+        ],
+        "icon": "gear-c3-fin"
+      },
+      {
+        "id": "c2.brush",
+        "name": "刷头马达",
+        "type": "solo",
+        "slot": "mod",
+        "armour": "",
+        "chapter": 2,
+        "attr": "phys",
+        "tier": "elite",
+        "source": "box",
+        "room": "",
+        "general": true,
+        "use": "",
+        "cost": "",
+        "points": -1,
+        "worth": 3,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "part",
+        "later": false,
+        "fx": [],
+        "hooks": [
+          {
+            "key": "aspd",
+            "value": 8
+          }
+        ],
+        "icon": "gear-c2-brush"
+      },
+      {
+        "id": "c2.propeller",
+        "name": "小螺旋桨",
+        "type": "solo",
+        "slot": "mod",
+        "armour": "",
+        "chapter": 2,
+        "attr": "phys",
+        "tier": "elite",
+        "source": "box",
+        "room": "",
+        "general": true,
+        "use": "",
+        "cost": "",
+        "points": -1,
+        "worth": 3,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "part",
+        "later": false,
+        "fx": [],
+        "hooks": [
+          {
+            "key": "move",
+            "value": 4
+          }
+        ],
+        "icon": "gear-c2-propeller"
+      },
+      {
+        "id": "c4.arm",
+        "name": "液压臂",
+        "type": "solo",
+        "slot": "mod",
+        "armour": "",
+        "chapter": 4,
+        "attr": "phys",
+        "tier": "elite",
+        "source": "box",
+        "room": "",
+        "general": true,
+        "use": "",
+        "cost": "",
+        "points": -1,
+        "worth": 3,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "part",
+        "later": false,
+        "fx": [],
+        "hooks": [
+          {
+            "key": "atk",
+            "value": 8
+          }
+        ],
+        "icon": "gear-c4-arm"
+      },
+      {
+        "id": "c4.ram",
+        "name": "撞锤",
+        "type": "solo",
+        "slot": "mod",
+        "armour": "",
+        "chapter": 4,
+        "attr": "phys",
+        "tier": "legend",
+        "source": "box",
+        "room": "",
+        "general": false,
+        "use": "翻滚后第一下近战伤害 +{blow}%",
+        "cost": "",
+        "points": -1,
+        "worth": -1,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "part",
+        "later": true,
+        "fx": [
+          {
+            "key": "blow",
+            "value": 40
+          },
+          {
+            "key": "hold",
+            "value": 3
+          }
+        ],
+        "hooks": [],
+        "icon": "gear-c4-ram"
+      },
+      {
+        "id": "c5.barricade",
+        "name": "路障板",
+        "type": "solo",
+        "slot": "mod",
+        "armour": "",
+        "chapter": 5,
+        "attr": "phys",
+        "tier": "elite",
+        "source": "box",
+        "room": "",
+        "general": true,
+        "use": "",
+        "cost": "",
+        "points": -1,
+        "worth": 3,
+        "hero": "",
+        "minCycle": 0,
+        "boss": "",
+        "sacred": false,
+        "devil": false,
+        "hold": false,
+        "coop": false,
+        "solo": false,
+        "locksTrinket": false,
+        "ascend": [],
+        "affix": "",
+        "maxLv": 0,
+        "mod": "part",
+        "later": false,
+        "fx": [],
+        "hooks": [
+          {
+            "key": "def",
+            "value": 5
+          }
+        ],
+        "icon": "gear-c5-barricade"
+      }
+    ]
+  },
+  "economy": {
+    "attrs": [
+      {
+        "id": "attr.int",
+        "name": "智力",
+        "colour": "#7FD06E",
+        "icon": "resource-literature"
+      },
+      {
+        "id": "attr.tech",
+        "name": "技艺",
+        "colour": "#F2CC4B",
+        "icon": "resource-data"
+      },
+      {
+        "id": "attr.phys",
+        "name": "体能",
+        "colour": "#E85B4F",
+        "icon": "resource-sample"
+      }
+    ],
+    "currencies": [
+      {
+        "id": "cur.funds",
+        "name": "经费",
+        "colour": "#D6A62E",
+        "icon": "currency-funds"
+      },
+      {
+        "id": "cur.coin",
+        "name": "肖莱币",
+        "colour": "#C9A04A",
+        "icon": "currency-scholay-coin"
+      }
+    ],
+    "learn": [
+      {
+        "id": "learn.general",
+        "take": 1,
+        "need": 0
+      },
+      {
+        "id": "learn.middle",
+        "take": 6,
+        "need": 8
+      },
+      {
+        "id": "learn.ultimate",
+        "take": 18,
+        "need": 21
+      },
+      {
+        "id": "learn.lv2to3",
+        "take": 4,
+        "need": 0
+      },
+      {
+        "id": "learn.lv4to5",
+        "take": 6,
+        "need": 25
+      }
+    ],
+    "food": [
+      {
+        "key": "food.small",
+        "value": 0.1
+      },
+      {
+        "key": "food.mid",
+        "value": 0.3
+      },
+      {
+        "key": "food.big",
+        "value": 0.5
+      },
+      {
+        "key": "food.price10",
+        "value": 2
+      },
+      {
+        "key": "food.clearChance",
+        "value": 0.25
+      },
+      {
+        "key": "food.clearMid",
+        "value": 0.2
+      },
+      {
+        "key": "food.mob",
+        "value": 0.03
+      },
+      {
+        "key": "food.elite",
+        "value": 0.3
+      },
+      {
+        "key": "food.boss",
+        "value": 1
+      },
+      {
+        "key": "food.hookahSeconds",
+        "value": 120
+      },
+      {
+        "key": "food.hookahExtra",
+        "value": 0.1
+      },
+      {
+        "key": "food.hookahPrice10",
+        "value": 1
+      }
+    ],
+    "perf": [
+      {
+        "key": "perf.extraRooms",
+        "value": 2
+      },
+      {
+        "key": "perf.roomSeconds",
+        "value": 60
+      },
+      {
+        "key": "perf.bossSeconds",
+        "value": 90
+      },
+      {
+        "key": "perf.downs",
+        "value": 1
+      },
+      {
+        "key": "perf.roomBlows",
+        "value": 4
+      },
+      {
+        "key": "perf.bossBlows",
+        "value": 8
+      },
+      {
+        "key": "perf.idleShare",
+        "value": 0.2
+      },
+      {
+        "key": "perf.bring",
+        "value": 3
+      }
+    ]
+  },
+  "camp": {
+    "areas": [
+      {
+        "letter": "A",
+        "name": "篝火圈",
+        "level": 1
+      },
+      {
+        "letter": "B",
+        "name": "停机坪",
+        "level": 1
+      },
+      {
+        "letter": "C",
+        "name": "档案帐篷",
+        "level": 6
+      },
+      {
+        "letter": "D",
+        "name": "了望高地",
+        "level": 5
+      },
+      {
+        "letter": "E",
+        "name": "工坊",
+        "level": 3
+      },
+      {
+        "letter": "F",
+        "name": "瀑布和河",
+        "level": 1
+      },
+      {
+        "letter": "G",
+        "name": "靶场",
+        "level": 1
+      },
+      {
+        "letter": "H",
+        "name": "训练场",
+        "level": 1
+      },
+      {
+        "letter": "I",
+        "name": "狐獴集市",
+        "level": 2
+      },
+      {
+        "letter": "J",
+        "name": "湿地",
+        "level": 1
+      },
+      {
+        "letter": "K",
+        "name": "小狐獴窝",
+        "level": 1
+      },
+      {
+        "letter": "L",
+        "name": "族长树屋",
+        "level": 1
+      },
+      {
+        "letter": "M",
+        "name": "营地大门",
+        "level": 1
+      },
+      {
+        "letter": "N",
+        "name": "猎具棚和石圈",
+        "level": 1
+      },
+      {
+        "letter": "O",
+        "name": "禁林",
+        "level": 6
+      }
+    ],
+    "npcs": [
+      {
+        "id": "npc.jiayi",
+        "name": "迦翌学妹",
+        "area": "B"
+      },
+      {
+        "id": "npc.elder",
+        "name": "老狐獴族长",
+        "area": "L"
+      },
+      {
+        "id": "npc.merchant",
+        "name": "狐獴商人",
+        "area": "I"
+      },
+      {
+        "id": "npc.sentry",
+        "name": "狐獴哨兵",
+        "area": "D"
+      },
+      {
+        "id": "npc.kits",
+        "name": "三只小狐獴",
+        "area": "K"
+      },
+      {
+        "id": "npc.rhino",
+        "name": "牛犀犀",
+        "area": "E"
+      },
+      {
+        "id": "npc.gorilla",
+        "name": "巴克",
+        "area": "G"
+      },
+      {
+        "id": "npc.giraffe",
+        "name": "雅美",
+        "area": "N"
+      },
+      {
+        "id": "npc.zebra",
+        "name": "热烈",
+        "area": "N"
+      }
+    ],
+    "levels": [
+      {
+        "level": 1,
+        "price": 0,
+        "areas": [
+          "A",
+          "B",
+          "H",
+          "M"
+        ]
+      },
+      {
+        "level": 2,
+        "price": 100,
+        "areas": [
+          "I"
+        ]
+      },
+      {
+        "level": 3,
+        "price": 200,
+        "areas": [
+          "E"
+        ]
+      },
+      {
+        "level": 4,
+        "price": 300,
+        "areas": [
+          "B"
+        ]
+      },
+      {
+        "level": 5,
+        "price": 400,
+        "areas": [
+          "D"
+        ]
+      },
+      {
+        "level": 6,
+        "price": 500,
+        "areas": [
+          "C",
+          "O"
+        ]
+      }
+    ]
+  },
+  "loading": {
+    "cards": [
+      {
+        "id": "shieldmech",
+        "kind": "guide",
+        "title": "持盾机甲",
+        "text": "蓝白色双足机甲，舱内是豚鼠。前臂的长方盾上画着尺子刻度。",
+        "picture": "loading-shieldmech",
+        "run": 1,
+        "chapter": 1
+      },
+      {
+        "id": "tether",
+        "kind": "guide",
+        "title": "拖索机",
+        "text": "刺猬坐在低矮的履带车里，车顶卷盘牵着一枚重钩。",
+        "picture": "loading-tether",
+        "run": 1,
+        "chapter": 1
+      },
+      {
+        "id": "scrubber",
+        "kind": "guide",
+        "title": "清洗工",
+        "text": "穿清洗护具的浣熊，双臂各套着一只圆刷手套。",
+        "picture": "loading-scrubber",
+        "run": 1,
+        "chapter": 2
+      },
+      {
+        "id": "finpack",
+        "kind": "guide",
+        "title": "合群鳍阵",
+        "text": "一台领头机械鱼带着两台小型随行机，三者排成 V 字。",
+        "picture": "loading-finpack",
+        "run": 1,
+        "chapter": 3
+      },
+      {
+        "id": "baskets",
+        "kind": "story",
+        "title": "不见了的小狐獴",
+        "text": "果然少了三只最爱往车斗钻的小狐獴！",
+        "picture": "story-1-0-1",
+        "run": 1,
+        "chapter": 1
+      },
+      {
+        "id": "back-to-the-city",
+        "kind": "story",
+        "title": "回到肖莱",
+        "text": "你们好不容易从拉科拉研究所逃到部落，为了三只狐獴回笼子，我不飞。",
+        "picture": "story-1-0-3",
+        "run": 1,
+        "chapter": 1
+      },
+      {
+        "id": "electrolyte",
+        "kind": "story",
+        "title": "电解液",
+        "text": "城里的灯，是一池子活电鳗放的电点亮的。电解液是给电鳗加的药水。",
+        "picture": "story-1-C2-2",
+        "run": 1,
+        "chapter": 3
+      },
+      {
+        "id": "scholay",
+        "kind": "world",
+        "title": "肖莱城",
+        "text": "学校、赌场、研究所、算力中心、会堂、教堂，都在这一座城里。",
+        "picture": "story-1-0-2",
+        "run": 1,
+        "chapter": 1
+      },
+      {
+        "id": "wildland",
+        "kind": "world",
+        "title": "无主之地",
+        "text": "城外的荒原。狐獴部落不会说话，但谁来都给一堆火。",
+        "picture": "loading-wildland",
+        "run": 1,
+        "chapter": 1
+      },
+      {
+        "id": "eel-battery",
+        "kind": "world",
+        "title": "电鳗电池",
+        "text": "电池不是用电鳗做的。电池就是电鳗。",
+        "picture": "story-1-C3-2",
+        "run": 1,
+        "chapter": 4
+      }
+    ]
+  }
+}

@@ -14,9 +14,19 @@ mac_zip="ScholayGame-$version-macos-universal.zip"
 license="$(dirname "$0")/../unity/ScholayGame/Assets/_Game/Resources/Fonts/LXGWWenKai-OFL.txt"
 test -s "$license" || die "Missing LXGW WenKai font notice."
 
-for file in ScholayGame.exe UnityPlayer.dll ScholayGame_Data/globalgamemanagers ScholayGame_Data/level0 ScholayGame_Data/level1; do
+# A packed (LZ4HC) player keeps its settings and scenes in one data.unity3d; an unpacked one has them as loose files.
+check_data() {
+    local platform=$1 data=$2 file
+    [[ -s $data/data.unity3d ]] && return
+    for file in globalgamemanagers level0 level1; do
+        [[ -s $data/$file ]] || die "Missing $platform player data: data.unity3d, or $file of an unpacked build"
+    done
+}
+
+for file in ScholayGame.exe UnityPlayer.dll; do
     [[ -s $windows/$file ]] || die "Missing Windows player file: $file"
 done
+check_data Windows "$windows/ScholayGame_Data"
 windows_type=$(/usr/bin/file -b "$windows/ScholayGame.exe")
 [[ $windows_type == *PE32+* && $windows_type == *x86-64* ]] || die "Unexpected Windows executable: $windows_type"
 
@@ -25,11 +35,11 @@ binary=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$plist")
 app_version=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$plist")
 [[ $app_version == "$version" ]] || die "macOS bundle version is $app_version (expected $version)."
 [[ -x $app/Contents/MacOS/$binary ]] || die "Missing macOS player executable."
-for file in globalgamemanagers level0 level1; do
-    [[ -s $app/Contents/Resources/Data/$file ]] || die "Missing macOS player data: $file"
+check_data macOS "$app/Contents/Resources/Data"
+for arch in x86_64 arm64; do   # one at a time: the lipo of Xcode from 2026-12-17 on takes a single arch
+    lipo "$app/Contents/MacOS/$binary" -verify_arch "$arch" || die "macOS player lacks $arch."
+    lipo "$app/Contents/Frameworks/UnityPlayer.dylib" -verify_arch "$arch" || die "UnityPlayer.dylib lacks $arch."
 done
-lipo "$app/Contents/MacOS/$binary" -verify_arch x86_64 arm64
-lipo "$app/Contents/Frameworks/UnityPlayer.dylib" -verify_arch x86_64 arm64
 
 # Take only distributable files. Keep the font license beside the app and exe in both archives.
 stage=$(mktemp -d)

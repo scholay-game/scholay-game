@@ -1,0 +1,636 @@
+fileFormatVersion: 2
+guid: c5e146b3665945feaf9135bc35ff4984
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: giraffe-more_00
+      rect:
+        serializedVersion: 2
+        x: 758
+        y: 782
+        width: 390
+        height: 422
+      alignment: 9
+      pivot: {x: 0.4025641, y: 0.0023696682}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 223a8a3280c859d2a4795507820d2df6
+      internalID: 2628225348282428918
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-more_01
+      rect:
+        serializedVersion: 2
+        x: 382
+        y: 778
+        width: 376
+        height: 426
+      alignment: 9
+      pivot: {x: 0.3962766, y: 0.0023474178}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 430c1403c98450ac9107665821efb64b
+      internalID: 1227061952194262603
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-more_02
+      rect:
+        serializedVersion: 2
+        x: 630
+        y: 1212
+        width: 330
+        height: 438
+      alignment: 9
+      pivot: {x: 0.41515152, y: 0.002283105}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c482fe3f2aa65668b82f881f425ff3dc
+      internalID: 4048604257868313564
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-more_03
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1204
+        width: 310
+        height: 446
+      alignment: 9
+      pivot: {x: 0.46774194, y: 0.0022421525}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5c95d0e5ee1c56a2b03a5b451a7f9a3c
+      internalID: 3475190414825200188
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-more_04
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 1204
+        width: 320
+        height: 446
+      alignment: 9
+      pivot: {x: 0.490625, y: 0.0022421525}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 93a48b104fe956e9b796f6664ada9321
+      internalID: 4005659837795570465
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-more_05
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 1212
+        width: 352
+        height: 438
+      alignment: 9
+      pivot: {x: 0.45170455, y: 0.002283105}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd5ed8f0af0e5509a82052436ba75956
+      internalID: 2891401410294274390
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-more_06
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 776
+        width: 382
+        height: 428
+      alignment: 9
+      pivot: {x: 0.42146597, y: 0.0023364486}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bfd5f7d179d25a2d910ab71197a7ce7c
+      internalID: 1227995134598565500
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-more_07
+      rect:
+        serializedVersion: 2
+        x: 1148
+        y: 782
+        width: 394
+        height: 422
+      alignment: 9
+      pivot: {x: 0.40862944, y: 0.0023696682}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b840069dce38584abd0a2b98196a6ed8
+      internalID: 4398375918342139608
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-more_08
+      rect:
+        serializedVersion: 2
+        x: 1542
+        y: 782
+        width: 390
+        height: 422
+      alignment: 9
+      pivot: {x: 0.4025641, y: 0.0023696682}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 79a4d704dc3b5a90adfb377cd9fab59c
+      internalID: 3313302960233690524
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-more_09
+      rect:
+        serializedVersion: 2
+        x: 1745
+        y: 184
+        width: 137
+        height: 174
+      alignment: 9
+      pivot: {x: 0.40875912, y: 0.0057471264}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad8151b3534851c8ac18136e15ffe3fe
+      internalID: 3177310900646306814
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-more_10
+      rect:
+        serializedVersion: 2
+        x: 1882
+        y: 224
+        width: 158
+        height: 134
+      alignment: 9
+      pivot: {x: 0.38607595, y: 0.0074626866}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0fdb0f61e9ce5a77b252949c44eccf09
+      internalID: 3626124048878849801
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-more_11
+      rect:
+        serializedVersion: 2
+        x: 1598
+        y: 107
+        width: 147
+        height: 251
+      alignment: 9
+      pivot: {x: 0.41496599, y: 0.0079681275}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd4101cdd50551fabb3521a94e34d53f
+      internalID: 4266353233048687935
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-more_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 214
+        height: 358
+      alignment: 9
+      pivot: {x: 0.54672897, y: 0.0027932961}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ccb63d554684501391c3e8d155132b89
+      internalID: 1280122704876481417
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-more_13
+      rect:
+        serializedVersion: 2
+        x: 854
+        y: 385
+        width: 286
+        height: 391
+      alignment: 9
+      pivot: {x: 0.48601399, y: 0.0025575448}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b9303b4743f555c298f34257b0367d55
+      internalID: 1797853620636908885
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-more_14
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 12
+        width: 416
+        height: 346
+      alignment: 9
+      pivot: {x: 0.375, y: 0.0028901734}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fec7ba180120531d9e276f4995f5aba7
+      internalID: 2172827707068754855
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-more_15
+      rect:
+        serializedVersion: 2
+        x: 446
+        y: 362
+        width: 408
+        height: 414
+      alignment: 9
+      pivot: {x: 0.39460784, y: 0.0024154589}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b304e3ac13385a4abe4eae1bf3c14dac
+      internalID: 4489717313611845036
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-more_16
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 1220
+        width: 422
+        height: 430
+      alignment: 9
+      pivot: {x: 0.38625592, y: 0.0023255814}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b0c52da831b057f5a26bf25e2a7a382b
+      internalID: 2480342506051090475
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-more_17
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 358
+        width: 446
+        height: 418
+      alignment: 9
+      pivot: {x: 0.40134529, y: 0.0023923445}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 799ee2845269567093110b2841f92a73
+      internalID: 1373891628858157683
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-more_18
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 18
+        width: 478
+        height: 340
+      alignment: 9
+      pivot: {x: 0.39958159, y: 0.0029411765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 88fa27ef17cd530a96be7c2487ed135d
+      internalID: 1638883810750567261
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-more_19
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 0
+        width: 490
+        height: 358
+      alignment: 9
+      pivot: {x: 0.40612245, y: 0.0027932961}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd4cb24e42c5565cb36df6083fa00112
+      internalID: 3705888583683408146
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-more_20
+      rect:
+        serializedVersion: 2
+        x: 1572
+        y: 404
+        width: 474
+        height: 372
+      alignment: 9
+      pivot: {x: 0.41983122, y: 0.002688172}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e8b984524f4a52768fc471ec23647e09
+      internalID: 1136158265024216585
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: giraffe-more_21
+      rect:
+        serializedVersion: 2
+        x: 1140
+        y: 398
+        width: 432
+        height: 378
+      alignment: 9
+      pivot: {x: 0.41898148, y: 0.0026455026}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 275ac2388670515e97cb9863dde18e56
+      internalID: 1714631637836336726
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 7ab6b8b4072d47d4af8af54bb94e297e
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      giraffe-more_00: 2628225348282428918
+      giraffe-more_01: 1227061952194262603
+      giraffe-more_02: 4048604257868313564
+      giraffe-more_03: 3475190414825200188
+      giraffe-more_04: 4005659837795570465
+      giraffe-more_05: 2891401410294274390
+      giraffe-more_06: 1227995134598565500
+      giraffe-more_07: 4398375918342139608
+      giraffe-more_08: 3313302960233690524
+      giraffe-more_09: 3177310900646306814
+      giraffe-more_10: 3626124048878849801
+      giraffe-more_11: 4266353233048687935
+      giraffe-more_12: 1280122704876481417
+      giraffe-more_13: 1797853620636908885
+      giraffe-more_14: 2172827707068754855
+      giraffe-more_15: 4489717313611845036
+      giraffe-more_16: 2480342506051090475
+      giraffe-more_17: 1373891628858157683
+      giraffe-more_18: 1638883810750567261
+      giraffe-more_19: 3705888583683408146
+      giraffe-more_20: 1136158265024216585
+      giraffe-more_21: 1714631637836336726
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

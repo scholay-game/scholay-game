@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: prince-pounce
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: prince-pounce
+  body:
+  - {fileID: 8594388041625260416, guid: 23fa086de759c43bbadaef9704a74632, type: 3}
+  - {fileID: 9090505446289721620, guid: 23fa086de759c43bbadaef9704a74632, type: 3}
+  - {fileID: 7045224481707962152, guid: 23fa086de759c43bbadaef9704a74632, type: 3}
+  - {fileID: -2828765698047584817, guid: 23fa086de759c43bbadaef9704a74632, type: 3}
+  - {fileID: 3891648332669039634, guid: 23fa086de759c43bbadaef9704a74632, type: 3}
+  - {fileID: 7424922354113930968, guid: 23fa086de759c43bbadaef9704a74632, type: 3}
+  - {fileID: 778705764386611142, guid: 23fa086de759c43bbadaef9704a74632, type: 3}
+  - {fileID: -4648211367913842254, guid: 23fa086de759c43bbadaef9704a74632, type: 3}
+  over: []
+  frameSeconds:
+  - 0.13
+  - 0.13
+  - 0.13
+  - 0.13
+  - 0.11
+  - 0.38
+  - 0.13
+  - 0.2
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: 6
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

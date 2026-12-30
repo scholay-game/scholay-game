@@ -8,7 +8,7 @@ namespace ScholayGame
 
     /// A generic meter (SYSTEMS.md: 计量条) for rage, heat, charge levels ...
     /// Value 0..max, optional decay after a pause, and levels: crossing a threshold upward or downward
-    /// raises LevelChanged, which is how rage enters frenzy / vajra forms or heat forces a cool-down.
+    /// raises LevelChanged, which is how a bar can enter forms or heat forces a cool-down.
     public class Gauge
     {
         public readonly string id;

@@ -49,8 +49,8 @@ namespace ScholayGame
             if (CampPractice == null) { ChangeRecruit(index); return; }
             if (index == practicePickerLevel.Player.CharIndex || practicePickerLevel.TrySwitchPracticeHero(index))
                 ClosePracticeHeroPicker();
-            else if (status)
-                status.text = "当前无法切换到这位角色";
+            else
+                GameAudio.Play(GameAudio.Cue.Denied);   // no words (第五张清单删字)
         }
 
         void DrawPracticeHeroes(RectTransform root)
@@ -59,11 +59,12 @@ namespace ScholayGame
             int count = CharacterDef.Roster.Count;
             int width = inset * 2 + count * cardWidth + (count - 1) * gap;
             int current = practicePickerLevel.Player.CharIndex;
-            panel = Box(root, "营地换人", 0, 0, width, 472);
+            panel = Box(root, "营地换人", 0, 0, width, 412);
             panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(.5f, .5f);
             panel.anchoredPosition = Vector2.zero;
-            UiSkin.Apply(panel.gameObject.AddComponent<Image>(), UiSkin.Look.Panel, 1.3f).color = UiSkin.PanelFill;
-            Label(panel, "营地队伍", 36, Cream, inset, 12, 470, 62, true);
+            if (RuneKit) RunePanelArt(34, 44);
+            else UiSkin.Apply(panel.gameObject.AddComponent<Image>(), UiSkin.Look.Panel, 1.3f).color = UiSkin.PanelFill;
+            // faces, frame colours and the menu's buttons only: no title, weapon line, state words or key row (第五张清单删字)
             var back = Button("返回", width - inset - 92, 22, 92, ClosePracticeHeroPicker);
             Rule(panel, inset, 83, width - inset * 2, 1, Slate);
 
@@ -84,11 +85,9 @@ namespace ScholayGame
                 Portrait(card, hero.id, 27, 9, 127, 133);
                 var caption = Rule(card, 0, 147, cardWidth, 92, Slate);
                 Label(caption, hero.displayName, 26, Cream, 12, 7, cardWidth - 24, 40, true);
-                Label(caption, hero.weaponName, 16, Muted, 13, 50, cardWidth - 26, 30);
                 bool companion = CampaignState.Current.IsRecruited(i);
-                string state = i == current ? "当前操控" : companion ? "同行" : "待命";
-                var tag = Rule(card, 0, 0, 73, 27, i == current ? Gold : companion ? new Color32(141,201,159,255) : new Color32(184,187,174,255));
-                Label(tag, state, 14, Ink, 6, 0, 61, 27, true).alignment = TextAnchor.MiddleCenter;
+                // the corner's colour: gold the hero in hand, green a companion, grey one left at camp
+                Rule(card, 0, 0, 73, 27, i == current ? Gold : companion ? new Color32(141,201,159,255) : new Color32(184,187,174,255));
                 if (i != current)
                 {
                     recruit[i] = Button(companion ? "遣返" : "招募", inset + i * (cardWidth + gap), 352, cardWidth, () => ChangeRecruit(index));
@@ -107,11 +106,7 @@ namespace ScholayGame
                         selectOnLeft = cards[(i + count - 1) % count], selectOnRight = cards[(i + 1) % count] };
             }
             back.navigation = new Navigation { mode = Navigation.Mode.Explicit, selectOnDown = cards[current] };
-            string controlsHint = CampPractice != null ? "← → 选择    E / Enter 换人    R 招募／遣返    Esc 返回" :
-                "← → 选择    R / Enter 招募／遣返    Esc 返回";
-            status = Label(panel, controlsHint, 16, Muted, inset, 408, 520, 40);
-            if (Gamepad.current != null)
-                Label(panel, "A 确认   X 招募／遣返   B 返回", 15, Muted, width - inset - 245, 408, 245, 40).alignment = TextAnchor.MiddleRight;
+            status = null;
         }
     }
 }

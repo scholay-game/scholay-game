@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: speaker-biteroll
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: speaker-biteroll
+  body:
+  - {fileID: -1516607209457442383, guid: 020d767cdd6db47e6a6e75a0c585e311, type: 3}
+  - {fileID: 8718949541192587789, guid: 020d767cdd6db47e6a6e75a0c585e311, type: 3}
+  - {fileID: -205702961789641657, guid: 020d767cdd6db47e6a6e75a0c585e311, type: 3}
+  - {fileID: 5733360698779262195, guid: 020d767cdd6db47e6a6e75a0c585e311, type: 3}
+  - {fileID: -685031158215679583, guid: 020d767cdd6db47e6a6e75a0c585e311, type: 3}
+  - {fileID: 6779907436601457638, guid: 020d767cdd6db47e6a6e75a0c585e311, type: 3}
+  - {fileID: 1734359757275212787, guid: 020d767cdd6db47e6a6e75a0c585e311, type: 3}
+  - {fileID: 5322229217398524281, guid: 020d767cdd6db47e6a6e75a0c585e311, type: 3}
+  - {fileID: 3103612309540554295, guid: 020d767cdd6db47e6a6e75a0c585e311, type: 3}
+  over: []
+  frameSeconds:
+  - 0.1
+  - 0.12
+  - 0.09
+  - 0.09
+  - 0.08
+  - 0.08
+  - 0.08
+  - 0.08
+  - 0.14
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: 2
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

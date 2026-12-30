@@ -4,21 +4,22 @@ using UnityEngine;
 
 namespace ScholayGame
 {
-    // 杖挑 (J+L 居合, zebra.ustadi.rapid.core, M3; the name is not final): the staff flicks up from below with almost no
+    // 剑挑 (J+L 居合, zebra.ustadi.rapid.core, M3; the name is not final): the staff flicks up from below with almost no
     // wind-up while Relie hops back a small step (IaiHop). The flick launches whoever is right in front of her and
     // throws a crescent of force forward that launches everyone along its path. It took the J+L slot from 元素倾泻,
-    // which stays in WizardKit with no slot until its place is decided.
+    // which was deleted 12-21 (its feel went into 元素狂涌).
     internal sealed partial class WizardPractice
     {
-        const string StaffFlickClip = "zebra-wand-rainbow-staff-flick";
-        // game-assets/zebra-wand-rainbow-staff-flick.json m3.step_back: the step back and the hop, both by frame
-        static readonly Vector2Int StaffFlickStep = new(4, 7), StaffFlickHop = new(3, 7);
+        const string StaffFlickClip = "zebra-sword-peach-staff-flick";
+        // game-assets/zebra-sword-peach-staff-flick.json step_back: the step back over frames 2–6 and the hop over 2–5. The
+        // art steps about 50 px; the code keeps IaiHop's distance, the short step of the staff (12-18 lead)
+        static readonly Vector2Int StaffFlickStep = new(2, 6), StaffFlickHop = new(2, 5);
         internal const float FlickReach = 1.7f, CrescentReach = 6.5f, CrescentSpeed = 15f;
         const int FlickDamage = 26, CrescentDamage = 20;
         static readonly Color CrescentTint = new Color32(196, 172, 255, 255);
         bool flicking;
 
-        /// Enemies the last 杖挑's crescent launched, for tests.
+        /// Enemies the last 剑挑's crescent launched, for tests.
         internal int CrescentHits { get; private set; }
 
         bool StaffFlick(string id)

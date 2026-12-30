@@ -9,6 +9,8 @@ namespace ScholayGame
     public static partial class LanProgress
     {
         static Voyage active;
+        /// The co-op save's name, the host's on every machine of the party (游玩记录 numbers its runs by it).
+        internal static string VoyageSlot => active?.slot;
         static readonly Dictionary<Enemy,int> enemies = new Dictionary<Enemy,int>();
         static readonly Dictionary<int, Member> boundActors = new Dictionary<int,Member>();
         static int spawnIndex;
@@ -86,7 +88,12 @@ namespace ScholayGame
                 active = Read<Voyage>(VoyagePath(slot), Valid) ?? new Voyage { slot = slot };
                 if (active.slot != slot) throw new InvalidDataException("存档名称不匹配");
                 active.campaign.UpgradeStory();
-                active.campaign.RestAtCamp();
+                if (active.campaign.UpgradeSave() && active.members != null)
+                    foreach (var m in active.members) if (m != null) m.growth = null;   // v2: in-run growth starts over
+                string start = active.roomStart;
+                active.roomStart = "";
+                active = AtRoomStart(active, start);   // 续玩: the room's start, not camp
+                roomStart = InRun ? JsonUtility.ToJson(active) : null;
                 Listen(); return true;
             }
             catch(Exception e) { LastError = e.Message; Debug.LogWarning("[LAN save] " + e); active = null; return false; }
@@ -166,6 +173,7 @@ namespace ScholayGame
             member.Capture();
             member.run?.Dispose();
             member.run = new RunState(actor, member.Restore());
+            if (CarriesHealth && member.hp > 0) actor.CarryHealth(member.hp);
             boundActors[actor.GetInstanceID()] = member;
             member.run.Changed += MarkDirty;
             CombatEvents.Killed -= Killed; CombatEvents.Killed += Killed;
@@ -173,6 +181,9 @@ namespace ScholayGame
         }
 
         static void MarkDirty() => dirty = true;
+
+        /// HP carries between rooms only inside a maze run; camp and everything outside the maze start full.
+        internal static bool CarriesHealth => active != null && active.campaign.UsesMaze && !active.campaign.restingAtCamp;
 
         static void ResetRoom()
         {
@@ -190,7 +201,7 @@ namespace ScholayGame
         {
             ResetRoom();
             LanSession.Message -= Receive;
-            active = null; dirty = false; blocked = false; skills = null; skillProfiles.Clear(); skillCharacter = -1; LastError = null;
+            active = null; roomStart = null; dirty = false; blocked = false; skills = null; skillProfiles.Clear(); skillCharacter = -1; LastError = null;
             nextProofOffer = 0;
         }
 
@@ -204,7 +215,9 @@ namespace ScholayGame
             {
                 EnsureHostStudyCredits();
                 foreach (var m in Roster) m.Capture();
-                SaveAtomic(VoyagePath(active.slot),active);
+                active.roomStart = roomStart ?? "";
+                try { SaveAtomic(VoyagePath(active.slot),active); }
+                finally { active.roomStart = ""; }
             }
             catch(Exception e) { LastError = "合作进度写入失败：" + e.Message; blocked = true; Debug.LogError(LastError); return false; }
             blocked = false; LastError = null; dirty = true;
@@ -225,7 +238,12 @@ namespace ScholayGame
             if (LanSession.IsHost || string.IsNullOrEmpty(json)) return;
             var v = JsonUtility.FromJson<Voyage>(json);
             if (!Valid(v)) { Debug.LogWarning("[LAN] Invalid progress snapshot"); return; }
+            var bag = LocalGear;
+            string gearBefore = bag != null ? JsonUtility.ToJson(bag) : "";
+            int shiftsBefore = active?.campaign?.mazeLayout?.shifts ?? 0, chapterBefore = active?.campaign?.chapter ?? -1;
             active = v; Listen(); ImportLocalReceipts();
+            NoticeGearSnapshot(gearBefore);
+            NoticeMazeShift(shiftsBefore, chapterBefore);
         }
 
         static void ImportLocalReceipts()
@@ -286,6 +304,7 @@ namespace ScholayGame
             if (!LanSession.IsHost || active == null || active.rewardFinalized) return;
             var kind = Campaign.CurrentNode().kind;
             if (kind == NodeKind.Hub || kind == NodeKind.Interlude) return;   // nothing to win in camp or a story room
+            MarkRoomWon();
             active.rewardFinalized = true;
             DropForClear(kind);
             if (kind != NodeKind.Elite && kind != NodeKind.Boss && kind != NodeKind.Final) { Commit(); return; }
@@ -302,7 +321,7 @@ namespace ScholayGame
         public static bool Advance()
         {
             if (!LanSession.IsHost || !CanAdvance) return false;
-            string before = MakeSnapshot();
+            string before = MakeSnapshot(), startBefore = roomStart;
             bool resuming = active.campaign.restingAtCamp;
             int previousCycle = active.campaign.playthrough;
             if (!active.campaign.Advance()) { Rollback(before); return false; }
@@ -319,9 +338,47 @@ namespace ScholayGame
                 active.rewardFinalized = false;
                 active.drops.Clear();
             }
-            if (!Commit()) { Rollback(before); return false; }
+            WelcomeBack();
+            roomStart = TakeRoomStart();
+            if (!Commit()) { Rollback(before); roomStart = startBefore; return false; }
             ResetRoom(); return true;
         }
+
+        /// The party's door vote passed (LanWorld): walk through that door of the cleared maze room into its neighbour.
+        /// Like Advance, the new room starts with its own prizes and drops, and the move is one atomic checkpoint.
+        /// `through`: the cleared room the voter stood in when the party had split up (null: the party's own room).
+        public static bool MazeMove(CampaignState.MazeSide side, string through = null)
+        {
+            if (!LanSession.IsHost || !CanAdvance) return false;
+            string before = MakeSnapshot(), startBefore = roomStart;
+            LanWorld.Level?.KeepFloorGear(active.campaign);   // what lies here stays with the room (a rollback takes it back too)
+            if (!active.campaign.MazeMove(side, through)) { Rollback(before); return false; }
+            active.campaign.CurrentNode();   // resolve and store the boss draw before publishing the new room
+            foreach (var m in Roster) { m.roomPrize = false; m.paidEnemies.Clear(); }
+            active.rewardFinalized = false;
+            active.drops.Clear();
+            roomStart = TakeRoomStart();
+            if (!Commit()) { Rollback(before); roomStart = startBefore; return false; }
+            ResetRoom(); return true;
+        }
+
+#if DEVELOPMENT_BUILD || UNITY_EDITOR
+        /// The checks put the party into a room of the maze as if it had walked there.
+        internal static bool TestEnter(string cell, int interludeOf = 0)
+        {
+            if (!LanSession.IsHost || !CanAdvance) return false;
+            if (interludeOf > 0) { active.campaign.chapter = interludeOf; active.campaign.StartMaze(interludeOf); cell = active.campaign.MazeCell; active.campaign.mazeInterlude = true; }   // after that chapter's boss
+            active.campaign.mazeCell = cell; active.campaign.mazeEnteredBy = -1;
+            active.campaign.CurrentNode();
+            foreach (var m in Roster) { m.roomPrize = false; m.paidEnemies.Clear(); }
+            active.rewardFinalized = false;
+            active.drops.Clear();
+            active.campaign.ForgetRoomStart();
+            roomStart = TakeRoomStart();
+            if (!Commit()) return false;
+            ResetRoom(); return true;
+        }
+#endif
 
         static void Rollback(string prior)
         {
@@ -333,6 +390,7 @@ namespace ScholayGame
                 var current = MemberAt(m.seat);
                 current.roomPrize = m.roomPrize; current.paidEnemies = m.paidEnemies;
                 current.growth = m.growth;
+                current.left = m.left;
                 if (!DeveloperSkillAccess.LocalStudy && current.run?.Player) current.run.Player.BindRunSkills(current.growth);
             }
             blocked = false; // the next attempt can retry the atomic write
@@ -343,14 +401,18 @@ namespace ScholayGame
             if (!LanSession.IsHost || active == null) return false;
             if (!wipePrepared)
             {
-                // The whole party is down: everyone's 经费 is gone. Resources and skill levels stay.
+                // The whole party is down: the claw takes everyone back to camp and the run is over (主创 第六十四段):
+                // everyone's 经费 is gone and the next departure starts chapter 1 with a new maze. Resources and skill levels stay.
                 foreach (var m in Roster)
                 {
                     if (m.run != null) m.run.ReturnToCamp();
                     else { m.currency = 0; m.deaths++; }
+                    m.hp = -1;
                 }
                 active.drops.Clear();
-                active.campaign.RestAtCamp();
+                active.campaign.Fall();
+                WelcomeBack();
+                roomStart = null;
                 wipePrepared = true;
             }
             if (!Commit()) return false;

@@ -47,7 +47,17 @@ namespace ScholayGame
         readonly List<Skill> skills;
         readonly Skill[] equipped = new Skill[RhinoSpecialization.SlotCount];
         readonly Dictionary<string,Skill> learned = new();
-        internal RhinoStorm Storm { get; private set; }
+        /// 高速风暴's ring of iron sparks while it spins round him (Ub's ultimate, 12-21).
+        internal RhinoStorm IronStorm { get; private set; }
+        /// The old steered tornado, still read by PlayerController (GuidedStorm, QueueRangedEdge) and RhinoRapidBuff.
+        /// Always null since 12-21 (the storm is not steered and does not take J any more); it can go with those lines.
+        internal RhinoStorm Storm => null;
+        /// 高速风暴's spin is over (RhinoStrikes): the ring starts, with the level power read at the cast.
+        internal void CallStorm(float power)
+        {
+            if (IronStorm) Object.Destroy(IronStorm.gameObject);
+            IronStorm = RhinoStorm.Spawn(P, power);
+        }
         int specialization = -1;
         internal int Specialization => specialization;
         public override IReadOnlyList<Skill> Skills => RunSkills ?? (specialization >= 0 ? equipped : skills);
@@ -65,6 +75,8 @@ namespace ScholayGame
         }
         internal override int Followers => P.TryGetComponent<RhinoMachines>(out var machines) ? machines.FollowerCount : 0;
         internal override void ClearFollowers() { if (P.TryGetComponent<RhinoMachines>(out var machines)) machines.ClearFollowers(); }
+        internal override GameObject LastFollower => P.TryGetComponent<RhinoMachines>(out var machines) ? machines.LastFollower : null;
+        internal override void DropFollower(GameObject follower) { if (P.TryGetComponent<RhinoMachines>(out var machines)) machines.DropFollower(follower); }
 
         internal override void Equip(int choice)
         {
@@ -73,7 +85,7 @@ namespace ScholayGame
             specialization = choice;
         }
 
-        internal static float BaseCooldown(int route, int stage) => SkillCooldowns[route, stage];
+        internal static float BaseCooldown(int route, int stage) => SkillRules.Cooldown(route, stage, SkillCooldowns[route, stage]);
 
         // Core, middle A, middle B, ultimate. The rapid branch's supplies start their timer on discharge; its core is
         // the 闪身打铁 居合 (M3), an instant move.
@@ -90,13 +102,20 @@ namespace ScholayGame
             string id = RhinoSpecialization.Id(route, stage);
             if (learned.TryGetValue(id,out var found)) return found;
             var skill = new Skill { id = id, name = name, desc = RhinoSpecialization.Instructions(id),
-                castAnim = false, allowAir = route >= 2, cooldown = SkillCooldowns[route, stage],
+                castAnim = false, allowAir = route >= 2, cooldown = BaseCooldown(route, stage),
                 activate = () => route < 2 ? RhinoMachines.Cast(P,id) : RhinoStrikes.Cast(P,id) };
             if (route == 2 && stage > 0)
             {
                 skill.cooldownOnEnd = true;
-                skill.cooldown = stage == 3 ? 8f : RhinoRapidBuff.CooldownSeconds;
-                skill.activate = stage == 3 ? () => RhinoGatling.Arm(P, skill) : () => RhinoRapidBuff.Cast(P, stage, skill);
+                skill.cooldown = BaseCooldown(route, stage);   // 12-21: the shared 5 / 10 s, counted once the shots are spent
+                // 12-21: 火流星, 火树银花 and 铁花加特林 load shots of iron sparks that J spends (RhinoRapidBuff)
+                skill.activate = () => RhinoRapidBuff.Cast(P, stage, skill);
+            }
+            else if (route == 4 && stage == 2)
+            {   // 犀牛乱撞 (主创 12-21): the cast enters the stance, each K tap one dash-strike; RushIdle without a tap ends it
+                skill.cooldownOnEnd = true;
+                skill.activate = () => ComboStance.Begin(P, skill, "rhino.tajriba.rush", RhinoStrikes.Rams, 15f,
+                    () => RhinoStrikes.Cast(P, id), () => RhinoStrikes.Busy(P), 1 << (RhinoStrikes.Rams - 1), RhinoStrikes.RushIdle);
             }
             else if (route == 5 && stage > 0)
             {   // fist stances: the skill enters the stance, K held or mashed plays the combo strings
@@ -111,21 +130,34 @@ namespace ScholayGame
                 skill.passive = true;
                 skill.activate = null;
             }
-            else if (id == RhinoStorm.SkillId)
-            {
-                skill.blocked = () => Storm ? "龙卷风已在场，按住 J 可继续操控" :
-                    RhinoRapidBuff.Active(P) ? "速射结束后可引导风暴" : null;
-                skill.activate = () =>
-                {
-                    if (Storm) return false;
-                    P.CancelRangedInput();
-                    Storm = RhinoStorm.Spawn(P);
-                    return true;
-                };
+            else if (route == 3)
+            {   // 乌斯塔 II (Ub, 12-21): a short wind-up, then one big hit (RhinoStrikes → RhinoField / RhinoStorm). A press
+                // while the trap, the lava or the storm is still out is refused (the slot shakes).
+                skill.activate = () => !skill.WaitingForEnd && RhinoStrikes.Cast(P, id);
             }
+            // 主创 12-21「效果结束才开始冷却」: a car or a summon counts down once it has gone (summons leave after
+            // SkillRules.SummonSeconds), a trap or a magma reflector once it is spent (1.4 s / 3 s after it goes down), 高速风暴
+            // once its 6 s ring has burst, 犀牛翻滚 once its slam is over.
+            // 恶魔头锤 counts down on the cast; 犀牛乱撞 and the 犀流 stances (stances) and the rapid supplies (route 2) start their own.
+            if (route < 2) skill.Lasting(() => RhinoMachines.Out(P, id));
+            else if (route == 4 && stage == 1) skill.Lasting(() => RhinoStrikes.Rolling(P));
+            else if (route == 3 && (stage == 1 || stage == 2))
+            {
+                bool lava = stage == 2;
+                skill.Lasting(() => RhinoStrikes.WindingUp(P, id) || RhinoField.Live(P, lava));
+            }
+            else if (route == 3 && stage == 3) skill.Lasting(() => RhinoStrikes.WindingUp(P, id) || IronStorm != null);
             learned.Add(id,skill);
             return skill;
         }
+
+        internal override void LeaveRoom()
+        {
+            if (P.TryGetComponent<RhinoMachines>(out var machines)) machines.SendSummonsAway();
+            for (int stage = 0; stage < 4; stage++) Refund(RhinoSpecialization.Id(1, stage));
+        }
+
+        internal void Refund(string id) { if (learned.TryGetValue(id, out var skill)) skill.Refund(); }
 
         public RhinoKit(PlayerController p) : base(p)
         {
@@ -164,8 +196,8 @@ namespace ScholayGame
         public override void Exit()
         {
             CombatEvents.Hit -= LifeHit;
-            if (Storm) Object.Destroy(Storm.gameObject);
-            Storm = null;
+            if (IronStorm) Object.Destroy(IronStorm.gameObject);
+            IronStorm = null;
             P.Forms.Exit();
         }
 

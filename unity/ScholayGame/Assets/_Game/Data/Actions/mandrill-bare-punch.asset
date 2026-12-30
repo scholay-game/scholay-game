@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: mandrill-bare-punch
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: mandrill-bare-punch
+  body:
+  - {fileID: -1729978036086840351, guid: 0e720271d62744659ab19295be9e1c6e, type: 3}
+  - {fileID: 7626498284274192043, guid: 0e720271d62744659ab19295be9e1c6e, type: 3}
+  - {fileID: 46145282347745, guid: 0e720271d62744659ab19295be9e1c6e, type: 3}
+  - {fileID: -8678412289710222874, guid: 0e720271d62744659ab19295be9e1c6e, type: 3}
+  - {fileID: 2742299539073980513, guid: 0e720271d62744659ab19295be9e1c6e, type: 3}
+  - {fileID: -5123047831413448667, guid: 0e720271d62744659ab19295be9e1c6e, type: 3}
+  - {fileID: 3007152070071771613, guid: 0e720271d62744659ab19295be9e1c6e, type: 3}
+  - {fileID: -5189994068036196340, guid: 0e720271d62744659ab19295be9e1c6e, type: 3}
+  - {fileID: 869175158525889163, guid: 0e720271d62744659ab19295be9e1c6e, type: 3}
+  over: []
+  frameSeconds:
+  - 0.07
+  - 0.09
+  - 0.09
+  - 0.12
+  - 0.06
+  - 0.08
+  - 0.09
+  - 0.09
+  - 0.09
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: 4
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

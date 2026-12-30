@@ -127,10 +127,10 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 509
-        height: 509
+        width: 411
+        height: 360
       alignment: 9
-      pivot: {x: 0.4984283, y: 0.029469548}
+      pivot: {x: 0.47128952, y: 0.03888889}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -147,12 +147,12 @@ TextureImporter:
       name: apeknight-idle-body_1
       rect:
         serializedVersion: 2
-        x: 509
+        x: 411
         y: 0
-        width: 509
-        height: 509
+        width: 411
+        height: 360
       alignment: 9
-      pivot: {x: 0.4984283, y: 0.029469548}
+      pivot: {x: 0.47128952, y: 0.03888889}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -169,12 +169,12 @@ TextureImporter:
       name: apeknight-idle-body_2
       rect:
         serializedVersion: 2
-        x: 1018
+        x: 822
         y: 0
-        width: 509
-        height: 509
+        width: 411
+        height: 360
       alignment: 9
-      pivot: {x: 0.4984283, y: 0.029469548}
+      pivot: {x: 0.47128952, y: 0.03888889}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -191,12 +191,12 @@ TextureImporter:
       name: apeknight-idle-body_3
       rect:
         serializedVersion: 2
-        x: 1527
+        x: 1233
         y: 0
-        width: 509
-        height: 509
+        width: 411
+        height: 360
       alignment: 9
-      pivot: {x: 0.4984283, y: 0.029469548}
+      pivot: {x: 0.47128952, y: 0.03888889}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -213,12 +213,12 @@ TextureImporter:
       name: apeknight-idle-body_4
       rect:
         serializedVersion: 2
-        x: 2036
+        x: 1644
         y: 0
-        width: 509
-        height: 509
+        width: 411
+        height: 360
       alignment: 9
-      pivot: {x: 0.4984283, y: 0.029469548}
+      pivot: {x: 0.47128952, y: 0.03888889}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -235,12 +235,12 @@ TextureImporter:
       name: apeknight-idle-body_5
       rect:
         serializedVersion: 2
-        x: 2545
+        x: 2055
         y: 0
-        width: 509
-        height: 509
+        width: 411
+        height: 360
       alignment: 9
-      pivot: {x: 0.4984283, y: 0.029469548}
+      pivot: {x: 0.47128952, y: 0.03888889}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -257,12 +257,12 @@ TextureImporter:
       name: apeknight-idle-body_6
       rect:
         serializedVersion: 2
-        x: 3054
+        x: 2466
         y: 0
-        width: 509
-        height: 509
+        width: 411
+        height: 360
       alignment: 9
-      pivot: {x: 0.4984283, y: 0.029469548}
+      pivot: {x: 0.47128952, y: 0.03888889}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -279,12 +279,12 @@ TextureImporter:
       name: apeknight-idle-body_7
       rect:
         serializedVersion: 2
-        x: 3563
+        x: 2877
         y: 0
-        width: 509
-        height: 509
+        width: 411
+        height: 360
       alignment: 9
-      pivot: {x: 0.4984283, y: 0.029469548}
+      pivot: {x: 0.47128952, y: 0.03888889}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -293,28 +293,6 @@ TextureImporter:
       bones: []
       spriteID: 9426f225176684f0892bf50ed40797ce
       internalID: -1620148815
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: apeknight-idle-body_8
-      rect:
-        serializedVersion: 2
-        x: 4072
-        y: 0
-        width: 509
-        height: 509
-      alignment: 9
-      pivot: {x: 0.4984283, y: 0.029469548}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 535c3e9cdccb1409cb2ec49ebbc1b211
-      internalID: -1529749493
       vertices: []
       indices: 
       edges: []
@@ -341,7 +319,6 @@ TextureImporter:
       apeknight-idle-body_5: 153560860
       apeknight-idle-body_6: 1972969791
       apeknight-idle-body_7: -1620148815
-      apeknight-idle-body_8: -1529749493
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -23,16 +23,7 @@ MonoBehaviour:
   - {fileID: 2061819590, guid: 24e18ca8c8ee7447b9d83e32dad4a24b, type: 3}
   - {fileID: -1476226731, guid: 24e18ca8c8ee7447b9d83e32dad4a24b, type: 3}
   - {fileID: -978485002, guid: 24e18ca8c8ee7447b9d83e32dad4a24b, type: 3}
-  over:
-  - {fileID: -1728900423586876430, guid: 26c87bb57c2ba49b9af697d1b06e5fe8, type: 3}
-  - {fileID: 395808749, guid: 26c87bb57c2ba49b9af697d1b06e5fe8, type: 3}
-  - {fileID: -1003781640, guid: 26c87bb57c2ba49b9af697d1b06e5fe8, type: 3}
-  - {fileID: -622247107, guid: 26c87bb57c2ba49b9af697d1b06e5fe8, type: 3}
-  - {fileID: -1245285448, guid: 26c87bb57c2ba49b9af697d1b06e5fe8, type: 3}
-  - {fileID: 1880777524, guid: 26c87bb57c2ba49b9af697d1b06e5fe8, type: 3}
-  - {fileID: -2079731969, guid: 26c87bb57c2ba49b9af697d1b06e5fe8, type: 3}
-  - {fileID: 996401487, guid: 26c87bb57c2ba49b9af697d1b06e5fe8, type: 3}
-  - {fileID: -1068607521, guid: 26c87bb57c2ba49b9af697d1b06e5fe8, type: 3}
+  over: []
   frameSeconds:
   - 0.0489
   - 0.0489
@@ -63,4 +54,7 @@ MonoBehaviour:
   projectileReleaseFrame: -1
   chargeHoldFrame: -1
   impactFrame: -1
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
   weaponVariant: []

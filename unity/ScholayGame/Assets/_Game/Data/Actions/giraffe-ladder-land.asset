@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: giraffe-ladder-land
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: giraffe-ladder-land
+  body:
+  - {fileID: 916725627976188248, guid: b37468eea04884e3285326026e7be717, type: 3}
+  - {fileID: 1604781889682619896, guid: b37468eea04884e3285326026e7be717, type: 3}
+  - {fileID: -7561004591932370769, guid: b37468eea04884e3285326026e7be717, type: 3}
+  - {fileID: 7852956977117788331, guid: b37468eea04884e3285326026e7be717, type: 3}
+  - {fileID: 8672179866338519686, guid: b37468eea04884e3285326026e7be717, type: 3}
+  - {fileID: -8476695773561473520, guid: b37468eea04884e3285326026e7be717, type: 3}
+  - {fileID: 4916184447816632987, guid: b37468eea04884e3285326026e7be717, type: 3}
+  - {fileID: -821699709950943648, guid: b37468eea04884e3285326026e7be717, type: 3}
+  over: []
+  frameSeconds:
+  - 0.07
+  - 0.07
+  - 0.07
+  - 0.07
+  - 0.07
+  - 0.07
+  - 0.07
+  - 0.07
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

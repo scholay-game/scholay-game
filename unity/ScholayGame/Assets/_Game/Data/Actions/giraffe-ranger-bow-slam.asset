@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: giraffe-ranger-bow-slam
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: giraffe-ranger-bow-slam
+  body:
+  - {fileID: -5616147366766206988, guid: ca1ccd7272edf470cae09991e556567b, type: 3}
+  - {fileID: -7578799503054410530, guid: ca1ccd7272edf470cae09991e556567b, type: 3}
+  - {fileID: 4971929827206753247, guid: ca1ccd7272edf470cae09991e556567b, type: 3}
+  - {fileID: -2324522164738412420, guid: ca1ccd7272edf470cae09991e556567b, type: 3}
+  - {fileID: -4114832027697366651, guid: ca1ccd7272edf470cae09991e556567b, type: 3}
+  - {fileID: 1206267298797476368, guid: ca1ccd7272edf470cae09991e556567b, type: 3}
+  - {fileID: 3581425567469577463, guid: ca1ccd7272edf470cae09991e556567b, type: 3}
+  - {fileID: -1959309269214496322, guid: ca1ccd7272edf470cae09991e556567b, type: 3}
+  over: []
+  frameSeconds:
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: 4
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

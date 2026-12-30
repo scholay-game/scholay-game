@@ -34,6 +34,7 @@ namespace ScholayGame
             if (active == null) return;
             OfferSavedRoll();
             if (!LanSession.IsHost) return;
+            SkillRebind.Tick();
             float now = Time.unscaledTime;
             if (blocked)
             {
@@ -67,6 +68,8 @@ namespace ScholayGame
                 if (payload != null && payload.Length <= 4096) StudyRequestFrom(seat, JsonUtility.FromJson<StudyRequest>(payload));
             }
             else if (kind == "party-growth" && LanSession.IsHost) ReceiveGrowthRequest(seat, payload);
+            else if (kind == "party-gear" && LanSession.IsHost) ReceiveGearRequest(seat, payload);
+            else if (kind == "party-stall" && LanSession.IsHost) ReceiveStallRequest(seat, payload);
             else if (!LanSession.IsHost && kind == "party-inventory")
             {
                 var update = JsonUtility.FromJson<ProgressUpdate>(payload);
@@ -90,7 +93,11 @@ namespace ScholayGame
         {
             var m = LocalMember;
             if (m == null || !Camera.main || !LanWorld.Ready || LanWorld.StoryVisible) return;
-            if (!string.IsNullOrEmpty(LastError)) GUI.Box(new Rect(15,120,Mathf.Min(Screen.width-30,480),34),LastError);
+            if (string.IsNullOrEmpty(LastError)) return;
+            // The game's own font: the default skin's is the system's, which on iOS has no 个 过 达 and draws boxes.
+            var style = UiSkin.GuiBox; var words = new GUIContent(LastError);
+            float width = Mathf.Min(Screen.width-30,480);
+            GUI.Box(new Rect(15,120,width,style.CalcHeight(words,width)),words,style);
         }
     }
 }

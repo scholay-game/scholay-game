@@ -1,0 +1,2210 @@
+fileFormatVersion: 2
+guid: 4ef9dfc647abd4535825dfc014a4a89c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5545042574785207394
+    second: blaze_0
+  - first:
+      213: 764437316024307729
+    second: blaze_1
+  - first:
+      213: -7613614101366465
+    second: blaze_2
+  - first:
+      213: -2741096580397699560
+    second: blaze_3
+  - first:
+      213: 9144705726924123754
+    second: blaze_4
+  - first:
+      213: -1613959297275100872
+    second: blaze_5
+  - first:
+      213: 7192053502265523865
+    second: blaze_6
+  - first:
+      213: 4695504664397892664
+    second: blaze_7
+  - first:
+      213: -8278802324949284848
+    second: blaze_8
+  - first:
+      213: -5507721304428828684
+    second: blaze_9
+  - first:
+      213: -4701698884999079213
+    second: blaze_10
+  - first:
+      213: -4111344980930927924
+    second: blaze_11
+  - first:
+      213: -7561306903531941144
+    second: blaze_12
+  - first:
+      213: -8253410292359817446
+    second: blaze_13
+  - first:
+      213: -6940732648165318222
+    second: blaze_14
+  - first:
+      213: -2785871853474061902
+    second: blaze_15
+  - first:
+      213: 6861377693774099795
+    second: blaze_16
+  - first:
+      213: 5387186974622198323
+    second: blaze_17
+  - first:
+      213: 3727295785828266957
+    second: blaze_18
+  - first:
+      213: 8872735212980129811
+    second: blaze_19
+  - first:
+      213: -7545784925467549205
+    second: blaze_20
+  - first:
+      213: 2570874580625534795
+    second: blaze_21
+  - first:
+      213: 2729836030712699674
+    second: blaze_22
+  - first:
+      213: -4290264363629947332
+    second: blaze_23
+  - first:
+      213: -4397198747256666587
+    second: blaze_24
+  - first:
+      213: -3483552821477362518
+    second: blaze_25
+  - first:
+      213: -3819518910728857919
+    second: blaze_26
+  - first:
+      213: -723339898143425582
+    second: blaze_27
+  - first:
+      213: -1908232277798091311
+    second: blaze_28
+  - first:
+      213: 3792235466656053198
+    second: blaze_29
+  - first:
+      213: 5033353252079614427
+    second: blaze_30
+  - first:
+      213: 1706420264512638502
+    second: blaze_31
+  - first:
+      213: -8456398665740831064
+    second: blaze_32
+  - first:
+      213: -1883783049257041958
+    second: blaze_33
+  - first:
+      213: -4540321153397846043
+    second: blaze_34
+  - first:
+      213: -4458008503540459614
+    second: blaze_35
+  - first:
+      213: 2294698303061968717
+    second: blaze_36
+  - first:
+      213: 6110875036673195473
+    second: blaze_37
+  - first:
+      213: 1743055978581446547
+    second: blaze_38
+  - first:
+      213: 8347834016318207428
+    second: blaze_39
+  - first:
+      213: 3422906435602532083
+    second: blaze_40
+  - first:
+      213: 1200643506820088286
+    second: blaze_41
+  - first:
+      213: -1028017657206260538
+    second: blaze_42
+  - first:
+      213: 8828877001831083212
+    second: blaze_43
+  - first:
+      213: 8649547994666340248
+    second: blaze_44
+  - first:
+      213: 3328495150291862561
+    second: blaze_45
+  - first:
+      213: -4369355901149631943
+    second: blaze_46
+  - first:
+      213: -6250641939463595276
+    second: blaze_47
+  - first:
+      213: 7911281957574226655
+    second: blaze_48
+  - first:
+      213: 7014402240817708447
+    second: blaze_49
+  - first:
+      213: 683190855100852227
+    second: blaze_50
+  - first:
+      213: 1150178790352320144
+    second: blaze_51
+  - first:
+      213: 5991590235089085416
+    second: blaze_52
+  - first:
+      213: -733357060927499382
+    second: blaze_53
+  - first:
+      213: -3750993919141080565
+    second: blaze_54
+  - first:
+      213: -6591908731111258891
+    second: blaze_55
+  - first:
+      213: -1388092256410151593
+    second: blaze_56
+  - first:
+      213: -613168822361299216
+    second: blaze_57
+  - first:
+      213: 3660060961107318417
+    second: blaze_58
+  - first:
+      213: -1116236680283577302
+    second: blaze_59
+  - first:
+      213: -7913638017542928489
+    second: blaze_60
+  - first:
+      213: -6726078664917113347
+    second: blaze_61
+  - first:
+      213: -4238504841678353002
+    second: blaze_62
+  - first:
+      213: -7061135836658243549
+    second: blaze_63
+  - first:
+      213: 2249361896515400711
+    second: blaze_64
+  - first:
+      213: -8146664719253065404
+    second: blaze_65
+  - first:
+      213: -503835014587516750
+    second: blaze_66
+  - first:
+      213: -4416001925731187492
+    second: blaze_67
+  - first:
+      213: -3105312883367566753
+    second: blaze_68
+  - first:
+      213: 7742931631378303224
+    second: blaze_69
+  - first:
+      213: 2919147345398326764
+    second: blaze_70
+  - first:
+      213: -421391959344136281
+    second: blaze_71
+  - first:
+      213: -490400751884158136
+    second: blaze_72
+  - first:
+      213: 8667110590186459687
+    second: blaze_73
+  - first:
+      213: -686731999417305611
+    second: blaze_74
+  - first:
+      213: 7644182884136535902
+    second: blaze_75
+  - first:
+      213: -3319234412893888940
+    second: blaze_76
+  - first:
+      213: -7622026983545996284
+    second: blaze_77
+  - first:
+      213: -7097915649563338309
+    second: blaze_78
+  - first:
+      213: 9180693794515298835
+    second: blaze_79
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: blaze_0
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 360
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26c5d76c7d2f3fc40800000000000000
+      internalID: 5545042574785207394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_1
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 352
+        width: 28
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1109ea250b3db9a00800000000000000
+      internalID: 764437316024307729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_2
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 350
+        width: 40
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f39f7045573f4eff0800000000000000
+      internalID: -7613614101366465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_3
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 346
+        width: 45
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81e6b5ede2ba5f9d0800000000000000
+      internalID: -2741096580397699560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_4
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 344
+        width: 46
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6eeacc686588ee70800000000000000
+      internalID: 9144705726924123754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_5
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 345
+        width: 44
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8318afbf1901a99e0800000000000000
+      internalID: -1613959297275100872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_6
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 346
+        width: 41
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99ef3202e8e4fc360800000000000000
+      internalID: 7192053502265523865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_7
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 360
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83c40aa4d98c92140800000000000000
+      internalID: 4695504664397892664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_8
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 347
+        width: 33
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01848bff529cb1d80800000000000000
+      internalID: -8278802324949284848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_9
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 350
+        width: 30
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f72baf97a4a093b0800000000000000
+      internalID: -5507721304428828684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_10
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 315
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3da97c656c530ceb0800000000000000
+      internalID: -4701698884999079213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_11
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 300
+        width: 29
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc2e68ec58191f6c0800000000000000
+      internalID: -4111344980930927924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_12
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 313
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e21549ce67d01790800000000000000
+      internalID: -7561306903531941144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_13
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 298
+        width: 35
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a17175a411ff57d80800000000000000
+      internalID: -8253410292359817446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_14
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 295
+        width: 45
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b166291e609daf90800000000000000
+      internalID: -6940732648165318222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_15
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 294
+        width: 49
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b16be73f489659d0800000000000000
+      internalID: -2785871853474061902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_16
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 313
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 355b13bc8a2883f50800000000000000
+      internalID: 6861377693774099795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_17
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 295
+        width: 38
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33aa7f8c20223ca40800000000000000
+      internalID: 5387186974622198323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_18
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 314
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc3ba17e4c30ab330800000000000000
+      internalID: 3727295785828266957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_19
+      rect:
+        serializedVersion: 2
+        x: 249
+        y: 297
+        width: 37
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 310d7cb9aa9422b70800000000000000
+      internalID: 8872735212980129811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_20
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 315
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be1620ee69cf74790800000000000000
+      internalID: -7545784925467549205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_21
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 299
+        width: 34
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4f244c5fc49da320800000000000000
+      internalID: 2570874580625534795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_22
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 317
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1b51b9186352e520800000000000000
+      internalID: 2729836030712699674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_23
+      rect:
+        serializedVersion: 2
+        x: 345
+        y: 301
+        width: 32
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c36d155ca4be574c0800000000000000
+      internalID: -4290264363629947332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_24
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 305
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52649f669030af2c0800000000000000
+      internalID: -4397198747256666587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_25
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 247
+        width: 27
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa4388f5a2fe7afc0800000000000000
+      internalID: -3483552821477362518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_26
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 245
+        width: 32
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c69e1199c75efac0800000000000000
+      internalID: -3819518910728857919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_27
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 243
+        width: 38
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2db3b4fe13e26f5f0800000000000000
+      internalID: -723339898143425582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_28
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 241
+        width: 41
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d509e48ad89485e0800000000000000
+      internalID: -1908232277798091311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_29
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 244
+        width: 38
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec7fba6901ab0a430800000000000000
+      internalID: 3792235466656053198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_30
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 245
+        width: 38
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd9334b6d101ad540800000000000000
+      internalID: 5033353252079614427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_31
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 246
+        width: 34
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62ecdc7803c6ea710800000000000000
+      internalID: 1706420264512638502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_32
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 247
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a63e69a736d4aa80800000000000000
+      internalID: -8456398665740831064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_33
+      rect:
+        serializedVersion: 2
+        x: 350
+        y: 258
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adfb1232c457bd5e0800000000000000
+      internalID: -1883783049257041958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_34
+      rect:
+        serializedVersion: 2
+        x: 355
+        y: 256
+        width: 23
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ef878577f98df0c0800000000000000
+      internalID: -4540321153397846043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_35
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 206
+        width: 33
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a7dcc4b2e8f122c0800000000000000
+      internalID: -4458008503540459614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_36
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 204
+        width: 38
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4743b4e2f768df10800000000000000
+      internalID: 2294698303061968717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_37
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 200
+        width: 44
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1dd35b318703ec450800000000000000
+      internalID: 6110875036673195473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_38
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 198
+        width: 45
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39fc7fa6d24903810800000000000000
+      internalID: 1743055978581446547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_39
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 199
+        width: 41
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c5b1922fc679d370800000000000000
+      internalID: 8347834016318207428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_40
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 201
+        width: 39
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f6cc71944b908f20800000000000000
+      internalID: 3422906435602532083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_41
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 204
+        width: 34
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed104ed78ea89a010800000000000000
+      internalID: 1200643506820088286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_42
+      rect:
+        serializedVersion: 2
+        x: 343
+        y: 220
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cc346f236fbbb1f0800000000000000
+      internalID: -1028017657206260538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_43
+      rect:
+        serializedVersion: 2
+        x: 347
+        y: 205
+        width: 27
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccce1c31bd8768a70800000000000000
+      internalID: 8828877001831083212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_44
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 159
+        width: 29
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89f87c9e21e590870800000000000000
+      internalID: 8649547994666340248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_45
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 156
+        width: 35
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 124c1cd34b0313e20800000000000000
+      internalID: 3328495150291862561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_46
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 152
+        width: 39
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93a28be25fdec53c0800000000000000
+      internalID: -4369355901149631943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_47
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 150
+        width: 40
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fa1d1cf5424149a0800000000000000
+      internalID: -6250641939463595276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_48
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 151
+        width: 38
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd23b2f46058acd60800000000000000
+      internalID: 7911281957574226655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_49
+      rect:
+        serializedVersion: 2
+        x: 249
+        y: 153
+        width: 35
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9db4a39ca9285160800000000000000
+      internalID: 7014402240817708447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_50
+      rect:
+        serializedVersion: 2
+        x: 299
+        y: 170
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 308e418867e2b7900800000000000000
+      internalID: 683190855100852227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_51
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 154
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0967323148146ff00800000000000000
+      internalID: 1150178790352320144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_52
+      rect:
+        serializedVersion: 2
+        x: 347
+        y: 159
+        width: 29
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e32f22f297662350800000000000000
+      internalID: 5991590235089085416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_53
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 108
+        width: 32
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8354e973a792d5f0800000000000000
+      internalID: -733357060927499382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_54
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 106
+        width: 37
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0212f677eac1fbc0800000000000000
+      internalID: -3750993919141080565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_55
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 104
+        width: 42
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f4415a3fe5d484a0800000000000000
+      internalID: -6591908731111258891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_56
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 103
+        width: 42
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 755d33d72718cbce0800000000000000
+      internalID: -1388092256410151593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_57
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 105
+        width: 41
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f66fcb64369d77f0800000000000000
+      internalID: -613168822361299216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_58
+      rect:
+        serializedVersion: 2
+        x: 246
+        y: 106
+        width: 37
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19693136d062bc230800000000000000
+      internalID: 3660060961107318417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_59
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 107
+        width: 34
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a24af6247a45280f0800000000000000
+      internalID: -1116236680283577302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_60
+      rect:
+        serializedVersion: 2
+        x: 345
+        y: 108
+        width: 31
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 797c35bb62c1d2290800000000000000
+      internalID: -7913638017542928489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_61
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 60
+        width: 32
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df5284e271b28a2a0800000000000000
+      internalID: -6726078664917113347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_62
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 58
+        width: 38
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69d0df49d4ecd25c0800000000000000
+      internalID: -4238504841678353002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_63
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 55
+        width: 42
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32864393e5ec10e90800000000000000
+      internalID: -7061135836658243549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_64
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 54
+        width: 43
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 704791d2ab6573f10800000000000000
+      internalID: 2249361896515400711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_65
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 55
+        width: 40
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 441b6b8c99b31fe80800000000000000
+      internalID: -8146664719253065404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_66
+      rect:
+        serializedVersion: 2
+        x: 246
+        y: 60
+        width: 37
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b87b1249b40209f0800000000000000
+      internalID: -503835014587516750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_67
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 61
+        width: 36
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd40a5145a537b2c0800000000000000
+      internalID: -4416001925731187492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_68
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 61
+        width: 32
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f52ae6e9266b7e4d0800000000000000
+      internalID: -3105312883367566753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_69
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 10
+        width: 26
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f880708b4b647b60800000000000000
+      internalID: 7742931631378303224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_70
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 8
+        width: 30
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce5ed795b05e28820800000000000000
+      internalID: 2919147345398326764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_71
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 6
+        width: 40
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7af3610ee3ae62af0800000000000000
+      internalID: -421391959344136281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_72
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 4
+        width: 42
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84b3c5a4d1fb139f0800000000000000
+      internalID: -490400751884158136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_73
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 6
+        width: 40
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72217155923c74870800000000000000
+      internalID: 8667110590186459687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_74
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 6
+        width: 28
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f576de82ec3876f0800000000000000
+      internalID: -686731999417305611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_75
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 11
+        width: 10
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e57441f15d7951a60800000000000000
+      internalID: 7644182884136535902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_76
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 7
+        width: 34
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45e153533e5bfe1d0800000000000000
+      internalID: -3319234412893888940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_77
+      rect:
+        serializedVersion: 2
+        x: 346
+        y: 9
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40c7c4977de193690800000000000000
+      internalID: -7622026983545996284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_78
+      rect:
+        serializedVersion: 2
+        x: 349
+        y: 22
+        width: 16
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb95716b2532f7d90800000000000000
+      internalID: -7097915649563338309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: blaze_79
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 17
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31aa7bd5d50686f70800000000000000
+      internalID: 9180693794515298835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      blaze_0: 5545042574785207394
+      blaze_1: 764437316024307729
+      blaze_10: -4701698884999079213
+      blaze_11: -4111344980930927924
+      blaze_12: -7561306903531941144
+      blaze_13: -8253410292359817446
+      blaze_14: -6940732648165318222
+      blaze_15: -2785871853474061902
+      blaze_16: 6861377693774099795
+      blaze_17: 5387186974622198323
+      blaze_18: 3727295785828266957
+      blaze_19: 8872735212980129811
+      blaze_2: -7613614101366465
+      blaze_20: -7545784925467549205
+      blaze_21: 2570874580625534795
+      blaze_22: 2729836030712699674
+      blaze_23: -4290264363629947332
+      blaze_24: -4397198747256666587
+      blaze_25: -3483552821477362518
+      blaze_26: -3819518910728857919
+      blaze_27: -723339898143425582
+      blaze_28: -1908232277798091311
+      blaze_29: 3792235466656053198
+      blaze_3: -2741096580397699560
+      blaze_30: 5033353252079614427
+      blaze_31: 1706420264512638502
+      blaze_32: -8456398665740831064
+      blaze_33: -1883783049257041958
+      blaze_34: -4540321153397846043
+      blaze_35: -4458008503540459614
+      blaze_36: 2294698303061968717
+      blaze_37: 6110875036673195473
+      blaze_38: 1743055978581446547
+      blaze_39: 8347834016318207428
+      blaze_4: 9144705726924123754
+      blaze_40: 3422906435602532083
+      blaze_41: 1200643506820088286
+      blaze_42: -1028017657206260538
+      blaze_43: 8828877001831083212
+      blaze_44: 8649547994666340248
+      blaze_45: 3328495150291862561
+      blaze_46: -4369355901149631943
+      blaze_47: -6250641939463595276
+      blaze_48: 7911281957574226655
+      blaze_49: 7014402240817708447
+      blaze_5: -1613959297275100872
+      blaze_50: 683190855100852227
+      blaze_51: 1150178790352320144
+      blaze_52: 5991590235089085416
+      blaze_53: -733357060927499382
+      blaze_54: -3750993919141080565
+      blaze_55: -6591908731111258891
+      blaze_56: -1388092256410151593
+      blaze_57: -613168822361299216
+      blaze_58: 3660060961107318417
+      blaze_59: -1116236680283577302
+      blaze_6: 7192053502265523865
+      blaze_60: -7913638017542928489
+      blaze_61: -6726078664917113347
+      blaze_62: -4238504841678353002
+      blaze_63: -7061135836658243549
+      blaze_64: 2249361896515400711
+      blaze_65: -8146664719253065404
+      blaze_66: -503835014587516750
+      blaze_67: -4416001925731187492
+      blaze_68: -3105312883367566753
+      blaze_69: 7742931631378303224
+      blaze_7: 4695504664397892664
+      blaze_70: 2919147345398326764
+      blaze_71: -421391959344136281
+      blaze_72: -490400751884158136
+      blaze_73: 8667110590186459687
+      blaze_74: -686731999417305611
+      blaze_75: 7644182884136535902
+      blaze_76: -3319234412893888940
+      blaze_77: -7622026983545996284
+      blaze_78: -7097915649563338309
+      blaze_79: 9180693794515298835
+      blaze_8: -8278802324949284848
+      blaze_9: -5507721304428828684
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

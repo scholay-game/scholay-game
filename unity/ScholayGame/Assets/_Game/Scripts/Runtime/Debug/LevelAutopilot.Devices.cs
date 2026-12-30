@@ -11,7 +11,7 @@ namespace ScholayGame
         // here the same inputs are pressed on a keyboard and a gamepad the Input System takes for real ones, so the
         // whole way from a key going down to the cast is covered: J+L and K+L, 空格 then L at the jump's peak with its
         // cue, K held and let go, J held and let go, keys 1-3; then on the pad X / Y with LB held, A then B at the peak,
-        // Y held, RT, the D-pad and RB. A chord whose skill is not ready must leave its keys doing what they always do.
+        // Y held, RT, the left stick held in and pushed (5b), the D-pad and RB. A chord whose skill is not ready must leave its keys doing what they always do.
         // A physical controller (its own button layout, its dead zones) is still for a person to try.
         IEnumerator DeviceInputChecks()
         {
@@ -42,6 +42,11 @@ namespace ScholayGame
                 Check(Keyboard.current == kb && Gamepad.current == pad, "devices: the game reads the test keyboard and gamepad");
                 yield return KeyboardInputs(bar, kb, chordWindow);
                 yield return GamepadInputs(bar, pad);
+                yield return RebindChecks(bar, kb, pad);
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+                yield return PauseDrag(bar);   // LanMenu.ShowPauseForChecks is dev-only
+                yield return RowWithoutWords(bar);
+#endif
             }
             finally
             {
@@ -49,6 +54,97 @@ namespace ScholayGame
             }
             yield return Settle();
         }
+
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        // 5d: in the 游戏菜单 the top strip shows all eight quick slots; a test mouse drags key 1's move onto the empty key 8
+        // and back (the camp trial's keys are kept in PlayerPrefs: the second drag puts them as they were)
+        IEnumerator PauseDrag(PracticeSkillBook bar)
+        {
+            int from = SkillLoadout.Cores, to = SkillLoadout.Cores + RunSkillGrowth.Keys - 1;
+            string moved = bar.At(from)?.id, emptyBefore = bar.At(to)?.id;
+            var mouse = InputSystem.AddDevice<Mouse>("Autopilot mouse");
+            mouse.MakeCurrent();
+            try
+            {
+                LanMenu.ShowPauseForChecks(true);
+                yield return null; yield return null;
+                var hud = FindAnyObjectByType<LevelHud>();
+                Vector2? a = hud ? hud.SlotScreenPoint(from) : null, b = hud ? hud.SlotScreenPoint(to) : null;
+                Check(LanMenu.ArrangingRow && a != null && b != null && moved != null && emptyBefore == null,
+                    $"devices: paused, the top strip draws key 1 ({moved}) and the empty key 8 (paused {LanMenu.ArrangingRow}, at {a} and {b})");
+                if (a == null || b == null || moved == null) yield break;
+                IEnumerator Drag(Vector2 start, Vector2 end)
+                {
+                    InputSystem.QueueStateEvent(mouse, new MouseState { position = start }); yield return null;
+                    InputSystem.QueueStateEvent(mouse, new MouseState { position = start }.WithButton(MouseButton.Left)); yield return null;
+                    InputSystem.QueueStateEvent(mouse, new MouseState { position = end }.WithButton(MouseButton.Left)); yield return null;
+                    InputSystem.QueueStateEvent(mouse, new MouseState { position = end }); yield return null;
+                    yield return null;
+                }
+                yield return Drag(a.Value, b.Value);
+                string onTo = bar.At(to)?.id, onFrom = bar.At(from)?.id;
+                Check(onTo == moved && onFrom == null && p.CastingSkill == null,
+                    $"devices: paused, dragging key 1's move onto the empty key 8 moves it there and casts nothing (key 8 {onTo}, key 1 {onFrom})");
+                yield return Drag(b.Value, a.Value);
+                Check(bar.At(from)?.id == moved && bar.At(to) == null, $"devices: dragged back, key 1 has {bar.At(from)?.id} again");
+            }
+            finally
+            {
+                InputSystem.RemoveDevice(mouse);
+                LanMenu.ShowPauseForChecks(false);
+            }
+            yield return Settle();
+        }
+#endif
+
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        // 清点 装01–装05、装27–装31 (the lead 12-18): the row carries no words. A press on a move still cooling shakes its
+        // cell (the denied sound) and puts no line under the row; a cell's text is only cooldown digits; a cast with a
+        // wind-up lights the gold frame of its cell.
+        IEnumerator RowWithoutWords(PracticeSkillBook bar)
+        {
+            var hud = FindAnyObjectByType<LevelHud>();
+            if (!hud) { Check(false, "devices: the row has a HUD"); yield break; }
+            yield return Until(() => p.State == PlayerState.Free && p.CastingSkill == null, 3f);
+            int slot = -1, slow = -1;
+            for (int i = SkillLoadout.Cores; i < PracticeSkillBook.Slots; i++)
+            {
+                var s = bar.At(i)?.skill;
+                if (s == null || s.passive) continue;
+                if (slot < 0) slot = i;
+                if (slow < 0 && SkillCastTimings.Duration(p.Def.id, s) > 0f) slow = i;
+            }
+            if (slot < 0) { Check(false, "devices: the row has a move on a number key to press"); yield break; }
+            var skill = bar.At(slot).skill;
+            bool noCd = Dev.NoCooldown;
+            Dev.NoCooldown = false;
+            try
+            {
+                skill.BeginCooldown();
+                int before = hud.DeniedSlots;
+                p.PressSlot(slot);
+                yield return null; yield return null;
+                string text = hud.SlotText(slot), line = hud.NoticeShown;
+                bool digits = !string.IsNullOrEmpty(text) && System.Text.RegularExpressions.Regex.IsMatch(text, @"^[0-9.]+$");
+                Check(hud.DeniedSlots == before + 1 && hud.LastDeniedSlot == slot && string.IsNullOrEmpty(line) && digits,
+                    $"devices: pressing a move that cools shakes its cell with no words (refused {hud.DeniedSlots - before}, slot {hud.LastDeniedSlot}/{slot}, line \"{line}\", cell \"{text}\")");
+            }
+            finally { Dev.NoCooldown = noCd; }
+            skill.BeginCooldown(-999f);
+            yield return Settle();
+            if (slow < 0) yield break;
+            yield return Until(() => p.State == PlayerState.Free && p.CastingSkill == null, 3f);
+            bar.At(slow).skill.BeginCooldown(-999f);
+            p.PressSlot(slow);
+            yield return null; yield return null;
+            bool working = p.CastingSkill != null && hud.SlotWorking(slow);
+            string castText = hud.SlotText(slow);
+            Check(working && string.IsNullOrEmpty(castText),
+                $"devices: a move winding up lights its cell's gold frame, no 施法中 (casting {p.CastingSkill?.name}, frame {hud.SlotWorking(slow)}, cell \"{castText}\")");
+            yield return Until(() => p.CastingSkill == null, 3f);
+            yield return Settle();
+        }
+#endif
 
         // the keys are down from the next frame on, until the next call (no keys = all let go)
         static IEnumerator Keys(Keyboard kb, params Key[] keys)
@@ -66,6 +162,15 @@ namespace ScholayGame
         }
 
         static IEnumerator Buttons(Gamepad pad, params GamepadButton[] buttons) => Buttons(pad, 0f, buttons);
+
+        // the left stick at `stick`, pushed in or not
+        static IEnumerator Stick(Gamepad pad, Vector2 stick, bool pushedIn)
+        {
+            var state = new GamepadState { leftStick = stick };
+            if (pushedIn) state = state.WithButton(GamepadButton.LeftStick);
+            InputSystem.QueueStateEvent(pad, state);
+            yield return null;
+        }
 
         // out of the rhino's car again (空格+L drops him into the seat) and free for the next input
         IEnumerator AfterRide()
@@ -87,7 +192,7 @@ namespace ScholayGame
             // ---- J+L, both keys down in one frame
             p.Teleport(0f, 1.2f, 1f);
             yield return null;
-            var rapid = Ready(bar, PlayerController.RapidSlot);
+            var rapid = Ready(bar, p.TriggerSlot(PlayerController.RapidSlot));
             int uses = rapid?.Uses ?? 0, chords = p.ChordCasts;
             yield return Keys(kb, Key.J, Key.L);
             yield return Keys(kb);
@@ -114,7 +219,7 @@ namespace ScholayGame
             PlayerController.ChordWindow = .25f;
             p.Teleport(0f, 1.2f, 1f);
             yield return null;
-            var combo = Ready(bar, PlayerController.ComboSlot);
+            var combo = Ready(bar, p.TriggerSlot(PlayerController.ComboSlot));
             uses = combo?.Uses ?? 0; chords = p.ChordCasts;
             yield return Keys(kb, Key.K);
             yield return Keys(kb, Key.K, Key.L);
@@ -128,23 +233,23 @@ namespace ScholayGame
             // ---- 空格 then L at the jump's peak, with the cue as the window opens
             p.Teleport(0f, 1.2f, 1f);
             yield return null;
-            var ride = Ready(bar, PlayerController.RideSlot);
+            var ride = Ready(bar, p.TriggerSlot(PlayerController.RideSlot));
             uses = ride?.Uses ?? 0;
             int apex = p.ApexCasts, cues = p.ApexCues;
             yield return Keys(kb, Key.Space);
             yield return Keys(kb);
             bool rising = p.State == PlayerState.Air && p.ApexCues == cues;
             yield return Until(() => p.ApexCues > cues, 1f);
-            bool cued = p.ApexCues == cues + 1 && p.AtJumpPeak, flashed = p.View.flash > 0f;
+            bool cued = p.ApexCues == cues + 1 && p.AtJumpPeak, white = p.View.flash > 0f;
             yield return Keys(kb, Key.L);
             yield return Keys(kb);
             yield return Until(() => ride == null || ride.Uses > uses, 2f);
-            Check(ride != null && rising && cued && flashed && p.ApexCasts == apex + 1 && ride.Uses == uses + 1,
-                $"devices: 空格 then L at the peak on the keyboard cast slot 1 {ride?.name}; the hero flashes and the cue sounds as the window opens, not before (rising without a cue {rising}, cue at the peak {cued}, flash {flashed}, apex +{p.ApexCasts - apex}, uses +{(ride?.Uses ?? 0) - uses})");
+            Check(ride != null && rising && cued && !white && p.ApexCasts == apex + 1 && ride.Uses == uses + 1,
+                $"devices: 空格 then L at the peak on the keyboard cast slot 1 {ride?.name}; the cue sounds as the window opens, not before, and the hero keeps his colours (rising without a cue {rising}, cue at the peak {cued}, white {white}, apex +{p.ApexCasts - apex}, uses +{(ride?.Uses ?? 0) - uses})");
             yield return AfterRide();
 
             // ---- no cue for a skill that cannot start
-            ride = Ready(bar, PlayerController.RideSlot);
+            ride = Ready(bar, p.TriggerSlot(PlayerController.RideSlot));
             if (ride != null) ride.ReadyAt = Time.time + 30f;
             cues = p.ApexCues; apex = p.ApexCasts;
             yield return Keys(kb, Key.Space);
@@ -162,7 +267,7 @@ namespace ScholayGame
             // ---- K held, then let go: the 接招 stance and the plain technique core
             p.Teleport(0f, 1.2f, 1f);
             yield return null;
-            var tech = Ready(bar, PlayerController.TechniqueSlot);
+            var tech = Ready(bar, p.TriggerSlot(PlayerController.TechniqueSlot));
             uses = tech?.Uses ?? 0;
             int holds = p.HoldCasts;
             yield return Keys(kb, Key.K);
@@ -188,10 +293,10 @@ namespace ScholayGame
                 $"devices: J held on the keyboard charges to full and let go attacks (charge {charge:0.00}, attacks +{p.ShotsFired - shots})");
             yield return Settle();
 
-            // ---- the main branch's A, B and ultimate (slots 7-9): no number keys any more, each casts from its 搓招
-            // (the lead, 2026-12-11), the default ones here (SkillCommandCatalog), facing right
+            // ---- the quick slots (第 5 阶段): keys 1-8 cast them; the camp trial fills keys 1-3 with the main branch's A, B
+            // and ultimate, and each also casts from its slot's 搓招 (5e: SkillCommandCatalog.SlotDefaults), facing right
             int main = SkillLoadout.OpenRoute(p.Def.id);
-            for (int i = 0; i < PlayerController.NumberKeys; i++)
+            for (int i = 0; i < 3; i++)
             {
                 p.Teleport(0f, 1.2f, 1f);
                 yield return null;
@@ -200,10 +305,16 @@ namespace ScholayGame
                 uses = skill?.Uses ?? 0;
                 yield return Keys(kb, Key.Digit1 + i);
                 yield return Keys(kb);
-                yield return GameTime(.3f);
-                bool digitQuiet = skill != null && skill.Uses == uses;
-                string id = PracticeSkillBook.GuideId(p.Def.id, main, i + 1);
-                SkillCommandCatalog.TryRule(id, out string directions, out char button);
+                yield return Until(() => skill == null || skill.Uses > uses, 1.5f);
+                bool digitCast = skill != null && skill.Uses == uses + 1;
+                yield return Until(() => !Busy(p), 6f);
+                yield return Settle();
+                Ready(bar, slot);
+                uses = skill?.Uses ?? 0;
+                string id = PracticeSkillBook.GuideId(p.Def.id, main, SkillLoadout.PracticeStage(p.Def.id, i));
+                // 5e: the 搓招 belongs to the slot (key i + 1's), not to the move
+                string full = p.RunGrowth != null ? p.RunGrowth.SlotCommand(i) : SlotCommands.Of(p.Def.id, i);
+                string directions = full.Substring(0, full.Length - 1); char button = full[full.Length - 1];
                 p.Teleport(0f, 1.2f, 1f);
                 yield return null;
                 foreach (char c in directions)
@@ -214,11 +325,18 @@ namespace ScholayGame
                 yield return Keys(kb, button == 'J' ? Key.J : Key.K);
                 yield return Keys(kb);
                 yield return Until(() => skill == null || skill.Uses > uses, 1.5f);
-                Check(skill != null && digitQuiet && skill.Uses == uses + 1,
-                    $"devices: key {i + 1} casts nothing and the 搓招 {SkillCommandCatalog.Label(id)} casts slot {slot + 1} {skill?.name} (number key quiet {digitQuiet}, uses +{(skill?.Uses ?? 0) - uses})");
+                Check(skill != null && digitCast && skill.Uses == uses + 1,
+                    $"devices: key {i + 1} and its slot's 搓招 {SkillCommandCatalog.Words(full, "、")} both cast slot {slot + 1} {skill?.name} (key {digitCast}, 搓招 uses +{(skill?.Uses ?? 0) - uses})");
                 yield return Until(() => !Busy(p), 6f);
                 yield return Settle();
             }
+            // key 8 on an empty quick slot casts nothing and leaves the hero free
+            yield return Keys(kb, Key.Digit8);
+            yield return Keys(kb);
+            yield return GameTime(.3f);
+            Check(bar.At(SkillLoadout.Count - 1)?.skill == null && p.CastingSkill == null && !Busy(p),
+                "devices: key 8 on an empty quick slot casts nothing");
+            yield return Settle();
         }
 
         IEnumerator GamepadInputs(PracticeSkillBook bar, Gamepad pad)
@@ -226,7 +344,7 @@ namespace ScholayGame
             // ---- LB held, then X: J+L
             p.Teleport(0f, 1.2f, 1f);
             yield return null;
-            var rapid = Ready(bar, PlayerController.RapidSlot);
+            var rapid = Ready(bar, p.TriggerSlot(PlayerController.RapidSlot));
             int uses = rapid?.Uses ?? 0, chords = p.ChordCasts;
             yield return Buttons(pad, GamepadButton.LeftShoulder);
             bool idle = p.State == PlayerState.Free && p.ChordCasts == chords;
@@ -240,7 +358,7 @@ namespace ScholayGame
             // ---- LB held, then Y: K+L
             p.Teleport(0f, 1.2f, 1f);
             yield return null;
-            var combo = Ready(bar, PlayerController.ComboSlot);
+            var combo = Ready(bar, p.TriggerSlot(PlayerController.ComboSlot));
             uses = combo?.Uses ?? 0; chords = p.ChordCasts;
             yield return Buttons(pad, GamepadButton.LeftShoulder);
             yield return Buttons(pad, GamepadButton.LeftShoulder, GamepadButton.North);
@@ -253,7 +371,7 @@ namespace ScholayGame
             // ---- A to jump, B at the peak: 空格+L
             p.Teleport(0f, 1.2f, 1f);
             yield return null;
-            var ride = Ready(bar, PlayerController.RideSlot);
+            var ride = Ready(bar, p.TriggerSlot(PlayerController.RideSlot));
             uses = ride?.Uses ?? 0;
             int apex = p.ApexCasts, cues = p.ApexCues;
             yield return Buttons(pad, GamepadButton.South);
@@ -268,7 +386,7 @@ namespace ScholayGame
             yield return AfterRide();
 
             // ---- Y held, then let go: 接招
-            var tech = Ready(bar, PlayerController.TechniqueSlot);
+            var tech = Ready(bar, p.TriggerSlot(PlayerController.TechniqueSlot));
             uses = tech?.Uses ?? 0;
             int holds = p.HoldCasts;
             yield return Buttons(pad, GamepadButton.North);
@@ -278,6 +396,45 @@ namespace ScholayGame
             yield return Until(() => tech == null || tech.Uses > uses, 1.5f);
             Check(tech != null && stance && p.HoldCasts == holds + 1 && tech.Uses == uses + 1 && p.LastCatch == CatchResult.Plain,
                 $"devices: Y held on the gamepad takes the 接招 stance and let go casts slot 5 {tech?.name} (stance {stance}, holds +{p.HoldCasts - holds}, uses +{(tech?.Uses ?? 0) - uses}, {p.LastCatch})");
+            yield return Settle();
+
+            // ---- 手柄快捷施法 (5b): the left stick pushed in and held, pushed right, let go casts quick slot 3 (key 3); the
+            // hero stands still while it aims; let go in the middle casts nothing
+            p.Teleport(0f, 1.2f, 1f);
+            yield return null;
+            int keySlot = SkillLoadout.Cores + 2;
+            var third = Ready(bar, keySlot);
+            uses = third?.Uses ?? 0;
+            float x0 = p.Body.x;
+            yield return Stick(pad, Vector2.zero, true);
+            for (int f = 0; f < 6; f++) yield return Stick(pad, Vector2.right, true);
+            bool still = Mathf.Abs(p.Body.x - x0) < .05f && p.PadPointing == 2;
+            var hud = FindAnyObjectByType<LevelHud>();
+            int? lit = hud ? hud.PadGridLit : null;
+            yield return Stick(pad, Vector2.right, false);
+            yield return Stick(pad, Vector2.zero, false);
+            yield return Until(() => third == null || third.Uses > uses, 1.5f);
+            Check(third != null && still && third.Uses == uses + 1,
+                $"devices: left stick held in, pushed right and let go casts quick slot 3 {third?.name}; the hero stands still while aiming (still {still}, uses +{(third?.Uses ?? 0) - uses})");
+            yield return null;
+            Check(lit == 2 && hud && hud.PadGridLit == null,
+                $"devices: while the stick aims, the top strip's 九宫格 shows with cell 3 lit, and goes once let go (lit {lit}, after {hud?.PadGridLit})");
+            yield return Until(() => !Busy(p), 6f);
+            yield return Settle();
+            third = Ready(bar, keySlot);
+            uses = third?.Uses ?? 0;
+            yield return Stick(pad, Vector2.zero, true);
+            for (int f = 0; f < 4; f++) yield return Stick(pad, new Vector2(.2f, .1f), true);
+            yield return Stick(pad, new Vector2(.2f, .1f), false);
+            yield return Stick(pad, Vector2.zero, false);
+            yield return GameTime(.3f);
+            int[] dirs = { PlayerController.PadDirectionKey(Vector2.up), PlayerController.PadDirectionKey(new Vector2(1, 1)),
+                PlayerController.PadDirectionKey(Vector2.right), PlayerController.PadDirectionKey(new Vector2(1, -1)),
+                PlayerController.PadDirectionKey(Vector2.down), PlayerController.PadDirectionKey(new Vector2(-1, -1)),
+                PlayerController.PadDirectionKey(Vector2.left), PlayerController.PadDirectionKey(new Vector2(-1, 1)) };
+            Check(third != null && third.Uses == uses && p.CastingSkill == null && string.Join("", dirs) == "01234567" &&
+                PlayerController.PadDirectionKey(new Vector2(.3f, .3f)) == -1,
+                $"devices: let go in the middle casts nothing; up, up-right … up-left are quick slots 1-8 ({string.Join("", dirs)})");
             yield return Settle();
 
             // ---- RT held, then let go: the charged attack (X is the same button for the game; RT is the analogue one)

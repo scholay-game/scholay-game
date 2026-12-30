@@ -47,6 +47,7 @@ MonoBehaviour:
   - {x: 0.88, y: 0.91}
   - {x: 0.89, y: 0.86}
   - {x: 0.87, y: 0.86}
+  bakedMuzzleLower: []
   firstShellPoses: 
   nextShellPoses: 
   settleShellPoses: 
@@ -54,4 +55,7 @@ MonoBehaviour:
   projectileReleaseFrame: 3
   chargeHoldFrame: -1
   impactFrame: -1
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
   weaponVariant: []

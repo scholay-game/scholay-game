@@ -54,12 +54,8 @@ namespace ScholayGame
             level = FindAnyObjectByType<LevelDirector>();
             yield return InspectMap("01-入门前的地图");
             var lamp = GameObject.Find("DoorLamp")?.GetComponent<SpriteRenderer>();
-            var mat = GameObject.Find("DoorMat")?.GetComponent<SpriteRenderer>();
-            Check(lamp && lamp.enabled && mat && mat.enabled && GameObject.Find("DoorLampLight"),
-                "original painted exit lamp, light and floor marker are active");
-            Check(Mathf.Abs(mat.bounds.min.y - Floor.Point(0, LevelDirector.SchoolExitMinDepth).y) < .05f &&
-                Mathf.Abs(mat.bounds.max.y - Floor.Point(0, DepthBody.MaxDepth).y) < .05f,
-                "exit glow occupies just the back row of tiles");
+            Check(lamp && lamp.enabled && GameObject.Find("DoorLampLight") && !GameObject.Find("DoorMat"),
+                "the painted exit has its lamp and light, and no pad on the floor");
             float depth = DepthBody.MaxDepth - .15f;
             level.Player.Teleport(lamp.transform.position.x, depth, 1);
             yield return ClearWaves(level);
@@ -95,9 +91,10 @@ namespace ScholayGame
             yield return InspectMap("05-入门后的地图", branch);
             yield return ClearWaves(level);
             if (branch == NodeKind.Fun || branch == NodeKind.Elite)
-                Check(ResourceField.Solo.Any(d => d.resource == StudyResource.Texts), "the cleared encounter leaves a 文献 on the floor");
+                Check(level.SoloOccupies ? ResourceField.Solo.Count == 0 : ResourceField.Solo.Any(d => d.resource == StudyResource.Texts),
+                    level.SoloOccupies ? "the cleared encounter drops no 文献 (学招改占用)" : "the cleared encounter leaves a 文献 on the floor");
             yield return Claim(level);
-            level.Player.Teleport(LevelDirector.ExitX, 1.2f, 1);
+            LevelDirector.StandAtExit(level.Player, 1.2f);
             yield return Until(() =>
             {
                 var next = FindAnyObjectByType<LevelDirector>();
@@ -112,7 +109,7 @@ namespace ScholayGame
 
         IEnumerator ExitTo(LevelDirector level, string room)
         {
-            level.Player.Teleport(LevelDirector.ExitX, 1.2f, 1);
+            LevelDirector.StandAtExit(level.Player, 1.2f);
             yield return PlaytestReadiness.Room(room, level);
         }
 
@@ -152,7 +149,8 @@ namespace ScholayGame
             yield return Until(() => GameObject.Find(route.Title), "route map rendered");
             var map = GameObject.Find(route.Title).transform.parent;
             var labels = map.GetComponentsInChildren<Text>().Select(t => t.text).ToArray();
-            Check(labels.Count(t => t == "当前位置") == 1 && !map.Find("分岔") && !map.Find("合流"), "one linear route");
+            int here = map.GetComponentsInChildren<UnityEngine.UI.Image>().Count(i => i.color == CampaignRouteView.Current && i.transform.localRotation != Quaternion.identity);
+            Check(here == 1 && !map.Find("分岔") && !map.Find("合流"), $"one linear route ({here} stops lit as here)");
             if (!destination.HasValue)
                 Check(labels.Count(t => t == "随机房间") == 1 && !labels.Any(t => t.Contains("精英") || t.Contains("实验室")),
                     "a single unknown encounter before entering");

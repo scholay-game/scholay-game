@@ -1,0 +1,390 @@
+fileFormatVersion: 2
+guid: c54130a705c014d9ab215bc725c5fa56
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3111826268395386070
+    second: summon-rhino-frog-engine-hop-body_0
+  - first:
+      213: 1823687129640051627
+    second: summon-rhino-frog-engine-hop-body_1
+  - first:
+      213: -1050710859331880313
+    second: summon-rhino-frog-engine-hop-body_2
+  - first:
+      213: 6283144094683556539
+    second: summon-rhino-frog-engine-hop-body_3
+  - first:
+      213: 3939855506076315488
+    second: summon-rhino-frog-engine-hop-body_4
+  - first:
+      213: -2828997057265950517
+    second: summon-rhino-frog-engine-hop-body_5
+  - first:
+      213: 7198093849691636433
+    second: summon-rhino-frog-engine-hop-body_6
+  - first:
+      213: 3090916310435953258
+    second: summon-rhino-frog-engine-hop-body_7
+  - first:
+      213: 2626524059485972668
+    second: summon-rhino-frog-engine-hop-body_8
+  - first:
+      213: -5419646472139672567
+    second: summon-rhino-frog-engine-hop-body_9
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: summon-rhino-frog-engine-hop-body_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 180
+        height: 292
+      alignment: 9
+      pivot: {x: 0.45, y: 0.18835616}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2b409dfe7290d4d0800000000000000
+      internalID: -3111826268395386070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: summon-rhino-frog-engine-hop-body_1
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 0
+        width: 180
+        height: 292
+      alignment: 9
+      pivot: {x: 0.45, y: 0.18835616}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba3a5a738c90f4910800000000000000
+      internalID: 1823687129640051627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: summon-rhino-frog-engine-hop-body_2
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 0
+        width: 180
+        height: 292
+      alignment: 9
+      pivot: {x: 0.45, y: 0.18835616}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78ab0e35a002b61f0800000000000000
+      internalID: -1050710859331880313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: summon-rhino-frog-engine-hop-body_3
+      rect:
+        serializedVersion: 2
+        x: 540
+        y: 0
+        width: 180
+        height: 292
+      alignment: 9
+      pivot: {x: 0.45, y: 0.18835616}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbae43cb346323750800000000000000
+      internalID: 6283144094683556539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: summon-rhino-frog-engine-hop-body_4
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 0
+        width: 180
+        height: 292
+      alignment: 9
+      pivot: {x: 0.45, y: 0.18835616}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06fab0265bd2da630800000000000000
+      internalID: 3939855506076315488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: summon-rhino-frog-engine-hop-body_5
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 0
+        width: 180
+        height: 292
+      alignment: 9
+      pivot: {x: 0.45, y: 0.18835616}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc0a9034a226db8d0800000000000000
+      internalID: -2828997057265950517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: summon-rhino-frog-engine-hop-body_6
+      rect:
+        serializedVersion: 2
+        x: 1080
+        y: 0
+        width: 180
+        height: 292
+      alignment: 9
+      pivot: {x: 0.45, y: 0.18835616}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d24bca1834c4e360800000000000000
+      internalID: 7198093849691636433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: summon-rhino-frog-engine-hop-body_7
+      rect:
+        serializedVersion: 2
+        x: 1260
+        y: 0
+        width: 180
+        height: 292
+      alignment: 9
+      pivot: {x: 0.45, y: 0.18835616}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6afef9020425ea20800000000000000
+      internalID: 3090916310435953258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: summon-rhino-frog-engine-hop-body_8
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 0
+        width: 180
+        height: 292
+      alignment: 9
+      pivot: {x: 0.45, y: 0.18835616}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb8ada757b9437420800000000000000
+      internalID: 2626524059485972668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: summon-rhino-frog-engine-hop-body_9
+      rect:
+        serializedVersion: 2
+        x: 1620
+        y: 0
+        width: 180
+        height: 292
+      alignment: 9
+      pivot: {x: 0.45, y: 0.18835616}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9047ae38f3c89c4b0800000000000000
+      internalID: -5419646472139672567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 99d1bbd0674cb42baa2bb893edb552c9
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      summon-rhino-frog-engine-hop-body_0: -3111826268395386070
+      summon-rhino-frog-engine-hop-body_1: 1823687129640051627
+      summon-rhino-frog-engine-hop-body_2: -1050710859331880313
+      summon-rhino-frog-engine-hop-body_3: 6283144094683556539
+      summon-rhino-frog-engine-hop-body_4: 3939855506076315488
+      summon-rhino-frog-engine-hop-body_5: -2828997057265950517
+      summon-rhino-frog-engine-hop-body_6: 7198093849691636433
+      summon-rhino-frog-engine-hop-body_7: 3090916310435953258
+      summon-rhino-frog-engine-hop-body_8: 2626524059485972668
+      summon-rhino-frog-engine-hop-body_9: -5419646472139672567
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

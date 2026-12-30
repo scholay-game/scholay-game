@@ -88,32 +88,9 @@ namespace ScholayGame
                 Label(panel, "本分类暂无条目", 22, Muted, 30, 150, 475, 60);
                 return;
             }
-            for (int i = 0; i < all.Length; i++)
-            {
-                var a = all[i];
-                bool owned = StoryCollection.Has(a.id);
-                float x = 30 + i * 268;
-                var card = Rule(panel, x, 112, 248, 470, new Color32(244, 236, 214, 255));
-                UiSkin.Apply(card.GetComponent<Image>(), UiSkin.Look.Paper);
-                var art = owned ? GameSprites.Get(a.image) : null;
-                if (art)
-                {
-                    var picture = Box(card, "成就插图", 14, 14, 220, 300).gameObject.AddComponent<Image>();
-                    picture.sprite = art; picture.preserveAspect = true; picture.raycastTarget = false;
-                }
-                else
-                {
-                    var slot = Rule(card, 14, 14, 220, 300, owned ? new Color32(46, 86, 60, 255) : new Color32(214, 202, 168, 255));
-                    var hint = Label(slot, owned ? a.art : "？", owned ? 18 : 64, owned ? Cream : MapFaint, 12, 0, 196, 300, !owned);
-                    hint.alignment = TextAnchor.MiddleCenter;
-                    hint.horizontalOverflow = HorizontalWrapMode.Wrap;
-                }
-                var name = Label(card, owned ? $"《{a.title}》" : "尚未获得", 24, MapInk, 14, 326, 220, 44, true);
-                name.alignment = TextAnchor.MiddleCenter;
-                var words = Label(card, owned ? a.text : "", 19, MapFaint, 14, 376, 220, 80);
-                words.alignment = TextAnchor.UpperCenter;
-                words.horizontalOverflow = HorizontalWrapMode.Wrap;
-            }
+            if (guidePicture != null) { PictureOf(panel, guidePicture, 104, 1138, 640, () => { guidePicture = null; Draw(); }); return; }
+            AchievementWall(panel, 30, 112, 1078, 480, a => { guidePicture = a; Draw(); });
         }
+        StoryAchievement guidePicture;   // the achievement being looked at in the field guide, null: the wall
     }
 }

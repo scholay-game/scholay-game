@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: apeknight-guard-talk
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: apeknight-guard-talk
+  body:
+  - {fileID: 6515334420346712633, guid: a963c7651c7fe43af98d52f158395f63, type: 3}
+  - {fileID: -5411134718683089987, guid: a963c7651c7fe43af98d52f158395f63, type: 3}
+  - {fileID: -3527958985998715886, guid: a963c7651c7fe43af98d52f158395f63, type: 3}
+  - {fileID: -9021658062475115953, guid: a963c7651c7fe43af98d52f158395f63, type: 3}
+  - {fileID: -8410964412182200401, guid: a963c7651c7fe43af98d52f158395f63, type: 3}
+  - {fileID: -7449784091653507648, guid: a963c7651c7fe43af98d52f158395f63, type: 3}
+  - {fileID: 4761303301915509911, guid: a963c7651c7fe43af98d52f158395f63, type: 3}
+  - {fileID: -4721605557749177462, guid: a963c7651c7fe43af98d52f158395f63, type: 3}
+  over: []
+  frameSeconds:
+  - 0.15
+  - 0.15
+  - 0.15
+  - 0.15
+  - 0.15
+  - 0.15
+  - 0.15
+  - 0.15
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  bakedMuzzleLower: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

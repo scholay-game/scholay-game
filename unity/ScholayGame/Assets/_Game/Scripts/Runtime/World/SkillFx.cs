@@ -119,7 +119,7 @@ namespace ScholayGame
 
         /// A short point light that flares and dies away: lava lighting up the floor and the fighters next to it.
         internal static void Flash(Vector3 pos, Color color, float radius, float intensity, float seconds,
-                                   bool share = false, float peakAt = .15f)
+                                   bool share = false, float peakAt = .15f, float flicker = 0f)
         {
             if (share) LanWorld.ShareLight(pos, color, radius, intensity, seconds, peakAt);
             var go = new GameObject("SkillFx light");
@@ -131,7 +131,7 @@ namespace ScholayGame
             light.falloffIntensity = .65f;
             light.color = color;
             light.intensity = 0;
-            go.AddComponent<LightFade>().Init(light, intensity, seconds, peakAt);
+            go.AddComponent<LightFade>().Init(light, intensity, seconds, peakAt, flicker);
             ActorLighting.Notice(light);
         }
 
@@ -139,9 +139,10 @@ namespace ScholayGame
         {
             Light2D light;
             SpriteRenderer surface;
-            float peak, seconds, peakAt, age;
-            internal void Init(Light2D l, float i, float s, float peakTime)
+            float peak, seconds, peakAt, age, flicker, seed;
+            internal void Init(Light2D l, float i, float s, float peakTime, float tremble = 0f)
             {
+                flicker = tremble; seed = UnityEngine.Random.value * 100f;
                 light = l;
                 surface = RoomSpill.FlashSurface(l.transform, l.pointLightOuterRadius);
                 peak = i; seconds = s; peakAt = Mathf.Clamp(peakTime, .01f, .99f);
@@ -152,6 +153,7 @@ namespace ScholayGame
                 float t = age / seconds;
                 if (t >= 1f) { Destroy(gameObject); return; }
                 light.intensity = peak * (t < peakAt ? t / peakAt : (1f - t) / (1f - peakAt));   // quick in, slow out
+                if (flicker > 0f) light.intensity *= Mathf.Max(0f, 1f + flicker * (Mathf.PerlinNoise(seed, age * 26f) * 2f - 1f));   // a flame's tremble, not a smooth lamp
                 var tint = light.color;
                 tint.a = Mathf.Clamp01(light.intensity * .68f);
                 surface.color = tint;

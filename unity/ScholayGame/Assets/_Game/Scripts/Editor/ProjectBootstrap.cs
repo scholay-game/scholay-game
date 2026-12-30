@@ -73,7 +73,8 @@ namespace ScholayGame.EditorTools
             if (!assetPath.StartsWith(ProjectBootstrap.Root + "/Art/")) return;
             var ti = (TextureImporter)assetImporter;
             ti.textureType = TextureImporterType.Sprite;
-            ti.spritePixelsPerUnit = ProjectBootstrap.PixelsPerUnit;
+            // room pictures may be stored one pixel per painted block (SceneArtImporter sets theirs)
+            if (!assetPath.StartsWith(ProjectBootstrap.Root + "/Art/Scenes/")) ti.spritePixelsPerUnit = ProjectBootstrap.PixelsPerUnit;
             bool launcherWalk = assetPath.StartsWith(Characters + "rhino-walk-shoot/");
             if (launcherWalk) ti.maxTextureSize = 4096;
             // Portraits are painted illustrations (scripts/codex_illustrations.py), not pixel art: smooth when scaled.

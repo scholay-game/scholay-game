@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: tapir-soot-talk
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: tapir-soot-talk
+  body:
+  - {fileID: 718055895328296834, guid: 896645a6750cb40dfb11ca5fe496f0e1, type: 3}
+  - {fileID: -8327513341026514270, guid: 896645a6750cb40dfb11ca5fe496f0e1, type: 3}
+  - {fileID: 7656441935720942309, guid: 896645a6750cb40dfb11ca5fe496f0e1, type: 3}
+  - {fileID: -3172482214125692631, guid: 896645a6750cb40dfb11ca5fe496f0e1, type: 3}
+  - {fileID: 8769693750243076480, guid: 896645a6750cb40dfb11ca5fe496f0e1, type: 3}
+  - {fileID: -4110715903375000356, guid: 896645a6750cb40dfb11ca5fe496f0e1, type: 3}
+  - {fileID: -2222898436111300768, guid: 896645a6750cb40dfb11ca5fe496f0e1, type: 3}
+  - {fileID: 7212532432219923422, guid: 896645a6750cb40dfb11ca5fe496f0e1, type: 3}
+  over: []
+  frameSeconds:
+  - 0.15
+  - 0.15
+  - 0.15
+  - 0.15
+  - 0.15
+  - 0.15
+  - 0.15
+  - 0.15
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  bakedMuzzleLower: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

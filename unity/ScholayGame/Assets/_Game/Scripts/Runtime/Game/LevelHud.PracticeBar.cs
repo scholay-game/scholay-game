@@ -6,23 +6,30 @@ namespace ScholayGame
 {
     public partial class LevelHud
     {
-        // One row (SkillLoadout): the six route cores on their universal inputs, a small gap, then the main route's A, B
-        // and ultimate on keys 1-3, which the mouse can drag into another order.
+        // 顶部技能栏 (第 5 阶段 5c, 策划稿第八十九–九十一段): one strip along the top of the screen, right of the hero
+        // panel, smaller than the old row. Left to right, the eight quick slots, each with its number key and its 搓招 under
+        // it; from the right edge leftwards, the six route cores (被动 and the 组合键 moves), their keys under them. All 14 cells always stand in
+        // their places, one step apart (主创 12-23 「要一排全摆上，没学的也空槽占位」「紧凑等距就行」): one with no learned move is a dim empty stone that keeps
+        // its keys. A move off the row (the 9th and later) is not shown.
         const int PracticeSlots = PracticeSkillBook.Slots;
-        const float PracticeSlotW = 110, PracticeSlotH = 70, PracticeStep = 114, PracticeGroupGap = 10;
-        const float PracticeWidth = 12 + PracticeSlots * PracticeSlotW + (PracticeSlots - 1) * (PracticeStep - PracticeSlotW) + PracticeGroupGap;
-        const float TipWidth = 1240;
-        /// The row is no longer drawn (the lead, 2026-12-11: 1-9 技能栏都不显示，从 P 技能板上看连招、背连招). It is still
-        /// built and kept up to date underneath, so its cooldowns, the number keys and the checks that read it work as
-        /// before; only its slots, its frame and its mouse clicks are gone. The prompt line moves up into its place.
-        internal const bool ShowSkillRow = false;
-        Image practiceBar, practiceTip;
+        const float PracticeSlotW = 56, PracticeSlotH = 56, PracticeStep = 60;
+        /// The icon fills the cell's opening (the stone round it is an eighth of the cell).
+        const float PracticeInset = 7, PracticeArt = PracticeSlotW - 2 * PracticeInset;
+        static readonly Color[] RouteInlay = { new Color32(79, 132, 113, 255), new Color32(192, 145, 63, 255), new Color32(170, 74, 53, 255) };
+        const float PracticeWidth = PracticeSlots * PracticeStep - (PracticeStep - PracticeSlotW);
+        /// 2026-12-11 the lead hid the old row (从 P 技能板上看连招); 5c brings it back as the top strip.
+        internal const bool ShowSkillRow = true;
+        // 5b's left-stick aim, drawn right of the strip while the stick is held in: eight cells round an empty middle
+        const float PadGridCell = 18, PadGridStep = 19;
+        Image padGrid;
+        readonly Image[] padGridCell = new Image[8];
+        Image practiceBar;
         readonly Image[] practiceSlot = new Image[PracticeSlots], practiceStripe = new Image[PracticeSlots];
+        readonly Image[] practiceLit = new Image[PracticeSlots], practiceFlashArt = new Image[PracticeSlots];
         readonly Image[] practiceIcon = new Image[PracticeSlots], practiceCd = new Image[PracticeSlots];
         readonly GameObject[] practicePassive = new GameObject[PracticeSlots];
-        readonly Text[] practiceTap = new Text[PracticeSlots];
         readonly Text[] practiceName = new Text[PracticeSlots], practiceTime = new Text[PracticeSlots];
-        Text practiceMessage, tipName, tipRoute, tipBody;
+        Text practiceMessage;
         Camera practiceCamera;
         int pressedSlot = -1;
 
@@ -36,79 +43,117 @@ namespace ScholayGame
             return label;
         }
 
-        static float PracticeSlotX(int i)
+        static float PracticeSlotX(int i) => i < SkillLoadout.Cores ? PracticeWidth - PracticeSlotW - i * PracticeStep : (i - SkillLoadout.Cores) * PracticeStep;
+
+        /// Every cell in its own place, every frame (a refused press shakes it, UpdateSlotMarks); the ones `learned` says
+        /// hold no learned move are dim. `growth` has the player's own 搓招 for the quick slots (null: the defaults).
+        void LayoutSkillRow(System.Func<int, bool> learned, RunSkillGrowth growth)
         {
-            float row = PracticeSlots * PracticeStep - (PracticeStep - PracticeSlotW) + PracticeGroupGap;
-            return (PracticeWidth - row) / 2 + i * PracticeStep + (i >= SkillLoadout.Cores ? PracticeGroupGap : 0);
+            RedrawKeys();
+            for (int i = 0; i < PracticeSlots; i++)
+            {
+                practiceSlot[i].rectTransform.anchoredPosition = new Vector2(PracticeSlotX(i), 0);
+                practiceSlot[i].color = learned(i) ? SlotStone : EmptyStone;
+                int key = i - SkillLoadout.Cores;
+                if (key >= 0) ShowSlotMotion(key, growth != null ? growth.SlotCommand(key) : player ? SlotCommands.Of(player.Def.id, key) : SkillCommandCatalog.SlotDefaults[key]);
+            }
+        }
+
+        static Color SlotStone => RuneArt.Ready ? Color.white : UiSkin.SlotFill;
+        static Color EmptyStone => RuneArt.Ready ? new Color(.7f, .7f, .7f, 1f) : UiSkin.SlotFill * new Color(.7f, .7f, .7f, 1f);
+
+        // 1-8 clockwise from straight up, as the stick (PlayerController.PadDirectionKey): grid column and row of each
+        static readonly Vector2Int[] PadGridAt = { new(1,0), new(2,0), new(2,1), new(2,2), new(1,2), new(0,2), new(0,1), new(0,0) };
+
+        void BuildPadGrid(Transform root)
+        {
+            padGrid = Box("手柄九宫格", root, new Vector2(PracticeWidth + 16, 0), new Vector2(3 * PadGridStep - 1, 3 * PadGridStep - 1), new Color32(8, 20, 17, 200));
+            padGrid.raycastTarget = false;
+            for (int k = 0; k < 8; k++)
+            {
+                var cell = Box("方向 " + (k + 1), padGrid.transform, new Vector2(PadGridAt[k].x * PadGridStep, -PadGridAt[k].y * PadGridStep),
+                    new Vector2(PadGridCell, PadGridCell), UiSkin.SlotFill);
+                cell.raycastTarget = false;
+                var number = PracticeText("键", cell.transform, Vector2.zero, new Vector2(PadGridCell, PadGridCell), 12, TextAnchor.MiddleCenter);
+                number.text = (k + 1).ToString(); number.color = UiSkin.Accent;
+                padGridCell[k] = cell;
+            }
+            padGrid.gameObject.SetActive(false);
+        }
+
+        /// For the checks: the screen point at the middle of slot `slot` on the top strip, or null while it is not drawn.
+        internal Vector2? SlotScreenPoint(int slot)
+        {
+            if (slot < 0 || slot >= PracticeSlots || !practiceSlot[slot] || !practiceSlot[slot].gameObject.activeInHierarchy) return null;
+            var rt = practiceSlot[slot].rectTransform;
+            return RectTransformUtility.WorldToScreenPoint(practiceCamera, rt.TransformPoint(rt.rect.center));
+        }
+
+        /// For the checks: the grid is up and which of its cells is lit (-1 none), or null while it is hidden.
+        internal int? PadGridLit
+        {
+            get
+            {
+                if (!padGrid || !padGrid.gameObject.activeSelf) return null;
+                for (int k = 0; k < 8; k++) if (padGridCell[k].color != (Color)UiSkin.SlotFill) return k;
+                return -1;
+            }
+        }
+
+        /// The quick slot (0-7) the held-in left stick points at lights on the grid and on the strip; -1 hides the grid.
+        void ShowPadGrid(int pointing, bool aiming)
+        {
+            if (!padGrid) return;
+            padGrid.gameObject.SetActive(aiming);
+            for (int k = 0; k < 8; k++) padGridCell[k].color = k == pointing ? new Color32(160, 110, 44, 255) : UiSkin.SlotFill;
         }
 
         void BuildPracticeBar()
         {
             practiceCamera = GetComponentInParent<Canvas>().worldCamera;
-            practiceBar = UiSkin.Apply(Box("试炼技能栏", combatRow, new Vector2(HeroPanelWidth + PanelGap, 0), new Vector2(PracticeWidth, RowHeight), UiSkin.PanelFill), UiSkin.Look.Panel);
+            practiceBar = UiSkin.Apply(Box("试炼技能栏", combatRow, new Vector2(HeroPanelWidth + PanelGap, 0), new Vector2(PracticeWidth, PracticeSlotH), UiSkin.PanelFill), UiSkin.Look.Panel);
             var root = practiceBar.transform;
-            practiceMessage = PracticeText("操作提示", root, new Vector2(4, -RowHeight - 4), new Vector2(PracticeWidth - 8, 38), 21, TextAnchor.MiddleLeft);
+            practiceMessage = PracticeText("操作提示", root, new Vector2(4, -UnderSkillRow), new Vector2(PracticeWidth - 8, 38), 21, TextAnchor.MiddleLeft);
             practiceMessage.gameObject.AddComponent<Outline>().effectColor = new Color32(16, 25, 24, 255);
             for (int i = 0; i < PracticeSlots; i++)
             {
-                var cell = UiSkin.Apply(Box("试炼槽 " + (i+1), root, new Vector2(PracticeSlotX(i), -6), new Vector2(PracticeSlotW, PracticeSlotH), Panel), UiSkin.Look.Slot, .85f);
+                var cell = Box("试炼槽 " + (i+1), root, new Vector2(PracticeSlotX(i), -6), new Vector2(PracticeSlotW, PracticeSlotH), Panel);
+                if (!RuneArt.Dress(cell, "selui-cell", PracticeSlotH)) UiSkin.Apply(cell, UiSkin.Look.Slot, .85f);
                 practiceSlot[i] = cell;
-                // the branch colour (符巫姆 green, 乌斯塔 gold, 塔吉巴 red) along the top edge stands in for the old page tabs
-                practiceStripe[i] = Box("流派色条", cell.transform, new Vector2(3, -2), new Vector2(PracticeSlotW - 6, 4), Color.white);
+                // the branch colour (符巫姆 green, 乌斯塔 gold, 塔吉巴 red) in the cell's groove stands in for the old page tabs
+                practiceStripe[i] = RuneArt.Over(cell.transform, "流派嵌槽", "selui-cell-groove", PracticeSlotH, Color.white);
+                if (!practiceStripe[i]) practiceStripe[i] = Box("流派色条", cell.transform, new Vector2(3, -2), new Vector2(PracticeSlotW - 6, 4), Color.white);
                 practiceStripe[i].raycastTarget = false;
-                practicePassive[i] = BuildPassiveMark(cell.transform, PracticeSlotW, false);
-                practiceTap[i] = BuildTapBadge(cell.transform);
-                // the icon fills the slot; the name only shows in the hover card (practiceTip)
-                var art = Box("技能图标", cell.transform, new Vector2((PracticeSlotW - 60) / 2, -6), new Vector2(60, 60), Color.white);
+                practicePassive[i] = BuildPassiveMark(cell.transform, PracticeSlotW, true);
+                // the icon fills the slot; the name is on the P board only (the hover card went, the lead 12-19)
+                var art = Box("技能图标", cell.transform, new Vector2(PracticeInset, -PracticeInset), new Vector2(PracticeArt, PracticeArt), Color.white);
                 art.preserveAspect = true;
                 practiceIcon[i] = art;
-                practiceCd[i] = UiSkin.Apply(Box("冷却遮罩", cell.transform, Vector2.zero, new Vector2(PracticeSlotW, 0), new Color(0,0,0,.54f)), UiSkin.Look.Strip, .85f);
-                practiceTime[i] = PracticeText("冷却", cell.transform, new Vector2(3, -22), new Vector2(PracticeSlotW-6, 41), 21, TextAnchor.MiddleCenter);
+                practiceCd[i] = Box("冷却遮罩", cell.transform, new Vector2(PracticeInset, -PracticeInset), new Vector2(PracticeArt, 0), new Color(0,0,0,.6f));
+                practiceCd[i].raycastTarget = false;
+                practiceTime[i] = PracticeText("冷却", cell.transform, new Vector2(1, -8), new Vector2(PracticeSlotW-2, 34), 16, TextAnchor.MiddleCenter);
                 practiceTime[i].fontStyle = FontStyle.Bold;
                 practiceTime[i].gameObject.AddComponent<Outline>().effectColor = new Color32(15, 18, 22, 245);
-                // a core shows its universal input (长按K, J+L ...), slots 7-9 their number key
-                bool trigger = i < SkillLoadout.Cores;
-                var keySize = new Vector2(trigger ? 48 : 22, 22);
-                UiSkin.Apply(Box("键位底", cell.transform, new Vector2(3, -3), keySize, new Color32(8, 20, 17, 210)), UiSkin.Look.Chip, .7f).raycastTarget = false;
-                var key = PracticeText("快捷键", cell.transform, new Vector2(3, -3), keySize, trigger ? 13 : 17, TextAnchor.MiddleCenter);
-                key.fontStyle = FontStyle.Bold; key.color = UiSkin.Accent;
-                key.horizontalOverflow = HorizontalWrapMode.Overflow;
-                key.text = PlayerController.TriggerLabel(i);
+                // the keys that cast it under the cell, the number in its corner, the gold frame (SlotMarks)
+                BuildSlotMarks(cell.transform, i);
                 practiceName[i] = PracticeText("技能名", cell.transform, new Vector2(4, -40), new Vector2(PracticeSlotW-8, 28), 22, TextAnchor.MiddleCenter);
                 practiceName[i].resizeTextForBestFit = true;
                 practiceName[i].resizeTextMinSize = 16;
                 practiceName[i].resizeTextMaxSize = 22;
                 practiceName[i].gameObject.SetActive(false);
             }
-            practiceTip = UiSkin.Apply(Box("试炼技能详情", root, new Vector2(0, -RowHeight - 4), new Vector2(TipWidth, 104), new Color32(244, 236, 214, 250)), UiSkin.Look.Paper);
-            tipName = PracticeText("技能名", practiceTip.transform, new Vector2(14, -8), new Vector2(250, 40), 25, TextAnchor.MiddleLeft);
-            tipName.fontStyle = FontStyle.Bold; tipName.color = new Color32(32, 54, 52, 255);
-            tipRoute = PracticeText("流派与阶次", practiceTip.transform, new Vector2(14, -48), new Vector2(250, 37), 18, TextAnchor.MiddleLeft);
-            tipRoute.color = new Color32(73, 94, 86, 255);
-            tipBody = PracticeText("操作与效果", practiceTip.transform, new Vector2(276, -5), new Vector2(TipWidth-292, 94), 21, TextAnchor.MiddleLeft);
-            tipBody.color = new Color32(36, 54, 54, 255);
-            tipBody.resizeTextForBestFit = true; tipBody.resizeTextMinSize = 16; tipBody.resizeTextMaxSize = 21;
-            UiSkin.NoDrop(tipName); UiSkin.NoDrop(tipRoute); UiSkin.NoDrop(tipBody);
-            practiceTip.gameObject.SetActive(false);
-            if (!ShowSkillRow)
-            {
-                practiceBar.enabled = false;
-                // the bar's painted frame is a child layer (UiSkin.Apply): it goes with the bar
-                foreach (Transform child in root) if (child.name == "边框") child.gameObject.SetActive(false);
-                foreach (var cell in practiceSlot) cell.gameObject.SetActive(false);
-                // the prompt line only carries a short notice now (冷却中, 清场后才能研习 ...), under the status strip;
-                // the standing 已清场 cue is gone with the frame (the lead, 2026-12-11)
-                practiceMessage.rectTransform.anchoredPosition = new Vector2(4, -StatusCell - 10);
-            }
+            // the strip has no frame of its own: the slots stand on the room (the frame would show the empty space)
+            practiceBar.enabled = false;
+            foreach (Transform child in root) if (child.name == "边框") child.gameObject.SetActive(false);
+            if (!ShowSkillRow) foreach (var cell in practiceSlot) cell.gameObject.SetActive(false);
+            // the prompt line only carries a short notice (冷却中, 清场后才能研习 ...) under the status strip (LateUpdate);
+            // the standing 已清场 cue stays gone (the lead, 2026-12-11)
+            BuildPadGrid(root);
             BuildStudyWidget();
             BuildStatusStrip();
         }
 
-        void ResetPracticePointer()
-        {
-            pressedSlot = -1;
-            if (practiceTip) practiceTip.gameObject.SetActive(false);
-        }
+        void ResetPracticePointer() => pressedSlot = -1;
 
         void LateUpdate()
         {
@@ -120,16 +165,21 @@ namespace ScholayGame
             float top = Mathf.Max(0, corner.y - canvasRect.rect.yMax);
             float right = Mathf.Max(0, corner.x - canvasRect.rect.xMax);
             combatRow.anchoredPosition = new Vector2(RowLeft, top - RowTop);
-            // Leave the boss health and poise visible while inspecting a skill.
-            practiceTip.rectTransform.anchoredPosition = new Vector2(0, bossRoot.activeSelf ? -800f - top : -RowHeight - 4);
-            practiceMessage.enabled = !practiceTip.gameObject.activeSelf;
+            // 触屏: the row of skills lies along the top, the hero's face and health under it
+            if (TouchPad.HeroUnderRow is { } under && RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasRect, new Vector2(screen.xMin + under.x * TouchPad.UnitNow, screen.yMax - under.y * TouchPad.UnitNow), practiceCamera, out var spot))
+                combatRow.anchoredPosition = new Vector2(spot.x - canvasRect.rect.xMin, spot.y - canvasRect.rect.yMax);
+            BlockLift = top;
+            // under the strip: the teammates' rows in co-op, then the prompt line
+            bool team = false;
+            if (teamPanel) foreach (Transform row in teamPanel) team |= row.gameObject.activeSelf;
+            practiceMessage.rectTransform.anchoredPosition = new Vector2(4, -UnderSkillRow - (team ? TeamSide + 4 : 0));
             wavePanel.rectTransform.anchoredPosition = new Vector2(1920 - 32 - wavePanel.rectTransform.rect.width + right, -963 - top);
         }
 
         int HitPractice(Image[] items, Vector2 position)
         {
             for (int i = 0; i < items.Length; i++)
-                if (RectTransformUtility.RectangleContainsScreenPoint(items[i].rectTransform, position, practiceCamera)) return i;
+                if (items[i].gameObject.activeInHierarchy && RectTransformUtility.RectangleContainsScreenPoint(items[i].rectTransform, position, practiceCamera)) return i;
             return -1;
         }
 
@@ -141,12 +191,23 @@ namespace ScholayGame
         int ReadPracticeMouse(PracticeSkillBook book)
         {
             var mouse = Mouse.current;
-            if (!ShowSkillRow || mouse == null || LanMenu.BlocksInput || (level.Story && level.Story.Showing))
+            bool arranging = LanMenu.ArrangingRow;
+            if (!ShowSkillRow || mouse == null || (LanMenu.BlocksInput && !arranging) || (level.Story && level.Story.Showing))
             {
                 ResetPracticePointer();
                 return -1;
             }
             int slot = HitPractice(practiceSlot, mouse.position.ReadValue());
+            if (arranging)
+            {   // 暂停里只换位置，不放招
+                if (mouse.leftButton.wasPressedThisFrame) pressedSlot = slot;
+                if (mouse.leftButton.wasReleasedThisFrame)
+                {
+                    if (Dragging(pressedSlot, slot) && player.SwapNumberKeys(pressedSlot, slot)) GameAudio.Play(GameAudio.Cue.Click);
+                    pressedSlot = -1;
+                }
+                return slot;
+            }
             if (mouse.leftButton.wasPressedThisFrame)
             {
                 if (slot>=0 && RhinoMachines.CanAimDetonation(player,book.At(slot)?.id))
@@ -168,25 +229,25 @@ namespace ScholayGame
 
         // A press on one number-key slot (7-9) let go over another trades their moves; a click still casts.
         static bool Dragging(int from, int over) => from >= SkillLoadout.Cores && over >= SkillLoadout.Cores && from != over;
-        const string DragHint = "松开鼠标，两个数字键的招式互换位置";
 
         void UpdatePracticeBar()
         {
             var book = player.CampSkillBar;
             if (book == null) return;
             int hover = ReadPracticeMouse(book);
-            var growth = level.SoloGrowth;
+            LayoutSkillRow(i => book.At(i)?.skill != null, player.RunGrowth);
+            int pointing = player.PadPointing;
+            ShowPadGrid(pointing, pointing >= 0 || player.PadAiming);
             for (int i = 0; i < PracticeSlots; i++)
             {
                 var card = book.At(i);
                 var skill = card?.skill;
                 int route = card != null && PracticeSkillBook.TryFind(player.Def.id, card.id, out int cardRoute, out _) ? cardRoute : -1;
-                practiceStripe[i].enabled = card != null && route >= 0;
-                if (route >= 0) practiceStripe[i].color = SkillIconArt.Colors[route / 2];
+                practiceStripe[i].enabled = skill != null && route >= 0;
+                if (route >= 0) practiceStripe[i].color = RouteColor(route);
                 practicePassive[i].SetActive(skill?.passive == true);
-                SetTapBadge(i, skill?.passive == true ? null : TapBadge.Of(card?.id));
                 practiceIcon[i].sprite = card?.icon;
-                practiceIcon[i].enabled = card?.icon;
+                practiceIcon[i].enabled = skill != null && card.icon;   // an unlearned move leaves its stone empty
                 practiceName[i].text = card == null ? "" : string.IsNullOrEmpty(card.name) ? "待定" : card.name;
                 practiceName[i].color = skill == null ? new Color32(161, 173, 162, 255) : Ink;
                 bool recast = skill != null && RhinoMachines.CanAimDetonation(player, card.CommandId);
@@ -196,56 +257,30 @@ namespace ScholayGame
                     ((player.rhinoRapid && player.rhinoRapid.IsUsing(skill)) || (player.rhinoGatling && player.rhinoGatling.IsUsing(skill)) ||
                      (player.TryGetComponent<FireSupply>(out var fire) && fire.IsUsing(skill)) ||
                      (player.TryGetComponent<ComboStance>(out var stance) && stance.IsUsing(skill)));
-                practiceTime[i].text = card != null && book.Limited && skill == null ? "未习得" :
-                    recast ? "再按瞄准" : casting ? "施法中" : cd > 0 ? Skill.CooldownText(cd) : active ? "生效中" : "";
-                practiceTime[i].color = recast || casting || active ? new Color32(255, 222, 150, 255) :
-                    skill == null ? new Color32(205, 212, 200, 255) : Color.white;
-                practiceIcon[i].color = skill == null ? new Color(1f,1f,1f,.45f) :
-                    cd > 0 && !recast ? new Color(.60f,.60f,.64f,1f) : Color.white;
-                practiceCd[i].rectTransform.sizeDelta = new Vector2(PracticeSlotW, recast ? 0f : PracticeSlotH * (skill?.CooldownFraction ?? 0f));
-                bool pad = Gamepad.current != null && player.padSlot == i;
+                // only the cooldown seconds stay as digits; 未习得 is the empty stone, 再按 / 施法 / 生效 the gold frame
+                practiceTime[i].text = recast || casting ? "" : Skill.CooldownText(cd);
+                practiceTime[i].color = Color.white;
+                practiceIcon[i].color = cd > 0 && !recast ? new Color(.60f,.60f,.64f,1f) : Color.white;
+                practiceCd[i].rectTransform.sizeDelta = new Vector2(PracticeArt, recast ? 0f : PracticeArt * (skill?.CooldownFraction ?? 0f));
+                bool pad = pointing >= 0 && i == SkillLoadout.Cores + pointing;
                 bool held = i == pressedSlot && Dragging(pressedSlot, hover);
-                practiceSlot[i].color = i == hover || pad || held || (skill != null && player.LastSkill == skill) ? new Color32(24, 92, 46, 255) : UiSkin.SlotFill;
+                bool pointed = i == hover || pad || held, last = skill != null && player.LastSkill == skill;
+                LightSlot(i, pointed, last);
+                NoteSlotMove(i, card?.id, skill != null);
+                UpdateSlotMarks(i, recast || casting || active, card != null && book.Limited && skill == null);
             }
+            UpdateOffRow(player.RunGrowth);
             if (noticeLeft > 0) noticeLeft -= Time.unscaledDeltaTime;
-            practiceMessage.text = Dragging(pressedSlot, hover) ? DragHint : noticeLeft > 0 ? notice : ShowSkillRow ? studyCue : "";
-            UpdateStatusStrip(player.Status);
-            var item = hover >= 0 ? book.At(hover) : null;
-            practiceTip.gameObject.SetActive(item != null);
-            if (item == null) return;
-            tipName.text = string.IsNullOrEmpty(item.name) ? "待定" : item.name;
-            tipRoute.text = (item.skill?.passive == true ? item.origin + " · 被动" : item.origin) + "　" + PlayerController.TriggerHint(hover);
-            string command = GameSettings.ComboCommands ? SkillCommandCatalog.Label(item.CommandId) : "";
-            string detail = string.IsNullOrEmpty(command) ? item.description : "搓招：" + command + "　" + item.description;
-            if (growth != null && PracticeSkillBook.TryFind(player.Def.id, item.id, out int itemRoute, out int itemStage) &&
-                SkillLoadout.Playable(player.Def.id, itemRoute, itemStage))
-            {
-                int rank = growth.Level(itemRoute, itemStage);
-                tipName.text += rank > 0 ? $"  Lv.{rank}" : "";
-                detail = rank > 0 ? RunSkillTuning.Describe(item.id, rank) + "　" + detail : "清场后研习可学。 " + detail;
-            }
-            else if (item.skill == null) detail = "此槽位尚未开放。 " + detail;
-            tipBody.text = detail;
+            practiceMessage.text = noticeLeft > 0 ? notice : "";   // the standing 已清场 cue stays gone (2026-12-11)
+            UpdateStatusStrip(StatusesOf(player.Status));
         }
 
-        // 「点 J」/「点 K」 chip in the slot's top-right corner (TapBadge); the 被动 mark uses the same corner for passives.
-        Text BuildTapBadge(Transform cell)
-        {
-            var chip = UiSkin.Apply(Box("点按角标", cell, new Vector2(PracticeSlotW - 37, -3), new Vector2(34, 20), new Color32(8, 20, 17, 215)), UiSkin.Look.Chip, .7f);
-            chip.raycastTarget = false;
-            var text = PracticeText("点按", chip.transform, Vector2.zero, new Vector2(34, 20), 13, TextAnchor.MiddleCenter);
-            text.fontStyle = FontStyle.Bold;
-            text.color = new Color32(255, 222, 150, 255);
-            chip.gameObject.SetActive(false);
-            return text;
-        }
+        static Color RouteColor(int route) => RuneArt.Ready ? RouteInlay[route / 2] : SkillIconArt.Colors[route / 2];
 
-        void SetTapBadge(int i, string label)
+        void LightSlot(int i, bool pointed, bool last)
         {
-            var chip = practiceTap[i] ? practiceTap[i].transform.parent.gameObject : null;
-            if (!chip) return;
-            chip.SetActive(label != null);
-            if (label != null) practiceTap[i].text = label;
+            if (practiceLit[i]) RuneArt.Alpha(practiceLit[i], pointed ? 1f : last ? .5f : 0f);
+            else if (pointed || last) practiceSlot[i].color = new Color32(24, 92, 46, 255);
         }
     }
 }

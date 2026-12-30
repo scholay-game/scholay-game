@@ -11,8 +11,10 @@ namespace ScholayGame
     public partial class LevelDirector : MonoBehaviour
     {
         public GameAssets assets;
-        public const float RoomMinX = -9.6f, RoomMaxX = 38.4f;      // 48 units = 2.5 screens
-        public const float PlayerMinX = -8.8f, PlayerMaxX = 37.7f;
+        public static float RoomMinX => RoomSpace.MinX;      // 48 units = 2.5 screens; the camp is wider (RoomSpace)
+        public static float RoomMaxX => RoomSpace.MaxX;
+        public static float PlayerMinX => RoomSpace.MinX + .8f;
+        public static float PlayerMaxX => RoomSpace.MaxX - .7f;
         public const float ExitX = 36.6f;
         // spawn spots (x, depth) laid out on the old 3-deep floor and spread over the deeper one (DepthBody.Stretch)
         static readonly Vector2[] Wave1 = Stretched(new Vector2(4f, 1.0f), new Vector2(7.5f, 2.2f), new Vector2(10f, 0.5f));
@@ -53,7 +55,12 @@ namespace ScholayGame
         internal readonly List<PlayerController> Heroes = new();
         readonly Dictionary<int, PlayerController> soloReserves = new();
         public int Wave { get; private set; }
-        public int TotalWaves => !CampaignMode ? 2 : Node.kind == NodeKind.Normal || Node.kind == NodeKind.Elite ? 2 : Node.kind == NodeKind.Hub || Node.kind == NodeKind.Interlude ? 0 : 1;
+        public int TotalWaves => !CampaignMode ? 2 : Node.revisit || Calm(Node.kind) ? 0 :
+            Node.kind == NodeKind.Normal ? 2 : Node.kind == NodeKind.Elite ? ChallengeWaves :
+            Node.kind == NodeKind.Hub || Node.kind == NodeKind.Interlude ? 0 : 1;
+
+        /// The maze's rooms without a fight yet (phase 1 shells): their doors open as the party walks in.
+        internal static bool Calm(NodeKind k) => k == NodeKind.Curio || k == NodeKind.Shop || k == NodeKind.Chest || k == NodeKind.Story || k == NodeKind.Fixed || k == NodeKind.Supply;
 
         /// Campaign mode (CAMPAIGN.md): the room, enemies and boss come from CampaignState. Off for the legacy playtest,
         /// which stages its own checks in the first Scola corridor (c1a).
@@ -62,9 +69,10 @@ namespace ScholayGame
         public CampaignState.Node Node { get; private set; }
         internal bool SoloCampaign => !LanSession.Active && CampaignMode;
         internal bool SoloCampaignCamp => SoloCampaign && Node.kind == NodeKind.Hub;
-        public string CurrentRoom { get; private set; } = RoomId;
+        public string CurrentRoom { get => currentRoom; private set => currentRoom = SideDoorRoom = value; }
+        string currentRoom = RoomId;
         public string RoomLabel { get; private set; } = "";
-        public StoryCard Story { get; private set; }
+        public StoryStage Story { get; private set; }
         public Enemy CampaignBoss { get; private set; }
         float advanceIn = -1f;
         public bool Cleared { get; private set; }      // all waves dead, exit open
@@ -75,14 +83,14 @@ namespace ScholayGame
         internal int NextApproachOrder() => approachOrder++;
 
         Transform world, actors, rig, parallax;
-        SpriteRenderer door, doorGlow;
+        SpriteRenderer door;
         LevelHud hud;
         float waveDelay = -1f, restartIn = -1f;
         bool fallen;   // the death below was handled: the drop is made once, however long the fade to the restart takes
 
         public int EnemiesAlive
         {
-            get { if (lan && !LanSession.IsHost) return lan.ReplicaEnemyCount; int n = 0; foreach (var e in Enemy.All) if (e.Living) n++; return n; }
+            get { if (lan && !LanSession.IsHost) return lan.ReplicaEnemyCount; int n = pendingSpawns; foreach (var e in Enemy.All) if (e.Living && !e.FleeWaiting) n++; return n; }
         }
 
         LanWorld lan;
@@ -107,6 +115,7 @@ namespace ScholayGame
                     NodeKind.Hub => $"{PlaythroughName(s.playthrough)} · 无主之地 · ",
                     NodeKind.Final => $"{PlaythroughName(s.playthrough)} · 终战 · ",
                     NodeKind.Normal when s.FirstChapterPracticeRoom => $"{PlaythroughName(s.playthrough)} · 第 1 章 斯科拉 · 操场试招 · ",
+                    _ when Node.revisit => $"{PlaythroughName(s.playthrough)} · 第 {Node.chapter.number} 章 {Node.chapter.name} · {KindName(Node.kind)}（已清） · ",
                     _ => $"{PlaythroughName(s.playthrough)} · 第 {Node.chapter.number} 章 {Node.chapter.name} · {KindName(Node.kind)} · ",
                 };
             }
@@ -114,14 +123,23 @@ namespace ScholayGame
             actors = new GameObject("Actors").transform;
             dropView = ResourceDropView.Attach(world);
             gameObject.AddComponent<NpcConversation>();
+            gameObject.AddComponent<BystanderTalk>();
             BuildCamera();
             if (lan && !LanSession.IsHost) return; // Wait for the host to identify the room.
             BuildRoom();
+            if (CampaignMode) BuildMazeDoors();
+            if (CampaignMode) FireAlarmTriggers.Place(this);   // 第 1 章火警 (迷宫变换)
+            if (CampaignMode) MazeTriggerRoom.RoomBuilt(this);   // 第 2、6 章: is it this room's turn (its two doors stand from now)
+            if (CampaignMode) MazeFlood.RoomBuilt(this);   // 第 3 章水位警报: the challenge room's clock
+            if (CampaignMode) MazeBout.RoomShown();   // 第 2 章: a bout decided here before stands decided behind the glass
+            if (CampaignMode) MazeTuring.RoomBuilt(this);   // 第 4 章图灵测试房 (the host's; a guest's in LoadRemoteRoom)
+            BeginRoomPlay();                                   // 第 7 阶段房间线: 挑战房 … (LevelDirector.Rooms)
             if (lan) lan.SpawnParty();
             else
             {
                 int selected = Mathf.Clamp(CampaignState.Current.soloCharacter, 0, CharacterDef.Roster.Count - 1);
                 SpawnPlayer(0, selected);
+                if (CampaignMode) PlaceAtMazeArrival(Player);
                 // The legacy combat regression stages individual moves on an empty floor.
                 if (!LevelAutopilot.Requested)
                     for (int i = 0; i < CharacterDef.Roster.Count; i++)
@@ -156,17 +174,25 @@ namespace ScholayGame
             BeginRoomGrowth();
             GameAudio.Room(CampaignMode ? Node.kind : NodeKind.Normal);
             if (!CampaignMode) { if (AutoWaves) SpawnWave(1); return; }
+            bool won = CampaignState.Current.roomWon;   // come back to a room already won (CampaignState.Resume)
+            if (!lan && LanMenu.CampPractice == null) CampaignState.Current.MarkRoom(won);
             StoryCollection.RestoreSoloFinaleReward();
-            Story = hud.gameObject.AddComponent<StoryCard>();
-            Story.Init(assets, Player);
+            Story = StoryStage.Build(this, rig, Player);
+            if (Node.cell != null && Node.kind != NodeKind.Hub && !SceneWaits && LanMenu.CampPractice == null) DropInByLadder();
+            BeginGearStall();
+            DropStartCrate();
             if (Node.kind == NodeKind.Hub)
             {
                 BeginCampStory();
+                if (!lan) CampaignState.Current.ResetRunHealth();   // the camp rests the party (co-op resets per seat itself)
                 if (!lan) CampTrainingRange.Attach(this);
-                OpenExit();
-                StartCoroutine(ShowCampHint());
+                OpenExit();   // the exit's lit door is the way on: no banner (第五张清单删字)
+                if (LanMenu.CampPractice == null) ThrownOnThePad();
             }
             else if (Node.kind == NodeKind.Interlude) BeginInterlude();
+            else if (Node.revisit) OpenQuietly();             // a maze room cleared before: doors open, nothing to win again
+            else if (Calm(Node.kind)) { OpenExit(); BeginRoomStory(); }
+            else if (won) OpenExit();   // nobody left to fight: its prizes again, by the same dice
             else
             {
                 if (AutoWaves) SpawnWave(1);
@@ -174,36 +200,19 @@ namespace ScholayGame
             }
         }
 
-        IEnumerator ShowCampHint()
-        {
-            // Start the banner timer when the opening has released the controls.
-            while (Story.Showing) yield return null;
-            if (LanMenu.CampPractice != null)
-            {
-                hud.Banner("营地试炼 · J 攻击木人", 2f);
-                yield break;
-            }
-            var saved = CampaignState.Current;
-            var next = Campaign.Chapter(saved.nextChapter);
-            string departure = saved.restingAtCamp
-                ? (saved.chapter <= Campaign.Chapters.Length ? $"向右出发：继续第 {saved.chapter} 章" : "向右出发：继续终战")
-                : next != null ? $"向右出发：第 {next.number} 章 {next.place}" : "向右出发：周目终战";
-            if (lan) departure += "\n（队友到齐后一起出发）";
-            hud.Banner(departure, 3f);
-        }
-
         static string PlaythroughName(int p) => p <= Campaign.Playthroughs ? $"{"一二三"[p - 1]}周目" : "循环";
-        static string KindName(NodeKind k) => k switch
+        internal static string KindName(NodeKind k) => k switch
         {
             NodeKind.Normal => "普通房", NodeKind.Elite => "精英房", NodeKind.Fun => "物理实验室", NodeKind.Boss => "关底",
-            NodeKind.Interlude => "过渡", _ => "",
+            NodeKind.Interlude => "过渡", NodeKind.Curio => "趣味房", NodeKind.Shop => "商人", NodeKind.Chest => "宝箱房",
+            NodeKind.Story => "剧情房", NodeKind.Fixed => "操场", NodeKind.Supply => "补给房", _ => "",
         };
 
         /// A non-combat character standing in the room (hub residents, the tapir while he travels with the party).
         public GameObject SpawnNpc(string prefix, float x, float depth) =>
             SpawnNpc(prefix, x, depth, prefix == "tapir" ? Resident.Tapir : Resident.Lookout);
 
-        GameObject SpawnNpc(string prefix, float x, float depth, Resident role)
+        internal GameObject SpawnNpc(string prefix, float x, float depth, Resident role)
         {
             var clip = assets.Clip(prefix + "-idle");
             if (!clip) return null;
@@ -232,20 +241,35 @@ namespace ScholayGame
             if (!cam.GetComponent<CameraFit>()) cam.gameObject.AddComponent<CameraFit>();
         }
 
-        internal const float SchoolExitMinDepth = DepthBody.MaxDepth - .75f;
+        internal const float SchoolExitMinDepth = DepthBody.StandardDepth - .75f;
+
+        Transform backdrop;
+        /// The scene's own layers, for co-op to hide the party room's things while this machine shows another room.
+        internal Transform WorldRoot => world;
+        internal LevelHud Hud => hud;
+        internal Transform ActorsRoot => actors;
+        internal Transform Backdrop => backdrop;
+        internal bool IsMazeDoorGlow(Transform t)
+        {
+            foreach (var g in mazeDoorGlows.Values) if (g && g.transform == t) return true;
+            foreach (var m in mazeDoorMarkers.Values) if (m && m.transform == t) return true;
+            if (mazeNoDoor && mazeNoDoor == t) return true;
+            return false;
+        }
 
         void BuildRoom()
         {
+            var art = assets ? (CampaignMode ? assets.Room(CurrentRoom) : null) ?? assets.room : null;
+            RoomSpace.Use(art);
             float front = DepthBody.FloorY, back = DepthBody.ScreenY(DepthBody.MaxDepth) + 0.3f;
             float w = RoomMaxX - RoomMinX, cx = (RoomMinX + RoomMaxX) / 2f;
-            bool schoolExit = CampaignMode && CampaignState.Current.FirstChapterPracticeRoom;
-            float matFront = schoolExit ? Floor.Point(ExitX, SchoolExitMinDepth).y : front;
-            float matBack = schoolExit ? Floor.Point(ExitX, DepthBody.MaxDepth).y : back;
-            var art = assets ? (CampaignMode ? assets.Room(CurrentRoom) : null) ?? assets.room : null;
             if (art && art.HasArt)
             {   // painted room (game-assets/scenes/<room>); the blocks below are the placeholder fallback
-                var painted = PaintedRoom.Build(art, world, ExitX, matFront, matBack);
-                parallax = painted.parallax; door = painted.doorLamp; doorGlow = painted.doorGlow;
+                backdrop = new GameObject("背景").transform;   // its own parent, so co-op can swap it (ShowMazeRoom)
+                backdrop.SetParent(world, false);
+                var painted = PaintedRoom.Build(art, backdrop, ExitX);
+                parallax = painted.parallax; door = painted.doorLamp;
+                if (Camp.Here) Camp.Build(this, backdrop);
                 return;
             }
             // far layer (parallax): pale lab skyline blocks
@@ -306,7 +330,6 @@ namespace ScholayGame
             WorldUtil.Rect(world, "RightWall", new Vector3(RoomMaxX + 2f, wallMid, 0), new Vector2(4f, 16f), new Color32(0x37, 0x59, 0x53, 0xFF), 2000);
             WorldUtil.Rect(world, "DoorFrame", new Vector3(ExitX, back + 1.25f, 0), new Vector2(2.2f, 2.5f), new Color32(0x3A, 0x4E, 0x48, 0xFF), -24);
             door = WorldUtil.Rect(world, "Door", new Vector3(ExitX, back + 1.15f, 0), new Vector2(1.8f, 2.3f), new Color32(0xB8, 0x5C, 0x4A, 0xFF), -23);
-            doorGlow = WorldUtil.Rect(world, "DoorMat", new Vector3(ExitX, (matFront + matBack) / 2f, 0), new Vector2(2.2f, matBack - matFront), new Color(1f, 0.95f, 0.6f, 0f), -19);
         }
 
         /// Dev / art checks: rebuild only the painted room around the actors with another room's art (DevApi "roomart").
@@ -314,10 +337,12 @@ namespace ScholayGame
         {
             var art = assets ? assets.Room(room) : null;
             if (!art || !art.HasArt) return false;
+            RoomSpace.Use(art);
             for (int i = world.childCount - 1; i >= 0; i--) Destroy(world.GetChild(i).gameObject);
             foreach (var c in world.GetComponents<RuntimeSprites>()) Destroy(c);
-            var painted = PaintedRoom.Build(art, world, ExitX, DepthBody.FloorY, DepthBody.ScreenY(DepthBody.MaxDepth));
-            parallax = painted.parallax; door = painted.doorLamp; doorGlow = painted.doorGlow;
+            var painted = PaintedRoom.Build(art, world, ExitX);
+            parallax = painted.parallax; door = painted.doorLamp;
+            CurrentRoom = room;   // the maze's doors are laid from this painting's own patches
             return true;
         }
 
@@ -328,10 +353,14 @@ namespace ScholayGame
             CurrentRoom = room;
             RoomLabel = label;
             BuildRoom();
+            if (CampaignMode) BuildMazeDoors();
+            if (CampaignMode) MazeBout.RoomShown();
+            MazeFlood.RoomLoaded();   // 第 3 章水位: the host says whether this room floods
+            if (CampaignMode) MazeTuring.RoomBuilt(this);   // 第 4 章图灵测试房: every machine builds it from the seed
+            BeginRoomPlay();
             BuildHud();
-            // guests draw the host's story pages from their own copy of the script (LanWorld.SyncStory)
-            Story = hud.gameObject.AddComponent<StoryCard>();
-            Story.Init(assets, null);
+            // guests act the host's story rows from their own copy of the script (LanWorld.SyncStory)
+            Story = StoryStage.Build(this, rig, null);
         }
 
         internal PlayerController SpawnPlayer(int seat, int character)
@@ -340,7 +369,9 @@ namespace ScholayGame
             go.transform.SetParent(actors);
             var body = go.AddComponent<DepthBody>();
             body.x = -6f + (seat % 2) * 0.9f; body.depth = DepthBody.Stretch(1.2f + (seat / 2) * 0.65f);
+            if (Camp.Here) { var at = Camp.Arrival(seat); body.x = at.x; body.depth = at.y; }
             body.shadow = WorldUtil.Shadow(go.transform, 0.7f);
+            WalkGuard.Attach(go);
             go.AddComponent<LayeredCharacterView>();
             var actor = go.AddComponent<PlayerController>();
             actor.minX = PlayerMinX; actor.maxX = PlayerMaxX;
@@ -369,7 +400,7 @@ namespace ScholayGame
             return -1;
         }
 
-        PlayerController AddSoloCompanion(int character)
+        internal PlayerController AddSoloCompanion(int character)
         {
             int slot = OpenCompanionSlot();
             if (slot < 0) return null;
@@ -406,6 +437,7 @@ namespace ScholayGame
                 campaign.recruitedHeroes |= 1 << character;
             }
             campaign.Save();
+            PartyChangedInCamp();
             return true;
         }
 
@@ -435,6 +467,7 @@ namespace ScholayGame
             practice.soloCharacter = rosterIndex;
             if (!practice.IsRecruited(previous.CharIndex)) SendToCamp(previous);
             RunState.Begin(next, RunState.Current.Data);
+            PartyChangedInCamp();
             PracticeHeroChanged?.Invoke(next);
             return true;
         }
@@ -473,6 +506,7 @@ namespace ScholayGame
             go.AddComponent<DamageNumbers>();
             // the route has no strip in battle any more; the pause menu's route page shows it
             if (CampaignMode && LanMenu.CampPractice == null) LanMenu.RefreshRouteIfOpen();
+            if (CampaignMode && LanMenu.CampPractice == null) MazeMiniMap.Attach(rt, this);   // 示波器 (maze chapters only; co-op too)
             // co-op guests get the same HUD as the host, fed by their seat's HUD row (LanWorld.LocalSeatHud)
             hud = go.AddComponent<LevelHud>();
             hud.Init(this, assets);
@@ -493,8 +527,7 @@ namespace ScholayGame
         }
 
         /// Rebuild the level for the room the campaign moved to (or the same room after a defeat).
-        static void ReloadScene() =>
-            UnityEngine.SceneManagement.SceneManager.LoadScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex);
+        static void ReloadScene() => SceneSwap.Again();
 
         /// Endless mode (dev panel): keep this many grunts on screen, one new one every EndlessInterval seconds.
         public static int EndlessCount = 5;
@@ -520,6 +553,8 @@ namespace ScholayGame
         /// The legacy boss: the prince with a boss brain (see Enemy).
         /// Big banner across the screen (boss lines).
         public void Announce(string text, float seconds) { if (hud) hud.Banner(text, seconds); }
+        /// A banner for this machine only (its own camp.json, as what the chief sold it): a host's is not sent to the guests.
+        internal void AnnounceHere(string text, float seconds) { if (hud) hud.Banner(text, seconds, shared: false); }
 
         /// A boss outside the campaign flow (legacy room, dev panel, boss playtest). Without a prefix: the legacy boss (the prince's
         /// body with the first boss's four moves); with one: that boss with its own move list.
@@ -537,7 +572,7 @@ namespace ScholayGame
             e.halfWidth = 1.0f; e.bodyHeight = 1.9f;
             e.Init(assets, Player, x, depth);
             Spawned.Add(e);
-            FxClip.Play("aura-" + BossCatalog.Theme(e.clipPrefix), e.Body.GroundPoint, e.Body.SortingOrder + 5, width: 3.6f, seconds: 1.3f, fade: .3f, share: true);
+            e.ArriveFx();
             GameAudio.Action(GameAudio.Cue.BossArrive, e.X);
             GameFeel.Shake(0.4f, 0.4f);
             return e;
@@ -621,17 +656,19 @@ namespace ScholayGame
             {   // a co-op party meets tougher enemies (CoopScaling); their attack is the one-player game's
                 e.maxHp = Mathf.RoundToInt(e.maxHp * CoopScaling.Health(def.tier, Party));
                 if (e.isBoss) e.poiseMax = Mathf.RoundToInt(e.poiseMax * CoopScaling.BossPoise(Party));
+                e.coopParty = Party; e.coopTier = def.tier;
             }
             // bigger than the heroes for weight; a boss sizes itself from its art in Init
             if (def.tier == EnemyTier.Mob) e.visualScale = Enemy.MobScale;
             else if (def.tier == EnemyTier.Elite) e.visualScale = Enemy.EliteScale;
             e.Init(assets, Player, x, depth);
+            if (brainPack != NoBrain && def.tier != EnemyTier.Boss) e.GiveBrain(brainPack, brainArena);   // 怪物群 (Enemy.Brain.cs)
             if (registerWave && lan) LanProgress.RegisterEnemy(e);
             Spawned.Add(e);
             bool big = def.tier == EnemyTier.Boss;
             if (def.tier == EnemyTier.Elite) e.ShowAura(EliteAura(def.prefix));
-            FxClip.Play(big ? "aura-" + BossCatalog.Theme(e.clipPrefix) : "enemy-spawn", e.Body.GroundPoint, e.Body.SortingOrder + 5, width: big ? 3.6f : 1.9f,
-                        seconds: big ? 1.3f : .9f, fade: big ? .3f : 0f, share: true);
+            if (big) e.ArriveFx();
+            else FxClip.Play("enemy-spawn", e.Body.GroundPoint, e.Body.SortingOrder + 5, width: 1.9f, seconds: .9f, share: true);
             if (e.clipPrefix == "prince")
                 SkillFx.Flash(e.Body.GroundPoint + Vector3.up * .28f, new Color(1f, .70f, .27f), 2.65f, 1.15f, 1.6f, share: true, peakAt: .43f);
             GameAudio.Action(big ? GameAudio.Cue.BossArrive : GameAudio.Cue.EnemySpawn, e.X);
@@ -701,17 +738,31 @@ namespace ScholayGame
         /// single seat online.
         int Party => lan ? lan.PartySize : 1;
 
+        /// The co-op party has become smaller in the middle of a room (LanWorld.FitParty): every enemy standing there keeps its
+        /// share of health and poise on the smaller meters. What has yet to come is counted for the new size by itself.
+        internal void FitEnemies(int players)
+        {
+            foreach (var e in Enemy.All)
+                if (e && e.coopParty > players) e.FitParty(players);
+        }
+
         void CampaignWave(int n)
         {
             var c = Node.chapter;
             EnemyDef RandomMob() => c.mobs[Random.Range(0, c.mobs.Length)];
+            // now, or in a locked room's batches (Arena)
+            void Spawn(System.Action a) { if (arenaQueue != null) arenaQueue.Add(a); else a(); }
             // The chapter's mobs on `spots`, first to last: the one-player wave's `solo` of them, and more for a co-op
             // party, next to `others` enemies that are not mobs. Together the mobs pay what `paid` mobs pay (PaidWave1).
             void Mobs(IReadOnlyList<Vector2> spots, int solo, int paid, int others = 0)
             {
                 int count = Mathf.Min(CoopScaling.WaveMobs(solo, Party, others), spots.Count);
                 paid = Mathf.Min(paid, solo);
-                for (int i = 0; i < count; i++) CoopScaling.Share(SpawnCampaignEnemy(RandomMob(), spots[i].x, spots[i].y), paid, count, i);
+                for (int i = 0; i < count; i++)
+                {
+                    var def = RandomMob(); var at = spots[i]; int k = i;
+                    Spawn(() => CoopScaling.Share(SpawnCampaignEnemy(def, at.x, at.y), paid, count, k));
+                }
             }
             switch (Node.kind)
             {
@@ -721,15 +772,18 @@ namespace ScholayGame
                         FirstChapterPracticeWave(n);
                         break;
                     }
+                    if (Enemy.BrainOn) { Packs(n == 1 ? SoloWave1 : SoloWave2, n == 1 ? PaidWave1 : PaidWave2); break; }   // 分区刷怪
                     if (n == 1) Mobs(CampaignWave1, SoloWave1, PaidWave1); else Mobs(CampaignWave2, SoloWave2, PaidWave2);
                     break;
                 case NodeKind.Elite:
-                    if (n == 1) Mobs(CampaignWave1, SoloWave1, PaidWave1);
-                    else
+                    // a locked room: awake from the start, out of the floor a few at a time (Enemy.Brain.cs)
+                    if (n == 1) Arena(() => Mobs(CampaignWave1, SoloWave1, PaidWave1));
+                    else if (n < TotalWaves) Arena(() => Mobs(CampaignWave2, SoloWave2, PaidWave2));   // 撑过三波: more mobs before the elites
+                    else Arena(() =>
                     {   // the elite in the middle (more of them by playthrough, CycleBalance.Elites), EliteWaveMobs of the
                         // chapter's mobs around it; a third elite or more takes a mob's place
                         int elites = Mathf.Clamp(CycleBalance.ElitesOf(CampaignState.Current.playthrough), 0, EliteSpots.Length);
-                        for (int i = 0; i < elites; i++) SpawnCampaignEnemy(c.elite, CampaignWave2[EliteSpots[i]].x, CampaignWave2[EliteSpots[i]].y);
+                        for (int i = 0; i < elites; i++) { var at = CampaignWave2[EliteSpots[i]]; Spawn(() => SpawnCampaignEnemy(c.elite, at.x, at.y)); }
                         var free = new List<Vector2>();
                         foreach (int i in EliteRoomMobSpots)
                         {   // free unless one of this room's elites stands on it (spots 6 and up never hold an elite)
@@ -737,7 +791,7 @@ namespace ScholayGame
                             if (elite < 0 || elite >= elites) free.Add(CampaignWave2[i]);
                         }
                         Mobs(free, EliteRoomSoloMobs(elites), EliteRoomPaidMobs(elites), elites);
-                    }
+                    });
                     break;
                 case NodeKind.Fun:
                     SpawnLabCombat();
@@ -752,6 +806,91 @@ namespace ScholayGame
             }
         }
 
+        // ---------------------------------------------------------------- 怪物群：分区和分批 (第五张清单第 19–21 条)
+        const int NoBrain = int.MinValue;
+        int brainPack = NoBrain, nextPack, pendingSpawns;
+        bool brainArena;
+        /// Batches a locked room's enemies come out in, this far apart (tuning key enemy.arenaBatch; 0: all at once).
+        public static float ArenaBatchSeconds = .8f;
+        public static int ArenaBatchSize = 2;
+
+        /// An ordinary maze room: the wave's mobs in 2–3 small packs, each standing in its own patch of the room, not yet
+        /// aware of anyone (Enemy.Brain.cs). The same mobs, count and pay as before; only where and when they come at you.
+        void Packs(int solo, int paid, int exact = 0)
+        {
+            var c = Node.chapter;
+            int count = exact > 0 ? exact : Mathf.Min(CoopScaling.WaveMobs(solo, Party, 0), CoopScaling.MaxWaveCap);
+            paid = Mathf.Min(paid, solo);
+            int packs = count <= 3 ? 1 : count <= 6 ? 2 : 3;
+            // the first patch beyond a half screen from the door (Enemy.AlertRange), the last short of the far end
+            float from = 15f, to = PlayerMaxX - 5f;
+            var centres = new Vector2[packs];
+            for (int p = 0; p < packs; p++)
+            {
+                float x = packs == 1 ? (from + to) * .5f : Mathf.Lerp(from, to, p / (float)(packs - 1));
+                centres[p] = new Vector2(x + Random.Range(-1.5f, 1.5f), Random.Range(.7f, 2.3f));
+            }
+            int first = nextPack;
+            nextPack += packs;
+            for (int i = 0; i < count; i++)
+            {
+                int p = i % packs;
+                var at = centres[p] + new Vector2(Random.Range(-1.6f, 1.6f), Random.Range(-.75f, .75f));
+                float depth = DepthBody.Stretch(Mathf.Clamp(at.y, .15f, 2.85f));
+                brainPack = first + p; brainArena = false;
+                try { CoopScaling.Share(SpawnCampaignEnemy(c.mobs[Random.Range(0, c.mobs.Length)], Mathf.Clamp(at.x, PlayerMinX + 2f, PlayerMaxX - 1f), depth), paid, count, i); }
+                finally { brainPack = NoBrain; }
+            }
+        }
+
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        /// The crowd comparison (do crowd): clear the room, then `count` of the chapter's mobs, the new way (packs, not yet
+        /// aware, walked by the graph) or the old (the first wave's spots, all coming at once).
+        internal void DevCrowd(int count, bool brained)
+        {
+            foreach (var e in Enemy.All.ToArray()) if (e && !e.isBoss) Destroy(e.gameObject);
+            Spawned.RemoveAll(e => !e);
+            bool was = Enemy.BrainOn;
+            Enemy.BrainOn = brained;
+            try
+            {
+                if (brained) Packs(count, count, count);
+                else for (int i = 0; i < count && i < CampaignWave1.Length; i++)
+                    SpawnCampaignEnemy(Node.chapter.mobs[Random.Range(0, Node.chapter.mobs.Length)], CampaignWave1[i].x, CampaignWave1[i].y);
+            }
+            finally { Enemy.BrainOn = was; }
+        }
+#endif
+
+        /// A locked room's wave: everything it spawns is awake at once and comes out of the floor ArenaBatchSize at a time.
+        void Arena(System.Action spawn)
+        {
+            if (!Enemy.BrainOn) { spawn(); return; }
+            var batch = new List<System.Action>();
+            arenaQueue = batch;
+            brainPack = -1; brainArena = true;
+            try { spawn(); } finally { brainPack = NoBrain; arenaQueue = null; }
+            for (int i = 0; i < batch.Count; i++)
+            {
+                float delay = ArenaBatchSeconds * (i / Mathf.Max(1, ArenaBatchSize));
+                if (delay <= 0f) { brainPack = -1; brainArena = true; try { batch[i](); } finally { brainPack = NoBrain; } }
+                else { pendingSpawns++; StartCoroutine(SpawnLater(delay, batch[i])); }
+            }
+        }
+
+        List<System.Action> arenaQueue;
+        /// The host is still bringing a locked room's wave out of the floor (Arena): not all of it stands there yet.
+        public bool StillSpawning => pendingSpawns > 0;
+
+        System.Collections.IEnumerator SpawnLater(float delay, System.Action spawn)
+        {
+            yield return new WaitForSeconds(delay);
+            pendingSpawns--;
+            if (Completed || (lan && !LanSession.IsHost)) yield break;
+            registerWave = true; brainPack = -1; brainArena = true;
+            try { spawn(); } finally { registerWave = false; brainPack = NoBrain; }
+        }
+
         /// Mobs one player meets beside `elites` elites in an elite room's second wave: a third elite or more takes a mob's place.
         public static int EliteRoomSoloMobs(int elites) => Mathf.Max(0, EliteWaveMobs - Mathf.Max(0, elites - 2));
         /// What they pay between them, counted in mobs (PaidEliteMobs, one fewer for each elite past the second).
@@ -760,7 +899,11 @@ namespace ScholayGame
         bool registerWave;
         public void SpawnWave(int n)
         {
-            if (CampaignMode) { Wave = n; registerWave = true; try { CampaignWave(n); } finally { registerWave = false; } return; }
+            if (CampaignMode)
+            {
+                Wave = n; registerWave = true; try { CampaignWave(n); } finally { registerWave = false; }
+                return;
+            }
             Wave = n;
             foreach (var p in n == 1 ? Wave1 : Wave2) SpawnEnemy(p.x, p.y);
         }
@@ -768,11 +911,14 @@ namespace ScholayGame
         // ---------------------------------------------------------------- loop
         void Update()
         {
-            if (LanMenu.SoloPaused) return;
+            if (LanMenu.SoloPaused) { SavePerformance(); return; }
+            if (CampaignMode) ScholayCoins.Watch(CampaignState.Current);   // 肖莱币: every machine pays its own camp.json
+            if (CampaignMode && LanMenu.CampPractice == null) CampSave.SeeGear(LanMenu.LocalBag);
             if (lan && (!LanSession.IsHost || !lan.Playing || lan.CheckOutcome())) return;
             float dt = Time.unscaledDeltaTime;
             Spawned.RemoveAll(e => !e);
             EndlessTick();
+            TickPerformance();
             if (AutoWaves && Wave > 0 && !Cleared && EnemiesAlive == 0)
             {
                 if (Wave < TotalWaves)
@@ -782,41 +928,40 @@ namespace ScholayGame
                 }
                 else OpenExit();
             }
+            TickMazeShift();   // 迷宫变化: what was asked for in this room happens once it is clear
+            TickSpoils(dt);   // 首领宝箱, then the crates brought along
+            TickWayUp(dt);
             if (lan) return;
             TickSoloGrowth();
-            if (Cleared && !Completed && Player.IsAlive && !(Story && Story.Showing) && AtRoomExit(Player.Body.x, Player.Body.depth))
+            if (CampaignMode && MazeDoorsActive) { TickMazeExit(); TickMazeDoors(); }
+            else if (Cleared && !Completed && !spoils && Player.IsAlive && !SkyLift.Holding(Player) && !(Story && Story.Showing) && AtRoomExit(Player.Body.x, Player.Body.depth))
             {
                 if (LanMenu.CampPractice != null) { LanMenu.LeaveCampPractice(); return; }
                 if (CampaignMode)
                 {   // on to the next room of the campaign: save, then rebuild the level for it
                     if (!CampaignState.Current.Advance()) return;
                     advanceIn = 0.75f;   // then a quarter second of fade into the loading screen
-                    hud.Banner("前进…", 999f);
+                    if (Camp.Here) BoardFlight();
                 }
-                else hud.Banner("通关！", 999f);
                 Completed = true;
             }
-            if (advanceIn > 0 && (advanceIn -= dt) <= 0) LoadingScreen.Load(ReloadScene);
-            if (Cleared)
-            {
-                var c = doorGlow.color; c.a = 0.18f + 0.12f * Mathf.Sin(Time.unscaledTime * 5f); doorGlow.color = c;
-            }
+            if (advanceIn > 0 && (CampFlight.Running ? CampFlight.Over : (advanceIn -= dt) <= 0)) { advanceIn = -1f; LoadingScreen.Load(ReloadScene); }
             if (!Player.IsAlive)
             {   // defeat: restart the room after a moment (Enter restarts at once)
                 if (!fallen)
                 {   // back to camp: the carried 经费 is gone; resources and skill levels stay
                     fallen = true;
                     restartIn = 3.5f;
-                    string msg = "倒下了…";
+                    if (CampaignMode && LanMenu.CampPractice == null && Node.cell != null)
+                        SkyLift.Claw(world, Heroes.FindAll(h => h && h.gameObject.activeInHierarchy));   // 迦翌学妹's claw takes the party home
                     if (CampaignMode && LanMenu.CampPractice == null)
                     {
-                        int lost = RunState.Current?.ReturnToCamp() ?? 0;
-                        if (lost > 0) msg += $" 经费 {lost} 清零";
-                        CampaignState.Current.RestAtCamp();
+                        RunState.Current?.ReturnToCamp();
+                        // the run is over (主创 2026-12-17): back to the camp, and the next departure starts chapter 1 again
+                        CampaignState.Current.Fall();
                         CampaignState.Current.Save();
-                        msg += " · 即将返回营地";
                     }
-                    hud.Banner(msg, 999f);
+                    FallVeil.Show(transform);   // no words (the lead, 12-18): the screen darkens with the hurt sound
                 }
                 else if (RestartEnabled && (restartIn -= dt) <= 0) LoadingScreen.Load(ReloadScene);   // asked again each frame of the fade: harmless
             }
@@ -830,16 +975,20 @@ namespace ScholayGame
         {
             if (announce && (!CampaignMode || !Peaceful)) GameAudio.Play(GameAudio.Cue.Clear);
             Cleared = true;
-            if (door) door.color = new Color32(0x7F, 0xE0, 0xC8, 0xFF);
+            if (door && !LeavesByLadder) door.color = new Color32(0x7F, 0xE0, 0xC8, 0xFF);
             ShowMerchant();
         }
 
         public void OpenExit()
         {
             if (Cleared) return;
+            BeginSpoils();   // 表现: judged first, so that every save from here on has the same colours
+            // leaving from here on comes back to the room as it is now, before its prizes fall (co-op: LanProgress.RoomCleared)
+            if (!lan && CampaignMode && !Peaceful && LanMenu.CampPractice == null && !CampaignState.Current.roomWon)
+                CampaignState.Current.MarkRoom(won: true);
             if (!CampaignMode || !Peaceful) GameAudio.Play(GameAudio.Cue.Clear);
             Cleared = true;
-            if (lan && LanSession.IsHost) lan.RoomCleared();
+            if (lan && LanSession.IsHost) { lan.RoomCleared(); LanRoomGear(); }
             if (!lan) SoloRoomGrowth();
             ShowMerchant();
             if (!lan && Player.IsAlive)
@@ -849,34 +998,43 @@ namespace ScholayGame
                 foreach (var hero in Heroes)
                     if (hero && hero.isActiveAndEnabled && hero.IsAlive) hero.VictoryPose();
             if (!lan && CampaignMode && LanMenu.CampPractice == null) LanProgress.AwardSoloRoom(Player, CampaignState.Current);
-            door.color = new Color32(0x7F, 0xE0, 0xC8, 0xFF);
-            if (!CampaignMode) { hud.Banner("通关！出口已打开 →", 3f); return; }
-            if (!(Story && Story.Showing))   // no banner across a scene already playing (the mandrill's end)
-            {
-                if (Node.kind == NodeKind.Fun)
-                    hud.Banner("实战测验完成，向右挑战首领 →", 3.5f);
-                else if (Node.kind == NodeKind.Boss || Node.kind == NodeKind.Final)
-                    hud.Banner($"击败 {Node.boss.name}！出口已打开 →", 3f);
-                else if (Node.kind == NodeKind.Normal && CampaignState.Current.FirstChapterPracticeRoom)
-                    hud.Banner("试招完成 · 从右上方的门进入下一间 ↗", 3.5f);
-                else if (!Peaceful)
-                    hud.Banner("清场！出口已打开 →", 2.5f);
-            }
+            if (!lan) SoloRoomGear();
+            if (CampaignMode) MazeFlood.RoomCleared(this);   // 第 3 章水位警报
+            if (CampaignMode) MazeTriggerRoom.RoomCleared(this);   // 第 2 章黑拳台, 第 6 章日影: decided as the room is won
+            if (door && !LeavesByLadder) door.color = new Color32(0x7F, 0xE0, 0xC8, 0xFF);   // a won boss room is left by the ladder (WayUp)
+            SoloFunClearGear();
+            // no banner (the lead, 12-18: no words in play): the clear sound, the exit lamp turning green and the doors
+            // lighting up say the room is open; a boss's own death effect and sound say it fell
+            if (!CampaignMode) return;
+            // the rest of the four come in behind the party and wait by the exit (camp and interludes place their own)
+            // (7g: by the air-drop crate when one fell, where every player goes; each says a line for the chapter, BystanderTalk)
+            // (a chapter's boss room: with the 首领宝箱, TickSpoils, unless a scene needs them first)
+            if (spoils) { if (spoilsPlaced = BossSceneToTell) PlaceBystanders(Gathering.Entrance, walkIn: true); }
+            else if (Node.kind != NodeKind.Hub && Node.kind != NodeKind.Interlude) PlaceBystanders(CrateLanding != null ? Gathering.Crate : LeavesByLadder ? Gathering.Entrance : Gathering.Exit, walkIn: true);
             if (!lan || LanSession.IsHost) ClearedStory();
         }
 
         /// The camp and the interlude rooms: nobody to fight, nothing to win.
-        internal bool Peaceful => CampaignMode && (Node.kind == NodeKind.Hub || Node.kind == NodeKind.Interlude);
+        internal bool Peaceful => CampaignMode && (Node.kind == NodeKind.Hub || Node.kind == NodeKind.Interlude || Node.revisit || Calm(Node.kind));
 
         bool cameraPlaced;
+        float leaned;   // DoorWalk.Lean as the camera has it
         void LateUpdate()
         {
             // a fixed-size camera follows this machine's hero, left/right and up/down; the far layer drifts slower (parallax)
             if (!parallax) return;
             if (!cameraPlaced) { SnapCamera(); return; }
+            if (Story && Story.Theatre && Story.Theatre.Frame(out var staged))
+            {   // the story has the camera
+                rig.position = new Vector3(staged.x, staged.y, 0); leaned = 0f;
+                parallax.position = new Vector3(staged.x * .35f, staged.y * .35f, 0);
+                return;
+            }
             var want = CameraTarget();
+            if (GlanceTarget(out var look)) want = look;   // 迷宫变化: a look at a door that changed out of sight
             float k = 1f - Mathf.Pow(0.002f, Time.unscaledDeltaTime);
-            var at = Vector2.Lerp(rig.position, want, k);
+            var at = Vector2.Lerp(rig.position - Vector3.right * leaned, want, k);
+            leaned = DoorWalk.Lean; at.x += leaned;
             rig.position = new Vector3(at.x, at.y, 0);
             parallax.position = new Vector3(at.x * 0.35f, at.y * 0.35f, 0);
         }
@@ -885,7 +1043,7 @@ namespace ScholayGame
         public void SnapCamera()
         {
             if (!parallax || (!lan && !Player)) return;
-            var want = CameraTarget(snap: true);
+            var want = CameraTarget(snap: true); leaned = DoorWalk.Lean; want.x += leaned;
             rig.position = new Vector3(want.x, want.y, 0);
             parallax.position = new Vector3(want.x * 0.35f, want.y * 0.35f, 0);
             cameraPlaced = true;
@@ -907,6 +1065,7 @@ namespace ScholayGame
             float hero = lan ? lan.ViewX : Player.Body.x;
             float depth = lan ? lan.ViewDepth : Player.Body.depth;
             float lo = RoomMinX + half, hi = RoomMaxX - half;
+            if (CampFlight.Look is { } pad) return new Vector2(Mathf.Clamp(pad.x, lo, hi), CameraY(DepthBody.MaxDepth));
             // the band lives in clamped camera space, so against a room wall the hero does not first have to walk back
             // through a band the camera never showed
             if (snap) cameraFocusX = hero;
@@ -929,8 +1088,18 @@ namespace ScholayGame
             return Mathf.Clamp(feet + Chest, low, high);
         }
 
-        internal bool AtRoomExit(float x, float depth) =>
+        internal bool AtRoomExit(float x, float depth) => Camp.Here ? CampPad.SoloAboard : !LeavesByLadder &&
             x >= ExitX - .9f && (!CampaignMode || !CampaignState.Current.FirstChapterPracticeRoom || depth >= SchoolExitMinDepth);
+
+        /// Test helper: put a hero where it leaves the room: the right end, aboard at the camp's landing pad, or up the ladder
+        /// of a won boss room (at once when it hangs, else as soon as it does).
+        internal static void StandAtExit(PlayerController p, float depth = float.NaN)
+        {
+            if (Camp.Here) CampPad.TestBoard(p, press: true);
+            else if (FindFirstObjectByType<LevelDirector>() is { LeavesByLadder: true } d) { if (!d.atLadder.Contains(p)) d.atLadder.Add(p); }
+            else if (float.IsNaN(depth)) p.Body.x = ExitX;
+            else p.Teleport(ExitX, depth, 1f);
+        }
 
         /// Test helper: remove every enemy at once.
         public void ClearEnemies()

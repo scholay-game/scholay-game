@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: duiker-bed-idle
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: duiker-bed-idle
+  body:
+  - {fileID: -1315716639540042757, guid: c975a373a7e8d46a59141fb0d36c0e59, type: 3}
+  - {fileID: 921634533468667454, guid: c975a373a7e8d46a59141fb0d36c0e59, type: 3}
+  - {fileID: 7008551991093953945, guid: c975a373a7e8d46a59141fb0d36c0e59, type: 3}
+  - {fileID: 2061912465658377849, guid: c975a373a7e8d46a59141fb0d36c0e59, type: 3}
+  - {fileID: 6317636007939924514, guid: c975a373a7e8d46a59141fb0d36c0e59, type: 3}
+  - {fileID: 8511786467233424022, guid: c975a373a7e8d46a59141fb0d36c0e59, type: 3}
+  - {fileID: 5196898489775880389, guid: c975a373a7e8d46a59141fb0d36c0e59, type: 3}
+  - {fileID: -4167034761566746988, guid: c975a373a7e8d46a59141fb0d36c0e59, type: 3}
+  over: []
+  frameSeconds:
+  - 0.095
+  - 0.095
+  - 0.095
+  - 0.095
+  - 0.095
+  - 0.095
+  - 0.095
+  - 0.095
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  bakedMuzzleLower: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

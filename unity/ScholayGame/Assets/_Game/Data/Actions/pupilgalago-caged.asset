@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: pupilgalago-caged
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: pupilgalago-caged
+  body:
+  - {fileID: -3645027425264806348, guid: b531c5e2d04b844338b58ffc05c9e42d, type: 3}
+  - {fileID: -698549536, guid: b531c5e2d04b844338b58ffc05c9e42d, type: 3}
+  - {fileID: -1056431970, guid: b531c5e2d04b844338b58ffc05c9e42d, type: 3}
+  - {fileID: -265612701, guid: b531c5e2d04b844338b58ffc05c9e42d, type: 3}
+  - {fileID: -670818272, guid: b531c5e2d04b844338b58ffc05c9e42d, type: 3}
+  - {fileID: 803357300, guid: b531c5e2d04b844338b58ffc05c9e42d, type: 3}
+  - {fileID: 1369814068, guid: b531c5e2d04b844338b58ffc05c9e42d, type: 3}
+  - {fileID: 815848711, guid: b531c5e2d04b844338b58ffc05c9e42d, type: 3}
+  over: []
+  frameSeconds:
+  - 0.095
+  - 0.095
+  - 0.095
+  - 0.095
+  - 0.095
+  - 0.095
+  - 0.095
+  - 0.095
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

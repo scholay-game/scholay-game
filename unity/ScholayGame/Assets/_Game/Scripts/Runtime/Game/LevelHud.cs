@@ -11,8 +11,9 @@ namespace ScholayGame
     public partial class LevelHud : MonoBehaviour
     {
         LevelDirector level; GameAssets assets; PlayerController player;
+        internal static LevelDirector Level { get; private set; }
         Font font;
-        Image portrait, hpFill, humanHpFill;
+        Image portrait, hpFill;
         Text nameText, hpText, waveText, banner, runText;
         // action bar
         readonly List<Image> tabBg = new List<Image>();
@@ -28,8 +29,10 @@ namespace ScholayGame
         bool buckLayout;
         Text infoText;
         // boss bar
-        GameObject bossRoot; Image bossHp, bossPoise; Text bossName, bossHpText;
-        const float BossBarW = 660;
+        GameObject bossRoot; Image bossHp, bossPoise; Text bossHpText;
+        RectTransform bossSecond; Image bossSecondHp;   // 猿骑士's horse
+        bool bossWasDown; float bossBrokeAt = float.NegativeInfinity;
+        const float BossBarW = 720, BossRail = 32;   // the channel, and the frame's end stones past it
         string notice; float noticeLeft;
         const float SlotW = 64, SlotH = 64, SlotGap = 4;
         Image kitPanel, kitFill; Text kitText;
@@ -37,11 +40,11 @@ namespace ScholayGame
         int shownChar = -1;
         float bannerLeft;
         static readonly Color Panel = new Color32(18, 19, 17, 228), Empty = new Color32(52, 53, 47, 255),
-            Hp = new Color32(56, 168, 78, 255), HpLow = new Color32(206, 52, 46, 255), Ink = new Color32(238, 230, 208, 255);
+            Hp = RuneArt.Pine, HpLow = RuneArt.Ochre, Ink = new Color32(238, 230, 208, 255);
 
         public void Init(LevelDirector l, GameAssets a)
         {
-            level = l; assets = a;
+            level = Level = l; assets = a;
             font = UiSkin.Font;
             bool practice = LanMenu.CampPractice != null && !LanSession.Active;
             // the one-row skill bar (keys 1-9) covers the solo campaign, the camp trial and co-op (host and guests alike)
@@ -118,8 +121,6 @@ namespace ScholayGame
             nameText.fontStyle = FontStyle.Bold;
             UiSkin.Apply(Box("HpBg", panel.transform, new Vector2(150, -50), new Vector2(354, 30), UiSkin.TrackFill), UiSkin.Look.Track);
             hpFill = UiSkin.Apply(Box("HpFill", panel.transform, new Vector2(152, -52), new Vector2(350, 26), Hp), UiSkin.Look.Meter);
-            humanHpFill = Box("PreservedHumanHp", panel.transform, new Vector2(152, -80), new Vector2(350, 4), Hp);
-            humanHpFill.gameObject.SetActive(false);
             hpText = Label("HpText", panel.transform, new Vector2(152, -50), new Vector2(350, 28), 20, TextAnchor.MiddleCenter);
 
             // run row: 经费 / 器械 / 试剂
@@ -149,7 +150,12 @@ namespace ScholayGame
             if (shownRun != null) shownRun.Changed -= MarkRunDirty;
         }
 
-        void OnNotice(string msg) { notice = msg; noticeLeft = 1.6f; }
+        void OnNotice(string msg)
+        {
+            if (PlayerController.ReadDeny(msg, out int slot, out bool interrupted)) { DenySlot(slot, interrupted); return; }
+            if (PlayerController.ReadSignal(msg, out char kind, out int value)) { HudSignal(kind, value); return; }
+            notice = msg; noticeLeft = 1.6f;
+        }
         internal void LocalNotice(string msg) => OnNotice(msg);
 
         static readonly string[] PageNames = { "U\n技能", "I\n消耗品", "O\n装备" };
@@ -193,48 +199,101 @@ namespace ScholayGame
             }
         }
 
-        /// Boss bar under the action bar: crown plate with the name, health, and the thin poise meter (empty = knocked down).
+        /// Boss bar under the action bar: the beast stone, health, and the thin poise meter under it in the same channel (empty =
+        /// knocked down). No words (the lead, 12-19): the name is only in the field guide; 狂暴 is the bar turning bright red and
+        /// pulsing, 破防 the bar flashing white (the boss's own break sound plays with it); move names are gone.
         void BuildBossBar()
         {
+            const float high = 74, beast = 84, rim = high * .285f, left = beast - 14;   // the channel between the rails, and where the frame starts under the beast
             bossRoot = new GameObject("BossBar", typeof(RectTransform));
             bossRoot.transform.SetParent(transform, false);
-            Place((RectTransform)bossRoot.transform, new Vector2(600, -136), new Vector2(910, 84));
-            var plate = Box("Plate", bossRoot.transform, new Vector2(0, 0), new Vector2(214, 84), Color.white);
-            plate.sprite = GameSprites.Get("ui-plate-boss");
-            if (!plate.sprite) plate.color = Panel;
-            bossName = Label("Name", plate.transform, new Vector2(86, -22), new Vector2(118, 40), 21, TextAnchor.MiddleLeft);
-            bossName.fontStyle = FontStyle.Bold;
-            UiSkin.Apply(Box("HpBg", bossRoot.transform, new Vector2(226, -18), new Vector2(BossBarW + 8, 38), UiSkin.TrackFill), UiSkin.Look.Track);
-            bossHp = UiSkin.Apply(Box("Hp", bossRoot.transform, new Vector2(230, -22), new Vector2(BossBarW, 30), new Color32(176, 52, 46, 255)), UiSkin.Look.Meter);
-            if (UiSkin.FrameSprite("uikit-bar") is { } barFrame)  // the drawn frame sits over the meter, so the meter reads as filling it
+            float width = left + BossBarW + 2 * BossRail;
+            Place((RectTransform)bossRoot.transform, new Vector2((1920 - width) / 2, -136), new Vector2(width, beast));
+            float top = -(beast - high) / 2 - rim, x = left + BossRail;
+            Image Run(string name, float y, float tall, Color color)
             {
-                var frame = Box("HpFrame", bossRoot.transform, new Vector2(222, -14), new Vector2(BossBarW + 16, 46), Color.white);
-                frame.sprite = barFrame; frame.type = Image.Type.Sliced; frame.pixelsPerUnitMultiplier = 1.4f; frame.raycastTarget = false;
+                var run = Box(name, bossRoot.transform, new Vector2(x, y), new Vector2(BossBarW, tall), color);
+                if (GameSprites.Get("selui-bar-mineral") is { } mineral)
+                {
+                    run.sprite = mineral; run.type = Image.Type.Tiled;
+                    run.pixelsPerUnitMultiplier = mineral.rect.height / tall;
+                }
+                return run;
             }
-            bossHpText = Label("HpText", bossRoot.transform, new Vector2(230, -22), new Vector2(BossBarW, 30), 20, TextAnchor.MiddleCenter);
-            UiSkin.Apply(Box("PoiseBg", bossRoot.transform, new Vector2(226, -58), new Vector2(BossBarW + 8, 14), UiSkin.TrackFill), UiSkin.Look.Track, .45f);
-            bossPoise = UiSkin.Apply(Box("Poise", bossRoot.transform, new Vector2(230, -61), new Vector2(BossBarW, 8), new Color32(206, 168, 84, 255)), UiSkin.Look.Meter, .3f);
+            float channel = high - 2 * rim + 4;
+            Box("HpBg", bossRoot.transform, new Vector2(x - 6, top + 2), new Vector2(BossBarW + 12, channel), new Color32(16, 14, 12, 255));
+            bossHp = Run("Hp", top + 2, channel - 9, BossCalm);
+            bossPoise = Run("Poise", top + 2 - channel + 7, 7, RuneArt.Amber);
+            RuneArt.Dress(Box("HpFrame", bossRoot.transform, new Vector2(left, -(beast - high) / 2), new Vector2(BossBarW + 2 * BossRail, high), Color.clear), "selui-great", high);
+            RuneArt.Dress(Box("Plate", bossRoot.transform, Vector2.zero, new Vector2(beast, beast), Panel), "selui-beast", beast);
+            // the second bar hangs under the frame, shorter and in bone, the horse's head before it
+            const float secondW = BossBarW * .56f, secondH = 16;
+            var second = Box("Second", bossRoot.transform, new Vector2(x + 52, -(beast + high) / 2 + 2), new Vector2(secondW + 10, secondH + 10), new Color32(16, 14, 12, 255));
+            bossSecond = second.rectTransform; secondFull = secondW;
+            bossSecondHp = Box("SecondHp", bossSecond, new Vector2(5, -5), new Vector2(secondW, secondH), new Color32(196, 176, 132, 255));
+            if (GameSprites.Get("selui-bar-mineral") is { } bone) { bossSecondHp.sprite = bone; bossSecondHp.type = Image.Type.Tiled; bossSecondHp.pixelsPerUnitMultiplier = bone.rect.height / secondH; }
+            Box("SecondPlate", bossSecond, new Vector2(-62, 6), new Vector2(64, 44), new Color32(16, 14, 12, 255));
+            var head = Box("SecondHead", bossSecond, new Vector2(-62, 9), new Vector2(62, 46), Color.white);
+            if (FxClip.Get("ape-horse-head") is { } horse) { head.sprite = horse.frames[0]; head.preserveAspect = true; } else head.enabled = false;
+            bossSecond.gameObject.SetActive(false);
+            bossHpText = Vital.Bold(this, "HpText", bossRoot.transform, new Vector2(x, top + 3), new Vector2(BossBarW, channel - 9), 22, TextAnchor.MiddleCenter);
             bossRoot.SetActive(false);
         }
 
         void UpdateBossBar()
         {
             var b = Enemy.Boss;
-            if (b) ShowBoss(b.Name, b.hp, b.maxHp, b.Poise / (float)Mathf.Max(1, b.poiseMax), b.Enraged, b.State == EnemyState.Down, b.CurrentMoveName);
+            if (b) ShowBoss(b.Name, b.hp, b.maxHp, Enemy.BossBaseline ? 0f : b.Poise / (float)Mathf.Max(1, b.poiseMax), b.Hasted, b.State == EnemyState.Down, b.CurrentMoveName);
             else if (LanWorld.ReplicaBoss(out string name, out int hp, out int maxHp, out float poise, out bool enraged, out bool down, out string move))
                 ShowBoss(name, hp, maxHp, poise, enraged, down, move);   // a co-op guest draws the host's boss the same way
             else if (bossRoot.activeSelf) bossRoot.SetActive(false);
+            ShowSecond(b ? b.SecondBar : LanWorld.ReplicaSecondBar());
+            ThinOverHead();
+        }
+        float secondFull;
+        void ShowSecond(float share)
+        {
+            if (bossSecond.gameObject.activeSelf != share > 0f) bossSecond.gameObject.SetActive(share > 0f);
+            if (share > 0f) bossSecondHp.rectTransform.sizeDelta = new Vector2(secondFull * share, bossSecondHp.rectTransform.sizeDelta.y);
+        }
+
+        CanvasGroup bossFade;
+        /// A boss as tall as the bar is high up has its head behind it: the bar turns thin (35%) until the head is out again.
+        void ThinOverHead()
+        {
+            if (!bossRoot.activeSelf) return;
+            if (!bossFade) bossFade = bossRoot.AddComponent<CanvasGroup>();
+            bool over = false; var eye = Camera.main;
+            if (eye)
+            {
+                var corners = new Vector3[4]; ((RectTransform)bossRoot.transform).GetWorldCorners(corners);
+                var canvas = bossRoot.GetComponentInParent<Canvas>().rootCanvas; var by = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
+                Vector2 a = eye.ScreenToWorldPoint(RectTransformUtility.WorldToScreenPoint(by, corners[0])), b = eye.ScreenToWorldPoint(RectTransformUtility.WorldToScreenPoint(by, corners[2]));
+                if (bossSecond.gameObject.activeSelf) { bossSecond.GetWorldCorners(corners); a.y = Mathf.Min(a.y, eye.ScreenToWorldPoint(RectTransformUtility.WorldToScreenPoint(by, corners[0])).y); }
+                float more = bossFade.alpha < .9f ? .25f : 0f;   // out by a little before it comes back: no flicker at the edge
+                var bar = Rect.MinMaxRect(a.x - more, a.y - more, b.x + more, b.y + more);
+                over = Enemy.Boss ? Enemy.Boss.HeadBehind(bar) : LanWorld.ReplicaBossHead(out var head) && head.Overlaps(bar);
+            }
+            bossFade.alpha = Mathf.MoveTowards(bossFade.alpha, over ? .35f : 1f, Time.unscaledDeltaTime * 4f);
         }
 
         void ShowBoss(string name, int hp, int maxHp, float poise, bool enraged, bool down, string move)
         {
             if (!bossRoot.activeSelf) bossRoot.SetActive(true);
-            bossHp.rectTransform.sizeDelta = new Vector2(BossBarW * Mathf.Clamp01(hp / (float)Mathf.Max(1, maxHp)), 30);
-            bossHp.color = enraged ? new Color32(214, 98, 44, 255) : new Color32(176, 52, 46, 255);
-            bossPoise.rectTransform.sizeDelta = new Vector2(BossBarW * Mathf.Clamp01(poise), 8);
-            bossName.text = name;
-            bossHpText.text = $"{Mathf.Max(0, hp)} / {maxHp}" + (enraged ? "  狂暴" : "") + (down ? "  破防！" : "") + (!string.IsNullOrEmpty(move) ? "  · " + move : "");
+            bossHp.rectTransform.sizeDelta = new Vector2(BossBarW * Mathf.Clamp01(hp / (float)Mathf.Max(1, maxHp)), bossHp.rectTransform.sizeDelta.y);
+            if (down && !bossWasDown) bossBrokeAt = Time.unscaledTime;
+            bossWasDown = down;
+            Color bar = enraged ? Color.Lerp(BossEnraged, BossEnragedHot, .5f + .5f * Mathf.Sin(Time.unscaledTime * 7f)) : BossCalm;
+            float broke = Time.unscaledTime - bossBrokeAt;
+            if (broke < BossBreakFlash) bar = Color.Lerp(bar, Color.white, Mathf.PingPong(broke * 4f / BossBreakFlash, 1f));
+            bossHp.color = bar;
+            bossPoise.rectTransform.sizeDelta = new Vector2(BossBarW * Mathf.Clamp01(poise), bossPoise.rectTransform.sizeDelta.y);
+            bossHpText.text = $"{Mathf.Max(0, hp)} / {maxHp}";
         }
+
+        static readonly Color BossCalm = new Color32(150, 62, 52, 255), BossEnraged = new Color32(222, 30, 26, 255),
+            BossEnragedHot = new Color32(255, 84, 60, 255);
+        const float BossBreakFlash = .5f;   // two white flashes as the guard breaks
 
         static readonly Color TabOn = new Color32(214, 166, 46, 255), TabText = new Color32(20, 20, 17, 255), Clear = new Color(0, 0, 0, 0);
 
@@ -289,7 +348,7 @@ namespace ScholayGame
             }
             var run = RunState.Current;
             var skills = player.Skills;
-            bool pad = Gamepad.current != null;
+            bool pad = PadInHand.Now;
             string info = null;
             // slot names only show for the slot under the mouse; the icon says the rest
             int hovered = -1;
@@ -375,10 +434,10 @@ namespace ScholayGame
             }
         }
 
-        public void Banner(string text, float seconds)
+        public void Banner(string text, float seconds, bool shared = true)
         {
             banner.text = text; bannerLeft = seconds;
-            LanWorld.ShareBanner(text, seconds);
+            if (shared) LanWorld.ShareBanner(text, seconds);
         }
 
         GameObject BuildPassiveMark(Transform parent, float width, bool small)
@@ -394,11 +453,7 @@ namespace ScholayGame
             frame.localEulerAngles = new Vector3(0f, 0f, 45f);
             var inset = Box("底色", frame, new Vector2(2f,-2f), new Vector2(edge-4f,edge-4f), new Color32(67, 67, 55, 255));
             diamond.raycastTarget = inset.raycastTarget = false;
-            float tagWidth = small ? 26f : 35f;
-            var tag = PracticeText("被动", group.transform, new Vector2(width-tagWidth-3f, -1f),
-                new Vector2(tagWidth, small ? 17f : 27f), small ? 11 : 15, TextAnchor.MiddleRight);
-            tag.text = "被动";
-            tag.color = new Color32(242, 220, 153, 255);
+            // the diamond alone says 被动 (no word, the lead 12-18)
             group.SetActive(false);
             return group;
         }
@@ -459,14 +514,8 @@ namespace ScholayGame
 
         void UpdateKitRow()
         {
-            var kit = player.Kit;
-            string title = kit?.Title;
-            kitPanel.gameObject.SetActive(!string.IsNullOrEmpty(title));
-            if (string.IsNullOrEmpty(title)) return;
-            kitText.text = title;
-            float f = kit.GaugeFraction;
-            kitFill.rectTransform.sizeDelta = new Vector2(f >= 0 ? 592 * Mathf.Clamp01(f) : 0, 5);
-            kitFill.color = kit.GaugeColor;
+            // 主创 12-21 「都去掉」: no status line in play, for any hero (CharacterKit.Title is left for dev tools)
+            if (kitPanel.gameObject.activeSelf) kitPanel.gameObject.SetActive(false);
         }
 
 
@@ -486,17 +535,14 @@ namespace ScholayGame
             UpdateRunRow();
             UpdateKitRow();
             hpFill.rectTransform.sizeDelta = new Vector2(350 * health, 26);
-            int humanHp = player.PreservedHumanHp;
-            humanHpFill.gameObject.SetActive(humanHp > 0);
-            if (humanHp > 0)
-                humanHpFill.rectTransform.sizeDelta = new Vector2(350f * humanHp / player.maxHp, 4);
-            hpText.text = PlayerController.HealthText(player.Hp, player.maxHp, humanHp);
+            hpText.text = $"{player.Hp}/{player.maxHp}";
             waveText.text = level.RoomLabel + (level.Completed ? "关卡完成" : level.Cleared ? ClearedExitHint
                 : $"第 {Mathf.Max(1, level.Wave)}/{level.TotalWaves} 波 · 剩余 {level.EnemiesAlive}");
         }
 
         void Update()
         {
+            TickCheats();
             banner.enabled = !LanMenu.BlocksInput;
             if (!LanMenu.SoloPaused && bannerLeft > 0 && (bannerLeft -= Time.unscaledDeltaTime) <= 0) banner.text = "";
             if (LanSession.Active)
@@ -506,12 +552,10 @@ namespace ScholayGame
                 return;
             }
             if (!player) return;
-            float health = Mathf.Clamp01(player.Hp / (float)Mathf.Max(1, player.maxHp));
-            hpFill.color = health < .3f ? HpLow : player.PreservedHumanHp > 0 ? BuckKit.Vajra.aura : Hp;
             if (practiceBar)
             {
-                ShowHero(player.Def, player.Hp, player.maxHp);
-                bool nearExit = player.X >= LevelDirector.ExitX - 4f;
+                ShowHero(player.Def, player.Hp, player.maxHp, player.ShieldHp, 0f, QuickCheats.LocalLocked, player.SuitHealth);
+                bool nearExit = Camp.Here ? CampPad.SoloAboard : player.X >= LevelDirector.ExitX - 4f;
                 if (nearExit && !nearPracticeExit) exitTipUntil = Time.unscaledTime + 3f;
                 nearPracticeExit = nearExit;
                 if (!level.SoloCampaignCamp && LanMenu.CampPractice == null)
@@ -526,6 +570,8 @@ namespace ScholayGame
             }
             else
             {
+                float health = Mathf.Clamp01(player.Hp / (float)Mathf.Max(1, player.maxHp));
+                hpFill.color = HealthColor(health, QuickCheats.LocalLocked);
                 UpdateCharacterPanel(health);
                 UpdateActionBar();
             }

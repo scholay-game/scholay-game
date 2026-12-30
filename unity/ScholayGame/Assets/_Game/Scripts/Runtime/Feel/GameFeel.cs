@@ -48,7 +48,16 @@ namespace ScholayGame
         /// copy through a shader that blurs it a little more and fades it out toward the middle of the screen.
         void EnsureBlur()
         {
-            if (blurImage) return;
+            if (blurImage)
+            {   // the window has changed shape since (设置 · 画面): the small copy must have the same one
+                int w = Mathf.Max(64, Screen.width / 5), h = Mathf.Max(36, Screen.height / 5);
+                if (blurRt.width == w && blurRt.height == h) return;
+                blurCam.targetTexture = null; blurRt.Release(); Destroy(blurRt);
+                blurCam.targetTexture = blurRt = new RenderTexture(w, h, 24) { filterMode = FilterMode.Bilinear };
+                blurImage.texture = blurRt;
+                if (Camera.main) blurCam.orthographicSize = Camera.main.orthographicSize;
+                return;
+            }
             var main = Camera.main;
             var shader = Resources.Load<Shader>("EdgeBlur");
             if (!main || !shader) return;
@@ -75,8 +84,18 @@ namespace ScholayGame
             blurImage.enabled = false;
         }
 
+        /// A shake that comes from somewhere in the room (a boss's slam, a wall giving way): in the hands too, on every machine, fainter from afar.
+        /// The motor has its own switch, apart from 震屏.
+        public static void Quake(float x, float amount, float seconds)
+        {
+            Haptics.Quake(x, amount);
+            Shake(amount, seconds);
+        }
+
         public static void Shake(float amount, float seconds)
         {
+            amount *= GraphicsSettings.ShakeScale;   // 设置 · 画面 · 震屏
+            if (amount <= 0f) return;
             var g = I;
             if (Time.unscaledTime < g.shakeUntil && amount < g.shakeAmount) return;
             g.shakeAmount = amount;

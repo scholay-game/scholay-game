@@ -39,11 +39,13 @@ namespace ScholayGame
         internal bool InCatchStance => catchFrom >= 0f;
         /// Held where it stands though its state is free: braced in 接招, standing in the 老爷车, or steering a landing
         /// mark. The arrows only turn it. Co-op guests are told, so they do not walk their own copy ahead (ActorFrame.rooted).
-        internal bool Rooted => InCatchStance || RhinoMachines.StandsOnVehicle(this) || (Kit != null && Kit.Rooted);
+        internal bool Rooted => InCatchStance || Fishing || FunFishing.Holds(this) || RhinoMachines.StandsOnVehicle(this) || OnSaddle || (Kit != null && Kit.Rooted);
         /// 攒劲 built in the stance so far.
         internal int CatchCharge => catchCharge;
         /// The stance is inside its precise window.
-        internal bool CatchPreciseNow => InCatchStance && Time.time - catchFrom <= CatchWindow;
+        internal bool CatchPreciseNow => InCatchStance && Time.time - catchFrom <= PreciseWindow;
+        /// CatchWindow, or a worn piece's wider one.
+        internal float PreciseWindow => Mathf.Max(CatchWindow, GearAdds("window"));
         internal CatchResult LastCatch { get; private set; }
         /// Who struck the last blow the stance caught (精准): 爆炸符 sends its talisman back onto them.
         internal ICombatant CatchAttacker { get; private set; }
@@ -61,7 +63,7 @@ namespace ScholayGame
         };
 
         /// What a blow landing `age` seconds into the stance does (精准 inside the window, else 硬扛).
-        internal static CatchResult CatchOutcome(float age) => age >= 0f && age <= CatchWindow ? CatchResult.Precise : CatchResult.Tanked;
+        internal static CatchResult CatchOutcome(float age, float window = 0f) => age >= 0f && age <= Mathf.Max(CatchWindow, window) ? CatchResult.Precise : CatchResult.Tanked;
 
         /// K was held long enough and the technique core can start: the swing gives way to the stance.
         void BeginCatch()
@@ -69,7 +71,6 @@ namespace ScholayGame
             TakeBackOpening(true);
             catchFrom = Time.time;
             catchCharge = 0;
-            flash = Mathf.Max(flash, .05f);
         }
 
         /// Leave the stance without casting. The held K is spent: letting it go does nothing, a new press starts over.
@@ -117,28 +118,25 @@ namespace ScholayGame
             float side = fromX - body.x;
             if (Mathf.Abs(side) > .01f) facing = Mathf.Sign(side);   // the counter goes back at whoever struck
             var spark = Center + Vector3.right * facing * .42f;
-            if (CatchOutcome(Time.time - catchFrom) == CatchResult.Precise)
+            if (CatchOutcome(Time.time - catchFrom, PreciseWindow) == CatchResult.Precise)
             {
                 DropCatch();
                 counterPending = true;
                 catchGuardUntil = Time.time + CatchGuardSeconds;
                 PreciseCatches++;
-                flash = Mathf.Max(flash, .1f);
+                GearCaught(true);
+                Haptics.For(this, Buzz.Catch);
                 FxClip.Play("hit-crit", spark, body.SortingOrder + 9, width: 1.5f, share: true);
                 GameAudio.Action(GameAudio.Cue.Block, body.x, 1.25f);
-                Say("精准接招");
                 return true;
             }
             damage = Mathf.Max(1, Mathf.RoundToInt(damage * (1f - CatchCut)));
             TankedBlows++;
+            GearCaught(false);
             braced = true;
             FxClip.Play("shield-hit", spark, body.SortingOrder + 9, width: 1.4f, tint: CastBarColor, seconds: .3f, share: true);
             GameAudio.Action(GameAudio.Cue.Block, body.x, .9f);
-            if (catchCharge < CatchChargeMax)
-            {
-                catchCharge++;
-                Say("硬扛 · 攒劲");
-            }
+            if (catchCharge < CatchChargeMax) catchCharge++;   // the bar over the head lights the 攒劲 lamp
             return false;
         }
 
@@ -146,7 +144,7 @@ namespace ScholayGame
         void ArmCatchBonus(CatchResult result, int charge)
         {
             LastCatch = result;
-            var skill = RowSkill(TechniqueSlot);
+            var skill = TriggerSkill(TechniqueSlot);
             catchBonus = CatchPower(result, charge);
             catchBonusGuide = skill != null && catchBonus != 1f ? SkillCastTimings.GuideId(Def.id, skill) : null;
             catchBonusUntil = Time.time + CatchBonusSeconds;

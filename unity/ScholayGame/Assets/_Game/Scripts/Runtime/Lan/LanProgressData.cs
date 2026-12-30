@@ -23,12 +23,22 @@ namespace ScholayGame
             public List<CharacterReceipts> previousCharacters = new List<CharacterReceipts>();
             public List<int> paidEnemies = new List<int>();
             public bool roomPrize;
+            /// HP carried from maze room to maze room (主创: 血量跨房间保留); -1 = full. Back to full at camp, on a new run or a
+            /// fall (CarriesHealth false there, or TeamWipe), and by food or the hookah, which heal the hero it is read from.
+            public int hp = -1;
+            /// Left the run that is going on by its own choice: the run is lost for it, and the seat waits for camp (LanProgress.Resume).
+            public bool left;
             public RunSkillGrowth growth;
+            /// The seat's run gear (LanProgress.Gear.cs); gearRun: the campaign's gearRun it belongs to.
+            public GearBag gear;
+            public int gearRun;
             [NonSerialized] public RunState run;
 
             public void Capture()
             {
                 if (run == null) return;
+                if (!LanProgress.CarriesHealth) hp = -1;
+                else if (run.Player) hp = Mathf.Max(1, run.Player.Hp);   // a hero still down when the party moves on wakes with 1
                 var data = run.Data;
                 currency = data.Currency; selected = data.SelectedReagent;
                 deaths = data.Deaths; lastLost = data.LastLost; lostTotal = data.LostTotal;
@@ -77,6 +87,8 @@ namespace ScholayGame
             public bool rewardFinalized;
             public List<ResourceDrop> drops = new List<ResourceDrop>();
             public int nextDrop = 1;
+            /// On disk only: the voyage at its room's start (LanProgress.Resume).
+            public string roomStart = "";
         }
 
         [Serializable] sealed class PersonalSkills
@@ -87,9 +99,9 @@ namespace ScholayGame
             public StudyProof studyCredit, chainRoll;
         }
 
-        static string CommandValue(string flag)
+        internal static string CommandValue(string flag)
         {
-            string[] args = Environment.GetCommandLineArgs();
+            string[] args = LaunchArgs.Get();
             for (int i = 0; i < args.Length - 1; i++)
                 if (string.Equals(args[i], flag, StringComparison.OrdinalIgnoreCase)) return args[i + 1];
             return null;

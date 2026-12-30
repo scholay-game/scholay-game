@@ -17,6 +17,8 @@ namespace ScholayGame
         /// Optional status put on the target by this hit (bullet attribute: fire rounds, ice rounds ...).
         public StatusDef status;
         public int statusStacks;
+        /// The move it belongs to (a field guide id) when the hero may have done something else since: pets, traps, vehicles, shots.
+        public string move;
     }
 
     /// The single place damage is resolved (players, enemies, summons, statuses and item effects all come here):
@@ -36,9 +38,11 @@ namespace ScholayGame
             int roll = p.max > p.min ? Rng.Next(p.min, p.max + 1) : p.min;
             float dmg = roll;
             if (p.attacker != null) dmg *= p.attacker.Stats.Get(Stat.Damage);
+            if (owner is PlayerController hero) dmg *= SchoolGrowth.For(hero, p.source, p.move) * hero.GearElementScale(p.element) * (SchoolGrowth.IsMelee(hero, p.source, p.move) ? hero.GearMeleeScale : 1f) * (SchoolGrowth.IsMartial(hero, p.source, p.move) ? 1f + hero.GearAdds("body") / 100f : 1f);   // 主创 12-21 整局难度 A + B; 12-22 元素伤害挂钩
+            if (owner is PlayerController seated && seated.Body.seatLift > 0f && target is Enemy { Frozen: true }) dmg *= YamiPracticeCombat.RiderEdge(seated);   // from the white giraffe's back
             dmg *= target.Stats.Get(Stat.DamageTaken);
             bool crit = !p.noCrit && p.source != DamageSource.Status && p.attacker != null
-                        && (p.rolledCrit ?? RollCrit(p.attacker));
+                        && (owner is PlayerController braced && braced.SureCrit(p.reaction.chargePower) || (p.rolledCrit ?? RollCrit(p.attacker)));
             if (crit) dmg *= p.attacker.Stats.Get(Stat.CritDamage) + p.critDamageBonus;
             int final = Mathf.Max(p.min > 0 ? 1 : 0, Mathf.RoundToInt(dmg));
 
@@ -46,20 +50,26 @@ namespace ScholayGame
             info.damage = final;
             info.element = p.element;
             info.critical = crit;
+            info.owner = owner;
             info.big |= crit || (p.max - p.min >= 4 && roll >= p.max - 2);   // a top roll shows a big number
             if (info.point == Vector3.zero) info.point = target.Center;
+            if (target is Enemy { Blows: { } cage })
+            {   // 笼中小动物's cage and an air-drop crate count blows, not damage: no number, no status, and no hit for gear and meters to feed on
+                cage.Struck(owner, info);
+                return new HitEvent { attacker = p.attacker, owner = owner, target = target, source = p.source, element = p.element, point = info.point };
+            }
             bool landed = target.ApplyDamage(final, info, p.attacker);
 
             if (landed && p.status != null && target.Alive && target.Status)
-                target.Status.Apply(p.status, Mathf.Max(1, p.statusStacks), owner);
+                target.Status.Apply(p.status, Mathf.Max(1, p.statusStacks) + (owner is PlayerController h ? h.GearStackBonus(p.status) : 0), owner);
 
             var e = new HitEvent
             {
                 attacker = p.attacker, owner = owner, target = target, source = p.source, element = p.element,
-                damage = landed ? final : 0, crit = crit, killed = landed && !target.Alive,
+                damage = landed ? final : 0, crit = crit, big = info.big, killed = landed && !target.Alive,
                 meleeStyle = info.meleeStyle, meleeFinisher = info.meleeFinisher, hitDirection = info.dirX,
-                chargePower = info.chargePower, chargeAccent = info.chargeAccent, rhinoCell = info.rhinoCell,
-                procCoef = p.source == DamageSource.Status || p.source == DamageSource.Effect ? 0f : p.procCoef, point = info.point,
+                chargePower = info.chargePower, shake = info.shake, chargeAccent = info.chargeAccent, chargeBurst = info.chargeBurst, rhinoCell = info.rhinoCell,
+                procCoef = p.source == DamageSource.Status || p.source == DamageSource.Effect ? 0f : p.procCoef, point = info.point, move = p.move,
             };
             if (landed) CombatEvents.RaiseHit(e);
             return e;

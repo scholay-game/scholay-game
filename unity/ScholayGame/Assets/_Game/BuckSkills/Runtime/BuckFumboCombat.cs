@@ -8,41 +8,62 @@ namespace ScholayGame
         static readonly Dictionary<string, LayeredClip> fumboClips = new();
         readonly List<BuckFumboCompanion> troop = new();
         readonly object armorStats = new();
-        float armorUntil, actionStarted, impactAt, nextRigShot, rigBufferedUntil;
+        static readonly StatMod[] RigMods =
+            { StatMod.Pct(Stat.MoveSpeed, -0.3f), StatMod.Pct(Stat.Damage, 0.2f) };
+        float armorPower = 1f;   // the armour's skill level (RunSkillTuning.Power), taken at the cast
+        float actionStarted, impactAt, nextRigShot, rigBufferedUntil;
         bool rigTriggerHeld;
         string armor, actionClip, pendingSummon;
-        bool swinging, ownsVajra;
+        bool swinging;
         string armorRestTake;
-        float armorRestStarted;
+        float armorRestStarted, armorSteps;   // armorSteps: how far through its steps the walk is, in seconds of the clip
+        int rigHits;   // HitsTaken when the rig last looked: a hit since then shakes it (super armour, he never staggers)
+        float rigHurtAt = float.NegativeInfinity, rigAirAt = float.NegativeInfinity;
+        bool walked;   // he was walking when he was last drawn (Moving is not yet known when the armour ticks)
+        bool backSwing;   // the next swing of the sword or staff is the second one
+        /// The three armours' own names in their pictures (BuckFumboMotion).
+        static string ArmorRole(string armor) => armor switch { "ape-knight" => "knight", "cudgel-king" => "king", _ => "rig" };
+        bool TakingOff => actionClip is "fmb-rig-off" or "fmb-knight-off" or "fmb-king-off";
         BuckFumboCompanion recorder;
-        int spareRounds, regularBeforeRig, rigMagazine = -1;
-        bool showRelayCatch;
-        float shellTimeLeft, relayShellLength, relayHandoffAt = float.NegativeInfinity;
-        bool relayIssued;
-        const float CatchSeconds = .19f, SecondsPerShell = .67f;
-
-        internal int ActiveRelaySlot { get; private set; }
+        int regularBeforeRig, rigMagazine = -1;
+        // 装弹手: when Buck's shotgun is empty they change guns (BuckGunExchange), and it is full from the moment it is in the hand.
+        // Then he loads the next, which takes him RelayLoadSeconds; if Buck runs dry meanwhile he reloads by himself.
+        // Measured (12-24, J tapped for 20 s): 1.6 s gives ten guns handed and about 390 damage a second against 290 without
+        // him; 3 s gave six and about 345. With the change of guns drawn and him walking up on his own feet: ten guns, about 377
+        // against 290 (six runs each).
+        internal const float RelayLoadSeconds = 1.6f;
+        /// When the loader has the next gun full; past: he holds one.
+        internal float RelayReadyAt { get; private set; } = float.NegativeInfinity;
+        internal bool RelayReady => Time.time >= RelayReadyAt;
+        float relayEmptySince = -1f, relayHandoffAt = float.NegativeInfinity;
+        /// Guns handed over since the summon route came up (checks and shots).
         internal int RelaySwaps { get; private set; }
-        internal int RelayLoads { get; private set; }
-        internal int RelayBackupRounds => spareRounds;
-        internal bool RelayLoading => recorder && shellTimeLeft > 0f;
-        internal bool ShowingRelayCatch => showRelayCatch && CanPassShotgun && RelayHandoffAge < .38f &&
-            p.State is PlayerState.Free or PlayerState.Attack or PlayerState.Air && p.CastingSkill == null && actionClip == null;
-        internal float RelayHandoffAge => Time.time - relayHandoffAt;
-        internal const float RelayWeaponContact = .16f;
-        internal bool RelayGunInFlight => CanPassShotgun && RelayHandoffAge < RelayWeaponContact;
-        internal bool RecentlyReceivedShell(float buffer) => CanPassShotgun && p.Ammo > 0 && RelayHandoffAge <= buffer;
-        internal float RelayShellProgress => RelayLoading ? Mathf.Clamp01(1f - shellTimeLeft / relayShellLength) : -1f;
-        internal int RelayShellsSeated { get; private set; }
-        internal bool WaitingForRelay => CanPassShotgun && p.Ammo == 0 && spareRounds == 0 && RelayLoading;
+        internal bool RecentlyReceivedShell(float buffer) => CanPassShotgun && p.Ammo > 0 && Time.time - relayHandoffAt <= buffer;
+        /// Empty, not reloading yet, and the loader has a full gun to hand him: he neither reloads nor dry-fires, a press waits for the gun.
+        internal bool WaitingForRelay => SwingingGun || CanPassShotgun && p.Ammo == 0 && !p.Reloading && RelayReady;
         bool CanPassShotgun => recorder && p && p.IsAlive && !p.Brawler && !RangedBusy && armor == null &&
             p.Def?.weaponId == "shotgun-basic" && p.View.weapon && p.View.weapon.id == p.Def.weaponId;
-        internal int BackupShots { get; private set; }
-        internal int ShotsWhileRelayLoading { get; private set; }
         internal int FamiliarShots { get; private set; }
         internal int FamiliarStrikes { get; private set; }
         internal int RigShots { get; private set; }
         internal string FumboArmor => armor;
+
+        /// 主创 12-21: a move's damage × its skill level (RunSkillTuning.Power); 1 without a guide id.
+        internal float SkillPower(string guide) =>
+            string.IsNullOrEmpty(guide) || !p ? 1f : RunSkillTuning.Power(p, guide);
+
+        internal static string FumboGuide(string id) => id switch {
+            "ape-knight" => "gorilla.fumbo.ride.a", "cudgel-king" => "gorilla.fumbo.ride.b", "ape-rig" => "gorilla.fumbo.ride.ult",
+            "browning" or FollowerInstrument => "gorilla.fumbo.summon.core", "leaf-flute" => "gorilla.fumbo.summon.b",
+            "golden-hair" => "gorilla.fumbo.summon.ult", _ => null };
+
+        /// 叶笛 / 金色毛发 still on (cast and not yet out, or its pets on the field): their cooldown waits (Skill.Lasting).
+        internal bool Summoned(string id)
+        {
+            if (pendingSummon == id) return true;
+            foreach (var pet in troop) if (pet && pet.Instrument == id) return true;
+            return false;
+        }
 
         internal static LayeredClip FumboClip(string id)
         {
@@ -58,7 +79,6 @@ namespace ScholayGame
         {
             if (string.IsNullOrEmpty(id) || id.Length > 40) return null;
             if (id.StartsWith(BuckFumboMotion.Prefix, System.StringComparison.Ordinal)) return BuckFumboMotion.ResolveClip(id);
-            if (id.StartsWith("relay-") && BuckRecorderArt.ResolveClip(id) is LayeredClip relay) return relay;
             int dash = id.IndexOf('-');
             if (dash < 1) return null;
             switch (id.Substring(0, dash))
@@ -80,7 +100,6 @@ namespace ScholayGame
             if (string.IsNullOrEmpty(name)) return null;
             if (WingSprite(name) is Sprite wing) return wing;
             if (BuckFumboMotion.ResolveSprite(name) is Sprite motion) return motion;
-            if (BuckRecorderArt.ResolveSprite(name) is Sprite frameArt) return frameArt;
             if (name == "shotgun-basic" || name == "shotgun-basic_0")
                 return FindAnyObjectByType<GameAssets>()?.Weapon("shotgun-basic")?.sprite;
             int sep = name.LastIndexOf('_');
@@ -114,23 +133,10 @@ namespace ScholayGame
                 case "ape-knight":
                 case "cudgel-king":
                 case "ape-rig":
-                    EndArmor();
-                    armor = id;
-                    armorUntil = Time.time + BuckKit.VajraSeconds;
-                    if (id == "ape-rig" && p.Kit is BuckKit kit)
-                    {
-                        regularBeforeRig = p.Ammo;
-                        p.ExchangeBuckMagazine(rigMagazine < 0 ? p.Def.ammo : rigMagazine);
-                        ownsVajra = kit.State != BuckKit.Phase.Vajra;
-                        if (ownsVajra) kit.DevVajra();
-                        BeginFumboAction("armor-rig");
-                        nextRigShot = 0f;
-                    }
-                    else
-                    {
-                        p.Stats.Add(StatMod.Pct(Stat.DamageTaken, -.30f), armorStats);
-                        StartSwing();
-                    }
+                    TakeUp(id);
+                    GameAudio.Action(GameAudio.Cue.ArmorOn, p.X);   // not in PutOn: a loaded game puts it on without a sound
+                    if (id == "ape-rig") BeginFumboAction("armor-rig");
+                    else StartSwing();
                     return true;
                 case "recorder":
                 case "leaf-flute":
@@ -149,6 +155,7 @@ namespace ScholayGame
         {
             actionClip = id;
             actionStarted = Time.time;
+            shotInAir = false;
         }
 
         void FumboEffect(string id, float x, float y)
@@ -163,23 +170,22 @@ namespace ScholayGame
             pendingSummon = null;
             swinging = true;
             bool knight = armor == "ape-knight";
-            var strike = BuckFumboMotion.Clip(knight ? "knight-strike" : "king-strike");
+            // out of the air it comes down over his head; on the ground two swings take turns
+            string role = knight ? "knight" : "king";
+            bool falling = p.State == PlayerState.Air;
+            var strike = BuckFumboMotion.Clip(role + (falling ? "-smash" : backSwing ? "-strike2" : "-strike")) ??
+                BuckFumboMotion.Clip(role + "-strike");
+            if (!falling) backSwing = !backSwing;
             BeginFumboAction(strike ? strike.id : knight ? "armor-knight" : "armor-king");
             var clip = FumboClip(actionClip);
             impactAt = actionStarted + FrameTime(clip, clip.impactFrame);
-            GameAudio.Swing(p, 2);
-        }
-
-        internal bool TryFumboMelee()
-        {
-            if (armor != "ape-knight" && armor != "cudgel-king") return false;
-            if (p.IsAlive && (p.State == PlayerState.Free || p.State == PlayerState.Air) && actionClip == null) StartSwing();
-            return true;
+            // the armour's own weapon, its weight on the blow (as in BeginHeavy)
+            GameAudio.Action(knight ? GameAudio.Cue.KnightSlash : GameAudio.Cue.StaffSweep, p.X, .86f, Mathf.Max(0f, impactAt - Time.time - (knight ? .14f : .09f)));
         }
 
         internal bool TryFumboAttack(float power)
         {
-            if (TryFumboMelee()) return true;
+            if (ArmorFireEdge(true)) return true;   // a shot asked for some other way: the armour's J
             if (armor != "ape-rig") return false;
             TryFireRig();
             return true;
@@ -236,12 +242,12 @@ namespace ScholayGame
                 float t = i / (float)(p.Def.pellets - 1);
                 Shot.Spawn(p.Def, muzzle.x, p.Depth, height, p.Facing, Mathf.Lerp(-1f, 1f, t), false,
                     PlayerController.DepthTolerance, power, owner: p, source: DamageSource.Skill,
-                    procCoef: p.Def.PelletProcCoef, volley: volley, liftDeg: Mathf.Lerp(-6f, 6f, t));
+                    procCoef: p.Def.PelletProcCoef, volley: volley, liftDeg: Mathf.Lerp(-6f, 6f, t), move: FumboGuide("ape-rig"));
             }
             var flash = FumboClip("fx-ape-rig");
             if (flash) BuckRangedEffect.Play(flash, muzzle, p.Facing, p.Body.SortingOrder + 5, .20f);
             else Fx.MuzzleFlash(muzzle, p.Facing > 0 ? 0 : 180, p.Body.SortingOrder + 5, 1.8f);
-            GameAudio.Shot(p.CharIndex, p.X);
+            GameAudio.At(GameAudio.Cue.RigShot, p.X);   // each guest plays its own (LanWorldView, rigShotSerial)
             p.RecordRigShot(muzzle, power);
             RigShots++;
             CombatEvents.Attack(p, p, DamageSource.Skill);
@@ -252,64 +258,136 @@ namespace ScholayGame
             clip = null;
             frame = 0;
             if (!p || p.Hp <= 0) return false;
+            walked = p.Moving;
+            if (WornArmor) return WornPose(out clip, out frame);
+            if (shotInAir && actionClip == "rig-shot" && p.State != PlayerState.Air) actionClip = null;   // he has come down: the landing, not the rest of a standing shot
             bool rigAttacking = armor == "ape-rig" && (p.State == PlayerState.Punch || p.State == PlayerState.Melee ||
                 p.InAirMelee);
-            if (actionClip != null && !(rigAttacking && (actionClip == "armor-rig" || actionClip == "rig-shot")))
+            if (armor == "ape-rig" && LadderPose("rig", out frame) is { } climb) clip = climb;   // over a move the ladder caught him in
+            else if (RigWalksFiring && BuckFumboMotion.Clip("rig-walkfire") is LayeredClip walkFire)
+            {   // the legs walk under the gun; the shot's own two frames only stand
+                clip = walkFire;
+                frame = BuckFumboMotion.At(clip, Time.time, true);
+            }
+            else if (actionClip == "rig-shot" && !rigAttacking && p.State == PlayerState.Air && BuckFumboMotion.Clip("rig-airshot") is LayeredClip airShot)
+            {   // legs tucked, the gun kicking back; its barrel is where the standing shot has it
+                clip = airShot;
+                shotInAir = true;
+                rigAirAt = Time.time;
+                frame = BuckFumboMotion.At(clip, Time.time - actionStarted, false);
+            }
+            else if (actionClip != null && !(rigAttacking && (actionClip == "armor-rig" || actionClip == "rig-shot")))
             {
                 clip = FumboClip(actionClip);
                 int first = actionClip == "rig-shot" ? RigFireFrame(clip) : 0;
                 frame = FumboFrame(clip, Time.time - actionStarted + FrameTime(clip, first));
             }
-            else if (armor == "ape-rig")
+            else if (rigAttacking)
             {
-                clip = FumboClip(p.InAirMelee ? "rig-dive" : rigAttacking ? "rig-punch" : "armor-rig");
+                bool second = (p.State == PlayerState.Punch ? p.PunchStage : p.ActiveMeleeStage) % 2 == 1;
+                clip = BuckFumboMotion.Clip(p.InAirMelee ? "rig-dive" : second ? "rig-punch2" : "rig-punch1");
+                bool timed = clip && clip.impactFrame >= 0;
+                if (!clip) clip = FumboClip(p.InAirMelee ? "rig-dive" : "rig-punch");
                 if (!clip || clip.FrameCount == 0) return false;
-                frame = clip.FrameCount - 1;
-                if (rigAttacking)
-                {
-                    var underlying = p.View.clip;
-                    frame = underlying && underlying.FrameCount > 1
-                        ? Mathf.RoundToInt(Mathf.Clamp01(p.View.frame / (float)(underlying.FrameCount - 1)) * (clip.FrameCount - 1)) : 0;
+                var underlying = p.View.clip;
+                if (timed && underlying)
+                {   // its fist is out on the frame the blow lands
+                    int lands = Mathf.Max(1, underlying.impactFrame), now = p.View.frame, last = clip.FrameCount - 1;
+                    frame = now < lands ? now * clip.impactFrame / lands : Mathf.Min(last, clip.impactFrame +
+                        Mathf.RoundToInt((now - lands) / (float)Mathf.Max(1, underlying.FrameCount - 1 - lands) * (last - clip.impactFrame)));
                 }
+                else frame = underlying && underlying.FrameCount > 1
+                    ? Mathf.RoundToInt(Mathf.Clamp01(p.View.frame / (float)(underlying.FrameCount - 1)) * (clip.FrameCount - 1)) : 0;
             }
-            else if (armor != null) clip = ArmorRestPose(out frame);
-            else if (ShowingRelayCatch)
-                clip = BuckRecorderArt.Buck(RelayHandoffAge, out frame)?.clip;
+            else if (armor == "ape-rig") clip = RigReloadPose(out frame) ?? RigRestPose(out frame);
             return clip;
         }
 
-        LayeredClip ArmorRestPose(out int frame)
+        /// 猿骑重铠 and 大圣重铠 going on, drawn over their cast. Null when he already wears one: that body keeps its own picture.
+        internal static LayeredClip PutOnClip(LayeredClip now, string guide)
         {
-            bool knight = armor == "ape-knight";
-            string take = p.State switch
+            if (now && now.id != null && (now.id.StartsWith("armor-") || now.id.StartsWith("rig-") || now.id.StartsWith(BuckFumboMotion.Prefix))) return null;
+            return guide switch { "gorilla.fumbo.ride.a" => BuckFumboMotion.Clip("knight-on"), "gorilla.fumbo.ride.b" => BuckFumboMotion.Clip("king-on"), _ => null };
+        }
+
+        /// Standing still and loading: he tips the gun up, then a shell goes in for each turn of the count. On the move the legs win.
+        LayeredClip RigReloadPose(out int frame)
+        {
+            frame = 0;
+            if (!p.Reloading) { rigLoading = false; return null; }
+            if (!rigLoading) { rigLoading = true; rigLoadFrom = Time.time; }
+            var clip = p.ReloadMoving ? null : BuckFumboMotion.Clip("rig-reload");
+            float lifted = Time.time - rigLoadFrom;
+            if (lifted < .2f) { rigLoadLifted = p.ReloadProgress; frame = (int)(lifted / .1f); }
+            else
             {
-                PlayerState.Hurt => knight ? "knight-hurt" : "king-hurt",
-                PlayerState.Down => knight ? "knight-down" : "king-down",
-                PlayerState.Air => knight ? "knight-air" : "king-air",
-                _ when p.Moving || p.State == PlayerState.Dodge => knight ? "knight-walk" : "king-walk",
-                _ => knight ? "knight-idle" : "king-idle"
-            };
+                if (p.ReloadProgress < rigLoadLifted) rigLoadLifted = 0f;   // the next shell
+                frame = 2 + Mathf.Clamp((int)(Mathf.InverseLerp(rigLoadLifted, 1f, p.ReloadProgress) * 4f), 0, 3);
+            }
+            return clip;
+        }
+        bool rigLoading, shotInAir;
+        float rigLoadFrom, rigLoadLifted;
+
+        bool RigWalksFiring => armor == "ape-rig" && p.State == PlayerState.Free && p.Moving &&
+            (actionClip == "rig-shot" || actionClip == null && Time.time < nextRigShot + .12f);
+
+        /// 猿之重械 with nothing to do but stand, walk, be in the air or shake under a blow.
+        LayeredClip RigRestPose(out int frame)
+        {
+            if (p.State == PlayerState.Air) rigAirAt = Time.time;
+            bool walks = p.Moving || p.Reloading && p.ReloadMoving;
+            bool landing = !walks && Time.time - rigAirAt < .13f, hurt = Time.time - rigHurtAt < .42f;
+            string take = p.State == PlayerState.Air || landing ? "rig-air" : hurt ? "rig-hurt" : walks ? "rig-walk" : "rig-idle";
             if (take != armorRestTake) { armorRestTake = take; armorRestStarted = Time.time; }
             var clip = BuckFumboMotion.Clip(take);
-            frame = 0;
-            if (!clip) return FumboClip(knight ? "armor-knight" : "armor-king");
-            if (p.State == PlayerState.Down) frame = p.KnockdownPose;
-            else if (p.State == PlayerState.Air) frame = p.AirbornePose;
-            else frame = BuckFumboMotion.At(clip, Time.time - armorRestStarted, p.State != PlayerState.Hurt);
+            if (!clip)
+            {   // no such pictures: the old single stance
+                clip = FumboClip("armor-rig");
+                frame = clip ? clip.FrameCount - 1 : 0;
+                return clip;
+            }
+            frame = take == "rig-air" ? p.State == PlayerState.Air ? p.AirbornePose : 3
+                : hurt ? BuckFumboMotion.At(clip, Time.time - rigHurtAt, false)
+                : BuckFumboMotion.At(clip, Time.time - armorRestStarted, true);
+            if (take == "rig-walk") ArmorSteps(clip, frame, false);
             return clip;
+        }
+
+        /// The armour is broken: he climbs out while the rig sinks into the floor, or drops the plates and the weapon. Walking off
+        /// (or doing anything else) leaves only what falls from him sinking where he stood: the picture never slides along.
+        void LeaveArmor(string role)
+        {
+            if (!BuckFumboMotion.Clip(role + "-off")) return;
+            BeginFumboAction(BuckFumboMotion.Prefix + role + "-off");
+            CheckArmorLeft();
+        }
+
+        void CheckArmorLeft()
+        {
+            if (!TakingOff || p.State == PlayerState.Free && !walked) return;
+            string role = actionClip.Substring(BuckFumboMotion.Prefix.Length).Replace("-off", "");
+            actionClip = null;
+            if (p.State == PlayerState.Air) return;
+            var scrap = BuckFumboMotion.Clip(role + "-scrap");
+            if (scrap) BuckRangedEffect.Play(scrap, p.transform.position, p.Facing, p.Body.SortingOrder - 1, .35f, solid: true);
         }
 
         internal void TickFumbo(float dt)
         {
             TickWings();
-            if (armor != null && (armor == "ape-rig" && p.Kit is BuckKit kit
-                    ? kit.State != BuckKit.Phase.Vajra : Time.time >= armorUntil)) EndArmor();
+            KeepArmor();
+            CheckArmorLeft();
+            if (armor == "ape-rig" && p.HitsTaken != rigHits) { rigHits = p.HitsTaken; rigHurtAt = Time.time; }
             if ((p.State == PlayerState.Hurt || p.State == PlayerState.Down) &&
-                actionClip is "fmb-knight-strike" or "fmb-king-strike")
+                (armor is "ape-knight" or "cudgel-king") && actionClip != null &&
+                actionClip.StartsWith(BuckFumboMotion.Prefix, System.StringComparison.Ordinal))
             {
                 swinging = false;
+                heavy = null;
                 actionClip = null;
             }
+            if (WornArmor) TickWorn();
             if (armor == "ape-rig" && !RangedBusy && !MeleeActive && (rigTriggerHeld || Time.time < rigBufferedUntil)) TryFireRig();
             if (actionClip != null && Time.time >= impactAt && (swinging || pendingSummon != null))
             {
@@ -317,10 +395,10 @@ namespace ScholayGame
                 {
                     bool knight = armor == "ape-knight";
                     float length = knight ? 2.1f : 3.55f;
-                    int damage = p.Def.meleeDamage;
+                    int damage = Mathf.RoundToInt(p.Def.meleeDamage * armorPower);
                     FumboEffect(armor, knight ? .91f : 1.26f, knight ? .82f : 1.05f);
                     Floor.HitArea(p, p.X + p.Facing * length * .5f, p.Depth, length * .5f, .48f,
-                        damage, damage, knight ? HitType.Down : HitType.Launch, 6f, 1f);
+                        damage, damage, knight ? HitType.Down : HitType.Launch, 6f, 1f, move: FumboGuide(armor));
                     CombatEvents.Attack(p, p, DamageSource.Melee);
                     swinging = false;
                 }
@@ -336,16 +414,22 @@ namespace ScholayGame
                 var clip = FumboClip(actionClip);
                 if (Time.time - actionStarted >= FrameTime(clip, clip.FrameCount)) actionClip = null;
             }
-            TickRelay(dt);
+            TickRelay();
             for (int i = troop.Count - 1; i >= 0; i--)
             {
                 var member = troop[i];
+                if (member && Time.time >= member.LeaveAt)
+                {   // an active summon's time is up (SkillRules.SummonSeconds): it goes the way a recast sends it
+                    member.Leave();
+                    Destroy(member.gameObject);
+                    member = null;
+                }
                 if (member) member.Step(dt);
                 else troop.RemoveAt(i);
             }
         }
 
-        void EndArmor()
+        internal void EndArmor()
         {
             if (armor == null) return;
             if (armor == "ape-rig" && p.Def?.id == "gorilla")
@@ -353,13 +437,17 @@ namespace ScholayGame
                 rigMagazine = p.Ammo;
                 p.ExchangeBuckMagazine(regularBeforeRig);
             }
-            if (ownsVajra && p.Kit is BuckKit kit) kit.EndVajra();
+            if (armor == "ape-rig")
+            {
+                p.SetSkin(null);
+                p.SetBrawler(false);
+            }
             p.Stats.RemoveSource(armorStats);
-            ownsVajra = false;
             ReleaseRigTrigger();
             armor = null;
             armorRestTake = null;
             swinging = false;
+            heavy = null;
             actionClip = null;
         }
 
@@ -370,39 +458,28 @@ namespace ScholayGame
             {
                 var member = troop[i];
                 if (member && member.Instrument != id) continue;
-                if (member) Destroy(member.gameObject);
+                if (member) { member.Leave(); Destroy(member.gameObject); }
                 troop.RemoveAt(i);
             }
+            // 主创 12-21: active summons stay SkillRules.SummonSeconds, their blows × the skill's level taken now
+            float leaveAt = Time.time + SkillRules.SummonSeconds, power = SkillPower(FumboGuide(id));
             switch (id)
             {
-                case "leaf-flute": AddPet(id, "pet-orangutan", 0); break;
+                case "leaf-flute": AddPet(id, "pet-orangutan", 0).Summoned(leaveAt, power); break;
                 case "golden-hair":
-                    AddPet(id, "pet-sage", 0);
-                    for (int i = 1; i <= 3; i++) AddPet(id, "pet-retinue", i);
+                    AddPet(id, "pet-sage", 0).Summoned(leaveAt, power);
+                    for (int i = 1; i <= 3; i++) AddPet(id, "pet-retinue", i).Summoned(leaveAt, power);
                     break;
                 case "recorder":
                     recorder = AddPet(id, "pet-recorder", 0);
-                    if (!relayIssued)
-                    {
-                        // Issue the second real magazine only once for this actor, including camp recalls.
-                        spareRounds = p.Def.ammo;
-                        relayIssued = true;
-                    }
-                    if (spareRounds < p.Def.ammo && shellTimeLeft <= 0f) BeginRelayService();
-                    if (CanPassShotgun && p.Ammo == 0 && spareRounds > 0) SwapRelay();
+                    RelayReadyAt = float.NegativeInfinity;   // he comes with a full gun
                     break;
             }
         }
 
         BuckFumboCompanion AddPet(string instrument, string clip, int index)
         {
-            // The recorder monkey loads from behind Buck (rear spin hand-off).
-            if (clip == "pet-recorder" && BuckRecorderArt.SpinActive)
-            {
-                float gap = BuckRecorderSpin.RearGap(p.X, p.Facing, p.minX, p.maxX);
-                return CreatePet(instrument, clip, index, BuckRecorderSpin.RearX(p.X, p.Facing, p.minX, p.maxX), BuckRecorderSpin.RearDepth(p.Depth, gap));
-            }
-            float offset = clip == "pet-recorder" ? 1.52f : -1.1f - .35f * index;
+            float offset = clip == "pet-sage" ? -1.3f : clip == "pet-retinue" ? -1.4f - .75f * index : -1.25f - .35f * index;
             return CreatePet(instrument, clip, index, Mathf.Clamp(p.X + p.Facing * offset, p.minX, p.maxX), p.Depth);
         }
 
@@ -410,7 +487,8 @@ namespace ScholayGame
         {
             var pet = new GameObject(clip).AddComponent<BuckFumboCompanion>();
             pet.transform.SetParent(p.transform.parent, false);
-            pet.Bind(this, p, instrument, clip, index, x, depth);
+            var at = SummonLegs.Beside(new Vector2(p.X, p.Depth), new Vector2(x, depth));
+            pet.Bind(this, p, instrument, clip, index, at.x, at.y);
             troop.Add(pet);
             return pet;
         }
@@ -431,9 +509,22 @@ namespace ScholayGame
             return slot;
         }
 
-        // 勃朗宁小猴, the summon core since 0.2.0 M3 (被动「多一个随从」, PlayerController.AddFollower): a monkey with
-        // its own Browning where the enemy fell. 竖笛's loader (now 中级 A) passes the one spare magazine, so there is
-        // only ever one of those. Its own instrument keeps it out of the instruments' recalls (SummonTroop).
+        internal bool LoaderOut => recorder;
+
+        /// How many of the troop before this pet are on that foe.
+        internal int OnFoe(BuckFumboCompanion pet, Enemy foe)
+        {
+            int count = 0;
+            foreach (var member in troop)
+            {
+                if (member == pet) break;
+                if (member && member.Engaged == foe) count++;
+            }
+            return count;
+        }
+
+        // 拆件猴 (勃朗宁小猴 before summons-v2), the summon core since 0.2.0 M3 (被动「多一个随从」, PlayerController.AddFollower): a monkey
+        // with the torn-off gun arm of a mech, dropping in where the enemy fell. Its own instrument keeps it out of the instruments' recalls (SummonTroop).
         const string FollowerInstrument = "passive";
 
         internal int Followers
@@ -450,8 +541,24 @@ namespace ScholayGame
         {
             if (!p || !p.IsAlive) return false;
             float x = victim ? Mathf.Clamp(victim.X, p.minX, p.maxX) : Mathf.Clamp(p.X - p.Facing * 1.1f, p.minX, p.maxX);
-            CreatePet(FollowerInstrument, "pet-harmonica", Followers, x, victim ? victim.Depth : p.Depth);
+            var pet = CreatePet(FollowerInstrument, "pet-harmonica", Followers, x, victim ? victim.Depth : p.Depth);
+            pet.Summoned(float.PositiveInfinity, SkillPower(FumboGuide(FollowerInstrument)));   // FollowerFuse times it
+            LastFollower = pet.gameObject;
             return true;
+        }
+
+        /// The follower AddFollower just made, for its fuse (PlayerController.AddFollower).
+        internal GameObject LastFollower { get; private set; }
+
+        /// Its fuse blew: out of the troop (the fuse destroys it).
+        internal void DropFollower(GameObject follower)
+        {
+            for (int i = troop.Count - 1; i >= 0; i--)
+            {
+                if (troop[i] && troop[i].gameObject != follower) continue;
+                if (troop[i]) troop[i].Leave();
+                troop.RemoveAt(i);
+            }
         }
 
         internal void ClearFollowers()
@@ -466,66 +573,23 @@ namespace ScholayGame
 
         internal void RecordPetAttack(bool shot) { if (shot) FamiliarShots++; else FamiliarStrikes++; }
 
-        internal void OnBasicShotgunFired()
+        /// He walks into another room alone: the troop is gone at once, the loader with it. His armour stays on him.
+        internal void SendTroopAway()
         {
-            showRelayCatch = false;
-            if (!CanPassShotgun) return;
-            if (ActiveRelaySlot == 1) BackupShots++;
-            if (RelayLoading) ShotsWhileRelayLoading++;
-            if (p.Ammo == 0 && spareRounds > 0) SwapRelay();
-        }
-
-        void BeginRelayService(bool catching = true)
-        {
-            relayShellLength = SecondsPerShell / Mathf.Max(.25f, p.Stats.Get(Stat.ReloadSpeed));
-            shellTimeLeft = spareRounds < p.Def.ammo ? relayShellLength + (catching ? CatchSeconds : 0f) : 0f;
-        }
-
-        void TickRelay(float dt)
-        {
-            if (!recorder || !p.IsAlive) return;
-            if (shellTimeLeft > 0f && dt > 0f)
-            {
-                shellTimeLeft -= dt;
-                if (shellTimeLeft <= 0f && spareRounds < p.Def.ammo)
-                {
-                    spareRounds++;
-                    RelayShellsSeated++;
-                    GameAudio.Action(spareRounds == 1 ? GameAudio.Cue.ShellFirst : GameAudio.Cue.ShellSecond, recorder.X, .96f);
-                    if (spareRounds < p.Def.ammo) BeginRelayService(false);
-                    else { shellTimeLeft = 0f; RelayLoads++; }
-                }
-            }
-            if (CanPassShotgun && p.Ammo == 0 && spareRounds > 0) SwapRelay();
-        }
-
-        void SwapRelay()
-        {
-            // Only an empty equipped shotgun comes back. A partially loaded spare can go straight into use.
-            int received = spareRounds;
-            spareRounds = p.Ammo;
-            p.ExchangeBuckMagazine(received);
-            ActiveRelaySlot = 1 - ActiveRelaySlot;
-            RelaySwaps++;
-            relayHandoffAt = Time.time;
-            showRelayCatch = true;
-            BeginRelayService();
-            recorder.Relay();
+            foreach (var pet in troop) if (pet) { LanVisual.End(pet); Destroy(pet.gameObject); }
+            troop.Clear();
+            EndExchange();
+            recorder = null;
+            relayEmptySince = -1f;
+            relayHandoffAt = RelayReadyAt = float.NegativeInfinity;
+            if (pendingSummon != null) pendingSummon = actionClip = null;
         }
 
         internal void ResetFumbo()
         {
             if (p) EndArmor();
-            if (ActiveRelaySlot == 1 && p && p.Def?.id == "gorilla")
-            {
-                int second = p.Ammo;
-                p.ExchangeBuckMagazine(spareRounds);
-                spareRounds = second;
-            }
-            ActiveRelaySlot = 0;
-            shellTimeLeft = 0f;
-            relayHandoffAt = float.NegativeInfinity;
-            showRelayCatch = false;
+            relayHandoffAt = RelayReadyAt = float.NegativeInfinity;
+            EndExchange();
             recorder = null;
             EndWings();
             foreach (var pet in troop) if (pet) Destroy(pet.gameObject);

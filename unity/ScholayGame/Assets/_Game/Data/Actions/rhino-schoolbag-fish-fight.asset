@@ -1,0 +1,90 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: rhino-schoolbag-fish-fight
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: rhino-schoolbag-fish-fight
+  body:
+  - {fileID: 8597978148023443774, guid: 6300d7f17c95a486784ad489ce92081f, type: 3}
+  - {fileID: -2664875768735525624, guid: 6300d7f17c95a486784ad489ce92081f, type: 3}
+  - {fileID: -5931956110499451214, guid: 6300d7f17c95a486784ad489ce92081f, type: 3}
+  - {fileID: -6885321241444064371, guid: 6300d7f17c95a486784ad489ce92081f, type: 3}
+  - {fileID: 7902364239472017173, guid: 6300d7f17c95a486784ad489ce92081f, type: 3}
+  - {fileID: -7217193811053921715, guid: 6300d7f17c95a486784ad489ce92081f, type: 3}
+  - {fileID: -4683516844816214601, guid: 6300d7f17c95a486784ad489ce92081f, type: 3}
+  - {fileID: -1395224564851744521, guid: 6300d7f17c95a486784ad489ce92081f, type: 3}
+  - {fileID: 3625762969026166144, guid: 6300d7f17c95a486784ad489ce92081f, type: 3}
+  - {fileID: -5198650879383786738, guid: 6300d7f17c95a486784ad489ce92081f, type: 3}
+  - {fileID: -8557083478367741361, guid: 6300d7f17c95a486784ad489ce92081f, type: 3}
+  - {fileID: 428544595254229586, guid: 6300d7f17c95a486784ad489ce92081f, type: 3}
+  - {fileID: -7394785380040668272, guid: 6300d7f17c95a486784ad489ce92081f, type: 3}
+  - {fileID: -926974058644642702, guid: 6300d7f17c95a486784ad489ce92081f, type: 3}
+  - {fileID: -1792094814210330879, guid: 6300d7f17c95a486784ad489ce92081f, type: 3}
+  - {fileID: -2104549815788482719, guid: 6300d7f17c95a486784ad489ce92081f, type: 3}
+  over: []
+  frameSeconds:
+  - 0.095
+  - 0.095
+  - 0.095
+  - 0.095
+  - 0.095
+  - 0.095
+  - 0.095
+  - 0.095
+  - 0.095
+  - 0.095
+  - 0.095
+  - 0.095
+  - 0.095
+  - 0.095
+  - 0.095
+  - 0.095
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle:
+  - {x: 1.38, y: 1.47}
+  - {x: 1.34, y: 1.59}
+  - {x: 1.39, y: 1.67}
+  - {x: 1.47, y: 1.65}
+  - {x: 1.52, y: 1.63}
+  - {x: 1.56, y: 1.59}
+  - {x: 1.55, y: 1.54}
+  - {x: 1.52, y: 1.47}
+  - {x: 1.01, y: 1.01}
+  - {x: 0.72, y: 1.69}
+  - {x: 0.66, y: 1.75}
+  - {x: 0.79, y: 1.72}
+  - {x: 1.1, y: 1.62}
+  - {x: 1.46, y: 1.44}
+  - {x: 1.57, y: 1.36}
+  - {x: 1.49, y: 1.39}
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

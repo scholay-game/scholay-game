@@ -41,7 +41,8 @@ namespace ScholayGame
             {
                 if (string.IsNullOrEmpty(stored)) continue;
                 string id = stored;
-                if (stored.StartsWith("buck.", StringComparison.Ordinal) || stored == "re-ustadi-rapid-core")
+                // 热烈's old 元素倾泻 ("re-ustadi-rapid-core", deleted 12-21) maps to nothing: TryFind skips it below
+                if (stored.StartsWith("buck.", StringComparison.Ordinal))
                     id = SkillCastTimings.GuideId(hero, new Skill { id = stored });
                 if (!PracticeSkillBook.TryFind(hero, id, out int route, out int stage)) continue;
                 if ((stage == 1 || stage == 2) && !RhinoSpecialization.Learned(choice, route, 1) &&

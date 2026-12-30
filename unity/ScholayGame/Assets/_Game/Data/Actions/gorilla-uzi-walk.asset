@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: gorilla-uzi-walk
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: gorilla-uzi-walk
+  body:
+  - {fileID: -4592466014850747593, guid: d6a6d3cceba664681aab253cb754ff8b, type: 3}
+  - {fileID: 8767991152063448911, guid: d6a6d3cceba664681aab253cb754ff8b, type: 3}
+  - {fileID: -3913824950218216424, guid: d6a6d3cceba664681aab253cb754ff8b, type: 3}
+  - {fileID: -2727215073735839550, guid: d6a6d3cceba664681aab253cb754ff8b, type: 3}
+  - {fileID: -8276109644529603040, guid: d6a6d3cceba664681aab253cb754ff8b, type: 3}
+  - {fileID: 4259467880017082353, guid: d6a6d3cceba664681aab253cb754ff8b, type: 3}
+  - {fileID: -173266086579269934, guid: d6a6d3cceba664681aab253cb754ff8b, type: 3}
+  - {fileID: -1307533327295350845, guid: d6a6d3cceba664681aab253cb754ff8b, type: 3}
+  over: []
+  frameSeconds:
+  - 0.09
+  - 0.09
+  - 0.09
+  - 0.09
+  - 0.09
+  - 0.09
+  - 0.09
+  - 0.09
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle:
+  - {x: 1.09, y: 1.17}
+  - {x: 1.09, y: 1.16}
+  - {x: 1.09, y: 1.2}
+  - {x: 1.09, y: 1.17}
+  - {x: 1.09, y: 1.17}
+  - {x: 1.09, y: 1.21}
+  - {x: 1.09, y: 1.26}
+  - {x: 1.09, y: 1.23}
+  bakedMuzzleLower:
+  - {x: 0.34, y: 0.79}
+  - {x: 0.33, y: 0.78}
+  - {x: 0.3, y: 0.82}
+  - {x: 0.27, y: 0.8}
+  - {x: 0.26, y: 0.8}
+  - {x: 0.27, y: 0.84}
+  - {x: 0.3, y: 0.88}
+  - {x: 0.34, y: 0.85}
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

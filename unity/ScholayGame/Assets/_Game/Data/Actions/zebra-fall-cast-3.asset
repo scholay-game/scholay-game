@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: zebra-fall-cast-3
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: zebra-fall-cast-3
+  body:
+  - {fileID: 5270328321487301334, guid: 0de2efb7b423b4981bc9f14b6e13ee8f, type: 3}
+  - {fileID: 2320256696522693835, guid: 0de2efb7b423b4981bc9f14b6e13ee8f, type: 3}
+  - {fileID: -3109486085748298266, guid: 0de2efb7b423b4981bc9f14b6e13ee8f, type: 3}
+  - {fileID: -1611406798377273100, guid: 0de2efb7b423b4981bc9f14b6e13ee8f, type: 3}
+  - {fileID: 3903532294289409549, guid: 0de2efb7b423b4981bc9f14b6e13ee8f, type: 3}
+  - {fileID: -2815068629482597226, guid: 0de2efb7b423b4981bc9f14b6e13ee8f, type: 3}
+  - {fileID: 2765707191551615700, guid: 0de2efb7b423b4981bc9f14b6e13ee8f, type: 3}
+  - {fileID: -2378141685540984289, guid: 0de2efb7b423b4981bc9f14b6e13ee8f, type: 3}
+  over: []
+  frameSeconds:
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: 4
+  chargeHoldFrame: -1
+  impactFrame: -1
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

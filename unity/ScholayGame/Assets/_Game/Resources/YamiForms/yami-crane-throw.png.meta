@@ -1,0 +1,521 @@
+fileFormatVersion: 2
+guid: 69659cafbce44cd1a3e4f4cb1e5266d5
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 80
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: yami-crane-throw_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 134
+        height: 146
+      alignment: 9
+      pivot: {x: 0.55970149, y: 0.0068493151}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b47093cb143b58c1bb2a2d1d53eacad6
+      internalID: 4263269601244793558
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-crane-throw_01
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 0
+        width: 94
+        height: 146
+      alignment: 9
+      pivot: {x: 0.84042553, y: 0.0068493151}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5bfa84c6ca5d5dc1ba5079af50d5948f
+      internalID: 4201992246219084943
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-crane-throw_02
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 0
+        width: 94
+        height: 146
+      alignment: 9
+      pivot: {x: 0.84042553, y: 0.0068493151}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 337df0ae418452d18f4a854c5a9813a6
+      internalID: 1101839621829432230
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-crane-throw_03
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 0
+        width: 94
+        height: 146
+      alignment: 9
+      pivot: {x: 0.84042553, y: 0.0068493151}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cefbcfde123c57169021ac6af0af0828
+      internalID: 1162399754142812200
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-crane-throw_04
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 0
+        width: 94
+        height: 146
+      alignment: 9
+      pivot: {x: 0.84042553, y: 0.0068493151}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 060f75feb0af56e08c383bcc2c815196
+      internalID: 880519475256971670
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-crane-throw_05
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 0
+        width: 103
+        height: 146
+      alignment: 9
+      pivot: {x: 0.7184466, y: 0.0068493151}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0d99c4a9846c5ee884a2c354166f538f
+      internalID: 334044088299901839
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-crane-throw_06
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 3
+        width: 168
+        height: 143
+      alignment: 9
+      pivot: {x: 0.4047619, y: 0.006993007}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 238603f321e451e48177ae43769cdfbe
+      internalID: 105744721042530238
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-crane-throw_07
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 3
+        width: 168
+        height: 143
+      alignment: 9
+      pivot: {x: 0.4047619, y: 0.006993007}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 021e4b52a37c5de59cd6e2b001d05f16
+      internalID: 2078097523650617110
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-crane-throw_08
+      rect:
+        serializedVersion: 2
+        x: 888
+        y: 3
+        width: 168
+        height: 143
+      alignment: 9
+      pivot: {x: 0.4047619, y: 0.006993007}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 288d8b04ab0b50cb9aeb5a0f69b54b07
+      internalID: 1939743086757628679
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-crane-throw_09
+      rect:
+        serializedVersion: 2
+        x: 1056
+        y: 3
+        width: 168
+        height: 143
+      alignment: 9
+      pivot: {x: 0.4047619, y: 0.006993007}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 90b716fcf95e56609c1b5aae181fcb4d
+      internalID: 2025312161208716109
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-crane-throw_10
+      rect:
+        serializedVersion: 2
+        x: 1224
+        y: 3
+        width: 168
+        height: 143
+      alignment: 9
+      pivot: {x: 0.4047619, y: 0.006993007}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 94b1149921a45f0086ded1e709892fcc
+      internalID: 495063799284969420
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-crane-throw_11
+      rect:
+        serializedVersion: 2
+        x: 559
+        y: 2
+        width: 161
+        height: 144
+      alignment: 9
+      pivot: {x: 0.45341615, y: 0.0069444444}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4fc238d96e0950aab1e10cd40a8e15a2
+      internalID: 3594168082468050338
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-crane-throw_12
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 0
+        width: 94
+        height: 146
+      alignment: 9
+      pivot: {x: 0.84042553, y: 0.0068493151}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ac6842058e355f59ac22802b303a91a
+      internalID: 1928147582526400794
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-crane-throw_13
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 0
+        width: 94
+        height: 146
+      alignment: 9
+      pivot: {x: 0.84042553, y: 0.0068493151}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c2f45baf2cb65b0eb9d02b9c8a5755e0
+      internalID: 4165877606653580768
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-crane-throw_14
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 0
+        width: 94
+        height: 146
+      alignment: 9
+      pivot: {x: 0.84042553, y: 0.0068493151}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b446622afd535f59bd7bb98bb69e2859
+      internalID: 4430338668164425817
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-crane-throw_15
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 0
+        width: 94
+        height: 146
+      alignment: 9
+      pivot: {x: 0.84042553, y: 0.0068493151}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 82279fae8ff65087a8891409f4958a1a
+      internalID: 2920887866317179418
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-crane-throw_16
+      rect:
+        serializedVersion: 2
+        x: 425
+        y: 0
+        width: 134
+        height: 146
+      alignment: 9
+      pivot: {x: 0.55970149, y: 0.0068493151}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fee8c53e05ca5b14bed906b4ccf689b4
+      internalID: 4528658273900333492
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 7ab6b8b4072d47d4af8af54bb94e297e
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      yami-crane-throw_00: 4263269601244793558
+      yami-crane-throw_01: 4201992246219084943
+      yami-crane-throw_02: 1101839621829432230
+      yami-crane-throw_03: 1162399754142812200
+      yami-crane-throw_04: 880519475256971670
+      yami-crane-throw_05: 334044088299901839
+      yami-crane-throw_06: 105744721042530238
+      yami-crane-throw_07: 2078097523650617110
+      yami-crane-throw_08: 1939743086757628679
+      yami-crane-throw_09: 2025312161208716109
+      yami-crane-throw_10: 495063799284969420
+      yami-crane-throw_11: 3594168082468050338
+      yami-crane-throw_12: 1928147582526400794
+      yami-crane-throw_13: 4165877606653580768
+      yami-crane-throw_14: 4430338668164425817
+      yami-crane-throw_15: 2920887866317179418
+      yami-crane-throw_16: 4528658273900333492
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

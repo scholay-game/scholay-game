@@ -42,21 +42,27 @@ namespace ScholayGame
         public Element element;
         public int damage;
         public bool crit, killed;
+        public bool big;   // a heavy blow or a top roll (HitInfo.big)
         public MeleeStyle meleeStyle;
         public bool meleeFinisher;
         public float chargePower;
+        public float shake;   // how hard the blow shook the screen (HitInfo.shake): Haptics takes it for its weight
         public bool chargeAccent;
+        public ChargeBurst chargeBurst;
         public bool rhinoCell;
         public float hitDirection;
         /// 1 for the player's own hits, about 0.6 for summons, 0 for damage made by effects (no chain reactions).
         public float procCoef;
         public Vector3 point;
+        /// The move that dealt it (a field guide id), where the move itself said so; null: PlayMoves works it out (游玩记录).
+        public string move;
     }
 
     public struct HurtEvent
     {
         public ICombatant victim, attacker;
         public int damage;
+        public bool tick;   // a status or a liquid eating at the health, not a blow
     }
 
     public enum ActionKind { Dodge, Reload, Jump, UseReagent }
@@ -89,8 +95,8 @@ namespace ScholayGame
             if (e.killed) Killed?.Invoke(e);
         }
 
-        public static void RaiseHurt(ICombatant victim, ICombatant attacker, int damage)
-            => Hurt?.Invoke(new HurtEvent { victim = victim, attacker = attacker, damage = damage });
+        public static void RaiseHurt(ICombatant victim, ICombatant attacker, int damage, bool tick = false)
+            => Hurt?.Invoke(new HurtEvent { victim = victim, attacker = attacker, damage = damage, tick = tick });
 
         public static void Act(ICombatant actor, ActionKind kind) => Acted?.Invoke(new ActionEvent { actor = actor, kind = kind });
 

@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: prince-rise
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: prince-rise
+  body:
+  - {fileID: 5302663976413305166, guid: b3b704e7581fb4dfe8c7b7d77326310e, type: 3}
+  - {fileID: 2235517072328468479, guid: b3b704e7581fb4dfe8c7b7d77326310e, type: 3}
+  - {fileID: 8575836253329799186, guid: b3b704e7581fb4dfe8c7b7d77326310e, type: 3}
+  - {fileID: 7336051675990369943, guid: b3b704e7581fb4dfe8c7b7d77326310e, type: 3}
+  - {fileID: -4935436353033048042, guid: b3b704e7581fb4dfe8c7b7d77326310e, type: 3}
+  - {fileID: -1119647465345412669, guid: b3b704e7581fb4dfe8c7b7d77326310e, type: 3}
+  - {fileID: -2377741538298365547, guid: b3b704e7581fb4dfe8c7b7d77326310e, type: 3}
+  - {fileID: 4610937159587430805, guid: b3b704e7581fb4dfe8c7b7d77326310e, type: 3}
+  - {fileID: 5519295954041836243, guid: b3b704e7581fb4dfe8c7b7d77326310e, type: 3}
+  - {fileID: 5488682108137278015, guid: b3b704e7581fb4dfe8c7b7d77326310e, type: 3}
+  - {fileID: 3291037782207528947, guid: b3b704e7581fb4dfe8c7b7d77326310e, type: 3}
+  - {fileID: -7589265696071208546, guid: b3b704e7581fb4dfe8c7b7d77326310e, type: 3}
+  - {fileID: 3637879186791704164, guid: b3b704e7581fb4dfe8c7b7d77326310e, type: 3}
+  over: []
+  frameSeconds:
+  - 0.06
+  - 0.085
+  - 0.085
+  - 0.085
+  - 0.085
+  - 0.2
+  - 0.045
+  - 0.045
+  - 0.045
+  - 0.045
+  - 0.045
+  - 0.06
+  - 0.5
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: 7
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

@@ -7,7 +7,7 @@ namespace ScholayGame
     static class Floor
     {
         public static Vector3 Point(float x, float depth, float h = 0f) => new Vector3(x, DepthBody.ScreenY(depth) + h, 0);
-        public static int Order(float depth) => 1000 - Mathf.RoundToInt(depth * 100f);
+        public static int Order(float depth) => DepthBody.Order(depth);
 
         public static Enemy Nearest(float x, float depth, float maxDx = 12f, float maxDd = 3f, ICollection<Enemy> skip = null)
         {
@@ -25,7 +25,7 @@ namespace ScholayGame
 
         public static int HitArea(PlayerController owner, float x, float depth, float halfW, float halfD, int min, int max,
                                   HitType type, float knock, float procCoef, StatusDef status = null, int stacks = 1, Element element = Element.None,
-                                  System.Action onDamage = null, MeleeStyle meleeStyle = MeleeStyle.None)
+                                  System.Action onDamage = null, MeleeStyle meleeStyle = MeleeStyle.None, string move = null)
         {
             int n = 0;
             bool damagedEnemy = false;
@@ -35,7 +35,7 @@ namespace ScholayGame
                 var hit = DamageSystem.Deal(new DamagePacket
                 {
                     attacker = owner, owner = owner, source = DamageSource.Skill, element = element, min = min, max = max, procCoef = procCoef,
-                    status = status, statusStacks = stacks,
+                    status = status, statusStacks = stacks, move = move,
                     reaction = new HitInfo { type = type, dirX = e.X >= x ? 1f : -1f, knock = knock, shake = 0.1f, point = e.Center,
                         meleeStyle = meleeStyle, meleeFinisher = meleeStyle != MeleeStyle.None },
                 }, e);
@@ -198,6 +198,7 @@ namespace ScholayGame
                 var sr = GameSprites.World(transform, "arrow", "shot-arrow", Floor.Point(x, d, 4f), 0.7f, Color.white, Floor.Order(d) + 6, SpriteFactory.Kind.Bullet, new Vector2(0.5f, 0.14f));
                 if (!GameSprites.Get("shot-arrow")) sr.color = new Color32(170, 240, 170, 255);
                 sr.transform.rotation = Quaternion.Euler(0, 0, -90f);
+                ShotTrail.Follow(sr);
                 arrows.Add((sr, x, d, 4f));
                 LanVisual.Refresh(this);
             }
@@ -231,7 +232,7 @@ namespace ScholayGame
         public const float HalfW = 1.8f, HalfD = 0.7f, Seconds = 8f;
         PlayerController owner;
         float x, depth, t, pulse;
-        SpriteRenderer glow, ring1, ring2;
+        SpriteRenderer ring1, ring2;
 
         /// The most recent circle (tests, dev panel).
         public static BlessingCircle Last { get; private set; }
@@ -244,7 +245,6 @@ namespace ScholayGame
             int o = Floor.Order(depth) - 6;
             var g = Floor.Point(x, depth);
             var flat = new Vector2(HalfW * 2f, HalfD * 2f * DepthBody.ScreenPerDepth(depth));
-            c.glow = WorldUtil.Rect(c.transform, "glow", g, flat, new Color(1f, 0.9f, 0.5f, 0.22f), o, SpriteFactory.Kind.Circle);
             c.ring1 = WorldUtil.Rect(c.transform, "ring1", g, flat, new Color(1f, 0.85f, 0.4f, 0.8f), o + 1, SpriteFactory.Kind.Ring);
             c.ring2 = WorldUtil.Rect(c.transform, "ring2", g, flat * 0.65f, new Color(1f, 0.95f, 0.7f, 0.6f), o + 1, SpriteFactory.Kind.Ring);
             var art = GameSprites.Get("prop-blessing");
@@ -295,7 +295,6 @@ namespace ScholayGame
             if (t > Seconds - 1f)
             {
                 float a = Mathf.Clamp01(Seconds - t);
-                glow.color = new Color(1f, 0.9f, 0.5f, 0.22f * a);
                 ring1.color = new Color(1f, 0.85f, 0.4f, 0.8f * a);
                 ring2.color = new Color(1f, 0.95f, 0.7f, 0.6f * a);
             }
@@ -348,7 +347,8 @@ namespace ScholayGame
                         reaction = new HitInfo { type = HitType.Light, dirX = Mathf.Sign(vx), knock = 3f, shake = 0.05f, point = target.Center },
                     }, target);
                     TotalHits++;
-                    FxClip.Play("spell-flash", sr.transform.position, 5000, width: 1f, tint: sr.color, seconds: .25f, share: true);
+                    if (!FxBurst.Flash(sr.transform.position, 5000, 1f, sr.color, share: true))
+                        FxClip.Play("spell-flash", sr.transform.position, 5000, width: 1f, tint: sr.color, seconds: .25f, share: true);
                     Destroy(gameObject);
                     return;
                 }

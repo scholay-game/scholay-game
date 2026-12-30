@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: summon-rhino-frog-engine-attack
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: summon-rhino-frog-engine-attack
+  body:
+  - {fileID: -2952988087193097935, guid: a859f1d6a6de24c18b5d83541f0cceb4, type: 3}
+  - {fileID: -8907731101555301835, guid: a859f1d6a6de24c18b5d83541f0cceb4, type: 3}
+  - {fileID: 8047170633457166018, guid: a859f1d6a6de24c18b5d83541f0cceb4, type: 3}
+  - {fileID: -6539593348853389384, guid: a859f1d6a6de24c18b5d83541f0cceb4, type: 3}
+  - {fileID: 375107843471560529, guid: a859f1d6a6de24c18b5d83541f0cceb4, type: 3}
+  - {fileID: 4527011922426957808, guid: a859f1d6a6de24c18b5d83541f0cceb4, type: 3}
+  - {fileID: 1219205915, guid: a859f1d6a6de24c18b5d83541f0cceb4, type: 3}
+  - {fileID: -620209141, guid: a859f1d6a6de24c18b5d83541f0cceb4, type: 3}
+  - {fileID: 1704756818, guid: a859f1d6a6de24c18b5d83541f0cceb4, type: 3}
+  - {fileID: -216178328, guid: a859f1d6a6de24c18b5d83541f0cceb4, type: 3}
+  - {fileID: 574986652, guid: a859f1d6a6de24c18b5d83541f0cceb4, type: 3}
+  - {fileID: -420502781, guid: a859f1d6a6de24c18b5d83541f0cceb4, type: 3}
+  over: []
+  frameSeconds:
+  - 0.1
+  - 0.1
+  - 0.1
+  - 0.1
+  - 0.1
+  - 0.1
+  - 0.1
+  - 0.1
+  - 0.1
+  - 0.1
+  - 0.1
+  - 0.1
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

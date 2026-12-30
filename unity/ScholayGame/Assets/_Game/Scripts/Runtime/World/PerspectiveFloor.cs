@@ -47,6 +47,13 @@ namespace ScholayGame
 
         /// A dark band laid across the wall base, half on the floor and a little up the wall, so the two read as one corner
         /// in shadow instead of two pictures butted together. Same material as the floor, untextured, alpha from vertex colours.
+        /// The same seam shadow under a painted (untiled) floor; freed with the room.
+        internal static void SeamShade(Transform parent, Material material, float minX, float maxX, float topY, int order)
+        {
+            var m = MakeSeamShade(parent, material, minX, maxX, topY, order);
+            parent.gameObject.AddComponent<MeshKeeper>().mesh = m;
+        }
+
         static Mesh MakeSeamShade(Transform parent, Material material, float minX, float maxX, float topY, int order)
         {
             var go = new GameObject("Seam Shade");
@@ -59,24 +66,42 @@ namespace ScholayGame
             mr.sortingOrder = order;
             float[] ys = { topY - SeamBelow, topY - SeamBelow * 0.45f, topY, topY + SeamAbove };
             float[] alphas = { 0f, SeamDark * 0.35f, SeamDark, 0f };
-            var verts = new Vector3[8]; var colors = new Color[8]; var uvs = new Vector2[8];
+            // the left end stands apart (BareLeft): from its first column to its third the shadow can be let go
+            float[] xs = { minX - 1f, minX + SideWall - .9f, minX + SideWall, maxX + 1f };
+            var verts = new Vector3[16]; var colors = new Color[16]; var uvs = new Vector2[16];
             for (int r = 0; r < 4; r++)
-            {
-                verts[r * 2] = new Vector3(minX - 1f, ys[r], 0f);
-                verts[r * 2 + 1] = new Vector3(maxX + 1f, ys[r], 0f);
-                colors[r * 2] = colors[r * 2 + 1] = new Color(0f, 0f, 0f, alphas[r]);
-            }
-            var tris = new int[18];
+                for (int c = 0; c < 4; c++)
+                {
+                    verts[r * 4 + c] = new Vector3(xs[c], ys[r], 0f);
+                    colors[r * 4 + c] = new Color(0f, 0f, 0f, alphas[r]);
+                }
+            var tris = new int[54];
             for (int r = 0, t = 0; r < 3; r++)
-            {
-                int a = r * 2;
-                tris[t++] = a; tris[t++] = a + 2; tris[t++] = a + 1;
-                tris[t++] = a + 1; tris[t++] = a + 2; tris[t++] = a + 3;
-            }
+                for (int c = 0; c < 3; c++)
+                {
+                    int a = r * 4 + c;
+                    tris[t++] = a; tris[t++] = a + 4; tris[t++] = a + 1;
+                    tris[t++] = a + 1; tris[t++] = a + 4; tris[t++] = a + 5;
+                }
             var m = new Mesh { name = "PerspectiveFloorSeam", vertices = verts, colors = colors, uv = uvs, triangles = tris };
             m.RecalculateBounds();
             go.AddComponent<MeshFilter>().sharedMesh = m;
             return m;
+        }
+
+        /// How far a side wall painted at the room's left end reaches (SideWay.Painted): its foot runs aslant, with its own shadow
+        /// painted, so the straight shadow of the back wall's foot must not cross it (and the door in it).
+        const float SideWall = 4.2f;
+        internal static void BareLeft(Transform world, bool bare)
+        {
+            foreach (var mf in world.GetComponentsInChildren<MeshFilter>())
+            {
+                if (mf.name != "Seam Shade") continue;
+                var colors = mf.sharedMesh.colors;
+                for (int r = 0; r < 4; r++)
+                    for (int c = 0; c < 2; c++) colors[r * 4 + c].a = bare ? 0f : colors[r * 4 + 2].a;
+                mf.sharedMesh.colors = colors;
+            }
         }
 
         /// Horizontal position of logical x at a depth: the floor converges toward the room's centre in step with Scale.
@@ -88,12 +113,14 @@ namespace ScholayGame
             float centre = (minX + maxX) / 2f;
             float shrinkAtBack = 1f - (1f - DepthBody.FarScale) * backDepth / DepthBody.MaxDepth;
             float half = (maxX - minX) / 2f / shrinkAtBack + StepX;
-            int cols = Mathf.CeilToInt(2f * half / StepX), rows = Mathf.CeilToInt(backDepth / StepDepth);
+            // the front edge is below depth 0: the floor runs on to the bottom of the screen (PaintedRoom.RoomBottom)
+            float frontDepth = DepthBody.DepthAt(PaintedRoom.RoomBottom) - StepDepth;
+            int cols = Mathf.CeilToInt(2f * half / StepX), rows = Mathf.CeilToInt((backDepth - frontDepth) / StepDepth);
             var verts = new Vector3[(cols + 1) * (rows + 1)];
             var uvs = new Vector2[verts.Length];
             for (int r = 0; r <= rows; r++)
             {
-                float d = Mathf.Min(r * StepDepth, backDepth), y = DepthBody.ScreenY(d);
+                float d = Mathf.Min(frontDepth + r * StepDepth, backDepth), y = DepthBody.ScreenY(d);
                 for (int c = 0; c <= cols; c++)
                 {
                     float x = centre - half + c * StepX;
@@ -114,7 +141,7 @@ namespace ScholayGame
             var colors = new Color[verts.Length];
             for (int r = 0; r <= rows; r++)
             {
-                float d = Mathf.Min(r * StepDepth, backDepth);
+                float d = Mathf.Min(frontDepth + r * StepDepth, backDepth);
                 float k = Mathf.Lerp(1f, 0.82f, d / backDepth);
                 var c = new Color(k, k, k, 1f);
                 for (int col = 0; col <= cols; col++) colors[r * (cols + 1) + col] = c;
@@ -125,5 +152,12 @@ namespace ScholayGame
             m.RecalculateBounds();
             return m;
         }
+    }
+
+    /// Destroys a runtime mesh together with its owner.
+    class MeshKeeper : MonoBehaviour
+    {
+        internal Mesh mesh;
+        void OnDestroy() { if (mesh) Destroy(mesh); }
     }
 }

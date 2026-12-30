@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: giraffe-kick-front
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: giraffe-kick-front
+  body:
+  - {fileID: -3670490065297478418, guid: 96e1d3b0d1c2f4f8db1f5ea3d1fd8bea, type: 3}
+  - {fileID: 1751281731435878253, guid: 96e1d3b0d1c2f4f8db1f5ea3d1fd8bea, type: 3}
+  - {fileID: -3911608488014573080, guid: 96e1d3b0d1c2f4f8db1f5ea3d1fd8bea, type: 3}
+  - {fileID: 4200540651427098868, guid: 96e1d3b0d1c2f4f8db1f5ea3d1fd8bea, type: 3}
+  - {fileID: 2190991607746557085, guid: 96e1d3b0d1c2f4f8db1f5ea3d1fd8bea, type: 3}
+  - {fileID: 3973140736944025562, guid: 96e1d3b0d1c2f4f8db1f5ea3d1fd8bea, type: 3}
+  - {fileID: 883484587219531035, guid: 96e1d3b0d1c2f4f8db1f5ea3d1fd8bea, type: 3}
+  - {fileID: -6254823301749447452, guid: 96e1d3b0d1c2f4f8db1f5ea3d1fd8bea, type: 3}
+  - {fileID: -5550504325906731042, guid: 96e1d3b0d1c2f4f8db1f5ea3d1fd8bea, type: 3}
+  over: []
+  frameSeconds:
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: 4
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

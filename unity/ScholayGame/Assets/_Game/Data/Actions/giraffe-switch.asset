@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: giraffe-switch
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: giraffe-switch
+  body:
+  - {fileID: -6935794057087827855, guid: 66f75d783683c4fc2ac1099732303e39, type: 3}
+  - {fileID: 6814312763734175132, guid: 66f75d783683c4fc2ac1099732303e39, type: 3}
+  - {fileID: 1826580539570783963, guid: 66f75d783683c4fc2ac1099732303e39, type: 3}
+  - {fileID: 9129359417297501450, guid: 66f75d783683c4fc2ac1099732303e39, type: 3}
+  - {fileID: 5098002063004219728, guid: 66f75d783683c4fc2ac1099732303e39, type: 3}
+  - {fileID: 6704797132864986423, guid: 66f75d783683c4fc2ac1099732303e39, type: 3}
+  - {fileID: 7034952061472441691, guid: 66f75d783683c4fc2ac1099732303e39, type: 3}
+  - {fileID: 8364310435939154610, guid: 66f75d783683c4fc2ac1099732303e39, type: 3}
+  - {fileID: 8335564868154429703, guid: 66f75d783683c4fc2ac1099732303e39, type: 3}
+  - {fileID: -6069764433511027790, guid: 66f75d783683c4fc2ac1099732303e39, type: 3}
+  - {fileID: -7499727950504497134, guid: 66f75d783683c4fc2ac1099732303e39, type: 3}
+  - {fileID: -3684005289034237255, guid: 66f75d783683c4fc2ac1099732303e39, type: 3}
+  - {fileID: -6960104089559076274, guid: 66f75d783683c4fc2ac1099732303e39, type: 3}
+  over: []
+  frameSeconds:
+  - 0.3
+  - 0.2
+  - 0.22
+  - 0.26
+  - 0.2
+  - 0.16
+  - 0.12
+  - 0.11
+  - 0.11
+  - 0.16
+  - 0.2
+  - 0.26
+  - 1.2
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  bakedMuzzleLower: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: -1
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: zebra-surge-press
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: zebra-surge-press
+  body:
+  - {fileID: -6665828972434121757, guid: f45443e7dc39a4ca7b8f693422ce6a8f, type: 3}
+  - {fileID: 6109214755277813939, guid: f45443e7dc39a4ca7b8f693422ce6a8f, type: 3}
+  - {fileID: 7987693327536134626, guid: f45443e7dc39a4ca7b8f693422ce6a8f, type: 3}
+  - {fileID: -1452779666667733770, guid: f45443e7dc39a4ca7b8f693422ce6a8f, type: 3}
+  - {fileID: -8855571487462491718, guid: f45443e7dc39a4ca7b8f693422ce6a8f, type: 3}
+  - {fileID: -4483499714548716359, guid: f45443e7dc39a4ca7b8f693422ce6a8f, type: 3}
+  - {fileID: 3842564197236555437, guid: f45443e7dc39a4ca7b8f693422ce6a8f, type: 3}
+  - {fileID: -8501350530031900852, guid: f45443e7dc39a4ca7b8f693422ce6a8f, type: 3}
+  over: []
+  frameSeconds:
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  - 0.06
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: 3
+  chargeHoldFrame: -1
+  impactFrame: -1
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

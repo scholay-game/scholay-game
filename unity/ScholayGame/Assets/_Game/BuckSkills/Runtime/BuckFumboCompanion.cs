@@ -2,37 +2,44 @@ using UnityEngine;
 
 namespace ScholayGame
 {
-    internal sealed class BuckFumboCompanion : MonoBehaviour, ICombatant
+    internal sealed partial class BuckFumboCompanion : MonoBehaviour, ICombatant, ISummonEntrance
     {
         static readonly CharacterDef browning = new CharacterDef {
             id = "buck-monkey-browning", weaponName = "勃朗宁", bulletSpeed = 26f, range = 10f,
             dmgMin = 15, dmgMax = 19, shotSprite = SpriteFactory.Kind.ShotTracer, knock = 1.8f };
         BuckSkillCombat combat;
         PlayerController owner;
+        CharacterDef gun = browning;   // the Browning at this pet's power
+        float power = 1f;
+        /// When an active summon leaves (BuckSkillCombat.TickFumbo); never for the recorder's loader, a follower's fuse times it.
+        internal float LeaveAt { get; private set; } = float.PositiveInfinity;
         LayeredClip poses;
         internal Enemy Engaged;   // the enemy this brawler is closing on, read by SlotOf to fan the troop out
         internal bool Follows => role != "pet-recorder";
         internal bool Brawler => Follows && role != "pet-harmonica";
-        // PixelLab bodies (summons-v1) for the harmonica monkey (勃朗宁小猴) and the orangutan; null keeps the
-        // Codex sheet. Picked by what the pet is doing: a strike plays attack, walking plays move, else idle.
-        LayeredClip drawnIdle, drawnMove, drawnAttack;
-        float drawnLastX = float.NaN, drawnMovingUntil;
+        // PixelLab bodies: 拆件猴 (the passive's gunner), 装弹手, 越狱猩猩, 大圣 and his young ones (summons-v2); null keeps the Codex sheet. Picked by what the pet is doing: a strike plays attack, walking plays move, else idle.
+        // One with an appear clip drops in from above and starts to act once it stands (SummonDrop).
+        LayeredClip drawnIdle, drawnMove, drawnAttack, drawnAppear, drawnLoad, drawnToss, drawnRun;   // 装弹手: his head down over the next gun, throwing one up
+        string drawnName;
+        SpriteRenderer shade;
+        float ShadeWidth => role switch { "pet-sage" => 1.6f, "pet-recorder" => 1.25f, "pet-retinue" => .9f, "pet-orangutan" => 1.5f, _ => .95f };
+        /// How far off its foe a brawler stands: the staff is long, and so are the cell door and the young ones' bars.
+        float Reach => role is "pet-sage" or "pet-orangutan" ? 1.3f : role == "pet-retinue" && drawnIdle ? 1.55f : 1.12f;
+        float strikeWait;   // from the start of a blow to where it lands; 0: at once
+        float bornAt;
+        bool landed;
+        bool Arriving => drawnAppear && Time.time - bornAt < SummonDrop.ArriveSeconds(drawnAppear);
+        public bool HasEntrance => drawnAppear;
+        bool strolling;
         static string DrawnName(string role) => role switch {
-            "pet-harmonica" => "buck-harmonica-monkey", "pet-orangutan" => "buck-orangutan", _ => null };
-        LayeredClip enterPose, idlePose, runPose, strikePose, formationPose;
+            "pet-harmonica" => "buck-stripper-monkey", "pet-orangutan" => "buck-jailbreaker", "pet-recorder" => "buck-loader",
+            "pet-sage" => "buck-sage", "pet-retinue" => "buck-kid-baboon", _ => null };
         Enemy strikeTarget;
-        float appearedAt, gaitStarted;
-        int formationFrame;
-        SpriteRenderer art, outbound, inbound, carriedGun, frontHand;
+        SpriteRenderer art;
         string role;
         int index;
+        readonly SummonLegs legs = new();   // the whole troop walks, the sage too
         float x, depth, facing, nextAttack, attackedAt = float.NegativeInfinity;
-        float handedAt = float.NegativeInfinity;
-        Vector3 thrownFromBuck, thrownFromMonkey;
-        float thrownFacing;
-        float outboundStart, inboundStart, petCatchFacing, buckCatchFacing;
-        BuckRecorderArt.Track petTrack;
-        int petFrame;
         internal string Instrument { get; private set; }
         public Team Team => Team.Player;
         public string Name => role;
@@ -59,48 +66,41 @@ namespace ScholayGame
                 drawnIdle = drawnClip;
                 drawnMove = owner.assets.Clip("summon-" + drawn + "-move");
                 drawnAttack = owner.assets.Clip("summon-" + drawn + "-attack");
+                drawnAppear = SummonDrop.Clip(owner.assets, drawn, "appear");
+                drawnLoad = SummonDrop.Clip(owner.assets, drawn, "load");
+                drawnToss = SummonDrop.Clip(owner.assets, drawn, "toss");
+                drawnRun = SummonDrop.Clip(owner.assets, drawn, "run");
+                stride = SummonStride.For(drawn);
+                if (clip == "pet-recorder") BindRun(drawn);
+                drawnName = drawn;
+                bornAt = Time.time;
+                if (drawnAppear) shade = SummonDrop.Shadow(transform);
                 if (ActorLighting.SharedMaterial) art.sharedMaterial = ActorLighting.SharedMaterial;
             }
             index = order;
             x = startX;
             depth = startDepth;
             facing = owner.Facing;
-            nextAttack = Time.time + .14f + index * .12f;
+            nextAttack = Time.time + .14f + index * .12f + SummonDrop.ArriveSeconds(drawnAppear);
+            if (role == "pet-orangutan" && drawnAttack) strikeWait = drawnAttack.FrameStart(drawnAttack.impactFrame);
             if (instrument == "golden-hair")
             {
-                bool sage = clip == "pet-sage";
-                enterPose = BuckFumboMotion.Clip(sage ? "sage-enter" : "retinue-enter");
-                idlePose = BuckFumboMotion.Clip(sage ? "sage-idle" : "retinue-idle");
-                runPose = BuckFumboMotion.Clip(sage ? "sage-run" : "retinue-run");
-                strikePose = BuckFumboMotion.Clip(sage ? "sage-strike" : "retinue-strike");
-                appearedAt = Time.time;
-                SetFormationPose(false);
+                strikeWait = drawnAttack ? drawnAttack.FrameStart(drawnAttack.impactFrame) : BuckFumboMotion.PetWindup;
             }
-            if (clip == "pet-recorder")
-            {
-                outbound = Prop("接枪");
-                inbound = Prop("递枪");
-                carriedGun = Prop("随身双管霰弹枪");
-                frontHand = Prop("手指与袋沿");
-                var shotgun = owner.assets.Weapon("shotgun-basic");
-                if (shotgun) outbound.sprite = inbound.sprite = carriedGun.sprite = shotgun.sprite;
-                // In Buck's ordinary firing pose the grip-to-muzzle span is about 82 px; the closed prop is 108 px.
-                float gunScale = .76f * Mathf.Abs(owner.View.transform.lossyScale.x);
-                outbound.transform.localScale = inbound.transform.localScale = carriedGun.transform.localScale = Vector3.one * gunScale;
-                petTrack = BuckRecorderArt.Monkey(float.PositiveInfinity, -1f, out petFrame);
-            }
+            if (Guards) BindGuard();
             Place(0);
-            if (carriedGun) PositionRelay(float.PositiveInfinity);
             LanVisual.Track(art);
         }
 
-        SpriteRenderer Prop(string label)
+        /// 主创 12-21: when it leaves, and its blows × the skill's level taken at the cast.
+        internal void Summoned(float leaveAt, float skillPower)
         {
-            var t = new GameObject(label).transform;
-            t.SetParent(transform, false);
-            var sr = t.gameObject.AddComponent<SpriteRenderer>();
-            sr.enabled = false;
-            return sr;
+            LeaveAt = leaveAt;
+            power = skillPower;
+            gun = power == 1f ? browning : new CharacterDef {
+                id = browning.id, weaponName = browning.weaponName, bulletSpeed = browning.bulletSpeed, range = browning.range,
+                dmgMin = Mathf.RoundToInt(browning.dmgMin * power), dmgMax = Mathf.RoundToInt(browning.dmgMax * power),
+                shotSprite = browning.shotSprite, knock = browning.knock };
         }
 
         Enemy Target()
@@ -109,16 +109,25 @@ namespace ScholayGame
             float distance = float.PositiveInfinity;
             foreach (var e in Enemy.AttackTargets)
             {
-                if (!e || !e.Alive || e.gameObject.scene != owner.gameObject.scene ||
+                if (!e || !e.Alive || e.Cage || e.gameObject.scene != owner.gameObject.scene ||
                     Mathf.Abs(e.X - owner.X) > 14f || Mathf.Abs(e.Depth - owner.Depth) > 3.3f) continue;
                 float d = Mathf.Abs(e.X - x) + 2f * Mathf.Abs(e.Depth - depth);
+                if (role == "pet-retinue") d += 2.5f * combat.OnFoe(this, e);   // they share out the foes standing close together
                 if (d < distance) { best = e; distance = d; }
             }
             return best;
         }
 
+        /// Its time is up, or its instrument calls again: the owner drops it now, its body jumps out of the picture by itself.
+        internal void Leave()
+        {
+            if (drawnName != null) SummonLeaving.Play(transform.parent, owner.assets, drawnName, x, depth, facing < 0f, art.sortingOrder, ShadeWidth);
+        }
+
         internal void Step(float dt)
         {
+            if (Arriving) { Place(0); return; }
+            if (Guards) { StepGuard(dt); TickSlap(); Place(0); return; }   // 越狱猩猩 (BuckFumboCompanion.Guard.cs)
             bool loader = role == "pet-recorder";
             bool gunner = role == "pet-harmonica";
             var enemy = loader ? null : Target();
@@ -127,10 +136,22 @@ namespace ScholayGame
             var spot = SummonSlots.Follow(owner.X, owner.Depth, owner.Facing, rank);
             float desiredX = spot.x;
             float desiredDepth = spot.y;
-            if (enemy && !gunner)
+            if (Instrument == "golden-hair" && drawnIdle && !enemy)
+            {   // 大圣 at Buck's back, his young ones in file behind him; further back when the loader stands there
+                float back = (index == 0 ? 1.6f : 2f + .75f * index) + (combat.LoaderOut ? 1.1f : 0f);
+                desiredX = owner.X - owner.Facing * back;
+                desiredDepth = owner.Depth + (index % 2 == 0 ? .14f : -.14f);
+            }
+            else if (role == "pet-retinue" && drawnIdle && enemy)
+            {   // the young ones stand clear of him: beyond the foe, in front of his staff, and beyond and nearer
+                float near = owner.X <= enemy.X ? -1f : 1f;
+                desiredX = enemy.X + (index == 1 ? -near * 1.05f : index == 2 ? near * .8f : -near * 1.5f);
+                desiredDepth = enemy.Depth + (index == 1 ? 0f : -.2f);
+            }
+            else if (enemy && !gunner)
             {
                 // reference Buck's side, not the pet's own x, so a pet that crosses to the far side keeps its slot
-                spot = SummonSlots.Around(enemy, slot, owner.X, 1.12f);
+                spot = SummonSlots.Around(enemy, slot, owner.X, Reach);
                 desiredX = spot.x;
                 desiredDepth = spot.y;
             }
@@ -147,55 +168,60 @@ namespace ScholayGame
                 }
                 desiredDepth = enemy.Depth;
             }
-            // Stand opposite Buck's extended hand, at the spacing used by the hand-off art.
-            bool rear = loader && BuckRecorderArt.SpinActive;
-            if (loader) desiredX = rear ? BuckRecorderSpin.RearX(owner.X,owner.Facing,owner.minX,owner.maxX) : owner.X + owner.Facing * 1.52f;
-            if (rear) desiredDepth = BuckRecorderSpin.RearDepth(owner.Depth,Mathf.Abs(owner.X-desiredX));
             float oldX = x, oldDepth = depth;
-            bool committed = strikePose && Time.time - attackedAt < BuckFumboMotion.PetWindup + BuckFumboMotion.PetRecovery;
-            if (!committed)
+            bool committed = strikeWait > 0f && Time.time - attackedAt < (role == "pet-orangutan" ? ClipSeconds(drawnAttack) : strikeWait + BuckFumboMotion.PetRecovery);
+            if (loader) StepLoader(dt);
+            else if (!committed)
             {
-                x = rear ? desiredX : Mathf.MoveTowards(x, Mathf.Clamp(desiredX, owner.minX, owner.maxX), dt * (loader ? 10f : 5.6f));
-                depth = rear ? desiredDepth : Mathf.MoveTowards(depth, desiredDepth, dt * 3.3f);
-                if (rear) facing = owner.Facing;
-                else if (enemy) facing = enemy.X >= x ? 1f : -1f;
-                else if (loader) facing = owner.X >= x ? 1f : -1f;
-                else if (Mathf.Abs(x - oldX) > .002f) facing = Mathf.Sign(x - oldX);
+                var master = new Vector2(owner.X, owner.Depth);
+                var at = new Vector2(x, depth);
+                var spotTo = new Vector2(Mathf.Clamp(desiredX, owner.minX, owner.maxX), desiredDepth);
+                var goal = enemy ? SummonLegs.Beside(new Vector2(enemy.X, enemy.Depth), spotTo) : legs.Follow(master, spotTo);
+                if (enemy && gunner)
+                {   // his bullets cross a fence and the river: a firing line on his own side will do, no walking round
+                    var here = SummonLegs.Beside(at, spotTo);
+                    if (Mathf.Abs(enemy.Depth - here.y) < .2f && Mathf.Abs(enemy.X - here.x) <= 7.5f) goal = here;
+                }
+                var aim = legs.Aim(ref at, goal, master);
+                // a step or two on the spot, with nothing to chase: he walks it
+                float far = (goal - at).magnitude;
+                strolling = stride != null && (!enemy || InReach(enemy)) && far < (strolling ? 1f : Stepping ? 0f : .6f);
+                at = SummonLegs.Hold(at, new Vector2(Mathf.MoveTowards(at.x, aim.x, dt * (strolling ? SummonStride.StrollPace : 5.6f)),
+                    Mathf.MoveTowards(at.y, aim.y, dt * (strolling ? SummonStride.StrollPace : 3.3f))));
+                float along = at.x - x, across = at.y - depth;
+                x = at.x; depth = at.y;
+                if (enemy) facing = enemy.X >= x ? 1f : -1f;
+                if ((!enemy || !gunner && !strolling) && Mathf.Abs(along) > .002f) facing = Mathf.Sign(along);
+                if (along != 0f || across != 0f) { restless = Time.time + .05f; Stride(along, across, dt); }
+                else if (Time.time >= restless) stride?.Stand();
             }
 
-            if (strikePose) TickFormationStrike(enemy);
+            if (strikeWait > 0f) TickFormationStrike(enemy);
             else if (enemy && Time.time >= nextAttack && Mathf.Abs(enemy.Depth - depth) < .26f &&
                 Mathf.Abs(enemy.X - x) <= (gunner ? 8f : 1.12f))
             {
                 attackedAt = Time.time;
+                facing = enemy.X >= x ? 1f : -1f;
                 if (gunner) FireAt(enemy);
                 else Strike(enemy);
-                nextAttack = Time.time + (gunner ? .52f : role == "pet-orangutan" ? .65f : .85f);
+                nextAttack = Time.time + (gunner ? .52f : .85f);
             }
             int frame = 0;
-            if (loader)
-            {
-                float t = Time.time - handedAt;
-                petTrack = BuckRecorderArt.Monkey(t, combat.RelayShellProgress, out petFrame);
-                Place(0);
-                PositionRelay(t);
-            }
-            else
-            {
-                float age = Time.time - attackedAt;
-                if (age < .24f) frame = age < .09f ? 2 : 3;
-                else if (Mathf.Abs(x - oldX) > .001f) frame = (int)(Time.time * 8f) % 2;
-                if (Instrument == "golden-hair") SetFormationPose(Mathf.Abs(x - oldX) + Mathf.Abs(depth - oldDepth) > .001f);
-                Place(frame);
-            }
+            float age = Time.time - attackedAt;
+            if (age < .24f) frame = age < .09f ? 2 : 3;
+            else if (Mathf.Abs(x - oldX) > .001f) frame = (int)(Time.time * 8f) % 2;
+            Place(frame);
         }
 
+        float restless;   // a frame or two without a step do not stop his legs
+        bool InReach(Enemy target) => role == "pet-harmonica" ? Mathf.Abs(target.Depth - depth) < .26f && Mathf.Abs(target.X - x) <= 8f : InStrikeRange(target);
+
         bool InStrikeRange(Enemy target) => target && target.Alive && Mathf.Abs(target.Depth - depth) < .26f &&
-            Mathf.Abs(target.X - x) <= 1.12f;
+            Mathf.Abs(target.X - x) <= Reach;
 
         void TickFormationStrike(Enemy enemy)
         {
-            if (strikeTarget && Time.time - attackedAt >= BuckFumboMotion.PetWindup)
+            if (strikeTarget && Time.time - attackedAt >= strikeWait)
             {
                 if (InStrikeRange(strikeTarget) && (strikeTarget.X - x) * facing >= 0f) Strike(strikeTarget);
                 strikeTarget = null;
@@ -204,45 +230,38 @@ namespace ScholayGame
             strikeTarget = enemy;
             facing = enemy.X >= x ? 1f : -1f;
             attackedAt = Time.time;
-            nextAttack = attackedAt + BuckFumboMotion.PetWindup + .85f;
-        }
-
-        void SetFormationPose(bool moving)
-        {
-            float age = Time.time - attackedAt;
-            if (!strikePose && age < .24f) { formationPose = null; return; }
-            bool striking = strikePose && age < BuckFumboMotion.PetWindup + BuckFumboMotion.PetRecovery;
-            bool entering = enterPose && Time.time - appearedAt < BuckSkillCombat.FrameTime(enterPose, enterPose.FrameCount);
-            var clip = striking ? strikePose : entering ? enterPose : moving ? runPose : idlePose;
-            if (formationPose != clip) gaitStarted = Time.time;
-            formationPose = clip;
-            if (!clip) return;
-            float elapsed = striking ? age : entering ? Time.time - appearedAt : Time.time - gaitStarted;
-            formationFrame = BuckFumboMotion.At(clip, elapsed, !striking && !entering);
+            stride?.Stand();
+            // heard as it winds up, so that the weight of the sound falls on the blow
+            if (role == "pet-orangutan") GameAudio.Action(GameAudio.Cue.ApeDoor, x, 1f, Mathf.Max(0f, strikeWait - .16f));
+            else if (role == "pet-sage") GameAudio.Action(GameAudio.Cue.StaffSweep, x, 1f, Mathf.Max(0f, strikeWait - .09f), .75f);
+            else if (role == "pet-retinue") GameAudio.Action(GameAudio.Cue.BaboonSwipe, x, 1f, Mathf.Max(0f, strikeWait - .06f));
+            nextAttack = attackedAt + BuckFumboMotion.PetWindup + (role == "pet-orangutan" ? .65f : .85f);
         }
 
         void FireAt(Enemy enemy)
         {
-            float muzzleX = x + facing * .63f;
-            const float height = .62f;
-            var muzzle = Floor.Point(muzzleX, depth, height);
+            // the mouth of the big gun he carries, in the first frame of his attack clip
+            float size = DepthBody.Scale(depth);
+            bool runs = Stepping && drawnRun && !stride.Walking;   // he leans into the run, and holds the gun further out and higher
+            float muzzleX = x + facing * 1.04f * size, height = (runs ? .83f : .61f) * size;
+            var muzzle = Floor.Point(muzzleX + (runs ? facing * .3f * size : 0f), depth, height);
             // The same projectile collision code is used by the player's weapons and the training dummies.
-            Shot.Spawn(browning, muzzleX, depth, height, facing, 0f, false, PlayerController.DepthTolerance,
-                owner: owner, source: DamageSource.Summon, procCoef: CombatEvents.SummonProcCoef, attacker: this);
+            Shot.Spawn(gun, muzzleX, depth, height, facing, 0f, false, PlayerController.DepthTolerance,
+                owner: owner, source: DamageSource.Summon, procCoef: CombatEvents.SummonProcCoef, attacker: this, move: BuckSkillCombat.FumboGuide(Instrument));
             CombatEvents.Attack(this, owner, DamageSource.Summon, CombatEvents.SummonProcCoef);
-            Fx.MuzzleFlash(muzzle, facing > 0 ? 0 : 180, art.sortingOrder + 2, .6f, share: true);
-            GameAudio.Action(GameAudio.Cue.Shot, x, 1.25f);
+            Fx.MuzzleFlash(muzzle, facing > 0 ? 0 : 180, art.sortingOrder + 2, .8f, share: true);
+            GameAudio.Action(GameAudio.Cue.ScrapGun, x);
             combat.RecordPetAttack(true);
         }
 
         void Strike(Enemy target)
         {
             bool heavy = role == "pet-orangutan" || role == "pet-sage";
-            int min = heavy ? 30 : 12;
-            int max = heavy ? 40 : 18;
+            int min = Mathf.RoundToInt((heavy ? 30 : 12) * power);
+            int max = Mathf.RoundToInt((heavy ? 40 : 18) * power);
             DamageSystem.Deal(new DamagePacket {
                 attacker = this, owner = owner, source = DamageSource.Summon, min = min, max = max,
-                procCoef = CombatEvents.SummonProcCoef,
+                procCoef = CombatEvents.SummonProcCoef, move = BuckSkillCombat.FumboGuide(Instrument),
                 reaction = new HitInfo { type = heavy ? HitType.Heavy : HitType.Light, dirX = facing,
                     knock = heavy ? 3f : 1f, shake = .05f, point = target.Center }
             }, target);
@@ -250,13 +269,27 @@ namespace ScholayGame
             combat.RecordPetAttack(false);
         }
 
-        Sprite DrawnFrame()
+        Sprite DrawnFrame(out float height)
         {
-            if (!float.IsNaN(drawnLastX) && Mathf.Abs(x - drawnLastX) > .001f) drawnMovingUntil = Time.time + .12f;
-            drawnLastX = x;
+            height = 0f;
+            if (Arriving)
+            {
+                float t = Time.time - bornAt;
+                if (!landed && t >= SummonDrop.FallSeconds)
+                {
+                    landed = true;
+                    SummonDrop.Dust(x, depth, ShadeWidth * 1.6f);
+                    GameAudio.Action(GameAudio.Cue.Land, x, .9f);
+                }
+                return SummonDrop.Arriving(drawnAppear, t, out height);
+            }
+            if (role == "pet-recorder") return LoaderFrame();
             float sinceStrike = Time.time - attackedAt;
+            if (Guards && GuardFrame() is Sprite braced && braced) return braced;
+            bool going = Stepping && drawnMove;
+            // on the move his legs show, whatever is left of the blow; the gunner fires on the move, his gun lies level then too
+            if (going) return (stride.Walking || !drawnRun ? drawnMove : drawnRun).body[stride.Picture];
             if (drawnAttack && sinceStrike < ClipSeconds(drawnAttack)) return At(drawnAttack, sinceStrike, false);
-            if (drawnMove && Time.time < drawnMovingUntil) return At(drawnMove, Time.time, true);
             return At(drawnIdle, Time.time + index * .37f, true);
         }
 
@@ -272,155 +305,17 @@ namespace ScholayGame
 
         void Place(int frame)
         {
-            transform.position = Floor.Point(x, depth);
-            art.sprite = petTrack != null ? petTrack.clip.body[petFrame] :
-                formationPose ? formationPose.body[formationFrame] :
-                drawnIdle ? DrawnFrame() : poses.body[Mathf.Clamp(frame, 0, poses.FrameCount - 1)];
-            art.flipX = role == "pet-recorder" ? facing > 0 : facing < 0;
-            art.sortingOrder = Floor.Order(depth) + index;
-            if (frontHand)
+            float height = 0f;
+            var drawn = drawnIdle ? DrawnFrame(out height) : null;
+            transform.position = Floor.Point(x - (stride?.Back ?? 0f) - Nudge, depth, height);
+            if (shade)
             {
-                frontHand.sprite = petTrack != null ? petTrack.clip.over[petFrame] : null;
-                frontHand.enabled = frontHand.sprite;
-                frontHand.flipX = art.flipX;
-                frontHand.sortingOrder = art.sortingOrder + 2;
+                transform.localScale = Vector3.one * DepthBody.Scale(depth);
+                SummonDrop.Shade(shade, x, depth, ShadeWidth, height, art);
             }
-        }
-
-        internal void Relay()
-        {
-            handedAt = Time.time;
-            if (BuckRecorderArt.SpinActive) return;
-            thrownFromBuck = BuckHand(0);
-            thrownFromMonkey = carriedGun.enabled ? carriedGun.transform.position : MonkeyHand();
-            thrownFacing = owner.Facing;
-            outbound.transform.position = thrownFromBuck;
-            inbound.transform.position = thrownFromMonkey;
-            outboundStart = inboundStart = 0f;
-            petCatchFacing = facing;
-            buckCatchFacing = owner.Facing;
-        }
-
-        Vector3 BuckHand(float age)
-        {
-            var track = BuckRecorderArt.Buck(age, out int frame);
-            var foot = owner.Body.GroundPoint + Vector3.up * owner.Body.height;
-            var scale = owner.View.transform.lossyScale;
-            return track != null ? track.Socket(frame, foot, new Vector2(Mathf.Abs(scale.x), Mathf.Abs(scale.y)), owner.Facing) :
-                foot + new Vector3(owner.Facing * .25f, 1.02f);
-        }
-
-        Vector3 MonkeyHand() => petTrack != null
-            ? petTrack.Socket(petFrame, transform.position, Vector2.one, facing < 0 ? 1f : -1f)
-            : transform.position + new Vector3(facing * .25f, .61f);
-
-        void PositionRelay(float age)
-        {
-            if (BuckRecorderArt.SpinActive) { PositionSpin(age); return; }
-            const float flight = .16f;
-            bool flying = age < flight;
-            bool heldByBuck = !flying && combat.ShowingRelayCatch && petTrack != null;
-            outbound.enabled = flying;
-            inbound.enabled = flying || heldByBuck;
-            carriedGun.enabled = !flying;
-            if (!flying)
-            {
-                var cell = petTrack?.frames[petFrame];
-                carriedGun.transform.position = MonkeyHand();
-                carriedGun.flipX = facing > 0f;
-                carriedGun.transform.rotation = Quaternion.Euler(0,0,(facing > 0 ? -1 : 1) * (cell?.propAngleDeg ?? 12f));
-                carriedGun.sortingOrder = art.sortingOrder + (cell?.bagOccludesProp == true && !frontHand.enabled ? -1 : 1);
-                if (heldByBuck && BuckRecorderArt.Buck(age, out int frame) is BuckRecorderArt.Track track)
-                {
-                    inbound.transform.position = BuckHand(age);
-                    inbound.flipX = owner.Facing < 0;
-                    inbound.transform.rotation = Quaternion.Euler(0,0,owner.Facing * track.frames[frame].propAngleDeg);
-                    inbound.sortingOrder = owner.View.sortingOrder + 1;
-                }
-                return;
-            }
-            float t = Mathf.Clamp01(age / flight);
-            float arc = 4f * t * (1f - t);
-            var catching = BuckRecorderArt.Monkey(flight, -1f, out int catchFrame);
-            Vector3 catchHand = catching?.Socket(catchFrame, transform.position, Vector2.one, facing < 0 ? 1f : -1f) ?? MonkeyHand();
-            // On a turn, continue from the current gun grip for the remaining part of the same flight.
-            outbound.transform.position = FlightPoint(outbound, catchHand, facing, .34f, t, ref thrownFromBuck, ref outboundStart, ref petCatchFacing);
-            inbound.transform.position = FlightPoint(inbound, BuckHand(flight), owner.Facing, .12f, t, ref thrownFromMonkey, ref inboundStart, ref buckCatchFacing);
-            outbound.flipX = inbound.flipX = thrownFacing < 0;
-            outbound.transform.rotation = Quaternion.Euler(0,0,thrownFacing * (5f + 23f * arc));
-            inbound.transform.rotation = Quaternion.Euler(0,0,thrownFacing * (2f - 12f * arc));
-            // Match the nearest actor's held-weapon layer as the guns leave or reach its palm.
-            outbound.sortingOrder = (t < .5f ? owner.View.sortingOrder : art.sortingOrder) + 1;
-            inbound.sortingOrder = (t < .5f ? art.sortingOrder : owner.View.sortingOrder) + 1;
-        }
-
-        void PositionSpin(float age)
-        {
-            float side = Mathf.Sign(owner.Facing);
-            bool passing = age >= 0f && age < BuckRecorderSpin.Finish;
-            bool showBuck = passing ? age < BuckRecorderSpin.Contact || combat.ShowingRelayCatch : combat.ShowingRelayCatch;
-            outbound.enabled = passing;
-            inbound.enabled = passing && age < BuckRecorderSpin.Contact || showBuck;
-            carriedGun.enabled = !passing;
-            var mark = petTrack?.frames[petFrame];
-            if (!passing)
-            {
-                if (mark != null && petTrack.id == "pet-shell")
-                {
-                    // The published shell service art has an authored normal firing-grip attachment.
-                    carriedGun.transform.position = MonkeyHand();
-                    carriedGun.flipX = facing > 0f;
-                    carriedGun.transform.rotation = Quaternion.Euler(0,0,-side * mark.propAngleDeg);
-                    carriedGun.sortingOrder = art.sortingOrder + 1;
-                }
-                else ApplyHeld(carriedGun, MonkeyHand(), mark?.propAngleDeg ?? 0f, side, art.sortingOrder);
-                if (showBuck && BuckRecorderArt.Buck(age,out int f) is BuckRecorderArt.Track buck)
-                    ApplyHeld(inbound, BuckHand(age), buck.frames[f].propAngleDeg, side, owner.View.sortingOrder);
-                return;
-            }
-            var pose = BuckRecorderArt.Buck(age, out int heroFrame);
-            float heroAngle = pose.frames[heroFrame].propAngleDeg;
-            float petAngle = mark.propAngleDeg;
-            bool airborne = age >= BuckRecorderSpin.Release && age < BuckRecorderSpin.Contact;
-            if (!airborne)
-            {
-                bool sending = age < BuckRecorderSpin.Release;
-                ApplyHeld(sending ? outbound : inbound, BuckHand(age), heroAngle, side, owner.View.sortingOrder);
-                ApplyHeld(sending ? inbound : outbound, MonkeyHand(), petAngle, side, art.sortingOrder);
-                return;
-            }
-            float progress = Mathf.InverseLerp(BuckRecorderSpin.Release, BuckRecorderSpin.Contact, age);
-            var petThrow = BuckRecorderArt.Get("pet-offer");
-            int releaseFrame = petThrow.At(BuckRecorderSpin.Release);
-            var scale = (Vector2)outbound.transform.lossyScale;
-            var start = BuckRecorderSpin.CenterAtPalm(BuckHand(BuckRecorderSpin.Release),22f,side,scale);
-            var petPalm = petThrow.Socket(releaseFrame,transform.position,Vector2.one,-side);
-            var end = BuckRecorderSpin.CenterAtPalm(petPalm,22f,side,scale);
-            int heroOrder = owner.View.sortingOrder, petOrder = art.sortingOrder;
-            BuckRecorderSpin.Apply(outbound,BuckRecorderSpin.Arc(start,end,progress,.68f),
-                22f+progress*360f,side,(progress<.5f ? heroOrder : petOrder)+1);
-            BuckRecorderSpin.Apply(inbound,BuckRecorderSpin.Arc(end,start,progress,-.57f),
-                22f-progress*360f,side,(progress<.5f ? petOrder : heroOrder)+1);
-        }
-
-        static void ApplyHeld(SpriteRenderer gun, Vector3 palm, float angle, float side, int order)
-        {
-            var center = BuckRecorderSpin.CenterAtPalm(palm,angle,side,(Vector2)gun.transform.lossyScale);
-            BuckRecorderSpin.Apply(gun,center,angle,side,order+1);
-        }
-
-        static Vector3 FlightPoint(SpriteRenderer gun, Vector3 destination, float facing, float height, float t,
-            ref Vector3 start, ref float startTime, ref float previousFacing)
-        {
-            if (previousFacing != facing)
-            {
-                start = gun.transform.position;
-                startTime = t;
-                previousFacing = facing;
-            }
-            float progress = Mathf.InverseLerp(startTime, 1f, t);
-            float arc = 4f * progress * (1f - progress) * (1f - startTime);
-            return Vector3.Lerp(start, destination, progress) + Vector3.up * (height * arc);
+            art.sprite = drawn ? drawn : poses.body[Mathf.Clamp(frame, 0, poses.FrameCount - 1)];
+            art.flipX = facing < 0;
+            art.sortingOrder = Guards ? GuardOrder(Floor.Order(depth) + index) : Floor.Order(depth) + index;
         }
     }
 }

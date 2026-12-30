@@ -112,13 +112,14 @@ namespace ScholayGame
         internal void SetLanEffectsVisible(bool online)
         {
             if (online) return; // The next simulated frame re-evaluates active shields and forms.
-            if (shieldBubble) shieldBubble.enabled = shieldRing.enabled = false;
+            if (shieldRing) shieldRing.enabled = false;
             if (auraRing) auraRing.enabled = auraGlow.enabled = false;
         }
 
         internal void Revive(bool assisted = false)
         {
             if (IsAlive) return;
+            StopCrawl();
             GameAudio.At(GameAudio.Cue.Revive, body.x);
             Hp = Mathf.Max(1, Mathf.CeilToInt(maxHp * 0.30f));
             State = PlayerState.Free;
@@ -134,26 +135,22 @@ namespace ScholayGame
         public CharacterDef Def { get; private set; }
         public int CharIndex { get; private set; } = -1;
         public int Hp { get; private set; }
-        public int PreservedHumanHp => Kit is BuckKit buck && buck.State == BuckKit.Phase.Vajra ? buck.HumanHp : 0;
         internal void SetFormHealth(int hp) => Hp = Mathf.Clamp(hp, 0, maxHp);
-        bool RevertBrokenVajra()
-        {
-            if (Hp > 0 || Kit is not BuckKit buck || buck.State != BuckKit.Phase.Vajra) return false;
-            buck.EndVajra();
-            return true;
-        }
-
-        internal static string HealthText(int hp, int maximum, int humanHp) => humanHp > 0
-            ? $"金刚 {hp}/{maximum} · 人形 {humanHp}/{maximum}" : $"{hp}/{maximum}";
 
         public bool IsAlive => !soloWaiting && State != PlayerState.Dead;
         public bool Armed { get; private set; }
+        float chargedBefore = -1f;   // the shot charge a frame ago (Haptics: full, once)
         public bool WeaponVisible => view.showWeapon && view.clip &&
             (Def.ThrowsBall ? view.frame < view.clip.projectileReleaseFrame :
                 view.weapon && (view.clip.HasBakedWeapon || view.clip.near.VisibleAt(view.frame)));
-        public bool Invulnerable => invuln > 0 || State == PlayerState.Down || State == PlayerState.Dead ||
-            (Kit is YamiKit yami && yami.Practice && yami.Practice.Submerged);
+        public bool Invulnerable => invuln > 0 || State == PlayerState.Down || State == PlayerState.Dead || SkyLift.Holding(this) || Gripped ||
+            (Kit is YamiKit yami && yami.Practice && yami.Practice.Submerged) || Evading;
         public float Facing => facing;
+        /// × the hero's drawn opacity while it walks through a side door (DoorWalk).
+        internal float DoorFade { get; set; } = 1f;
+        /// Seconds the hero has kept walking into the room's left (-1) or right (1) end (EdgeSide); 0 when it is not (DoorWalk).
+        internal float EdgePushFor { get; private set; }
+        internal int EdgeSide { get; private set; }
         public DepthBody Body => body;
         public LayeredCharacterView View => view;
         public int Ammo => Def.Unlimited ? -1 : ammo[CharIndex];
@@ -188,7 +185,7 @@ namespace ScholayGame
         public int Knockdowns { get; private set; }
         public float LastDrawSeconds { get; private set; } = -1f;
 
-        struct Clips { public LayeredClip idle, walk, run, armedIdle, shoot, walkShoot, walkFire, jump, unarmedAir, armedAir, airShot, backHopShot, dodge, armedDodge, roll, melee, melee1, melee2, airMelee, cast, reload, hurt, unarmedHurt, armedHurt, interact, victory, rescue, getup, knockdown, death, punch, punch1, punch2, punch3, airPunch, smash, reloadWalk; }
+        struct Clips { public LayeredClip idle, walk, run, sprint, armedIdle, shoot, walkShoot, walkFire, armedWalk, jump, land, wingsHover, unarmedAir, armedAir, airShot, backHopShot, dodge, armedDodge, roll, melee, melee1, melee2, melee3, airMelee, cast, reload, hurt, unarmedHurt, armedHurt, interact, victory, rescue, getup, knockdown, death, punch, punch1, punch2, punch3, airPunch, smash, reloadWalk; }
 
         LayeredCharacterView view;
         DepthBody body;
@@ -216,7 +213,7 @@ namespace ScholayGame
                 anim.Play(clip, clip == c.rescue, false, true);
         }
         readonly int[] ammo = new int[8];
-        float facing = 1f, timer, cooldown, sheathe, invuln, kick, flash, moveTime;
+        float facing = 1f, timer, cooldown, sheathe, invuln, kick, moveTime;
         Vector2 lastMoveDirection;
         bool walkingShot;
         bool startedWalkingShot;
@@ -225,6 +222,7 @@ namespace ScholayGame
         // 打铁花 (0.2.0 M3): Rhino's bat swings in place of the ball throws. The flurry swings once per ball pulled out.
         LayeredClip batSweep, batRise, batSmash, batFlurry, batCharge;
         int batTurn, batBalls, batSwingsLeft;
+        int shotTurn;   // which of the standing shot motions comes next (StandingShot)
         static readonly int[] BatFlurryHits = { 3, 5, 6 };
         bool throwWithFarHand;
         internal bool NextThrowFarHand => Def != null && Def.ThrowsBall && throwWithFarHand;
@@ -238,7 +236,7 @@ namespace ScholayGame
         bool rollMeleeQueued;
         Vector2? lanHopDirection;
         float rollRecovery;
-        bool secondRoll;
+        int chainedRolls;   // rolls that followed the first one in this chain
         const float RollRecoverySeconds = .18f;
 
         internal void QueueLanHop(Vector2 direction)
@@ -280,6 +278,8 @@ namespace ScholayGame
 
         /// Fire interval after attack-speed modifiers.
         public float FireInterval => Def.fireInterval / Stats.Get(Stat.AttackSpeed);
+        /// 射速 (主创 12-21): attack speed shortens the reload as much as the time between shots, for every hero who reloads.
+        public float ReloadSeconds => Def.reloadSeconds / (Stats.Get(Stat.ReloadSpeed) * Stats.Get(Stat.AttackSpeed));
 
         /// Bullet attribute of the current form (null = plain).
         // ------------------------------------------------------------------ character kits (SYSTEMS.md 三)
@@ -293,7 +293,12 @@ namespace ScholayGame
         [System.NonSerialized] public int autoPage = -1, autoSlot = -1;                 // automated playtest: U/I/O and 1-0 presses
         float airVx;         // sideways speed of a back-hop
         /// Back-hop (L): a jump backwards, facing kept, air shots allowed (DNF gunner style).
-        public static float BackHopSpeed = 5f, BackHopRun = 8.25f;
+        // 12-17 lead: the hop went too far. Run 8.25 -> 6.2 takes it from about 3.2 to 2.4 (run x 2 x up / body.gravity).
+        public static float BackHopSpeed = 5f, BackHopRun = 6.2f;
+        /// How many rolls may follow the first without a pause (direction + L again during a roll). 0 since 12-17 (lead):
+        /// one roll at a time. Meant to come from the hero's attributes later; ChainRollsAllowed is where to add them.
+        public static int ExtraRolls = 0;
+        internal int ChainRollsAllowed => Mathf.Max(ExtraRolls, GearExtraRolls);   // 体能 15: a second roll (PlayerController.Gear)
         bool backHopping, airMeleeUsed, meleeQueued;
         float airSlashTime, smashRecovery, diveStartHeight;
         bool airSlashHit;
@@ -306,6 +311,7 @@ namespace ScholayGame
             if (!soloWaiting) Kit?.Exit();
             KitTriggers?.Dispose();
             DisposeGrowthTriggers();
+            UnhookGearFx();
             if (auraRing) Destroy(auraRing.gameObject);
             if (auraGlow) Destroy(auraGlow.gameObject);
         }
@@ -314,6 +320,7 @@ namespace ScholayGame
         public BulletMod NextBullet()
         {
             var b = new BulletMod { element = BulletElement, status = BulletStatus, stacks = BulletStacks };
+            LoadAmmo(ref b);
             Kit?.OnFire(ref b);
             return b;
         }
@@ -326,11 +333,11 @@ namespace ScholayGame
         public bool SwitchForm(FormDef f)
         {
             if (State != PlayerState.Free && State != PlayerState.Attack) return false;
-            bool leaveVajra = Forms.Current == BuckKit.Vajra && f == null;
             if (!Forms.TryEnter(f)) return false;
             if (f != null && f.switchStagger > 0) { State = PlayerState.Hurt; timer = f.switchStagger; vx = 0; seqIndex = -1; }
-            if (f != BuckKit.Vajra && !leaveVajra)
-                FxClip.Play("buff-burst", Center, body.SortingOrder + 8, width: 2f, tint: f != null ? f.aura : Color.white, seconds: .45f, fade: .1f, share: true);
+            // a form without a colour of its own (the chambers) leaves the burst to its kit: a white one over it would drown its colour
+            if (f != null && f.aura != Color.white)
+                FxClip.Play("buff-burst", Center, body.SortingOrder + 8, width: 2f, tint: f.aura, seconds: .45f, fade: .1f, share: true);
             return true;
         }
 
@@ -339,21 +346,27 @@ namespace ScholayGame
             if (soloWaiting || attacker?.Team == Team.Player || (LanSeat >= 0 && (!gameObject.activeInHierarchy || Invulnerable))) return false;
             if (reaction.tick)
             {
-                if (!IsAlive || Dev.God) return false;
-                damage = Absorb(damage);
+                if (!IsAlive || Dev.God || Evading || QuickCheats.Locked(this)) return false;
+                damage = Absorb(GearIncoming(damage, true));
                 if (damage <= 0) return true;
                 rollMeleeQueued = false;
-                Hp = Mathf.Max(0, Hp - damage); flash = 0.06f;
+                var suited = Suit;
+                if (!suited || !suited.ArmorTakes(damage)) Hp = Mathf.Max(0, Hp - damage);
                 if (LanSeat >= 0) HitsTaken++;
-                DamageNumbers.Show(body.GroundPoint + Vector3.up * 2.0f, damage, false);
-                CombatEvents.RaiseHurt(this, attacker, damage);
-                if (RevertBrokenVajra()) return true;
-                if (Hp <= 0) { shellProgress = -1f; State = PlayerState.Dead; body.height = 0; Armed = false; anim.Play(c.death, false, false, true); }
+                CombatEvents.RaiseHurt(this, attacker, damage, tick: true);
+                if (suited && suited.ArmorSpent) suited.BreakArmor();
+                if (Hp <= 0 && GearRise()) return true;   // 赎罪券 (PlayerController.GearFx.cs)
+                if (Hp <= 0) { Haptics.For(this, Buzz.Down); shellProgress = -1f; State = PlayerState.Dead; body.height = 0; Armed = false; anim.Play(c.death, false, false, true); }
                 return true;
             }
             float fromX = attacker != null ? attacker.X : body.x - facing;
             return TakeHit(damage, fromX, reaction.type == HitType.Heavy || reaction.type == HitType.Down || reaction.type == HitType.Launch, attacker);
         }
+
+        /// Buck's armour, which has health of its own (BuckArmorCombat); null for the others.
+        BuckSkillCombat Suit => Kit is BuckKit buck ? buck.Combat : null;
+        /// What the HUD shows of it: which one (0: none), what it has left, and its full health.
+        internal (int kind, int hp, int max) SuitHealth => Suit is { } suit && suit && IsAlive ? (suit.ArmorKind, suit.ArmorHp, suit.ArmorMax) : default;
 
         void ICombatant.Heal(int amount)
         {
@@ -392,7 +405,7 @@ namespace ScholayGame
             rollRecovery = 0;
             queuedRoll = Vector2.zero;
             rollMeleeQueued = false;
-            secondRoll = false;
+            chainedRolls = 0;
             CharIndex = i;
             Def = CharacterDef.Roster[i];
             if (!kits.TryGetValue(Def.id, out var kit)) { kit = CharacterKit.Create(Def.id, this); kits[Def.id] = kit; }
@@ -419,7 +432,7 @@ namespace ScholayGame
                 Kit.Equip(BuckSpecialization.Preferred);
         }
 
-        /// Alternate look of the current character (a form like 巴克's 金刚): clips named "<skin>-<action>" are used where
+        /// Alternate look of the current character (巴克 under 猿之重械: BuckKit.RigSkin): clips named "<skin>-<action>" are used where
         /// they exist, the character's normal clips everywhere else. null = normal look.
         public string Skin { get; private set; }
 
@@ -435,21 +448,22 @@ namespace ScholayGame
         void BuildClips()
         {
             gesture = null;
-            vajraWindClip = Skin == "gorilla-vajra" ? assets.Clip("gorilla-vajra-charge-wave") : null;
             string p = Def.id + "-", k = Skin != null ? Skin + "-" : p;
             string baseIdle = Def.idleClipId ?? p + "idle";
             string baseWalk = Def.walkClipId ?? p + "walk";
             string baseRun = Def.groundRunId ?? p + "run";
             string gun = k + Def.weaponId;
-            chargeWalk = assets.Clip((Skin == BuckKit.VajraSkin ? Skin : gun) + "-charge-walk");
+            chargeWalk = assets.Clip(gun + "-charge-walk");
             farChargeWalk = Def.ThrowsBall ? assets.Clip(gun + "-charge-walk-far") : null;
-            buckSweep = Skin == null && Def.id == "gorilla" ? assets.Clip("gorilla-knuckle-sweep") : null;
+            // the old third hit of 巴克's three-hit K; his four-hit combo (3b) has its own
+            buckSweep = Skin == null && Def.id == "gorilla" && !assets.Clip(gun + "-melee-3") ? assets.Clip("gorilla-knuckle-sweep") : null;
             bool buckShotgun = Skin == null && Def.id == "gorilla" && Def.weaponId == "shotgun-basic";
             c = new Clips
             {
                 idle = assets.Clip(Skin == null ? baseIdle : k + "idle", baseIdle, p + "idle", "idle"),
                 walk = assets.Clip(Skin == null ? baseWalk : k + "walk", baseWalk, p + "walk", "walk"),
                 run = assets.Clip(Skin == null ? baseRun : k + "run", baseRun, p + "run", "run"),
+                sprint = Skin == null ? assets.Clip(baseRun.Replace("-run", "-sprint")) : null,   // 脱战疾跑; without one the run plays faster
                 // Characters without a jump strip hold the airborne frame of their own run.
                 unarmedAir = assets.Clip(k + "run", p + "run", "run"),
                 armedIdle = assets.Clip(k + Def.weaponId + "-armed-idle", k + "armed-idle", p + "armed-idle"),
@@ -457,6 +471,9 @@ namespace ScholayGame
                     : assets.Clip(gun + "-walk-shoot", k + "walk-shoot", p + "walk-shoot"),
                 walkFire = assets.Clip(gun + "-walk-fire") ?? (buckShotgun ? assets.Clip(gun + "-shoot") : null),
                 shoot = assets.Clip(k + Def.weaponId + "-shoot", k + Def.shootClip, k + "shoot", p + Def.shootClip, p + "shoot", p + "armed-idle"),
+                // 雅美 only so far: the weapon still in hand for the first steps after a shot (Free)
+                armedWalk = Def.ThrowsBall ? null : assets.Clip(k + Def.weaponId + "-walk"),
+                wingsHover = assets.Clip(k + Def.weaponId + "-wings-hover"),   // 巴克 held up by 机械翅膀
                 armedAir = assets.Clip(k + Def.weaponId + "-armed-air", k + "armed-air", p + "armed-air"),
                 airShot = assets.Clip(k + Def.weaponId + "-air-shot-down", k + "air-shot-down", p + "air-shot-down", p + "armed-air"),
                 backHopShot = assets.Clip(k + Def.weaponId + "-air-shot-forward"),
@@ -468,6 +485,7 @@ namespace ScholayGame
                 // Only the current look's own clips: a form without them repeats its finisher instead.
                 melee1 = assets.Clip(gun + "-melee-1", k + "melee-1"),
                 melee2 = assets.Clip(gun + "-melee-2", k + "melee-2"),
+                melee3 = Def.meleeThirdClip != null ? assets.Clip(gun + "-melee-3", gun + "-" + Def.meleeThirdClip) : assets.Clip(gun + "-melee-3"),
                 airMelee = assets.Clip(gun + "-air-melee", k + "air-melee"),
                 cast = assets.Clip(k + "cast", p + "cast"),
                 reload = assets.Clip(k + Def.weaponId + "-reload", k + "reload", p + "reload"),
@@ -488,14 +506,17 @@ namespace ScholayGame
                 airPunch = assets.Clip(k + "air-punch", p + "air-punch"),
                 reloadWalk = assets.Clip(k + Def.weaponId + "-reload-walk", k + "reload-walk", p + "reload-walk"),
             };
-            if (Skin == "gorilla-vajra")
+            if (Skin == BuckKit.RigSkin)
             {
                 // K opens with the two boxing strikes and finishes with its own overhead smash.
                 c.melee1 ??= c.punch1;
                 c.melee2 ??= c.punch2;
             }
             if (Def.jumpClipId != null)
+            {
                 c.jump = assets.Clip(Skin == null ? Def.jumpClipId : k + "jump");
+                c.land = Skin == null ? assets.Clip(Def.jumpClipId.Replace("-jump", "-land")) : null;
+            }
             if (Def.ThrowsBall)
             {
                 c.armedIdle = c.idle;
@@ -562,13 +583,30 @@ namespace ScholayGame
         internal int BatSwingsLeft => batSwingsLeft;
         internal void ResetBatSwings() => batTurn = 0;
 
+        /// 主创 12-21「三种手甩都要」: a standing J takes the next of the hero's shot motions from SegmentMotions'
+        /// "<hero>.shoot" row (热烈: forehand, backhand, two-finger flick of a talisman), each with its own release frame;
+        /// without a row, or in another form, it is the one shoot clip as before.
+        LayeredClip StandingShot(float power = 1f)
+        {
+            if (Skin != null || Def.ThrowsBall) return c.shoot;
+            if (power > 1f && OwnChargeThrow is { } thrown && thrown) return thrown;   // 热烈 lets go of a charged talisman (12-25)
+            var art = SegmentMotions.ArtClip(this, Def.id + ".shoot", shotTurn);
+            if (!art || art.projectileReleaseFrame < 0) return c.shoot;
+            shotTurn++;
+            return art;
+        }
+
+        /// 热烈's own body: standing with a charge held, and letting it go (12-25). Null for anyone else or in another form.
+        LayeredClip OwnChargeHold => Skin == null && Def.id == "zebra" ? assets.Clip("zebra-charge-hold") : null;
+        LayeredClip OwnChargeThrow => Skin == null && Def.id == "zebra" ? assets.Clip("zebra-charge-throw") : null;
+
         LayeredClip ThrowClip(LayeredClip nearClip, LayeredClip farClip)
         {
             return throwWithFarHand && farClip && farClip.projectileReleaseFrame >= 0 ? farClip : nearClip;
         }
 
-        // ------------------------------------------------------------------ brawler mode (巴克's 金刚: bare fists, no gun)
-        /// Short taps of J chain the ground punches. Holding J prepares a ranged fist wave.
+        // ------------------------------------------------------------------ brawler mode (巴克 under 猿之重械: bare fists, no gun)
+        /// Short taps of J chain the ground punches.
         /// J in the air: one diving double-fist smash per jump that knocks down everything around the landing point.
         public bool Brawler { get; private set; }
         public int Punches { get; private set; }
@@ -622,13 +660,12 @@ namespace ScholayGame
             Punches++;
             GameAudio.Swing(this, stage);
             int min = stage == 0 ? 18 : stage == 1 ? 22 : 38, max = stage == 0 ? 24 : stage == 1 ? 28 : 48;
-            float reach = stage == 2 ? 2.0f : 1.75f;   // 金刚 is about 1.5x the size of normal Buck: long arms
+            float reach = stage == 2 ? 2.0f : 1.75f;   // the big ape body is about 1.5x the size of normal Buck: long arms
             var type = stage == 2 ? HitType.Launch : HitType.Light;
             body.x = Mathf.Clamp(body.x + facing * (stage == 1 ? 0.22f : 0.12f), minX, maxX);   // step into each punch
-            var fist = body.GroundPoint + new Vector3(facing * 1.25f, stage == 2 ? 1.7f : 1.2f, 0);
+            var fist = body.FeetPoint + new Vector3(facing * 1.25f, stage == 2 ? 1.7f : 1.2f, 0);
             MeleeFx.Strike(this, fist, stage, reach: reach, finisher: stage == 2);
             CombatEvents.Attack(this, this, DamageSource.Weapon);
-            bool damagedEnemy = false;
             GameFeel.Shake(stage == 2 ? 0.16f : 0.07f, 0.08f);
             foreach (var e in Enemy.AttackTargets.ToArray())
             {
@@ -636,16 +673,14 @@ namespace ScholayGame
                 float ahead = (e.X - body.x) * facing;
                 // a scaled-up enemy is hit at its near face, not at its centre
                 if (ahead < -0.3f || ahead - e.Girth > reach || Mathf.Abs(e.Depth - body.depth) > 0.5f || e.Height > 1.8f) continue;
-                var hit = DamageSystem.Deal(new DamagePacket
+                DamageSystem.Deal(new DamagePacket
                 {
                     attacker = this, owner = this, source = DamageSource.Weapon, min = min, max = max, procCoef = 1f,
                     reaction = new HitInfo { type = type, dirX = facing, knock = stage == 2 ? 6f : 2.5f,
                                              shake = stage == 2 ? 0.14f : 0.06f, big = stage == 2, point = e.Center,
-                                             meleeStyle = MeleeStyle.Vajra, meleeFinisher = stage == 2 },
+                                             meleeStyle = MeleeStyle.ApeFist, meleeFinisher = stage == 2 },
                 }, e);
-                damagedEnemy |= hit.damage > 0;
             }
-            if (damagedEnemy && Kit is BuckKit buck) buck.ExtendFromStrike();
         }
 
         bool TryAirPunch()
@@ -667,13 +702,12 @@ namespace ScholayGame
             if (c.smash) { smashRecovery = .22f; Frame(c.smash, Mathf.Max(0, c.smash.impactFrame)); }
             GameAudio.Action(GameAudio.Cue.GroundSlam, body.x);
             float cx = body.x + facing * 0.5f;
-            var g = body.GroundPoint;
+            var g = body.FeetPoint;
             MeleeFx.Strike(this, g, 2, slam: true);
             GameFeel.Blur(0.12f);
             GameFeel.Shake(0.26f, 0.2f);
-            var buck = Kit as BuckKit;
             LastAirSmashHits = Floor.HitArea(this, cx, body.depth, 2.0f, 0.7f, 30, 40, HitType.Down, 6f, 1f,
-                onDamage: buck != null ? buck.ExtendFromStrike : null, meleeStyle: MeleeStyle.Vajra);
+                meleeStyle: MeleeStyle.ApeFist);
         }
 
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
@@ -694,17 +728,44 @@ namespace ScholayGame
 #endif
 
         // ------------------------------------------------------------------ update
+        /// At the water with a rod (FunFishing): the keys are the angler's, the hero only stands there.
+        void StandFishing()
+        {
+            if (LanSeat >= 0 && LanSession.Active) ResetLanInput(); else ClearHeldAttack();
+            autoMeleePress = autoJumpPress = autoBackHopPress = autoDodgePress = false;
+            invuln -= Time.deltaTime; cooldown -= Time.deltaTime;
+            Moving = false; showWeapon = false; moveTime = 0f;
+            if (!Fishing)
+            {   // a hero without fishing clips yet; the others show what FishRod says
+                anim.Play(c.idle, true, false);
+                anim.Tick(Time.deltaTime);
+            }
+            Refresh();
+        }
+
         void Update()
         {
+            TickGear();
             if (LanMenu.SoloPaused) { ClearHeldAttack(); return; }
             if (LanSeat >= 0 && LanWorld.BlocksActor(this)) { ResetLanInput(); return; }
-            flash -= Time.unscaledDeltaTime;
+            if (SkyLift.Holding(this)) { ClearHeldAttack(); Refresh(); return; }   // on the ladder or in the claw
+            if (Gripped) { TickGrip(); return; }   // in a boss's claw (PlayerController.Grip.cs)
+            if (Fishing || FunFishing.Holds(this)) { StandFishing(); return; }
             float dt = Time.deltaTime;
             CheckCastInterrupted();   // also during the hit-stop of the hit that interrupted it
             if (dt > 0f) Companion?.Tick();
             ReadInput(out var move, out bool jump, out bool hop, out int slot, out int page);
+            int edge = State != PlayerState.Free || body.height > .05f ? 0 :
+                move.x < -.5f && body.x <= minX + .05f ? -1 : move.x > .5f && body.x >= maxX - .05f ? 1 : RhinoMachines.PushesEnd(this, move.x);
+            EdgePushFor = edge == 0 ? 0f : edge == EdgeSide ? EdgePushFor + dt : 0f;
+            EdgeSide = edge;
             SampleUniversalKeys(hop);
-            if (LanSeat < 0 || !LanSession.InGame) SampleCombatDirections(move);
+            SampleEvadeSteer(move);
+            if (LanSeat < 0 || !LanSession.InGame)
+            {
+                if (keyboardEnabled && PadInHand.Touch) TakeTouchMotion(move, TouchPad.Motion(Facing));
+                else SampleCombatDirections(move);
+            }
             SampleRangedInput();
             // A finishing attack may still be recovering when the boss room opens.
             bool waitingForVictory = gesture && gesture == c.victory && Time.time - gestureRequestedAt < 1.25f;
@@ -713,7 +774,7 @@ namespace ScholayGame
                 gesture = null;
             autoFirePress = false;
             bool melee = autoMeleePress || (keyboardEnabled &&
-                (Keyboard.current?.kKey.wasPressedThisFrame == true || Gamepad.current?.buttonNorth.wasPressedThisFrame == true));
+                KeyBinds.Down(GameKey.Melee));
             melee |= MeleeHoldRepeat();
             autoMeleePress = false;
             if (dt <= 0)
@@ -732,6 +793,7 @@ namespace ScholayGame
             if (autoSlot >= 0) { slot = autoSlot; autoSlot = -1; }
             if (autoDodgePress) { hop = true; autoDodgePress = false; if (move.magnitude < 0.2f) move = new Vector2(-facing, 0); }
             KeepToVehicle(ref move, ref jump, ref hop, ref melee, ref slot, ref page);   // standing in the 老爷车: turn and J only
+            KeepToSaddle(ref move, ref jump, ref hop, ref melee, ref slot, ref page);   // on a friend's back: J, and a jump off it
             int trigger = ResolveUniversalInputs(ref melee, ref hop);   // J+L, K+L, L at the jump's peak, letting go of a held K
             if (trigger >= 0) slot = trigger;
             if (InCatchStance && (jump || hop || jPressed || slot >= 0 || page >= 0)) DropCatch();   // anything else leaves 接招
@@ -747,7 +809,9 @@ namespace ScholayGame
             if (slot >= 0) PressSlot(slot);
             airTrigger = false;
             TickUniversalInputs();
+            TickEvade();
             Kit?.Tick(dt);
+            Skill.TickEnds(this);
             if (rhinoRapid) rhinoRapid.TickWindow();
             cooldown -= dt; invuln -= dt;
             rollRecovery = Mathf.Max(0, rollRecovery - dt);
@@ -757,6 +821,7 @@ namespace ScholayGame
             Moving = false;
             walkingShot = false;
             showWeapon = false;
+            if (State != PlayerState.Free) skid = stepLeft = carried = 0f;
 
             if (CastingSkill != null)
             {
@@ -776,8 +841,9 @@ namespace ScholayGame
             {
                 int selected = buckKit.Combat.Slot;
                 bool held = keyboardEnabled && selected >= 0 &&
-                    (Keyboard.current?[SlotKeys[selected]].isPressed == true || Gamepad.current?.rightShoulder.isPressed == true);
+                    (SlotKeyHeld(selected) || Gamepad.current?.rightShoulder.isPressed == true && !KeyBinds.Taken("<Gamepad>/rightShoulder"));
                 if (buckKit.Combat.Advance(dt, backHop, held || (selected < 0 && HoldingBuckCommand()), melee)) { Refresh(); return; }
+                if (buckKit.Combat.Planted && !dodge) move = Vector2.zero;   // in the armour's own J he stands his ground
             }
             if (rhinoGatling && rhinoGatling.Tick(dt,move,hop,melee || jump)) { Refresh(); return; }
             if (rhinoStrikes && rhinoStrikes.Tick(dt, move, melee))
@@ -785,21 +851,7 @@ namespace ScholayGame
                 Refresh();
                 return;
             }
-            if (GuidedStorm is RhinoStorm storm)
-            {
-                storm.Steer(move, dt);
-                move = Vector2.zero;
-                dodge = false;
-                if (State == PlayerState.Free && !hop && !jump && !melee && storm.ChannelPose)
-                {
-                    moveTime = 0f;
-                    Armed = false;
-                    ShowRhinoPose(storm.ChannelPose, Mathf.Min(2, storm.ChannelPose.FrameCount - 1));
-                    Refresh();
-                    return;
-                }
-            }
-            if (Kit is WizardKit aimed && aimed.Practice && aimed.Practice.AimInput(dt, move, melee))
+            if (Kit is WizardKit aimed && aimed.Practice && aimed.Practice.AimInput(dt, move, ref melee))
             {
                 Refresh();
                 return;
@@ -845,10 +897,15 @@ namespace ScholayGame
                 case PlayerState.Down: DownTick(dt); break;
                 case PlayerState.Dead:
                     anim.Tick(dt);
+                    Crawl(dt, move);
                     break;
             }
             if (!Moving || walkingShot) moveTime = 0;
+            ShowExchange();
             if (rhinoRapid) rhinoRapid.AfterMotion();
+            if (TryGetComponent<RhinoSeatRider>(out var seat)) seat.HopPose(this);
+            if (rhinoStrikes) rhinoStrikes.AfterMotion();
+            if (TryGetComponent<FireSupply>(out var supply)) supply.AfterMotion();   // the art's per-shot motion (SegmentMotions)
             Refresh();
         }
 
@@ -878,7 +935,10 @@ namespace ScholayGame
             if (move.magnitude > 0.2f)
             {   // moving: the weapon is stowed at once (DNF gunner rule)
                 Moving = true;
+                // stowed for the rules; where there is a walk with it in hand, the picture keeps it out as long as standing would
+                if (Armed && c.armedWalk) carried = stowAfterCast ? 0f : sheathe;
                 Armed = false;
+                carried = Mathf.Max(0f, carried - dt);
                 if (Vector2.Dot(move, lastMoveDirection) <= 0f) moveTime = 0;
                 lastMoveDirection = move;
                 moveTime += dt;
@@ -886,17 +946,24 @@ namespace ScholayGame
                 if (Mathf.Abs(move.x) > 0.2f) facing = Mathf.Sign(move.x);
                 float speedMod = Stats.Get(Stat.MoveSpeed);
                 var previousGround = body.GroundPoint;
-                float sp = Mathf.Lerp(Def.walkSpeed, Def.runSpeed, runBlend) * speedMod;
-                body.x = Mathf.Clamp(body.x + move.x * sp * dt, minX, maxX);
-                body.depth = Mathf.Clamp(body.depth + move.y * Def.depthSpeed * speedMod * Mathf.Lerp(1f, 1.25f, runBlend) * dt, DepthBody.MinDepth, DepthBody.MaxDepth);
+                TickSprint(dt);
+                float sp = Mathf.Lerp(Def.walkSpeed, Def.runSpeed, runBlend) * speedMod * SprintScale;
+                if (Kit is WizardKit beast && beast.Practice && beast.Practice.Gallops)   // 木之灵's own pace
+                    sp = beast.Practice.Gallop(Mathf.Abs(move.x) > 0.2f ? facing : 0f) * speedMod;
+                var step = new Vector2(move.x * sp, move.y * Def.depthSpeed * speedMod * Mathf.Lerp(1f, 1.25f, runBlend) * SprintScale);
+                body.x = Mathf.Clamp(body.x + step.x * dt, minX, maxX);
+                body.depth = Mathf.Clamp(body.depth + step.y * dt, DepthBody.MinDepth, DepthBody.MaxDepth);
+                stride = (Time.frameCount, runBlend, step);
+                skid = stepLeft = 0f;
                 if (PlayShellSettle(true)) return;
-                int previousRunFrame = anim.Clip == c.run ? view.frame : -1;
-                anim.Play(runBlend > 0f ? c.run : c.walk);
-                anim.Tick(dt);
-                if (runBlend > 0f) RunFootfalls.Tick(this, c.run, previousRunFrame, body.GroundPoint - previousGround);
+                int previousRunFrame = OnRunStrip ? view.frame : -1;
+                StrideClip(dt, runBlend, ref previousRunFrame);
+                if (OnRunStrip && !OnSaddle && !(Suit is { } suit && suit && suit.FumboArmor != null)) RunFootfalls.Tick(this, anim.Clip, previousRunFrame, body.GroundPoint - previousGround);
             }
+            else if (Skid(dt)) { }
             else
             {
+                if (carried > 0f) { Armed = true; sheathe = carried; carried = 0f; }   // stopped before it was put away
                 if (Armed && (sheathe -= dt) <= 0) Armed = false;
                 showWeapon = Armed && !stowAfterCast;
                 if (PlayShellSettle(false)) return;
@@ -906,6 +973,11 @@ namespace ScholayGame
                     anim.Tick(dt);
                     showWeapon = false;
                     if (anim.Finished) gesture = null;
+                    return;
+                }
+                if ((c.land && anim.Clip == c.land || HopLanding) && !anim.Finished)
+                {   // straightening up from a landing; anything pressed takes over at once
+                    anim.Tick(dt);
                     return;
                 }
                 anim.Play(showWeapon ? c.armedIdle : c.idle, true, showWeapon);
@@ -926,9 +998,9 @@ namespace ScholayGame
             if (Kit is BuckKit buck && buck.Combat)
             {
                 if (buck.Combat.TryFumboAttack(power)) return true;
-                if (buck.Combat.RelayGunInFlight) return false;
+                if (buck.Combat.WaitingForRelay) return false;
             }
-            if (Brawler) return power > 1f ? TryVajraWind(power) : State == PlayerState.Air ? TryAirPunch() : TryPunch();
+            if (Brawler) return State == PlayerState.Air ? TryAirPunch() : TryPunch();
             if (Reloading && ShellReloadPending)
             {
                 if (Ammo == 0 || cooldown > 0) return false;
@@ -940,7 +1012,7 @@ namespace ScholayGame
             if (State != PlayerState.Free && !recovering) return false;
             if (!Def.Unlimited && ammo[CharIndex] <= 0) { StartReload(); return false; }
             if (cooldown > 0) return false;
-            var shotClip = walkingShot && c.walkFire ? c.walkFire : c.shoot;
+            var shotClip = walkingShot && c.walkFire ? c.walkFire : StandingShot(power);
             if (Def.ThrowsBall) shotClip = batSweep ? BatClip(power) : ThrowClip(shotClip, walkingShot ? farWalkThrow : farStandThrow);
             if (Def.ThrowsBall && (!shotClip || shotClip.projectileReleaseFrame < 0)) return false;
             activeRangedPower = power;
@@ -968,8 +1040,8 @@ namespace ScholayGame
                 Armed = true; drawLeft = DrawSeconds; drawClock = 0; seqIndex = -1; pop = 0.4f;
                 if (!walkingShot) Frame(c.armedIdle, 0);
                 view.showWeapon = true; view.Apply();
-                var g = view.GripWorld() ?? (body.GroundPoint + Vector3.up * 0.7f);
-                FxClip.Play("draw-glint", g, body.SortingOrder + 9, width: .9f, seconds: .4f, share: true);
+                var g = view.GripWorld() ?? (body.FeetPoint + Vector3.up * 0.7f);
+                if (!OnSaddle) FxClip.Play("draw-glint", g, body.SortingOrder + 9, width: .9f, seconds: .4f, share: true);
             }
             else FireNow();
             return true;
@@ -996,6 +1068,7 @@ namespace ScholayGame
             if (groundReleaseClip)
             {
                 WalkAndAim(dt, move, false);
+                if (walkingShot && !startedWalkingShot && seqIndex < 0) WalkTheShot();
                 TickGroundRelease(dt);
                 if (seqIndex >= 1 || (Def.ThrowsBall && State == PlayerState.Free))
                     CancelShotRecovery(move, jump, dodge, melee);
@@ -1029,6 +1102,20 @@ namespace ScholayGame
                 Frame(clip, pose);
             }
             if (seqIndex >= 1) CancelShotRecovery(move, jump, dodge, melee);
+        }
+
+        /// A standing shot whose hero starts to walk before it leaves goes on as the walking shot, at the same share of the way
+        /// to the release, so the shot leaves when it would have. (Once it has left, moving ends the recovery instead.)
+        void WalkTheShot()
+        {
+            var from = groundReleaseClip;
+            if (from == batFlurry) return;
+            var to = Def.ThrowsBall && !batSweep && from == farStandThrow ? farWalkThrow : c.walkFire;
+            if (!to || to == from || to.projectileReleaseFrame < 0) return;
+            float left = from.projectileReleaseFrame / (float)from.FrameCount, right = to.projectileReleaseFrame / (float)to.FrameCount;
+            seqTime = left > 0f ? Mathf.Clamp01(seqTime / left) * right : right;
+            groundReleaseClip = to;
+            startedWalkingShot = true;
         }
 
         void CancelShotRecovery(Vector2 move, bool jump, bool dodge, bool melee)
@@ -1084,13 +1171,27 @@ namespace ScholayGame
             if (clip && !walkingShot) Frame(clip, 1);
         }
 
+        /// ShotsFired of the last shot that had a sound of its own (a spirit's stone, lava or vine): sent to the guests with that
+        /// sound, so they leave the hero's own shot out (ActorFrame.ownShot).
+        internal int OwnShotSerial { get; private set; } = -1;
+        bool OwnShotSound()
+        {
+            var own = Kit is WizardKit { Practice: var spirit } && spirit ? spirit.ShotSound :
+                Kit is YamiKit { Practice: var card } && card ? card.ThrowSound(activeRangedPower > 1f) : null;
+            if (own is not { } cue) return false;
+            OwnShotSerial = ShotsFired;
+            GameAudio.Action(cue, body.x, Kit is YamiKit ? 1f : activeRangedPower > 1f ? .85f : 1.06f);
+            return true;
+        }
+
         void EmitGroundShot()
         {
             LastShotAirborne = false;
             if (ShellLoading) shellProgress = -1f;
             ShotsFired++;
             LastRangedPower = activeRangedPower;
-            GameAudio.Shot(CharIndex, body.x);
+            bool heavyBat = Def.ThrowsBall && activeRangedPower > 1f;   // 牛犀犀 charged: only the blow is heard (RhinoIronShower)
+            if (!heavyBat && !OwnShotSound()) GameAudio.Shot(CharIndex, body.x);
             var buck = Kit as BuckKit;
             float shellCritMultiplier = buck?.DoubleBarrelCritMultiplier(activeRangedPower) ?? 1f;
             if (shellCritMultiplier > 1f && buck.Combat.BeginDoubleBarrelRelease() is LayeredClip release)
@@ -1100,11 +1201,13 @@ namespace ScholayGame
             // without a muzzle mount (the bat clips have none) the shot leaves from in front of the chest, wherever the
             // hero stands: up in the 老爷车's cockpit (seatLift) as well as on the floor
             Vector3 muzzle = m ?? body.GroundPoint + new Vector3(facing * .7f, (Def.ThrowsBall ? 1f : .6f) + body.seatLift, 0);
-            LastGroundMuzzle = muzzle;
+            LastGroundMuzzle = SeenMuzzle(muzzle);
             LastGroundFacing = facing;
             float h = Mathf.Max(0.2f, muzzle.y - body.GroundPoint.y);
             EmitVolley(muzzle, h, DamageSource.Weapon, shellCritMultiplier);
-            ChargeFeedback.Release(muzzle, facing > 0 ? 0f : 180f, activeRangedPower, body.SortingOrder + 10, Def?.id);
+            muzzle = SeenMuzzle(muzzle);
+            if (activeRangedPower > 1f) Haptics.For(this, Buzz.Heavy);
+            ChargeFeedback.Release(muzzle, facing > 0 ? 0f : 180f, activeRangedPower, body.SortingOrder + 10, ChargeLook, heavyBat);
             if (Def.blunderbuss) Fx.MuzzleFlash(muzzle, facing > 0 ? 0f : 180f, body.SortingOrder + 8, 1.6f);
             if (Def.blunderbuss) Fx.Smoke(muzzle, facing, body.SortingOrder + 7, 1f);
             CombatEvents.Attack(this, this, DamageSource.Weapon);   // one attack action, however many pellets
@@ -1114,11 +1217,14 @@ namespace ScholayGame
             body.x = Mathf.Clamp(body.x - facing * Def.pushback, minX, maxX);
         }
 
+
         void EmitVolley(Vector3 muzzle, float height, DamageSource source, float shellCritMultiplier, bool angledDown = false)
         {
             if (activeBowTarget is Vector2 target && Kit is YamiKit archer)
             {
+                OpenVolley();
                 archer.FirePiercingArrow(muzzle, height, target, source, angledDown, activeRangedPower);
+                CloseVolley();
                 return;
             }
             var buck = Kit as BuckKit;
@@ -1130,9 +1236,10 @@ namespace ScholayGame
                 var released = view.clip;
                 throwWithFarHand = !(released && (released == farStandThrow || released == farWalkThrow || released == farJumpThrow || released == farHopThrow));
             }
+            OpenVolley();
             for (int shell = 0; shell < shells; shell++)
                 EmitSingleRound(muzzle, height, source, angledDown, shellCritMultiplier);
-            if (buck != null && buck.Combat) buck.Combat.OnBasicShotgunFired();
+            CloseVolley();
         }
 
         void EmitSingleRound(Vector3 muzzle, float height, DamageSource source, bool angledDown, float shellCritMultiplier)
@@ -1144,6 +1251,8 @@ namespace ScholayGame
                 return;
             }
             var volley = Def.pellets > 1 || Def.shellCritChance > 0 ? new ShotVolley(Def, this, shellCritMultiplier) : null;
+            var mixed = bm.mix?.Split(Def.pellets);
+            if (mixed != null) LastPellets = mixed;
             for (int i = 0; i < Def.pellets; i++)
             {
                 float u = Def.pellets > 1 ? i / (float)(Def.pellets - 1) : .5f;
@@ -1169,10 +1278,19 @@ namespace ScholayGame
                     range = Random.Range(.75f, 1f);
                     drag = 1.3f;
                 }
-                Shot.Spawn(Def, muzzle.x, body.depth, height, facing, drift, angledDown, DepthTolerance, activeRangedPower,
+                var fired = Shot.Spawn(Def, muzzle.x, body.depth, height, facing, drift, angledDown, DepthTolerance, activeRangedPower,
                     owner: this, source: source, element: bm.element, status: bm.status, statusStacks: bm.stacks,
                     extraPierce: bm.extraPierce, tint: Def.ThrowsBall && source == DamageSource.Weapon ? null : bm.color, procCoef: Def.PelletProcCoef,
-                    volley: volley, liftDeg: lift, speedMul: speed, rangeMul: range, drag: drag);
+                    volley: volley, liftDeg: lift, speedMul: speed, rangeMul: range, drag: drag,
+                    round: mixed != null ? mixed[i] : bm.round);
+                ComeDown(fired);
+                // 热烈's charge: its level raises the damage only (a bigger power would also stretch the shot)
+                if (fired && Kit is WizardKit wizard)
+                {
+                    if (wizard.ChargeRank != 1f) fired.ScaleDamage(wizard.ChargeRank);
+                    if (wizard.Practice) wizard.Practice.DressShot(fired);
+                }
+                if (Kit is YamiKit { Practice: var form } && form) form.DressShot(fired);
             }
         }
 
@@ -1203,7 +1321,7 @@ namespace ScholayGame
             if (!ready) return false;
             bool cancelledAttack = State is PlayerState.Attack or PlayerState.Melee or PlayerState.Punch or PlayerState.Cast;
             if (cancelledAttack)
-                GhostFade.CancelAfterimage(view);
+                GhostFade.CancelAfterimage(view, ChangedPicture);
             seqIndex = -1;
             meleeQueued = punchQueued = false;
             ReloadMoving = false;
@@ -1216,7 +1334,7 @@ namespace ScholayGame
             airFireQueued = false; reloadOnLand = false;
             if (!BackHopShotAllowed) CancelRangedInput();   // a J held into the hop does not fire from it
             BackHops++;
-            FxClip.Play("hop-dust", body.GroundPoint, body.SortingOrder - 1, width: 1.1f, flip: facing < 0f, share: true);
+            FxClip.Play("hop-dust", body.FeetPoint, body.SortingOrder - 1, width: 1.1f, flip: facing < 0f, share: true);
             return true;
         }
 
@@ -1224,7 +1342,7 @@ namespace ScholayGame
 
         bool TryAirShot(float power = 1f, Vector2? bowTarget = null)
         {
-            if (Kit is BuckKit buck && buck.Combat && buck.Combat.RelayGunInFlight) return false;
+            if (Kit is BuckKit buck && buck.Combat && buck.Combat.WaitingForRelay) return false;
             if (BackHopAttackSpent || airSlashTime > 0 || AirShotsThisJump >= MaxAirShots || cooldown > 0 || hover > 0) return false;
             if (backHopping && !BackHopShotAllowed) return false;
             if (power <= 1f && !backHopping && body.height < MinAirShotHeight) { airFireQueued = vz > 0; return false; }
@@ -1255,6 +1373,8 @@ namespace ScholayGame
                     : Mathf.Max(interval, Def.jumpThrowInterval / Stats.Get(Stat.AttackSpeed));
             var shotClip = backHopping ? (c.backHopShot ? c.backHopShot : c.armedAir) : c.airShot;
             if (Def.ThrowsBall) shotClip = ThrowClip(shotClip, backHopping ? farHopThrow : farJumpThrow);
+            airDouble = power > 1f && !backHopping ? DoubleBarrelArt("gorilla-double-air") : null;
+            if (airDouble) shotClip = airDouble;
             airReleaseClip = shotClip && shotClip.projectileReleaseFrame >= 0 ? shotClip : null;
             airReleased = false;
             if (airReleaseClip)
@@ -1280,6 +1400,8 @@ namespace ScholayGame
             EmitAirShot();
             return true;
         }
+
+        LayeredClip airDouble;   // 双管齐下 let go in the air: its recoil
 
         void TickAirRelease(float progress)
         {
@@ -1320,12 +1442,15 @@ namespace ScholayGame
             airReleaseClip = null;
         }
 
+        /// Whose charge effect to show: the hero's, or none while a spirit shows it on its own body.
+        internal string ChargeLook => Kit is BuckKit { Combat: var gun } && gun && gun.RailCharging ? ChargeFeedback.OnBody : Kit is WizardKit { Practice: var spirit } && spirit && spirit.ShowsCharge ? ChargeFeedback.OnBody : Def?.id;
+
         void EmitAirShot()
         {
             if (ShellLoading) shellProgress = -1f;
             ShotsFired++;
             LastRangedPower = activeRangedPower;
-            GameAudio.Shot(CharIndex, body.x);
+            if (!OwnShotSound()) GameAudio.Shot(CharIndex, body.x);
             ShowNow(0);
             var m = view.MuzzleWorld();
             Vector3 muzzle = m ?? transform.position + new Vector3(facing * 0.7f, 0.5f, 0);
@@ -1334,9 +1459,10 @@ namespace ScholayGame
             EmitVolley(muzzle, h, DamageSource.AirShot, shellCritMultiplier, !backHopping);
             float downAngle = backHopping ? 0f : Shot.DownAngle(activeRangedPower);
             LastShotAirborne = true;
-            LastAirMuzzle = muzzle;
+            LastAirMuzzle = muzzle = SeenMuzzle(muzzle);
             LastAirShotAngle = facing > 0 ? -downAngle : 180f + downAngle;
-            ChargeFeedback.Release(muzzle, LastAirShotAngle, activeRangedPower, body.SortingOrder + 10, Def?.id);
+            if (activeRangedPower > 1f) Haptics.For(this, Buzz.Heavy);
+            ChargeFeedback.Release(muzzle, LastAirShotAngle, activeRangedPower, body.SortingOrder + 10, ChargeLook);
             if (Def.blunderbuss) Fx.MuzzleFlash(muzzle, LastAirShotAngle, body.SortingOrder + 8);
             CombatEvents.Attack(this, this, DamageSource.AirShot);
             GameFeel.Shake(Def.shake * 0.5f, 0.08f);
@@ -1352,12 +1478,30 @@ namespace ScholayGame
             airSlashHit = false;
         }
 
+        /// Coming down again from a jump, or from an edge.
+        internal bool FallingFree => State == PlayerState.Air && vz <= 0f && hover <= 0f && !backHopping;
+        /// Off something he stood on (RhinoMachines.Bus), `lift` over the floor: he falls from there, or hops first.
+        internal void FallFrom(float lift, float along, float hop)
+        {
+            body.height += lift;
+            if (!IsAlive || State == PlayerState.Down) { body.Sync(); return; }
+            CancelRangedInput();
+            if (State != PlayerState.Air) { State = PlayerState.Air; hover = 0f; ResetAirMelee(false); vz = hop; }
+            airVx = along;
+            body.Sync();
+        }
+
         void Air(float dt, Vector2 move, bool melee)
         {
             if (melee) Melee();
             if (rhinoRapid && rhinoRapid.HoldAltitude && !melee && !backHopping)
             {
                 vz = 0f;
+                return;
+            }
+            if (Kit is BuckKit { Combat: { ExchangeHangs: true } })
+            {   // a gun is on its way up to him: he waits for it here, and the jump goes on from where it was
+                if (Mathf.Abs(move.x) > .2f) facing = Mathf.Sign(move.x);
                 return;
             }
             if (!Brawler && airFireQueued) TryAirShot();
@@ -1402,9 +1546,10 @@ namespace ScholayGame
             if (airSlashTime > 0)
             {
                 showWeapon = MeleeShowsWeapon;
+                float swing = dt * meleePace;   // the swing runs on attack speed, the fall does not
                 if (c.airMelee)
                 {
-                    float swingProgress = 1f - Mathf.Clamp01((airSlashTime - dt) / .22f);
+                    float swingProgress = 1f - Mathf.Clamp01((airSlashTime - swing) / .22f);
                     int pose = Mathf.Min((int)(swingProgress * c.airMelee.FrameCount), c.airMelee.FrameCount - 1);
                     if (!airSlashHit && pose >= c.airMelee.impactFrame)
                     {
@@ -1415,7 +1560,7 @@ namespace ScholayGame
                     Frame(c.airMelee, pose);
                 }
                 else Frame(c.melee, airSlashTime > 0.09f ? 1 : 2);
-                airSlashTime -= dt;
+                airSlashTime -= swing;
             }
             else if (airPunching && c.airPunch)
             {
@@ -1423,7 +1568,7 @@ namespace ScholayGame
                     : Mathf.RoundToInt((1f - Mathf.Clamp01(body.height / diveStartHeight)) * (c.airPunch.FrameCount - 1));
                 Frame(c.airPunch, pose);
             }
-            else if (!anim.Finished && anim.Clip && (anim.Clip == c.airShot || anim.Clip == c.backHopShot ||
+            else if (!anim.Finished && anim.Clip && (anim.Clip == c.airShot || anim.Clip == c.backHopShot || anim.Clip == airDouble ||
                 (Def.ThrowsBall && (anim.Clip == farJumpThrow || anim.Clip == farHopThrow))))
             {
                 showWeapon = true;
@@ -1431,10 +1576,15 @@ namespace ScholayGame
             }
             else if (posedHop && BackHopClip)
                 BackHopPose(progress);
+            else if (!Brawler && c.wingsHover && Kit is BuckKit { Combat: { WingsHolding: true } })
+            {
+                showWeapon = true;
+                Frame(c.wingsHover, c.wingsHover.FrameAt(Mathf.Repeat(Time.time, c.wingsHover.FrameStart(c.wingsHover.FrameCount))));
+            }
             else if (!Brawler && !Def.ThrowsBall && Armed && c.armedAir)
             {
                 showWeapon = true;
-                int pose = c.armedAir.HasBakedWeapon
+                int pose = c.armedAir.FrameCount > 2   // a drawn jump, first frame to last; the old pairs are up and down
                     ? Mathf.RoundToInt(JumpProgress(vz) * (c.armedAir.FrameCount - 1))
                     : (vz > 0 ? 0 : 1);
                 Frame(c.armedAir, pose);
@@ -1453,11 +1603,14 @@ namespace ScholayGame
                     StrikeMelee(0, true);
                     airSlashHit = true;
                 }
+                if (c.land && anim.Clip == c.jump) anim.Play(c.land, false, restart: true);
+                else if (posedHop && BackHopClip && BackHopClip.FrameCount > HopFlight) anim.Play(BackHopClip, false, restart: true, startFrame: HopFlight);
                 body.height = 0; State = PlayerState.Free; sheathe = SheatheSeconds; airVx = 0;
                 if (airPunching) { airPunching = false; AirSmash(); }
                 Landed?.Invoke();
-                FxClip.Play("land-dust", body.GroundPoint, body.SortingOrder - 1, width: 1.3f, share: true);
-                GameAudio.Action(GameAudio.Cue.Land, body.x);
+                if (Kit is YamiKit { Practice: { TwoLegged: true } light }) light.Touchdown();
+                else FxClip.Play("land-dust", body.FeetPoint, body.SortingOrder - 1, width: 1.3f, share: true);
+                if (Kit is not WizardKit { Practice: { SmashLands: true } }) GameAudio.Action(GameAudio.Cue.Land, body.x);   // a spirit's smash is heard instead
                 airFireQueued = false;
                 if (reloadOnLand) { reloadOnLand = false; StartReload(move.magnitude > 0.2f); }
             }
@@ -1469,7 +1622,7 @@ namespace ScholayGame
             if (State != PlayerState.Free && State != PlayerState.Reload && !(State == PlayerState.Attack && seqIndex >= 1)) return false;
             if (Stats.Has(ActorFlag.NoDodge)) return false;
             bool followup = rollRecovery > 0;
-            if (followup && (State != PlayerState.Free || secondRoll || !LanProgress.CanChainRoll(this))) return false;
+            if (followup && (State != PlayerState.Free || chainedRolls >= ChainRollsAllowed || !LanProgress.CanChainRoll(this))) return false;
             BeginRoll(dir, followup);
             return true;
         }
@@ -1477,7 +1630,7 @@ namespace ScholayGame
         void BeginRoll(Vector2 dir, bool followup)
         {
             CancelRangedInput();
-            secondRoll = followup;
+            chainedRolls = followup ? chainedRolls + 1 : 0;
             rollRecovery = 0;
             queuedRoll = Vector2.zero;
             rollMeleeQueued = false;
@@ -1490,18 +1643,19 @@ namespace ScholayGame
 
         void DodgeTick(float dt, bool dodgePressed, bool meleePressed, Vector2 move)
         {
-            if (dodgePressed && !secondRoll && queuedRoll == Vector2.zero && LanProgress.CanChainRoll(this))
+            if (dodgePressed && chainedRolls < ChainRollsAllowed && queuedRoll == Vector2.zero && LanProgress.CanChainRoll(this))
                 queuedRoll = move;
             timer += dt;
             if (meleePressed && timer >= DodgeSeconds - RollMeleeBufferSeconds) rollMeleeQueued = true;
-            float sp = timer < DodgeInvuln ? 9f : 2.5f;
+            float sp = (timer < DodgeInvuln ? 9f : 2.5f) * GearRollScale;   // 体能 30: rolls 25% farther
             body.x = Mathf.Clamp(body.x + dodgeDir.x * sp * dt, minX, maxX);
             body.depth = Mathf.Clamp(body.depth + dodgeDir.y * sp * 0.45f * dt, DepthBody.MinDepth, DepthBody.MaxDepth);
             EvasionPose(c.roll, timer / Mathf.Max(DodgeSeconds, .001f), false);
             if ((ghostClock -= dt) <= 0 && timer < DodgeInvuln)
             {
                 ghostClock = 0.05f;
-                if (view.clip) GhostFade.Spawn(view.clip.body[view.frame], transform, body.SortingOrder - 2, new Color(0.7f, 1f, 0.95f, 0.45f));
+                var ghost = ChangedPicture;
+                if (view.clip) GhostFade.Spawn(ghost ? ghost : view.clip.body[view.frame], transform, body.SortingOrder - 2, new Color(0.7f, 1f, 0.95f, 0.45f));
             }
             if (timer < DodgeSeconds) return;
             if (queuedRoll != Vector2.zero && !Stats.Has(ActorFlag.NoDodge) && LanProgress.CanChainRoll(this))
@@ -1536,14 +1690,19 @@ namespace ScholayGame
 
         // In the eight authored poses frame 3 is the apex, 5 absorbs the landing and 6–7 recover.
         static readonly float[] BackHopPoseStarts = { 0f, .07f, .17f, .36f, .57f, .775f, .855f, .93f };
+        /// A hop drawn whole has more than eight: the rest straighten up from the squat once it is on the ground (HopLanding).
+        const int HopFlight = 8;
         internal static int BackHopFrame(float progress, int count)
         {
+            count = Mathf.Min(count, HopFlight);
             if (count != BackHopPoseStarts.Length)
                 return Mathf.Clamp((int)(progress * count), 0, Mathf.Max(0, count - 1));
             for (int i = count - 1; i > 0; i--)
                 if (progress >= BackHopPoseStarts[i]) return i;
             return 0;
         }
+
+        bool HopLanding => anim.Clip && anim.Clip == BackHopClip && anim.Clip.FrameCount > HopFlight;
 
         LayeredClip BackHopClip => Armed && !stowAfterCast && c.armedDodge ? c.armedDodge : c.dodge;
 
@@ -1574,7 +1733,7 @@ namespace ScholayGame
         {
             DryFires++;
             cooldown = 0.3f;
-            var g = view.GripWorld() ?? (body.GroundPoint + new Vector3(facing * 0.5f, body.height + 0.7f, 0));
+            var g = view.GripWorld() ?? (body.FeetPoint + new Vector3(facing * 0.5f, body.height + 0.7f, 0));
             FxClip.Play("hop-dust", g, body.SortingOrder + 9, width: .55f, seconds: .3f, share: true);
         }
 
@@ -1670,7 +1829,7 @@ namespace ScholayGame
             if (Kit is BuckKit buck && buck.Combat && buck.Combat.WaitingForRelay) return false;
             if (Def.Unlimited || State != PlayerState.Free && State != PlayerState.Attack) return false;
             if (ammo[CharIndex] >= Def.ammo) return false;
-            reloadTotal = Def.reloadSeconds / Stats.Get(Stat.ReloadSpeed);
+            reloadTotal = ReloadSeconds;
             bool resume = ShellReloadPending;
             if (ShellLoading)
             {
@@ -1697,7 +1856,7 @@ namespace ScholayGame
         public bool Melee()
         {
             if (Kit is YamiKit yami && yami.Practice && yami.Practice.OccupiesControls) return false;
-            if (Kit is BuckKit armor && armor.Combat && armor.Combat.TryFumboMelee()) return true;
+            if (Kit is BuckKit armor && armor.Combat && armor.Combat.HoldsMelee()) return true;
             if (!c.melee) return false;
             CancelRangedInput();
             if (State == PlayerState.Air)
@@ -1705,6 +1864,7 @@ namespace ScholayGame
                 if (airMeleeUsed || BackHopAttackSpent || airPunching || hover > 0) return false;
                 airMeleeUsed = true;
                 airSlashTime = 0.22f;
+                meleePace = SwingPace;
                 airFireQueued = false;
                 if (!MeleeShowsWeapon)
                 {
@@ -1735,6 +1895,7 @@ namespace ScholayGame
         {
             meleeStage = stage;
             meleeQueued = false;
+            meleePace = SwingPace;
             State = PlayerState.Melee; timer = 0; meleeDone = false; Armed = MeleeShowsWeapon; sheathe = SheatheSeconds;
             MeleeSwings++;
             if (!MeleeShowsWeapon)
@@ -1747,28 +1908,164 @@ namespace ScholayGame
         }
         public int MeleeCount { get; private set; }
 
-        /// Melee clips with 4 key poses (wind-up, strike, impact, recover) get a readable rhythm: a visible wind-up, the hit on
-        /// the strike frame with a slash trail and a short lunge, the impact pose held a moment. Older 3-pose clips keep the
-        /// quick timing.
+        /// K melee wind-up and impact hold for clips with 4 key poses (MeleeStrikeFor has the whole rhythm).
         public static float MeleeWindup = 0.13f, MeleeImpactHold = 0.15f;
         /// Holding a direction this long turns walking into running.
         public static float RunDelay = 0.30f;
-        const float RunAccelerationSeconds = 0.15f;
+        /// Walk to run speed takes this long, the steps quickening with it (12-17: 0.15 felt like a jolt).
+        const float RunAccelerationSeconds = 0.3f;
+        /// Past this share of the speed-up the strip switches from walking to running, on the same step.
+        const float RunClipAt = .45f;
+        /// Letting go at a run carries the hero on this long, slowing to a stop, instead of stopping dead.
+        public static float SkidSeconds = .12f;
 
-        /// The clip for a combo stage: hits 1 and 2 have their own, the third is the character's finisher.
+        /// Letting go at a walk finishes the step in this long, so a tap of a direction shows one whole step.
+        internal static float StepSeconds = .2f;
+        /// How much of the walking speed the hero still carries, on average, while that step finishes.
+        const float StepCarry = .25f;
+
+        /// The frame of a walk strip where the legs are furthest apart; walking starts there, not on the standing pose the
+        /// older strips open with. A strip not listed opens on it (frame 0), or names it as its impact_frame.
+        static readonly System.Collections.Generic.Dictionary<string, int> OpenStride = new()
+        {
+            ["zebra-walk"] = 7,
+        };
+        internal static int StrideStart(LayeredClip clip) => !clip || clip.FrameCount == 0 ? 0
+            : Mathf.Clamp(clip.impactFrame >= 0 ? clip.impactFrame : OpenStride.TryGetValue(clip.id, out int f) ? f : 0, 0, clip.FrameCount - 1);
+
+        (int frame, float runBlend, Vector2 velocity) stride;
+        float stepLeft, stepRate;
+        float carried;   // seconds the weapon stays in hand while walking (c.armedWalk)
+        bool Strolling => anim.Clip && (anim.Clip == c.walk || anim.Clip == c.armedWalk);
+        Vector2 stepVelocity;
+        float skid;
+        Vector2 skidVelocity;
+
+        /// Walk or run strip for this much of the speed-up. The step rate follows the speed from walking's to running's, and
+        /// a switch of strip keeps the step it is on (ClipPlayer.PlayInStep), so the feet never jump back to a first frame.
+        void StrideClip(float dt, float runBlend, ref int runFrame)
+        {
+            var want = runBlend >= RunClipAt && c.run ? sprint > SprintClipAt && c.sprint ? c.sprint : c.run : carried > 0f ? c.armedWalk : c.walk;
+            if (anim.Clip != want && OnRunStrip && (want == c.run || want == c.sprint))
+            {   // run and sprint put their feet down on different pictures: carried over from footfall to footfall, none skipped or heard twice
+                anim.PlayInStep(want, RunFootfalls.Carry(anim.Clip, want, anim.Phase));
+                runFrame = view.frame;
+            }
+            else if (anim.Clip != want && (Strolling || OnRunStrip)) anim.PlayInStep(want, anim.Phase);
+            else anim.Play(want, startFrame: want == c.run || want == c.sprint ? 0 : StrideStart(want));
+            float walkCycle = ClipPlayer.Cycle(c.walk), runCycle = ClipPlayer.Cycle(c.run);
+            float rate = 1f;
+            if (walkCycle > 0f && runCycle > 0f)
+            {   // steps a second, from walking's to running's, then played on whichever strip is showing
+                float steps = Mathf.Lerp(1f / walkCycle, 1f / runCycle, runBlend);
+                rate = steps * ClipPlayer.Cycle(anim.Clip) * SprintScale;
+            }
+            anim.Tick(dt, rate);
+        }
+
+        /// The first idle frames after letting go at a run (or more than half way to one): the hero carries on and slows to a
+        /// stop on the running strip, which slows down with it. Anything pressed takes over at once.
+        bool Skid(float dt)
+        {
+            if (stride.frame == Time.frameCount - 1 && stride.runBlend > .5f && c.run && SkidSeconds > 0f)
+            {
+                skid = SkidSeconds;
+                skidVelocity = stride.velocity;
+            }
+            else if (stride.frame == Time.frameCount - 1 && Strolling) BeginStep();
+            stride.frame = -1;
+            if (skid <= 0f) return FinishStep(dt);
+            float before = skid / SkidSeconds;
+            skid = Mathf.Max(0f, skid - dt);
+            float after = skid / SkidSeconds;
+            // speed falls off in step with the time left (half the running speed's distance over SkidSeconds, about 0.35)
+            float carried = SkidSeconds * (before * before - after * after) / 2f;
+            body.x = Mathf.Clamp(body.x + skidVelocity.x * carried, minX, maxX);
+            body.depth = Mathf.Clamp(body.depth + skidVelocity.y * carried, DepthBody.MinDepth, DepthBody.MaxDepth);
+            if (!OnRunStrip) anim.PlayInStep(c.run, anim.Phase);
+            anim.Tick(dt, Mathf.Lerp(.35f, 1f, before));
+            return true;
+        }
+
+        /// Let go at a walk: the foot in the air comes down before the hero stands. The feet are under the hero a quarter
+        /// of the strip after each open stride (two strides a strip).
+        void BeginStep()
+        {
+            float open = StrideStart(anim.Clip) / (float)Mathf.Max(1, anim.Clip.FrameCount);
+            float into = Mathf.Repeat(anim.Phase - open, .5f);
+            float share = (into < .25f ? .25f : .75f) - into;
+            stepLeft = StepSeconds * Mathf.Min(1f, share / .25f);
+            stepRate = stepLeft > 0f ? share * ClipPlayer.Cycle(anim.Clip) / stepLeft : 0f;
+            stepVelocity = stride.velocity * StepCarry;
+        }
+
+        bool FinishStep(float dt)
+        {
+            if (stepLeft <= 0f || !Strolling) { stepLeft = 0f; return false; }
+            float span = Mathf.Min(dt, stepLeft);
+            stepLeft -= span;
+            body.x = Mathf.Clamp(body.x + stepVelocity.x * span, minX, maxX);
+            body.depth = Mathf.Clamp(body.depth + stepVelocity.y * span, DepthBody.MinDepth, DepthBody.MaxDepth);
+            anim.Tick(span, stepRate);
+            return true;
+        }
+
+        /// How far a full direction walks the hero in a second right now (walking or running, with its move speed), sideways
+        /// and in depth: what a co-op guest replays for the input the host has not seen yet (LanSmoothing).
+        internal float NetWalkSpeed => Mathf.Lerp(Def.walkSpeed, Def.runSpeed, NetRunBlend) * Stats.Get(Stat.MoveSpeed) * NetSprint;
+        internal float NetDepthSpeed => Def.depthSpeed * Stats.Get(Stat.MoveSpeed) * Mathf.Lerp(1f, 1.25f, NetRunBlend) * NetSprint;
+        float NetSprint => Moving ? SprintScale : 1f;
+
+        // 脱战疾跑 (issue 433): with nobody left to fight, a run held for a second picks up speed once more; a new fight ends it.
+        internal static float SprintAfter = 1f, SprintUp = 1.3f;
+        const float SprintRise = .5f, SprintFall = .15f, SprintClipAt = .4f;
+        float sprint;
+        /// 0 running as ever, 1 at full sprint.
+        internal float Sprint => sprint;
+        bool OnRunStrip => anim.Clip && (anim.Clip == c.run || anim.Clip == c.sprint);
+        float SprintScale => Mathf.Lerp(1f, SprintUp, sprint);
+        bool OutOfFight => Level && (Level.Cleared || Camp.Here) && Level.EnemiesAlive == 0;
+        void TickSprint(float dt)
+        {
+            bool goes = moveTime - RunDelay - RunAccelerationSeconds >= SprintAfter && !OnSaddle && OutOfFight;
+            if (moveTime <= dt) sprint = 0f;   // a new start, or turned round
+            sprint = Mathf.MoveTowards(sprint, goes ? 1f : 0f, dt / (goes ? SprintRise : SprintFall));
+        }
+        float NetRunBlend => Moving ? Mathf.SmoothStep(0f, 1f, (moveTime - RunDelay) / RunAccelerationSeconds) : 0f;
+
+        /// How far from walking (0) to running (1) he is, for a form with steps of its own.
+        internal float StrideBlend => NetRunBlend;
+
+        /// The clip for a combo stage: hits 1, 2 (and 3 in the four-hit combo) have their own, the last is the finisher.
         LayeredClip buckSweep;
-        int LastMeleeStage => buckSweep ? 3 : 2;
+        internal int LastMeleeStage => buckSweep || c.melee3 ? 3 : 2;
         internal int ActiveMeleeStage => State == PlayerState.Air ? 0 : meleeStage;
         internal bool InAirMelee => State == PlayerState.Air && airSlashTime > 0f;
         internal int AirbornePose => vz > 1f ? 0 : vz < -1f ? 2 : 1;
         internal int KnockdownPose => phase < 2 ? phase : timer > .2f ? 2 : 3;
-        internal float MeleeReach(int stage) => Def.meleeRange * (Brawler ? 1.3f : 1f) + Mathf.Min(stage, 2) * .22f
-            + (Kit is YamiKit yami && yami.Practice ? yami.Practice.ReachBonus : 0f);
-        internal float MeleeHeight(int stage) => 1.4f + Mathf.Min(stage, 2) * .25f;
+        /// How far through a knockdown: 0–1 thrown back, 1–2 lying, 2–3 getting up (a form with more pictures of it than four).
+        internal float KnockdownAge => phase == 0 ? Mathf.Clamp(.5f - vz / 10.4f, 0f, .99f) :
+            phase == 1 ? 1.99f - Mathf.Clamp01(timer / .55f) * .99f : 2.99f - Mathf.Clamp01(timer / .4f) * .99f;
+        /// How far through a jump by its speed, 0 taking off, 1 as fast down again.
+        internal float JumpAge => Mathf.InverseLerp(JumpSpeed, -JumpSpeed, vz);
+        /// K's blow has landed and is only recovering: the armour's J takes over from it.
+        internal bool EndLandedMelee()
+        {
+            if (State != PlayerState.Melee || !meleeDone) return false;
+            meleeQueued = false;
+            State = PlayerState.Free;
+            return true;
+        }
+
+        /// How far through a back-hop, 0–1, or -1 out of one.
+        internal float BackHopAge => State == PlayerState.Air && backHopping ? BackHopProgress : -1f;
+        /// How far through a dodge, 0–1.
+        internal float DodgeAge => State == PlayerState.Dodge ? Mathf.Clamp01(timer / Mathf.Max(DodgeSeconds, .001f)) : 0f;
         LayeredClip MeleeClip(int stage) => stage switch
         {
             0 when c.melee1 => c.melee1,
             1 when c.melee2 => c.melee2,
+            2 when c.melee3 => c.melee3,
             2 when buckSweep => buckSweep,
             _ => c.melee
         };
@@ -1782,6 +2079,7 @@ namespace ScholayGame
 
         void MeleeTick(float dt)
         {
+            dt *= meleePace;   // wind-up, blow, recovery and lunge together: the same swing, sooner over
             timer += dt;
             showWeapon = MeleeShowsWeapon;
             var clip = MeleeClip(meleeStage);
@@ -1790,46 +2088,41 @@ namespace ScholayGame
                 TickSchoolbagHorn(clip, dt);
                 return;
             }
-            bool four = clip && clip.FrameCount >= 4;
-            float tStrike = four ? MeleeWindup : 0.10f, tImpact = four ? MeleeWindup + 0.08f : 0.24f;
-            float tRecover = four ? tImpact + MeleeImpactHold : 0.42f, tEnd = four ? tRecover + 0.16f : 0.42f;
-            bool buck = Kit is BuckKit;
-            bool finisher = meleeStage == LastMeleeStage;
-            if (buck)
+            var s = MeleeStrikeFor(meleeStage, false);
+            if (s.leanIn)
             {
-                tStrike = finisher ? .18f : meleeStage == 0 ? .075f : .11f;
-                tImpact = tStrike + (finisher ? .14f : .11f);
-                tEnd = tImpact + (finisher ? .21f : .13f);
                 // Shift the weight onto the leading limb before contact. Sampling the same
                 // curve at both frame edges preserves the planted-foot travel at low FPS.
-                float travel = finisher && buckSweep ? .86f : finisher ? .20f : .16f;
-                float previous = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(tStrike * .35f, tImpact, timer - dt));
-                float current = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(tStrike * .35f, tImpact, timer));
-                body.x = Mathf.Clamp(body.x + facing * travel * (current - previous), minX, maxX);
+                float previous = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(s.strike * .35f, s.impact, timer - dt));
+                float current = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(s.strike * .35f, s.impact, timer));
+                body.x = Mathf.Clamp(body.x + facing * s.lunge * (current - previous), minX, maxX);
             }
-            int f = timer < tStrike ? 0 : timer < tImpact ? 1 : !four ? 2 : timer < tRecover ? 2 : 3;
-            Frame(clip, clip && clip.impactFrame >= 0 ? StrikePose(clip, timer, tStrike, tEnd) : f);
-            if (!meleeDone && timer >= tStrike)
+            bool four = clip && clip.FrameCount >= 4;
+            int f = timer < s.strike ? 0 : timer < s.impact ? 1 : !four ? 2 : timer < s.recover ? 2 : 3;
+            Frame(clip, clip && clip.impactFrame >= 0 ? StrikePose(clip, timer, s.strike, s.end) : f);
+            if (!meleeDone && timer >= s.strike)
             {
                 if (clip && clip.impactFrame >= 0) Frame(clip, clip.impactFrame);
                 meleeDone = true;
                 StrikeMelee(meleeStage, false);
             }
             // Only integrate the part of this frame inside the lunge, after sampling first contact.
-            float travelTime = Mathf.Clamp(timer, tStrike, tImpact) - Mathf.Clamp(timer - dt, tStrike, tImpact);
-            if (!buck) body.x = Mathf.Clamp(body.x + facing * (four ? 4.5f : 2.2f) * travelTime, minX, maxX);
-            if (meleeQueued && !finisher && timer >= tImpact)
+            float travelTime = Mathf.Clamp(timer, s.strike, s.impact) - Mathf.Clamp(timer - dt, s.strike, s.impact);
+            if (!s.leanIn && s.impact > s.strike)
+                body.x = Mathf.Clamp(body.x + facing * s.lunge * travelTime / (s.impact - s.strike), minX, maxX);
+            if (meleeQueued && !s.finisher && timer >= s.impact)
                 BeginMelee(meleeStage + 1);
-            else if (timer >= tEnd)
+            else if (timer >= s.end)
                 State = PlayerState.Free;
         }
 
-        /// Combo hits 1 and 2 are light, so the chain connects; the finisher is the character's own hit
-        /// (the rhino's horn butt and the zebra's slash launch), or a knock-down for characters whose
-        /// melee is otherwise light. A single air swing keeps the character's own hit.
-        HitType MeleeHitType(int stage, bool airborne)
+        /// The four-hit combo follows the hero's table (CharacterDef.comboHits). Otherwise combo hits 1 and 2 are light, so
+        /// the chain connects; the finisher is the character's own hit, or a knock-down for characters whose melee is
+        /// otherwise light. A single air swing keeps the character's own hit.
+        internal HitType MeleeHitType(int stage, bool airborne)
         {
             if (airborne) return Def.meleeHit;
+            if (c.melee3 && Def.comboHits != null && stage < Def.comboHits.Length) return Def.comboHits[stage];
             if (stage < LastMeleeStage) return HitType.Light;
             return Def.meleeHit == HitType.Light ? HitType.Down : Def.meleeHit;
         }
@@ -1838,21 +2131,31 @@ namespace ScholayGame
         {
             if (Kit is WizardKit wizard && wizard.Practice && wizard.Practice.OnStrike()) return;
             if (Kit is YamiKit yami && yami.Practice && yami.Practice.OnStrike(stage, airborne)) return;
-            GameAudio.Swing(this, stage);
-            bool finisher = !airborne && stage == LastMeleeStage;
-            bool damagedEnemy = false;
-            float reach = MeleeReach(stage);
-            int damage = Mathf.RoundToInt(Def.meleeDamage * (1f + stage * 0.2f));
-            var mid = hornTip ?? (body.GroundPoint + new Vector3(facing * 0.9f, body.height + 0.75f, 0));
-            MeleeFx.Strike(this, mid, stage, airborne, reach: hornTip.HasValue ? 0f : reach, finisher: finisher, overhead: finisher && Brawler);
+            if (Kit is BuckKit { Combat: { FumboArmor: not null } clad }) clad.ArmorSwingSound(airborne ? 2 : stage);
+            else if (Kit is YamiKit { Practice: { TwoLegged: true } card }) card.BlowSound(stage, airborne);
+            else GameAudio.Swing(this, stage);
+            var s = MeleeStrikeFor(stage, airborne);
+            bool finisher = s.finisher;
+            int damage = s.damage;
+            // 3b 乙: the finisher can trigger the bullets' attribute or use up a shot of it; the swing light takes its colour, the hit its element
+            var round = MeleeRound(s);
+            var element = BulletElement;
+            StatusDef roundStatus = null; int roundStacks = 0;
+            if (round != null)
+            {
+                s.tint = round.Color;
+                if (round.Element != Element.None) element = round.Element;
+                foreach (var (affix, level) in round.parts)
+                    if (AmmoAffixes.StatusOf(affix) is StatusDef st && roundStatus == null) { roundStatus = st; roundStacks = level; }
+            }
+            var mid = hornTip ?? (body.FeetPoint + new Vector3(facing * 0.9f, body.height + 0.75f, 0));
+            MeleeFx.Strike(this, mid, s, reach: hornTip.HasValue ? 0f : s.reach, overhead: finisher && Brawler);
+            if (Kit is BuckKit { Combat: { WornArmor: true } worn }) worn.ArmorSwingEffect(s);
             GameFeel.Shake(finisher ? 0.18f : 0.1f, 0.08f);
+            bool blasted = false;
             foreach (var e in Enemy.AttackTargets.ToArray())
             {
-                if (!e.Alive) continue;
-                float ahead = (e.X - body.x) * facing;
-                // a scaled-up enemy is hit at its near face, not at its centre
-                if (ahead < -0.3f || ahead - e.Girth > reach || Mathf.Abs(e.Depth - body.depth) > 0.5f ||
-                    Mathf.Abs(e.Height - body.height) > MeleeHeight(stage)) continue;
+                if (!e.Alive || !s.Covers(this, e, out float ahead)) continue;
                 var point = e.Center;
                 if (hornTip.HasValue)
                 {
@@ -1868,17 +2171,23 @@ namespace ScholayGame
                 // from the 8th on it deals nothing (WizardPractice.YinStrike)
                 float yin = Kit is WizardKit relie && relie.Practice ? relie.Practice.YinStrike(e) : 1f;
                 if (yin < 1f) { min = Mathf.RoundToInt(min * yin); max = Mathf.RoundToInt(max * yin); }
-                var hit = DamageSystem.Deal(new DamagePacket
+                DamageSystem.Deal(new DamagePacket
                 {
-                    attacker = this, owner = this, source = DamageSource.Melee, element = BulletElement,
-                    min = min, max = max, procCoef = 1f,
-                    reaction = new HitInfo { type = MeleeHitType(stage, airborne), dirX = facing,
-                        knock = finisher ? (Def.ThrowsBall ? 2.6f : 8f) : 2.5f, shake = finisher ? 0.2f : 0.12f, big = true, point = point,
-                        meleeStyle = MeleeFx.Style(this), meleeFinisher = finisher },
+                    attacker = this, owner = this, source = DamageSource.Melee, element = element,
+                    min = min, max = max, procCoef = 1f, status = roundStatus, statusStacks = roundStacks,
+                    reaction = new HitInfo { type = s.hit, dirX = facing,
+                        knock = s.knock, shake = s.shake, big = true, point = point,
+                        meleeStyle = s.style, meleeFinisher = finisher },
                 }, e);
-                damagedEnemy |= hit.damage > 0;
+                round?.StickOthers(e, this, roundStatus);
+                if (round != null && round.Level(AmmoAffix.Explode) > 0 && !blasted)
+                {
+                    blasted = true;
+                    AmmoMelee.Blast(this, point, e, round.Level(AmmoAffix.Explode), damage);
+                }
             }
-            if (damagedEnemy && Kit is BuckKit buck) buck.ExtendFromStrike();
+            if (round != null && round.Level(AmmoAffix.Pierce) > 0)
+                AmmoMelee.Wave(this, round, damage);
         }
 
         // ------------------------------------------------------------------ action pages: U skills / I consumables / O equipment, 1-0 pick
@@ -1889,6 +2198,35 @@ namespace ScholayGame
         /// Short HUD message ("冷却中" ...).
         public event System.Action<string> Notice;
         public void Say(string msg) { Notice?.Invoke(msg); }
+
+        /// A press that does nothing (cooldown, not learned, can't cast now, an empty slot): no words on screen (the lead
+        /// 12-18) — slot `slot` of the row shakes and the denied sound plays; interrupted = a cast broken off (the block
+        /// sound). Travels as a notice (DenyMark, then x for interrupted, then the slot) so a guest's row gets it too.
+        internal void Deny(int slot, bool interrupted = false) => Notice?.Invoke(DenyMark + (interrupted ? "x" : "") + slot);
+        internal const char DenyMark = '\u0007';
+
+        /// A happening the HUD shows without words (the lead 12-18), sent like a notice so a guest's HUD gets it too:
+        /// 'r' + resource = a study pile was picked up (its counter in the backpack bumps); 'h' = 祝圣 (the holy chime).
+        internal void Signal(char kind, int value = 0) => Notice?.Invoke(SignalMark.ToString() + kind + value);
+        internal const char SignalMark = '\u0006';
+
+        internal static bool ReadSignal(string msg, out char kind, out int value)
+        {
+            kind = '\0'; value = 0;
+            if (string.IsNullOrEmpty(msg) || msg.Length < 2 || msg[0] != SignalMark) return false;
+            kind = msg[1];
+            int.TryParse(msg.Substring(2), out value);
+            return true;
+        }
+
+        internal static bool ReadDeny(string msg, out int slot, out bool interrupted)
+        {
+            slot = -1; interrupted = false;
+            if (string.IsNullOrEmpty(msg) || msg[0] != DenyMark) return false;
+            interrupted = msg.Length > 1 && msg[1] == 'x';
+            int.TryParse(msg.Substring(interrupted ? 2 : 1), out slot);
+            return true;
+        }
 
         /// The skills page is a single row (SkillLoadout); only consumables and equipment have pages of their own.
         public void SetPage(int p) { Page = Mathf.Clamp(p, 0, 2); }
@@ -1902,7 +2240,7 @@ namespace ScholayGame
                 if (i >= 0 && i < PracticeSkillBook.Slots)
                 {
                     var card=bar.At(i);
-                    if (bar.Limited && card?.skill==null) Say(card == null ? "这一格没有技能" : "尚未习得此技能");
+                    if (bar.Limited && card?.skill==null) Deny(i);
                     else UseResolvedSkill(card?.skill, i);
                 }
                 return;
@@ -1910,11 +2248,11 @@ namespace ScholayGame
             switch (Page)
             {
                 case PageSkills: UseSkill(i); break;
-                case PageConsumables: if (!UseReagent(i)) Say("这一格没有消耗品"); break;
+                case PageConsumables: if (!UseReagent(i)) Deny(i); break;
                 default:
                     var t = RunState.For(this)?.Treasures;
                     SelectedEquipment = t != null && i < t.Count ? i : -1;
-                    if (SelectedEquipment < 0) Say("这一格没有装备");
+                    if (SelectedEquipment < 0) Deny(i);
                     break;
             }
         }
@@ -1950,6 +2288,7 @@ namespace ScholayGame
         {
             if (growth == null || growth.heroId != Def?.id) return;
             RunGrowth = growth;
+            growth.bag = LearnBag;
             Kit?.RefreshRunSkills();
             ApplyGrowthBonuses();
         }
@@ -1957,8 +2296,9 @@ namespace ScholayGame
         internal int RunSkillLevel(string guideId)
         {
             if (RunGrowth == null) return 1;
-            return !string.IsNullOrEmpty(guideId) && PracticeSkillBook.TryFind(Def.id, guideId, out int route, out int stage) ?
+            int level = !string.IsNullOrEmpty(guideId) && PracticeSkillBook.TryFind(Def.id, guideId, out int route, out int stage) ?
                 RunGrowth.Level(route, stage) : 0;
+            return DeveloperSkillAccess.DevCast ? Mathf.Max(1, level) : level;   // the dev panel's cast: learned or not
         }
 
         internal bool DeveloperSkills => DeveloperSkillAccess.Enabled &&
@@ -1982,7 +2322,7 @@ namespace ScholayGame
         public bool UseSkill(int i)
         {
             var list = Kit?.Skills;
-            if (list == null || i < 0 || i >= list.Count) { Say("这一格没有技能"); return false; }
+            if (list == null || i < 0 || i >= list.Count) { Deny(i); return false; }
             return UseResolvedSkill(list[i], i);
         }
 
@@ -2002,7 +2342,7 @@ namespace ScholayGame
             if (r >= 0.3f && State == PlayerState.Cast) State = PlayerState.Free;
         }
 
-        internal float MeterHeight => Skin != null ? 2.9f : Def.id == "giraffe" ? 2.2f : 1.95f;
+        internal float MeterHeight => Skin != null ? 2.9f : Def.id == "giraffe" ? YamiBar + (Kit is YamiKit { Practice: var card } && card ? card.BarLift : 0f) : 1.95f + (Kit is WizardKit { Practice: var spirit } && spirit ? spirit.BarLift : 0f);
         /// Where the bar over the head stands: over the feet, lifted as the hero is (a jump, the 老爷车's cockpit).
         internal Vector3 MeterAnchor => body.GroundPoint + Vector3.up * (body.height + body.seatLift + MeterHeight);
 
@@ -2022,7 +2362,7 @@ namespace ScholayGame
         float shieldUntil;
         internal object ShieldSource { get; private set; }
         Color shieldColor = Color.white;
-        SpriteRenderer shieldBubble, shieldRing;
+        SpriteRenderer shieldRing;   // the painted hexagon bubble only: no code-drawn fill inside it (主创 12-17)
 
         public void GiveShield(float hp, float seconds, Color color, object source = null)
         {
@@ -2045,7 +2385,7 @@ namespace ScholayGame
             if (ShieldHp <= 0 || Time.time >= shieldUntil) { ShieldHp = 0; return damage; }
             float taken = Mathf.Min(ShieldHp, damage);
             ShieldHp -= taken;
-            var dome = body.GroundPoint + Vector3.up * body.height;   // the shield clips stand on the floor like the bubble
+            var dome = body.FeetPoint + Vector3.up * body.height;   // the shield clips stand on the floor like the bubble
             FxClip.Play("shield-hit", dome, body.SortingOrder + 9, width: 1.9f, tint: shieldColor, seconds: .35f, share: true);
             if (ShieldHp <= 0)
             {
@@ -2062,24 +2402,20 @@ namespace ScholayGame
         void ShieldFx()
         {
             bool on = ShieldHp > 0 && Time.time < shieldUntil && State != PlayerState.Dead;
-            if (!on) { if (shieldBubble) shieldBubble.enabled = shieldRing.enabled = false; if (Time.time >= shieldUntil) ShieldHp = 0; return; }
-            if (!shieldBubble)
+            if (!on) { if (shieldRing) shieldRing.enabled = false; if (Time.time >= shieldUntil) ShieldHp = 0; return; }
+            if (!shieldRing)
             {
-                shieldBubble = WorldUtil.Rect(transform.parent, "ShieldBubble", Vector3.zero, new Vector2(1.9f, 1.9f), Color.white, 0, SpriteFactory.Kind.Circle);
                 shieldRing = WorldUtil.Rect(transform.parent, "ShieldRing", Vector3.zero, new Vector2(1.95f, 1.95f), Color.white, 0, SpriteFactory.Kind.Ring);
-                LanVisual.Track(shieldRing); LanVisual.Track(shieldBubble);
+                LanVisual.Track(shieldRing);
                 var art = GameSprites.Get("prop-shield");
                 if (FxClip.Loop(shieldRing, "prop-shield-loop")) shieldRingBase = 1.95f / FxClip.Size("prop-shield-loop").x;   // animated hexagon bubble
                 else if (art) { shieldRing.sprite = art; shieldRingBase = 1.95f / art.bounds.size.x; }   // drawn hexagon bubble
             }
-            shieldBubble.enabled = shieldRing.enabled = true;
+            shieldRing.enabled = true;
             float t = Time.unscaledTime;
-            var pos = body.GroundPoint + Vector3.up * (body.height + 0.85f);
+            var pos = body.FeetPoint + Vector3.up * (body.height + 0.85f);
             float left = shieldUntil - Time.time;
             float a = left < 1.2f && Mathf.Repeat(t * 8f, 1f) < 0.5f ? 0.4f : 1f;   // blinks before it runs out
-            shieldBubble.transform.position = pos;
-            shieldBubble.color = new Color(shieldColor.r, shieldColor.g, shieldColor.b, 0.18f * a);
-            shieldBubble.sortingOrder = body.SortingOrder + 3;
             shieldRing.transform.position = pos;
             shieldRing.transform.localScale = Vector3.one * shieldRingBase * (1f + 0.03f * Mathf.Sin(t * 6f));
             shieldRing.color = new Color(shieldColor.r, shieldColor.g, shieldColor.b, 0.75f * a);
@@ -2112,29 +2448,31 @@ namespace ScholayGame
         /// Returns true when damage was dealt (false while invulnerable).
         public bool TakeHit(int damage, float fromX, bool heavy, ICombatant attacker = null)
         {
-            if (Invulnerable || Dev.God || attacker?.Team == Team.Player || (LanSeat >= 0 && !gameObject.activeInHierarchy)) return false;
+            if (Invulnerable || Dev.God || QuickCheats.Locked(this) || attacker?.Team == Team.Player || (LanSeat >= 0 && !gameObject.activeInHierarchy)) return false;
             if (CatchBlow(ref damage, fromX, attacker, out bool braced)) return false;   // 精准接招: no damage, the counter goes off next frame
+            damage = GearIncoming(damage, false);   // the worn pieces first (石像护腕, 白大褂), then a shield
             damage = Absorb(damage);
-            if (damage <= 0) { flash = 0.05f; return true; }   // the shield took all of it: no stagger
+            if (damage <= 0) return true;   // the shield took all of it: no stagger
             rollMeleeQueued = false;
-            Hp = Mathf.Max(0, Hp - damage);
-            if (rhinoStrikes) rhinoStrikes.InterruptDizzy();
+            var suit = Suit;
+            if (!suit || !suit.ArmorTakes(damage)) Hp = Mathf.Max(0, Hp - damage);
             HitsTaken++;
-            flash = 0.1f;
             float dir = body.x >= fromX ? 1f : -1f;
             GameFeel.Shake(0.14f, 0.14f);
-            DamageNumbers.Show(body.GroundPoint + Vector3.up * 2.0f, damage, heavy);
             CombatEvents.RaiseHurt(this, attacker, damage);
-            if (RevertBrokenVajra()) return true;
+            if (suit && suit.ArmorSpent) { suit.BreakArmor(); return true; }   // the blow that breaks it does not throw him too
+            if (Hp <= 0 && GearRise()) return true;   // 赎罪券 (PlayerController.GearFx.cs)
             if (Hp <= 0)
             {
                 shellProgress = -1f;
+                Haptics.For(this, Buzz.Down);
                 State = PlayerState.Dead; body.height = 0; Armed = false; seqIndex = -1; hover = 0;
                 anim.Play(c.death, false, false, true);
                 GameFeel.Blur(0.3f);
                 return true;
             }
             if (Stats.Has(ActorFlag.SuperArmor) || braced) return true;   // 霸体, or 硬扛 in 接招: takes the damage, keeps acting
+            if (RhinoMachines.Braced(this)) { invuln = 1f; return true; }   // 酸液飞弹车: the second after a blow as on foot
             CancelRangedInput();
             hitsSinceDown++;
             smashRecovery = 0f;
@@ -2153,6 +2491,14 @@ namespace ScholayGame
             return true;
         }
 
+        /// Thrown high instead of just off its feet, by the blow that has just knocked it down (王子 起身上挑).
+        internal void TossUp(float up) { if (State == PlayerState.Down && phase == 0) vz = Mathf.Max(vz, up); }
+        /// And as far (讲解员机甲's throw).
+        internal void Fling(float speed) { if (State == PlayerState.Down && phase == 0) vx = speed; }
+
+        /// Eight frames: three thrown through the air, two on its back, three rolling over to lie as the first frame of getup does.
+        bool FallsWhole => c.knockdown && c.knockdown.FrameCount == 8 && c.getup && c.getup.FrameCount > 1;
+
         void DownTick(float dt)
         {
             switch (phase)
@@ -2160,18 +2506,19 @@ namespace ScholayGame
                 case 0:   // thrown back in an arc
                     vz -= Gravity * dt; body.height += vz * dt;
                     body.x = Mathf.Clamp(body.x + vx * dt, minX, maxX);
-                    Frame(c.knockdown, 0);
+                    Frame(c.knockdown, FallsWhole ? vz > 2f ? 0 : vz > -1.6f ? 1 : 2 : 0);
                     if (body.height <= 0) { body.height = 0; phase = 1; timer = 0.55f; GameFeel.Shake(0.08f, 0.1f); }
                     break;
                 case 1:
-                    Frame(c.knockdown, 1);
+                    Frame(c.knockdown, FallsWhole ? timer > .48f ? 3 : timer > .2f ? 4 : timer > .13f ? 5 : timer > .06f ? 6 : 7 : 1);
                     if ((timer -= dt) <= 0) { phase = 2; timer = 0.4f; }
                     break;
                 default:
+                    if (FallsWhole) Frame(c.getup, 1 + (int)((1f - Mathf.Clamp01(timer / .4f)) * (c.getup.FrameCount - 1)));
                     int pose = c.knockdown && c.knockdown.FrameCount > 4
                         ? 2 + (int)((1f - Mathf.Clamp01(timer / .4f)) * (c.knockdown.FrameCount - 2))
                         : timer > 0.2f ? 2 : 3;
-                    Frame(c.knockdown, pose);
+                    if (!FallsWhole) Frame(c.knockdown, pose);
                     if ((timer -= dt) <= 0) { State = PlayerState.Free; invuln = 0.3f; }   // 0.3 s more after getting up
                     break;
             }
@@ -2199,15 +2546,19 @@ namespace ScholayGame
         {
             var s = transform.localScale; s.x = Mathf.Abs(s.x) * facing; transform.localScale = s;
             body.Sync();
-            view.sortingOrder = body.SortingOrder;
+            view.sortingOrder = CagedPupilRoom.OrderOf(body);
             view.showWeapon = showWeapon || State == PlayerState.Attack;
             view.weaponPop = pop;
             view.kickNear = view.kickFar = WeaponKick(kick);
-            view.SetCharge(RangedChargeProgress, Def?.id);
-            view.flash = flash > 0 ? 1f : 0f;
+            float charged = RangedChargeProgress;
+            view.SetCharge(ChargeShown, ChargeLook);
+            if (charged >= 1f && chargedBefore is >= 0f and < 1f) Haptics.For(this, Buzz.Full);
+            chargedBefore = charged;
+            view.flash = 0f;   // the hero never turns white, not for a hit nor as a signal (主创 12-20, 12-22): sound and pose tell
             float a = 1f;
             if (State == PlayerState.Dodge && timer < DodgeInvuln) a = 0.6f;
-            else if (invuln > 0 && State != PlayerState.Dead) a = Mathf.Repeat(Time.unscaledTime * 12f, 1f) < 0.5f ? 0.45f : 1f;
+            else if (invuln > 0 && State != PlayerState.Dead && !(Suit is { } steady && steady && steady.SteadyPicture)) a = Mathf.Repeat(Time.unscaledTime * 12f, 1f) < 0.5f ? 0.45f : 1f;
+            a *= DoorFade;   // into or out of the dark of a side door (DoorWalk)
             var aura = Forms.Current != null ? Forms.Current.aura : Color.white;
             bool hasAura = aura != Color.white && State != PlayerState.Dead;
             view.tint = hasAura ? new Color(Mathf.Lerp(1f, aura.r, 0.28f), Mathf.Lerp(1f, aura.g, 0.28f), Mathf.Lerp(1f, aura.b, 0.28f), a) : new Color(1, 1, 1, a);
@@ -2218,11 +2569,11 @@ namespace ScholayGame
                 view.showWeapon = false;
             }
             view.Apply();
-            Aura(hasAura && Forms.Current != BuckKit.Vajra, aura);
+            Aura(hasAura, aura);
             ShieldFx();
             if (Def != null)
             {
-                DamageNumbers.ActionMeter(MeterSeat, MeterAnchor, Meter);
+                DamageNumbers.ActionMeter(MeterSeat, MeterAnchor, Meter, Def.id);
             }
         }
 
@@ -2241,7 +2592,7 @@ namespace ScholayGame
             }
             auraRing.enabled = auraGlow.enabled = true;
             float t = Time.unscaledTime;
-            var g = body.GroundPoint;
+            var g = body.FeetPoint;
             auraRing.transform.position = auraLoop ? g : auraArt ? g + Vector3.up * (auraRing.sprite.bounds.size.y * auraBase * 0.35f) : g + Vector3.up * (body.height + 0.85f);
             auraRing.transform.localScale = new Vector3(1f, auraArt ? 1f + 0.08f * Mathf.Sin(t * 12f) : 1f + 0.06f * Mathf.Sin(t * 9f), 1f) * auraBase;
             auraRing.color = new Color(c.r, c.g, c.b, 0.55f + 0.2f * Mathf.Sin(t * 9f));
@@ -2251,36 +2602,60 @@ namespace ScholayGame
             auraGlow.sortingOrder = body.SortingOrder - 2;
         }
 
-        static readonly Key[] SlotKeys = { Key.Digit1, Key.Digit2, Key.Digit3, Key.Digit4, Key.Digit5, Key.Digit6, Key.Digit7, Key.Digit8, Key.Digit9, Key.Digit0 };
+        internal static readonly Key[] SlotKeys = { Key.Digit1, Key.Digit2, Key.Digit3, Key.Digit4, Key.Digit5, Key.Digit6, Key.Digit7, Key.Digit8, Key.Digit9, Key.Digit0 };
 
-        /// J ranged, K melee, L back-hop (direction + L = dodge), Space jump. On the skill row keys 1-3 cast slots 7-9 and
-        /// the six cores answer to universal inputs (PlayerController.UniversalInput); without it U / I / O pages with 1-0.
+        /// The number key that casts row slot `slot` (index into SlotKeys), or -1. On the skill row keys 1-8 are the quick
+        /// slots 7-14; the legacy test room's pages use 1-0 for slots 1-10.
+        internal int SlotKeyIndex(int slot)
+        {
+            int key = CampSkillBar != null ? slot - SkillLoadout.Cores : slot;
+            int keys = CampSkillBar != null ? NumberKeys : SlotKeys.Length;
+            return key >= 0 && key < keys ? key : -1;
+        }
+
+        bool SlotKeyHeld(int slot)
+        {
+            int key = SlotKeyIndex(slot);
+            if (key < 0) return false;
+            return CampSkillBar != null ? KeyBinds.Held(GameKey.Skill1 + key) : Keyboard.current?[SlotKeys[key]].isPressed == true;
+        }
+
+        /// J ranged, K melee, L back-hop (direction + L = dodge), Space jump. On the skill row keys 1-8 cast the quick slots
+        /// 7-14 (第 5 阶段) and the six cores answer to universal inputs (PlayerController.UniversalInput); without it
+        /// U / I / O pages with 1-0.
         void ReadInput(out Vector2 move, out bool jump, out bool hop, out int slot, out int page)
         {
             move = autoMove; jump = hop = false; slot = page = -1;
             bool row = CampSkillBar != null;
             var kb = keyboardEnabled ? Keyboard.current : null;
+            if (kb == null && keyboardEnabled && TouchPad.Live)
+            {   // a phone has no keyboard
+                move += KeyBinds.Walk();
+                hop |= TouchPad.Down(GameKey.Hop);
+                jump |= TouchPad.Down(GameKey.Jump);
+                if (row && KeyBinds.SkillDown() is var tapped && tapped >= 0) slot = SkillLoadout.Cores + tapped;
+            }
             if (kb != null)
             {
-                if (kb.aKey.isPressed || kb.leftArrowKey.isPressed) move.x -= 1;
-                if (kb.dKey.isPressed || kb.rightArrowKey.isPressed) move.x += 1;
-                if (kb.wKey.isPressed || kb.upArrowKey.isPressed) move.y += 1;
-                if (kb.sKey.isPressed || kb.downArrowKey.isPressed) move.y -= 1;
-                hop |= kb.lKey.wasPressedThisFrame;
-                jump |= kb.spaceKey.wasPressedThisFrame;
+                move += KeyBinds.Walk();
+                hop |= KeyBinds.Down(GameKey.Hop, pad: false);
+                jump |= KeyBinds.Down(GameKey.Jump, pad: false);
                 if (!row && kb.uKey.wasPressedThisFrame) page = PageSkills;
                 if (!row && kb.iKey.wasPressedThisFrame) page = PageConsumables;
                 if (!row && kb.oKey.wasPressedThisFrame) page = PageEquipment;
-                // on the skill row the number keys cast nothing (the lead, 2026-12-11): the main branch's A, B and ultimate
-                // are 搓招 only (PlayerController.SkillCommands); the legacy test room keeps its pages and 1-0
-                if (!row) for (int i = 0; i < SlotKeys.Length; i++) if (kb[SlotKeys[i]].wasPressedThisFrame) slot = i;
+                // on the skill row keys 1-8 cast the quick slots (第 5 阶段, 策划稿第八十九段; 搓招 still cast them too);
+                // the legacy test room keeps its pages and 1-0
+                if (row) { if (KeyBinds.SkillDown() is var hit && hit >= 0) slot = SkillLoadout.Cores + hit; }
+                else for (int i = 0; i < SlotKeys.Length; i++) if (kb[SlotKeys[i]].wasPressedThisFrame) slot = i;
             }
             var gp = keyboardEnabled ? Gamepad.current : null;
+            int stickSlot = row ? padStick.Read(gp) : -1;
+            if (stickSlot >= 0) slot = stickSlot;
             if (gp != null)
             {
-                move += gp.leftStick.ReadValue();
-                hop |= gp.buttonEast.wasPressedThisFrame;
-                jump |= gp.buttonSouth.wasPressedThisFrame;
+                if (!padStick.Aiming) move += gp.leftStick.ReadValue();   // the stick held in aims a quick slot: stand still
+                hop |= KeyBinds.Down(GameKey.Hop, kb: false);
+                jump |= KeyBinds.Down(GameKey.Jump, kb: false);
                 if (!row && gp.leftShoulder.wasPressedThisFrame) page = (Page + 1) % 3;   // on the row LB turns J and K into chords
                 if (!row)
                 {
@@ -2292,8 +2667,12 @@ namespace ScholayGame
             move = Vector2.ClampMagnitude(move, 1f);
         }
 
-        /// Gamepad: the slot the D-pad points at (RB uses it); on the skill row one of the number-key slots 7-9.
+        /// Gamepad: the slot the D-pad points at (RB uses it, the legacy test room).
         public int padSlot;
+        readonly PadStickCast padStick = new PadStickCast();
+        /// The quick slot (0-7) the held-in left stick points at, or -1 (the HUD lights it).
+        internal int PadPointing => padStick.Pointing;
+        internal bool PadAiming => padStick.Aiming;
 
         /// Test helper.
         public void SetAmmo(int n)
@@ -2316,7 +2695,7 @@ namespace ScholayGame
         /// Test helper.
         public void Teleport(float x, float depth, float face)
         {
-            body.x = x; body.depth = depth; body.height = 0; facing = face;
+            body.x = x; body.depth = depth; body.height = 0; facing = face; skid = 0f; stride.frame = -1;
             if (State != PlayerState.Dead) State = PlayerState.Free;
             Refresh();
         }
@@ -2324,5 +2703,33 @@ namespace ScholayGame
         public void Face(float dir) { if (State == PlayerState.Free && dir != 0) { facing = Mathf.Sign(dir); Refresh(); } }
 
         public void Heal() { if (IsAlive) Hp = maxHp; }
+        /// Up to `share` of max HP; more stays as it is.
+        internal void HealUpTo(float share) { if (IsAlive) Hp = Mathf.Max(Hp, Mathf.Min(maxHp, Mathf.CeilToInt(maxHp * share))); }
+        /// The HP the hero brought from the last maze room (co-op: LanProgress.Bind); never above this room's maximum.
+        public void CarryHealth(int hp) { if (IsAlive) Hp = Mathf.Clamp(hp, 1, maxHp); }
+
+        // 倒地蠕动 (主创 第六十四段): a hero down and waiting for help can still drag itself along in small twitching
+        // pushes, to somewhere safe. Two pushes a second, about a third of a unit each; no crawl animation yet (the
+        // four heroes' loops are still to be drawn), so it lies in its fall pose and only twitches as it goes.
+        public const float CrawlPeak = 1.05f, CrawlPushes = 2f;
+        float crawlPhase;
+        void Crawl(float dt, Vector2 move)
+        {
+            if (soloWaiting || body.height > .01f || move.sqrMagnitude < .04f) { StopCrawl(); return; }
+            crawlPhase += dt * CrawlPushes;
+            float push = Mathf.Max(0f, Mathf.Sin(crawlPhase * Mathf.PI * 2f));
+            var dir = move.normalized;
+            body.x = Mathf.Clamp(body.x + dir.x * CrawlPeak * push * dt, minX, maxX);
+            body.depth = Mathf.Clamp(body.depth + dir.y * CrawlPeak * .6f * push * dt, DepthBody.MinDepth, DepthBody.MaxDepth);
+            if (Mathf.Abs(dir.x) > .2f && Mathf.Sign(dir.x) != facing) { facing = Mathf.Sign(dir.x); Refresh(); }
+            body.height = 0f;
+            transform.localRotation = Quaternion.Euler(0, 0, push * 4f * Mathf.Sin(crawlPhase * 13f));   // the twitch
+        }
+        void StopCrawl()
+        {
+            if (crawlPhase == 0f) return;
+            crawlPhase = 0f;
+            transform.localRotation = Quaternion.identity;
+        }
     }
 }

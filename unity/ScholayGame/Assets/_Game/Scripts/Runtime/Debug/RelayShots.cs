@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace ScholayGame
 {
-    // Buck summons the recorder monkey, empties his shotgun and gets the spare relayed from behind.
+    // Buck summons the recorder monkey, empties his shotgun and is handed a full one from behind.
     // Screenshots around the hand-off. Only active with `-relay-shots <output dir>` in a development build.
     public sealed class RelayShots : MonoBehaviour
     {
@@ -64,7 +64,7 @@ namespace ScholayGame
                 var pet = FindAnyObjectByType<BuckFumboCompanion>();
                 log.AppendLine($"pass {dir + 1}: swaps {combat.RelaySwaps}, buck x {p.X:0.00} facing {p.Facing}, monkey x {(pet ? pet.X : float.NaN):0.00}, behind {(pet && (pet.X - p.X) * p.Facing < 0f)}");
                 yield return new WaitForSeconds(1.2f);
-                yield return Shot($"{dir + 1}-loading");
+                yield return Shot($"{dir + 1}-after");
             }
             File.WriteAllText(Path.Combine(output, "report.txt"), log.ToString());
             Application.Quit(0);

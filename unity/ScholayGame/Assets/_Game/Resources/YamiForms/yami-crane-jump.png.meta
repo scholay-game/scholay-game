@@ -1,0 +1,429 @@
+fileFormatVersion: 2
+guid: 797bd2eaa37c4ecb9e98e14eba157284
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 80
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: yami-crane-jump_00
+      rect:
+        serializedVersion: 2
+        x: 664
+        y: 16
+        width: 134
+        height: 146
+      alignment: 9
+      pivot: {x: 0.55970149, y: 0.0068493151}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d8e1385975b05a4bbf0a0e93bf1248b6
+      internalID: 4542459201885194422
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-crane-jump_01
+      rect:
+        serializedVersion: 2
+        x: 1225
+        y: 27
+        width: 157
+        height: 135
+      alignment: 9
+      pivot: {x: 0.51592357, y: 0.0074074074}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4736ce00190d5b5a8bdf542072211a0e
+      internalID: 855494952554142222
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-crane-jump_02
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 12
+        width: 144
+        height: 150
+      alignment: 9
+      pivot: {x: 0.54166667, y: 0.0066666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ac66b327c99596cbc49b2ab82bcc87b
+      internalID: 4344199765278115963
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-crane-jump_03
+      rect:
+        serializedVersion: 2
+        x: 346
+        y: 9
+        width: 174
+        height: 153
+      alignment: 9
+      pivot: {x: 0.47701149, y: 0.013071895}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 874e166f074c5ad6a22e25942e355bf8
+      internalID: 2462947364578876408
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-crane-jump_04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 78
+        height: 162
+      alignment: 9
+      pivot: {x: 0.52564103, y: 0.0061728395}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f1b1a5771ce554ea361e7f3f5447087
+      internalID: 2549573899046383751
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-crane-jump_05
+      rect:
+        serializedVersion: 2
+        x: 1066
+        y: 20
+        width: 159
+        height: 142
+      alignment: 9
+      pivot: {x: 0.49056604, y: 0.0070422535}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 127b2f7171b8597da6fe3108f85da5a3
+      internalID: 2809737132122154403
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-crane-jump_06
+      rect:
+        serializedVersion: 2
+        x: 1553
+        y: 52
+        width: 180
+        height: 110
+      alignment: 9
+      pivot: {x: 0.47777778, y: -0.28181818}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e637bf41c7d55f05b20fa527430b2363
+      internalID: 3607283414594167651
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-crane-jump_07
+      rect:
+        serializedVersion: 2
+        x: 1733
+        y: 52
+        width: 180
+        height: 110
+      alignment: 9
+      pivot: {x: 0.47777778, y: -0.28181818}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cda1922105605111855a94666d29c109
+      internalID: 385783885732626697
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-crane-jump_08
+      rect:
+        serializedVersion: 2
+        x: 1382
+        y: 50
+        width: 171
+        height: 112
+      alignment: 9
+      pivot: {x: 0.47953216, y: -0.28571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8949ab4c25655313a9f022206736a0a9
+      internalID: 3021952872531533993
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-crane-jump_09
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 4
+        width: 134
+        height: 158
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0063291139}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 639ea9d10702564bb92076e3d8328219
+      internalID: 4116420780373475865
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-crane-jump_10
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 2
+        width: 134
+        height: 160
+      alignment: 9
+      pivot: {x: 0.5, y: 0.00625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96225e69f5645809af2199b22a3c5472
+      internalID: 3396164584505889906
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-crane-jump_11
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 16
+        width: 134
+        height: 146
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0068493151}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b2722cf110d58fca7ea9454a51fc864
+      internalID: 2876274403297970276
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: yami-crane-jump_12
+      rect:
+        serializedVersion: 2
+        x: 932
+        y: 16
+        width: 134
+        height: 146
+      alignment: 9
+      pivot: {x: 0.55970149, y: 0.0068493151}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6db93fb3be015c2d97a4bce88e13c665
+      internalID: 1703694266054985317
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 7ab6b8b4072d47d4af8af54bb94e297e
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      yami-crane-jump_00: 4542459201885194422
+      yami-crane-jump_01: 855494952554142222
+      yami-crane-jump_02: 4344199765278115963
+      yami-crane-jump_03: 2462947364578876408
+      yami-crane-jump_04: 2549573899046383751
+      yami-crane-jump_05: 2809737132122154403
+      yami-crane-jump_06: 3607283414594167651
+      yami-crane-jump_07: 385783885732626697
+      yami-crane-jump_08: 3021952872531533993
+      yami-crane-jump_09: 4116420780373475865
+      yami-crane-jump_10: 3396164584505889906
+      yami-crane-jump_11: 2876274403297970276
+      yami-crane-jump_12: 1703694266054985317
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

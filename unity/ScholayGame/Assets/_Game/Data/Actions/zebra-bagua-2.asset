@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: zebra-bagua-2
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: zebra-bagua-2
+  body:
+  - {fileID: -4774982106541976222, guid: c460de31d13444dd59154b444555d66e, type: 3}
+  - {fileID: -1980703056679096029, guid: c460de31d13444dd59154b444555d66e, type: 3}
+  - {fileID: 7487132814275323384, guid: c460de31d13444dd59154b444555d66e, type: 3}
+  - {fileID: -2833823874690392205, guid: c460de31d13444dd59154b444555d66e, type: 3}
+  - {fileID: 4799683870016457482, guid: c460de31d13444dd59154b444555d66e, type: 3}
+  - {fileID: 401409216959835626, guid: c460de31d13444dd59154b444555d66e, type: 3}
+  - {fileID: -5081273331196344729, guid: c460de31d13444dd59154b444555d66e, type: 3}
+  - {fileID: 4207624292821886620, guid: c460de31d13444dd59154b444555d66e, type: 3}
+  - {fileID: 4659920106941567633, guid: c460de31d13444dd59154b444555d66e, type: 3}
+  over: []
+  frameSeconds:
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  - 0.05
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: 5
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []

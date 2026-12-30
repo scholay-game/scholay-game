@@ -34,6 +34,9 @@ namespace ScholayGame.EditorTools
             LabAutopilot.Requested = false;
             LevelAutopilot.Requested = true;
             LevelAutopilot.Done = false;
+            var args = System.Environment.GetCommandLineArgs();   // -level-sections run,throw: those parts only (batch mode)
+            int only = System.Array.IndexOf(args, "-level-sections");
+            if (only >= 0 && only + 1 < args.Length) LevelAutopilot.Only = args[only + 1];
             startedAt = EditorApplication.timeSinceStartup;
             EditorApplication.update -= Watch;
             EditorApplication.update += Watch;

@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08d9977ab79d641a9bb302790366d0da, type: 3}
+  m_Name: summon-rhino-ferment-cannon-attack
+  m_EditorClassIdentifier: Assembly-CSharp::ScholayGame.LayeredClip
+  id: summon-rhino-ferment-cannon-attack
+  body:
+  - {fileID: 1463537469619941086, guid: a30d7097e33704fc8a9c7d99d15e1fcb, type: 3}
+  - {fileID: -7326947964982169144, guid: a30d7097e33704fc8a9c7d99d15e1fcb, type: 3}
+  - {fileID: -65407191505137964, guid: a30d7097e33704fc8a9c7d99d15e1fcb, type: 3}
+  - {fileID: 1272881166244240871, guid: a30d7097e33704fc8a9c7d99d15e1fcb, type: 3}
+  - {fileID: 7125809768587100942, guid: a30d7097e33704fc8a9c7d99d15e1fcb, type: 3}
+  - {fileID: -3556121910511004044, guid: a30d7097e33704fc8a9c7d99d15e1fcb, type: 3}
+  over: []
+  frameSeconds:
+  - 0.09
+  - 0.13
+  - 0.06
+  - 0.09
+  - 0.09
+  - 0.09
+  near:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  far:
+    present: 0
+    grip: []
+    frontGrip: []
+    angle: []
+    visible: 
+  bakedMuzzle: []
+  firstShellPoses: 
+  nextShellPoses: 
+  settleShellPoses: 
+  castReleaseFrame: 0
+  projectileReleaseFrame: -1
+  chargeHoldFrame: -1
+  impactFrame: 2
+  airFrame: -1
+  downFrame: -1
+  riseFrame: -1
+  weaponVariant: []
