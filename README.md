@@ -8,7 +8,7 @@
 
 横版动作游戏，一个人打，或局域网里最多四个人一起打。四名主角，每人六条路线、二十四招。Windows 和 Mac 能一起联机，游戏代码以 MIT 许可开源。
 
-**下载**：到 [GitHub Releases](https://github.com/scholay-game/scholay-game/releases/latest) 拿 Windows x64 或 macOS Universal 压缩包，全部解压后打开 ScholayGame。第一次打开会被系统拦下，怎么放行写在发布页上。现在是试玩版，Windows 包还没在真机上打开过，遇到问题请开 [Issue](https://github.com/scholay-game/scholay-game/issues)。
+**下载**：到 [GitHub Releases](https://github.com/scholay-game/scholay-game/releases/latest) 拿 Windows、Mac 或 Linux 的压缩包，全部解压后打开 ScholayGame；安卓手机直接装 apk。第一次打开可能会被系统拦下，怎么放行写在发布页上。现在是试玩版，Windows 和 Linux 包还没在真机上打开过，安卓包是测试版，遇到问题请开 [Issue](https://github.com/scholay-game/scholay-game/issues)。
 
 戴橙色反戴帽的小犀牛**牛犀犀**，也是 [Scholay 学术](https://www.scholay.com/) 的吉祥物。喜欢这个游戏的话，欢迎去 [scholay.com](https://www.scholay.com/) 看看，支持我们继续做下去。
 
@@ -57,6 +57,10 @@
 - 掉线会自动重连。进度存在房主的电脑上，房主点「继续存档」就能接着打。
 
 四个人从头打到尾还没有完整试过。
+
+## 游玩记录
+
+游戏会记下每局的房间、招式和掉帧，也包括你起的名字和聊天内容，默认是开着的。记录存在你自己的设备上。游戏会在你连着的局域网里找接收记录的机器，有应答就发过去。它不核对对方是谁，内容也不加密，所以在公共网络里，记录可能被同一网络的人收到。不想记，在「设置 → 辅助」里关掉，关掉后不再记，也不再发。
 
 ## 图鉴
 
